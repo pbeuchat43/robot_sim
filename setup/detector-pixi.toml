@@ -1,0 +1,19 @@
+[workspace]
+name = "robot-sim-detector"
+version = "0.1.0"
+channels = ["robostack-jazzy", "conda-forge"]
+platforms = ["linux-64"]
+
+[dependencies]
+python = "3.12.*"
+ros-jazzy-ros-base = "*"
+ros-jazzy-rosidl-default-generators = "*"
+ros-jazzy-rclcpp-components = "*"
+ros-jazzy-sensor-msgs = "*"
+ros-jazzy-geometry-msgs = "*"
+colcon-common-extensions = "*"
+cxx-compiler = "*"
+cmake = ">=3.20,<4"
+make = "*"
+libopencv = ">=4,<5"
+openssl = ">=3,<4"
