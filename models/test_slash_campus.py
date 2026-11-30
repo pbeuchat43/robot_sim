@@ -18,6 +18,34 @@ class CampusModelGeometry(unittest.TestCase):
         self.assertTrue(prim, path)
         return self.transforms.GetLocalToWorldTransform(prim)
 
+    def test_photographed_oak_assembly_is_cable_free(self):
+        fitted = Usd.Stage.Open(str(Path(__file__).with_name("slash_campus_oak.usda")))
+        mount = fitted.GetPrimAtPath("/Robot/front_camera_mount")
+        variants = mount.GetVariantSet("cameraModel")
+        self.assertEqual(variants.GetVariantSelection(), "oak-d-pro-ff")
+        self.assertEqual(mount.GetChild("Housing").GetCustomDataByKey("sourceFile"),
+                         "DM9098Pro_enclosure.stp")
+        hardware = mount.GetChild("PanHardware")
+        shaft = UsdGeom.Cylinder(hardware.GetChild("Shaft"))
+        self.assertAlmostEqual(shaft.GetRadiusAttr().Get() * 2, .008)
+        neutral = UsdGeom.XformCache()
+        axis = neutral.GetLocalToWorldTransform(shaft.GetPrim())
+        self.assertLess(math.dist(axis.TransformDir(Gf.Vec3d.ZAxis()), (0, 0, 1)), 1e-7)
+        self.assertAlmostEqual(axis.ExtractTranslation()[0], -.135)
+        self.assertAlmostEqual(axis.ExtractTranslation()[1], 0.)
+        # Measure the three layers of MDF along vehicle X in the straight-ahead pose.
+        adapter = hardware.GetChild("MDFAdapter")
+        bounds = UsdGeom.BBoxCache(Usd.TimeCode.Default(), ["default"])
+        thickness = bounds.ComputeWorldBound(adapter).ComputeAlignedRange().GetSize()[0]
+        self.assertAlmostEqual(thickness, .006)
+        for variant in variants.GetVariantNames():
+            variants.SetVariantSelection(variant)
+            with self.subTest(variant=variant):
+                paths = [str(prim.GetPath()) for prim in fitted.Traverse() if prim.IsA(UsdGeom.Gprim)]
+                self.assertTrue(any(path.endswith("/AntennaWhip") for path in paths))
+                for path in paths:
+                    self.assertNotRegex(path, r"(?i)wiring|harness|cable|servoLead|motorLead|strainRelief")
+
     def test_axle_referenced_sensor_centers(self):
         self.assertEqual(UsdGeom.GetStageUpAxis(self.stage), UsdGeom.Tokens.z)
         self.assertEqual(UsdGeom.GetStageMetersPerUnit(self.stage), 1)

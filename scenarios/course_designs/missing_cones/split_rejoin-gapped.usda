@@ -1,0 +1,23 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+    subLayers = [@../split_rejoin.usda@]
+)
+
+over "World"
+{
+    over "Cones"
+    {
+        over "Cone005" (active = false) {}
+        over "Cone007" (active = false) {}
+        over "Cone024" (active = false) {}
+        over "Cone027" (active = false) {}
+        over "Cone037" (active = false) {}
+        over "Cone042" (active = false) {}
+        over "Cone050" (active = false) {}
+        over "Cone059" (active = false) {}
+        over "Cone061" (active = false) {}
+    }
+}

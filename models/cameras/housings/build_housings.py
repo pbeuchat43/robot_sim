@@ -95,6 +95,12 @@ def zed_cad_material(points):
     return "CastBlack"
 
 
+def oak_solid_finish(index):
+    if index in (0, 3):
+        return "Graphite"
+    return "TintedWindow" if index == 2 else "LensBlack"
+
+
 def step_geometry(kind, filename, meshes):
     reader = STEPControl_Reader()
     if reader.ReadFile(str(filename)) != IFSelect_RetDone:
@@ -117,8 +123,7 @@ def step_geometry(kind, filename, meshes):
             normal_sign = -1 if reversed_face else 1
             ns = [rotate(kind, [v*normal_sign for v in poly.Normal(j).Transformed(transform).Coord()])
                   for j in range(1,poly.NbNodes()+1)]
-            mat = zed_cad_material(xyz) if kind=="zed-2i" else (
-                "Graphite" if i in (0,3) else "TintedWindow" if i==2 else "LensBlack")
+            mat = zed_cad_material(xyz) if kind=="zed-2i" else oak_solid_finish(i)
             dest = meshes["Shell_"+mat,mat]
             ids = [dest.index(to_housing(kind,p),n) for p,n in zip(xyz,ns)]
             for j in range(1,poly.NbTriangles()+1):

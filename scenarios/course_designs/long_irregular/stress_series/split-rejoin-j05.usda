@@ -1,0 +1,779 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary cameraSettings = {
+            string boundCamera = "/World/Overview"
+        }
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+    subLayers = [@../split_rejoin_stress.usda@]
+)
+
+over "World"
+{
+    over "Cones"
+    {
+        over "Cone001"
+        {
+            double3 xformOp:translate = (0.326719240628, 0.269207782974, 0)
+        }
+        over "Cone002"
+        {
+            double3 xformOp:translate = (1.465197904259, -0.059061992686, 0)
+        }
+        over "Cone003"
+        {
+            double3 xformOp:translate = (2.705919650923, -0.106029796880, 0)
+        }
+        over "Cone004"
+        {
+            double3 xformOp:translate = (3.883040538225, 0.187395964782, 0)
+        }
+        over "Cone005"
+        {
+            double3 xformOp:translate = (4.915855896674, 0.624804755263, 0)
+        }
+        over "Cone006"
+        {
+            double3 xformOp:translate = (5.875579922064, 1.250199852924, 0)
+        }
+        over "Cone007"
+        {
+            double3 xformOp:translate = (6.675332688386, 1.976300741021, 0)
+        }
+        over "Cone008"
+        {
+            double3 xformOp:translate = (7.520357580843, 2.907912223686, 0)
+        }
+        over "Cone009"
+        {
+            double3 xformOp:translate = (8.280204461105, 3.819178602874, 0)
+        }
+        over "Cone010"
+        {
+            double3 xformOp:translate = (8.942946161133, 4.840032184522, 0)
+        }
+        over "Cone011"
+        {
+            double3 xformOp:translate = (9.577640230052, 5.685212222172, 0)
+        }
+        over "Cone012"
+        {
+            double3 xformOp:translate = (10.460088961523, 6.592967141900, 0)
+        }
+        over "Cone013"
+        {
+            double3 xformOp:translate = (11.164395600570, 7.430555601836, 0)
+        }
+        over "Cone014"
+        {
+            double3 xformOp:translate = (12.072773100800, 8.204955021762, 0)
+        }
+        over "Cone015"
+        {
+            double3 xformOp:translate = (12.882556339005, 8.878552262641, 0)
+        }
+        over "Cone016"
+        {
+            double3 xformOp:translate = (13.676818040467, 9.624338434551, 0)
+        }
+        over "Cone017"
+        {
+            double3 xformOp:translate = (14.708088645918, 10.378530662967, 0)
+        }
+        over "Cone018"
+        {
+            double3 xformOp:translate = (15.679264876757, 11.218254109572, 0)
+        }
+        over "Cone019"
+        {
+            double3 xformOp:translate = (16.528544819551, 11.861693246640, 0)
+        }
+        over "Cone020"
+        {
+            double3 xformOp:translate = (17.588648875166, 12.469807211966, 0)
+        }
+        over "Cone021"
+        {
+            double3 xformOp:translate = (18.653406526515, 12.910747831106, 0)
+        }
+        over "Cone022"
+        {
+            double3 xformOp:translate = (19.606317152692, 13.306481368522, 0)
+        }
+        over "Cone023"
+        {
+            double3 xformOp:translate = (20.808829947148, 13.777274974493, 0)
+        }
+        over "Cone024"
+        {
+            double3 xformOp:translate = (21.984994849393, 14.004639765472, 0)
+        }
+        over "Cone025"
+        {
+            double3 xformOp:translate = (23.237733493354, 14.156425101071, 0)
+        }
+        over "Cone026"
+        {
+            double3 xformOp:translate = (24.263278650708, 14.163617684111, 0)
+        }
+        over "Cone027"
+        {
+            double3 xformOp:translate = (25.456985929602, 13.939152949039, 0)
+        }
+        over "Cone028"
+        {
+            double3 xformOp:translate = (26.435644843355, 13.655358256732, 0)
+        }
+        over "Cone029"
+        {
+            double3 xformOp:translate = (28.162295667311, 12.732435953850, 0)
+        }
+        over "Cone030"
+        {
+            double3 xformOp:translate = (29.080555986404, 11.956047761309, 0)
+        }
+        over "Cone031"
+        {
+            double3 xformOp:translate = (29.887413857829, 11.168496542993, 0)
+        }
+        over "Cone032"
+        {
+            double3 xformOp:translate = (30.446191846521, 10.207958439644, 0)
+        }
+        over "Cone033"
+        {
+            double3 xformOp:translate = (30.900526551864, 9.320883813275, 0)
+        }
+        over "Cone034"
+        {
+            double3 xformOp:translate = (31.365210683504, 8.293613407349, 0)
+        }
+        over "Cone035"
+        {
+            double3 xformOp:translate = (31.587671074389, 7.314597462255, 0)
+        }
+        over "Cone036"
+        {
+            double3 xformOp:translate = (31.857685397127, 6.150372460281, 0)
+        }
+        over "Cone037"
+        {
+            double3 xformOp:translate = (32.110157167975, 5.175036687566, 0)
+        }
+        over "Cone038"
+        {
+            double3 xformOp:translate = (32.679123709174, 4.057859954506, 0)
+        }
+        over "Cone039"
+        {
+            double3 xformOp:translate = (33.217677662533, 2.991570103018, 0)
+        }
+        over "Cone040"
+        {
+            double3 xformOp:translate = (33.922830739702, 2.188926394984, 0)
+        }
+        over "Cone041"
+        {
+            double3 xformOp:translate = (34.848649140795, 1.516496273640, 0)
+        }
+        over "Cone042"
+        {
+            double3 xformOp:translate = (35.872085136930, 1.183179405721, 0)
+        }
+        over "Cone043"
+        {
+            double3 xformOp:translate = (37.053203324926, 0.988483464280, 0)
+        }
+        over "Cone044"
+        {
+            double3 xformOp:translate = (38.214823230333, 1.189374135152, 0)
+        }
+        over "Cone045"
+        {
+            double3 xformOp:translate = (39.247016389676, 1.597008658908, 0)
+        }
+        over "Cone046"
+        {
+            double3 xformOp:translate = (40.295077075364, 2.190699910834, 0)
+        }
+        over "Cone047"
+        {
+            double3 xformOp:translate = (0.017346774940, -0.425384839391, 0)
+        }
+        over "Cone048"
+        {
+            double3 xformOp:translate = (0.459755456602, -0.621722070263, 0)
+        }
+        over "Cone049"
+        {
+            double3 xformOp:translate = (0.859191596502, -0.766433594534, 0)
+        }
+        over "Cone050"
+        {
+            double3 xformOp:translate = (1.257770430395, -0.862305438803, 0)
+        }
+        over "Cone051"
+        {
+            double3 xformOp:translate = (1.724973518210, -0.922844632923, 0)
+        }
+        over "Cone052"
+        {
+            double3 xformOp:translate = (2.139009538260, -0.893825882992, 0)
+        }
+        over "Cone053"
+        {
+            double3 xformOp:translate = (2.620895049888, -0.884434096763, 0)
+        }
+        over "Cone054"
+        {
+            double3 xformOp:translate = (3.060171588596, -0.877283341505, 0)
+        }
+        over "Cone055"
+        {
+            double3 xformOp:translate = (3.541620354261, -0.786246468638, 0)
+        }
+        over "Cone056"
+        {
+            double3 xformOp:translate = (3.996574765576, -0.643508555276, 0)
+        }
+        over "Cone057"
+        {
+            double3 xformOp:translate = (4.438102053118, -0.507214897664, 0)
+        }
+        over "Cone058"
+        {
+            double3 xformOp:translate = (4.809576432210, -0.277817458437, 0)
+        }
+        over "Cone059"
+        {
+            double3 xformOp:translate = (5.238552235252, -0.093439427757, 0)
+        }
+        over "Cone060"
+        {
+            double3 xformOp:translate = (5.656540053505, 0.100422856490, 0)
+        }
+        over "Cone061"
+        {
+            double3 xformOp:translate = (5.986122051768, 0.395536603693, 0)
+        }
+        over "Cone062"
+        {
+            double3 xformOp:translate = (6.364106996992, 0.579267923590, 0)
+        }
+        over "Cone063"
+        {
+            double3 xformOp:translate = (6.632826455064, 0.924040707653, 0)
+        }
+        over "Cone064"
+        {
+            double3 xformOp:translate = (6.990160344232, 1.186339178211, 0)
+        }
+        over "Cone065"
+        {
+            double3 xformOp:translate = (7.358746913045, 1.479364990298, 0)
+        }
+        over "Cone066"
+        {
+            double3 xformOp:translate = (7.632544939116, 1.871187795704, 0)
+        }
+        over "Cone067"
+        {
+            double3 xformOp:translate = (7.967951773885, 2.105853762096, 0)
+        }
+        over "Cone068"
+        {
+            double3 xformOp:translate = (8.266904434938, 2.450156759992, 0)
+        }
+        over "Cone069"
+        {
+            double3 xformOp:translate = (8.546212262330, 2.770812748716, 0)
+        }
+        over "Cone070"
+        {
+            double3 xformOp:translate = (8.867720704638, 3.145482477090, 0)
+        }
+        over "Cone071"
+        {
+            double3 xformOp:translate = (9.222203220358, 3.458104635769, 0)
+        }
+        over "Cone072"
+        {
+            double3 xformOp:translate = (9.573800314848, 3.781934920228, 0)
+        }
+        over "Cone073"
+        {
+            double3 xformOp:translate = (9.842000125105, 4.131421626166, 0)
+        }
+        over "Cone074"
+        {
+            double3 xformOp:translate = (10.183022318213, 4.420019822789, 0)
+        }
+        over "Cone075"
+        {
+            double3 xformOp:translate = (11.580980605656, 6.087806427454, 0)
+        }
+        over "Cone076"
+        {
+            double3 xformOp:translate = (11.897345462946, 6.367743156275, 0)
+        }
+        over "Cone077"
+        {
+            double3 xformOp:translate = (12.248216537815, 6.683995554552, 0)
+        }
+        over "Cone078"
+        {
+            double3 xformOp:translate = (12.594922409858, 7.000523513885, 0)
+        }
+        over "Cone079"
+        {
+            double3 xformOp:translate = (12.928839146105, 7.355059036995, 0)
+        }
+        over "Cone080"
+        {
+            double3 xformOp:translate = (13.294361368644, 7.639898202877, 0)
+        }
+        over "Cone081"
+        {
+            double3 xformOp:translate = (13.648548951450, 7.982390240246, 0)
+        }
+        over "Cone082"
+        {
+            double3 xformOp:translate = (14.050606644158, 8.243049875064, 0)
+        }
+        over "Cone083"
+        {
+            double3 xformOp:translate = (14.433026941495, 8.524064764364, 0)
+        }
+        over "Cone084"
+        {
+            double3 xformOp:translate = (14.826399720946, 8.668186426299, 0)
+        }
+        over "Cone085"
+        {
+            double3 xformOp:translate = (15.205728474381, 8.970530449344, 0)
+        }
+        over "Cone086"
+        {
+            double3 xformOp:translate = (15.616556891638, 9.262894975423, 0)
+        }
+        over "Cone087"
+        {
+            double3 xformOp:translate = (16.045684672438, 9.470623705839, 0)
+        }
+        over "Cone088"
+        {
+            double3 xformOp:translate = (16.468261119889, 9.618235475560, 0)
+        }
+        over "Cone089"
+        {
+            double3 xformOp:translate = (16.927133777557, 9.789069056283, 0)
+        }
+        over "Cone090"
+        {
+            double3 xformOp:translate = (17.328126531644, 9.998414160867, 0)
+        }
+        over "Cone091"
+        {
+            double3 xformOp:translate = (17.666502775505, 10.231398572625, 0)
+        }
+        over "Cone092"
+        {
+            double3 xformOp:translate = (18.101989090468, 10.419554639997, 0)
+        }
+        over "Cone093"
+        {
+            double3 xformOp:translate = (18.488608803098, 10.713800641815, 0)
+        }
+        over "Cone094"
+        {
+            double3 xformOp:translate = (18.930899139144, 10.858242395846, 0)
+        }
+        over "Cone095"
+        {
+            double3 xformOp:translate = (19.326596282415, 11.039722822996, 0)
+        }
+        over "Cone096"
+        {
+            double3 xformOp:translate = (19.727020964677, 11.243121816608, 0)
+        }
+        over "Cone097"
+        {
+            double3 xformOp:translate = (20.172767605517, 11.387185753885, 0)
+        }
+        over "Cone098"
+        {
+            double3 xformOp:translate = (20.575416357508, 11.571497652460, 0)
+        }
+        over "Cone099"
+        {
+            double3 xformOp:translate = (20.957239751618, 11.732507396512, 0)
+        }
+        over "Cone100"
+        {
+            double3 xformOp:translate = (21.403369085750, 11.870602354762, 0)
+        }
+        over "Cone101"
+        {
+            double3 xformOp:translate = (21.890916932611, 11.949212790118, 0)
+        }
+        over "Cone102"
+        {
+            double3 xformOp:translate = (22.370501393457, 12.093680866580, 0)
+        }
+        over "Cone103"
+        {
+            double3 xformOp:translate = (22.773850004922, 12.127466725909, 0)
+        }
+        over "Cone104"
+        {
+            double3 xformOp:translate = (23.232262960576, 12.160892064462, 0)
+        }
+        over "Cone105"
+        {
+            double3 xformOp:translate = (23.729528970732, 12.153236917044, 0)
+        }
+        over "Cone106"
+        {
+            double3 xformOp:translate = (24.227216162329, 12.186032651358, 0)
+        }
+        over "Cone107"
+        {
+            double3 xformOp:translate = (24.702340357232, 12.030788268423, 0)
+        }
+        over "Cone108"
+        {
+            double3 xformOp:translate = (25.173398859674, 11.982910165505, 0)
+        }
+        over "Cone109"
+        {
+            double3 xformOp:translate = (25.581310907572, 11.892309004784, 0)
+        }
+        over "Cone110"
+        {
+            double3 xformOp:translate = (25.959512697769, 11.755647021133, 0)
+        }
+        over "Cone111"
+        {
+            double3 xformOp:translate = (26.363487804240, 11.568204788495, 0)
+        }
+        over "Cone112"
+        {
+            double3 xformOp:translate = (26.749392875595, 11.325901630212, 0)
+        }
+        over "Cone113"
+        {
+            double3 xformOp:translate = (27.118692795031, 11.069015459049, 0)
+        }
+        over "Cone114"
+        {
+            double3 xformOp:translate = (27.454802446058, 10.830233487459, 0)
+        }
+        over "Cone115"
+        {
+            double3 xformOp:translate = (27.765318951823, 10.514561617477, 0)
+        }
+        over "Cone116"
+        {
+            double3 xformOp:translate = (28.014787213553, 10.171493801188, 0)
+        }
+        over "Cone117"
+        {
+            double3 xformOp:translate = (28.318150444101, 9.863674281208, 0)
+        }
+        over "Cone118"
+        {
+            double3 xformOp:translate = (28.606899529595, 9.469402374191, 0)
+        }
+        over "Cone119"
+        {
+            double3 xformOp:translate = (28.788815472299, 9.067302970360, 0)
+        }
+        over "Cone120"
+        {
+            double3 xformOp:translate = (29.066866699900, 8.736178497220, 0)
+        }
+        over "Cone121"
+        {
+            double3 xformOp:translate = (29.212566811377, 8.278045234087, 0)
+        }
+        over "Cone122"
+        {
+            double3 xformOp:translate = (29.432012130853, 7.842535898640, 0)
+        }
+        over "Cone123"
+        {
+            double3 xformOp:translate = (29.614765010099, 7.468265121616, 0)
+        }
+        over "Cone124"
+        {
+            double3 xformOp:translate = (29.862934905740, 7.089315329485, 0)
+        }
+        over "Cone125"
+        {
+            double3 xformOp:translate = (30.023570487533, 6.664679779195, 0)
+        }
+        over "Cone126"
+        {
+            double3 xformOp:translate = (30.228850703340, 6.272656472150, 0)
+        }
+        over "Cone127"
+        {
+            double3 xformOp:translate = (30.394422718737, 5.884333679740, 0)
+        }
+        over "Cone128"
+        {
+            double3 xformOp:translate = (30.606689427297, 5.494020966157, 0)
+        }
+        over "Cone129"
+        {
+            double3 xformOp:translate = (30.823242598968, 5.057673798348, 0)
+        }
+        over "Cone130"
+        {
+            double3 xformOp:translate = (30.991702601602, 4.594902329729, 0)
+        }
+        over "Cone131"
+        {
+            double3 xformOp:translate = (31.198099053721, 4.199176581821, 0)
+        }
+        over "Cone132"
+        {
+            double3 xformOp:translate = (31.368882522335, 3.817499283136, 0)
+        }
+        over "Cone133"
+        {
+            double3 xformOp:translate = (31.626827226308, 3.392207445470, 0)
+        }
+        over "Cone134"
+        {
+            double3 xformOp:translate = (31.882145257272, 2.999279017497, 0)
+        }
+        over "Cone135"
+        {
+            double3 xformOp:translate = (32.140981190213, 2.686256077689, 0)
+        }
+        over "Cone136"
+        {
+            double3 xformOp:translate = (32.445473411381, 2.402919260676, 0)
+        }
+        over "Cone137"
+        {
+            double3 xformOp:translate = (32.745228195903, 2.129069798130, 0)
+        }
+        over "Cone138"
+        {
+            double3 xformOp:translate = (33.070123945187, 1.867537427833, 0)
+        }
+        over "Cone139"
+        {
+            double3 xformOp:translate = (33.412453547106, 1.548766786395, 0)
+        }
+        over "Cone140"
+        {
+            double3 xformOp:translate = (33.713774142589, 1.256846304323, 0)
+        }
+        over "Cone141"
+        {
+            double3 xformOp:translate = (34.114531362749, 1.018589581386, 0)
+        }
+        over "Cone142"
+        {
+            double3 xformOp:translate = (34.476426057708, 0.790446965685, 0)
+        }
+        over "Cone143"
+        {
+            double3 xformOp:translate = (34.941258310764, 0.653088457980, 0)
+        }
+        over "Cone144"
+        {
+            double3 xformOp:translate = (35.397755981631, 0.466398702889, 0)
+        }
+        over "Cone145"
+        {
+            double3 xformOp:translate = (35.797061598547, 0.332366244954, 0)
+        }
+        over "Cone146"
+        {
+            double3 xformOp:translate = (36.197480554575, 0.299233364349, 0)
+        }
+        over "Cone147"
+        {
+            double3 xformOp:translate = (36.617409411446, 0.243931926096, 0)
+        }
+        over "Cone148"
+        {
+            double3 xformOp:translate = (37.035437298163, 0.237111508421, 0)
+        }
+        over "Cone149"
+        {
+            double3 xformOp:translate = (37.499297537235, 0.234688198019, 0)
+        }
+        over "Cone150"
+        {
+            double3 xformOp:translate = (37.978904043995, 0.352366157088, 0)
+        }
+        over "Cone151"
+        {
+            double3 xformOp:translate = (38.448333063910, 0.370094195840, 0)
+        }
+        over "Cone152"
+        {
+            double3 xformOp:translate = (38.851221953338, 0.486378906195, 0)
+        }
+        over "Cone153"
+        {
+            double3 xformOp:translate = (39.236456259374, 0.694084338068, 0)
+        }
+        over "Cone154"
+        {
+            double3 xformOp:translate = (39.689389557328, 0.882103019983, 0)
+        }
+        over "Cone155"
+        {
+            double3 xformOp:translate = (40.079869632887, 1.025217216623, 0)
+        }
+        over "Cone156"
+        {
+            double3 xformOp:translate = (40.472763960815, 1.294312240716, 0)
+        }
+        over "Cone157"
+        {
+            double3 xformOp:translate = (40.846840043232, 1.507966632897, 0)
+        }
+        over "Cone158"
+        {
+            double3 xformOp:translate = (41.219966244183, 1.790493382525, 0)
+        }
+        over "Cone159"
+        {
+            double3 xformOp:translate = (17.480283300494, 11.271560876770, 0)
+        }
+        over "Cone160"
+        {
+            double3 xformOp:translate = (17.902149512549, 11.518546938637, 0)
+        }
+        over "Cone161"
+        {
+            double3 xformOp:translate = (18.351755289257, 11.726198332905, 0)
+        }
+        over "Cone162"
+        {
+            double3 xformOp:translate = (18.772439551385, 11.918399392818, 0)
+        }
+        over "Cone163"
+        {
+            double3 xformOp:translate = (19.204841231168, 12.114274641269, 0)
+        }
+        over "Cone164"
+        {
+            double3 xformOp:translate = (19.582721182475, 12.312734349150, 0)
+        }
+        over "Cone165"
+        {
+            double3 xformOp:translate = (20.025787366426, 12.488795145532, 0)
+        }
+        over "Cone166"
+        {
+            double3 xformOp:translate = (20.450998883620, 12.595843811766, 0)
+        }
+        over "Cone167"
+        {
+            double3 xformOp:translate = (20.892739715936, 12.755286964755, 0)
+        }
+        over "Cone168"
+        {
+            double3 xformOp:translate = (21.310447739735, 12.844157504590, 0)
+        }
+        over "Cone169"
+        {
+            double3 xformOp:translate = (21.747483776914, 12.992292447330, 0)
+        }
+        over "Cone170"
+        {
+            double3 xformOp:translate = (22.249194528298, 13.000590025746, 0)
+        }
+        over "Cone171"
+        {
+            double3 xformOp:translate = (22.701160780742, 13.138907004947, 0)
+        }
+        over "Cone172"
+        {
+            double3 xformOp:translate = (23.187032958501, 13.102392290769, 0)
+        }
+        over "Cone173"
+        {
+            double3 xformOp:translate = (23.586226097283, 13.114062778390, 0)
+        }
+        over "Cone174"
+        {
+            double3 xformOp:translate = (23.990305025829, 13.171830624913, 0)
+        }
+        over "Cone175"
+        {
+            double3 xformOp:translate = (24.447008725404, 13.112551112580, 0)
+        }
+        over "Cone176"
+        {
+            double3 xformOp:translate = (24.870157129615, 13.088997477788, 0)
+        }
+        over "Cone177"
+        {
+            double3 xformOp:translate = (25.261765389177, 12.986973375631, 0)
+        }
+        over "Cone178"
+        {
+            double3 xformOp:translate = (25.739298690366, 12.881799742021, 0)
+        }
+        over "Cone179"
+        {
+            double3 xformOp:translate = (26.127335475498, 12.726973014069, 0)
+        }
+        over "Cone180"
+        {
+            double3 xformOp:translate = (26.572432240655, 12.516919141996, 0)
+        }
+        over "Cone181"
+        {
+            double3 xformOp:translate = (27.009906531453, 12.336981100358, 0)
+        }
+        over "Cone182"
+        {
+            double3 xformOp:translate = (27.352473024150, 12.065372025343, 0)
+        }
+        over "Cone183"
+        {
+            double3 xformOp:translate = (27.739826567385, 11.828190471674, 0)
+        }
+        over "Cone184"
+        {
+            double3 xformOp:translate = (28.082128727992, 11.582379892732, 0)
+        }
+        over "Cone185"
+        {
+            double3 xformOp:translate = (28.386891451016, 11.233222168170, 0)
+        }
+        over "Cone186"
+        {
+            double3 xformOp:translate = (28.753556769783, 10.972486932560, 0)
+        }
+        over "Cone187"
+        {
+            double3 xformOp:translate = (29.013305356744, 10.658550457405, 0)
+        }
+        over "Cone188"
+        {
+            double3 xformOp:translate = (29.260029122180, 10.226551877665, 0)
+        }
+        over "Cone189"
+        {
+            double3 xformOp:translate = (29.548899755120, 9.887345240493, 0)
+        }
+        over "Cone190"
+        {
+            double3 xformOp:translate = (29.738915526159, 9.498753885119, 0)
+        }
+    }
+}

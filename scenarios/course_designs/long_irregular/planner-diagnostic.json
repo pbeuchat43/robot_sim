@@ -1,0 +1,1077 @@
+{
+  "method": {
+    "policy_file": "robot_sim/autonomy/policy.py",
+    "policy_sha256": "e088bfdfeffc088f59b9c6cee240496cab5dbb95600f2b4e56456f1574733c49",
+    "controller": "Policy(speed_m_s=1.0, adaptive=False), fixed 1.0 m lookahead; built-in observation/odometry covariance, track retention and planning behavior. No width, row ID, nominal route, or reference pose is provided to the policy.",
+    "prescribed_motion": "Fixed 1.0 m/s and 0.1 s frames along the same rear-axle chord-length survey cubic spline in every triplet; velocity tangent gives yaw. Convert rear pose to body origin (+0.16 m forward) for exact local ego delta and cone observations; zero initial delta and empty tracks. Command outputs are logged as support outcomes and do not affect the prescribed trajectory.",
+    "observations": "All realized cone centers in body frame with forward coordinate in [0.25,4.00] m and |y| <= x (horizontal \u00b145\u00b0). Perfect positions, no image rendering, occlusion, classification noise, latency, depth noise or missed detections within the fan. No independently supplied cone IDs.",
+    "scoring": "Main warm-from-start trajectory uses all samples except last 4 m of each open survey; full cycle of closed shuttle, skipping duplicate endpoint. A frame is supported when policy returns state=driving. This measures availability of a forward target, not agreement with an intended branch, lap completion, or closed-loop stability. Positive differences are percentage points. Intervals report actual first/last observed stations, inclusive, at 0.1 m spacing.",
+    "extra_s_test": "Compare carried history versus empty tracker at the physical restart (s=28 m) on samples through 50 m, 5 m before bilateral rows resume, for all three placements.",
+    "rerun": "From the directory containing replay.py and surveys.json.gz, run python replay.py using an interpreter with NumPy and SciPy. To retain fresh counts, add --output new-counts.json. The helper loads the current policy from this checkout.",
+    "survey_fingerprints": "SHA-256 of the in-archive geometry object and per-placement cone records, serialized separately as UTF-8 JSON with sorted keys, ensure_ascii=True, compact comma/colon separators and no trailing newline."
+  },
+  "results": {
+    "s": {
+      "clean": {
+        "course": "s",
+        "variant": "clean",
+        "reference_path": "remembered",
+        "reference_length_m": 89.24998,
+        "cone_count": 208,
+        "policy_sha256": "e088bfdfeffc088f59b9c6cee240496cab5dbb95600f2b4e56456f1574733c49",
+        "main": {
+          "frame_count": 853,
+          "first_scored_station_m": 0.0,
+          "last_scored_station_m": 85.2,
+          "support_percent": 52.052,
+          "mode_counts": {
+            "bilateral_delaunay": 246,
+            "single_boundary": 198,
+            "stopped": 409
+          },
+          "mode_percent": {
+            "bilateral_delaunay": 28.839,
+            "single_boundary": 23.212,
+            "stopped": 47.948
+          },
+          "stop_reason_counts": {
+            "insufficient_forward_corridor": 409
+          },
+          "first_unsupported": {
+            "first_station_m": 0.0,
+            "last_station_m": 7.6,
+            "sample_count": 77,
+            "nominal_travel_during_stopped_samples_m": 7.7
+          },
+          "first_unsupported_after_first_2m": {
+            "first_station_m": 25.2,
+            "last_station_m": 58.3,
+            "sample_count": 332,
+            "nominal_travel_during_stopped_samples_m": 33.2
+          },
+          "longest_unsupported": {
+            "first_station_m": 25.2,
+            "last_station_m": 58.3,
+            "sample_count": 332,
+            "nominal_travel_during_stopped_samples_m": 33.2
+          },
+          "unsupported_interval_count": 2,
+          "all_unsupported_runs": [
+            {
+              "first_station_m": 0.0,
+              "last_station_m": 7.6,
+              "sample_count": 77,
+              "nominal_travel_during_stopped_samples_m": 7.7
+            },
+            {
+              "first_station_m": 25.2,
+              "last_station_m": 58.3,
+              "sample_count": 332,
+              "nominal_travel_during_stopped_samples_m": 33.2
+            }
+          ]
+        },
+        "single_row_history_available_28_to_50m": {
+          "frame_count": 221,
+          "first_scored_station_m": 28.0,
+          "last_scored_station_m": 50.0,
+          "support_percent": 0.0,
+          "mode_counts": {
+            "bilateral_delaunay": 0,
+            "single_boundary": 0,
+            "stopped": 221
+          },
+          "mode_percent": {
+            "bilateral_delaunay": 0.0,
+            "single_boundary": 0.0,
+            "stopped": 100.0
+          },
+          "stop_reason_counts": {
+            "insufficient_forward_corridor": 221
+          },
+          "first_unsupported": {
+            "first_station_m": 28.0,
+            "last_station_m": 50.0,
+            "sample_count": 221,
+            "nominal_travel_during_stopped_samples_m": 22.1
+          },
+          "first_unsupported_after_first_2m": null,
+          "longest_unsupported": {
+            "first_station_m": 28.0,
+            "last_station_m": 50.0,
+            "sample_count": 221,
+            "nominal_travel_during_stopped_samples_m": 22.1
+          },
+          "unsupported_interval_count": 1,
+          "all_unsupported_runs": [
+            {
+              "first_station_m": 28.0,
+              "last_station_m": 50.0,
+              "sample_count": 221,
+              "nominal_travel_during_stopped_samples_m": 22.1
+            }
+          ]
+        },
+        "single_row_cold_restart_28_to_50m": {
+          "frame_count": 221,
+          "first_scored_station_m": 28.0,
+          "last_scored_station_m": 50.0,
+          "support_percent": 0.0,
+          "mode_counts": {
+            "bilateral_delaunay": 0,
+            "single_boundary": 0,
+            "stopped": 221
+          },
+          "mode_percent": {
+            "bilateral_delaunay": 0.0,
+            "single_boundary": 0.0,
+            "stopped": 100.0
+          },
+          "stop_reason_counts": {
+            "insufficient_forward_corridor": 221
+          },
+          "first_unsupported": {
+            "first_station_m": 28.0,
+            "last_station_m": 50.0,
+            "sample_count": 221,
+            "nominal_travel_during_stopped_samples_m": 22.1
+          },
+          "first_unsupported_after_first_2m": null,
+          "longest_unsupported": {
+            "first_station_m": 28.0,
+            "last_station_m": 50.0,
+            "sample_count": 221,
+            "nominal_travel_during_stopped_samples_m": 22.1
+          },
+          "unsupported_interval_count": 1,
+          "all_unsupported_runs": [
+            {
+              "first_station_m": 28.0,
+              "last_station_m": 50.0,
+              "sample_count": 221,
+              "nominal_travel_during_stopped_samples_m": 22.1
+            }
+          ]
+        },
+        "nominal_survey_sha256": "a96fa9d12875f650d03ed16478a72dc9afe3aef0074beffc16abf1cb80efa4fe",
+        "cone_records_sha256": "0830879546d7474c5d14ccd6a580573df3dfc15daa173c18c97a5cb458882a33"
+      },
+      "regular": {
+        "course": "s",
+        "variant": "regular",
+        "reference_path": "remembered",
+        "reference_length_m": 89.24998,
+        "cone_count": 204,
+        "policy_sha256": "e088bfdfeffc088f59b9c6cee240496cab5dbb95600f2b4e56456f1574733c49",
+        "main": {
+          "frame_count": 853,
+          "first_scored_station_m": 0.0,
+          "last_scored_station_m": 85.2,
+          "support_percent": 71.395,
+          "mode_counts": {
+            "bilateral_delaunay": 386,
+            "single_boundary": 223,
+            "stopped": 244
+          },
+          "mode_percent": {
+            "bilateral_delaunay": 45.252,
+            "single_boundary": 26.143,
+            "stopped": 28.605
+          },
+          "stop_reason_counts": {
+            "insufficient_forward_corridor": 244
+          },
+          "first_unsupported": {
+            "first_station_m": 0.0,
+            "last_station_m": 0.3,
+            "sample_count": 4,
+            "nominal_travel_during_stopped_samples_m": 0.4
+          },
+          "first_unsupported_after_first_2m": {
+            "first_station_m": 20.6,
+            "last_station_m": 21.6,
+            "sample_count": 11,
+            "nominal_travel_during_stopped_samples_m": 1.1
+          },
+          "longest_unsupported": {
+            "first_station_m": 32.5,
+            "last_station_m": 52.3,
+            "sample_count": 199,
+            "nominal_travel_during_stopped_samples_m": 19.9
+          },
+          "unsupported_interval_count": 7,
+          "all_unsupported_runs": [
+            {
+              "first_station_m": 0.0,
+              "last_station_m": 0.3,
+              "sample_count": 4,
+              "nominal_travel_during_stopped_samples_m": 0.4
+            },
+            {
+              "first_station_m": 20.6,
+              "last_station_m": 21.6,
+              "sample_count": 11,
+              "nominal_travel_during_stopped_samples_m": 1.1
+            },
+            {
+              "first_station_m": 23.0,
+              "last_station_m": 23.3,
+              "sample_count": 4,
+              "nominal_travel_during_stopped_samples_m": 0.4
+            },
+            {
+              "first_station_m": 30.5,
+              "last_station_m": 31.7,
+              "sample_count": 13,
+              "nominal_travel_during_stopped_samples_m": 1.3
+            },
+            {
+              "first_station_m": 32.5,
+              "last_station_m": 52.3,
+              "sample_count": 199,
+              "nominal_travel_during_stopped_samples_m": 19.9
+            },
+            {
+              "first_station_m": 56.1,
+              "last_station_m": 57.2,
+              "sample_count": 12,
+              "nominal_travel_during_stopped_samples_m": 1.2
+            },
+            {
+              "first_station_m": 63.5,
+              "last_station_m": 63.5,
+              "sample_count": 1,
+              "nominal_travel_during_stopped_samples_m": 0.1
+            }
+          ]
+        },
+        "single_row_history_available_28_to_50m": {
+          "frame_count": 221,
+          "first_scored_station_m": 28.0,
+          "last_scored_station_m": 50.0,
+          "support_percent": 14.48,
+          "mode_counts": {
+            "bilateral_delaunay": 0,
+            "single_boundary": 32,
+            "stopped": 189
+          },
+          "mode_percent": {
+            "bilateral_delaunay": 0.0,
+            "single_boundary": 14.48,
+            "stopped": 85.52
+          },
+          "stop_reason_counts": {
+            "insufficient_forward_corridor": 189
+          },
+          "first_unsupported": {
+            "first_station_m": 30.5,
+            "last_station_m": 31.7,
+            "sample_count": 13,
+            "nominal_travel_during_stopped_samples_m": 1.3
+          },
+          "first_unsupported_after_first_2m": {
+            "first_station_m": 30.5,
+            "last_station_m": 31.7,
+            "sample_count": 13,
+            "nominal_travel_during_stopped_samples_m": 1.3
+          },
+          "longest_unsupported": {
+            "first_station_m": 32.5,
+            "last_station_m": 50.0,
+            "sample_count": 176,
+            "nominal_travel_during_stopped_samples_m": 17.6
+          },
+          "unsupported_interval_count": 2,
+          "all_unsupported_runs": [
+            {
+              "first_station_m": 30.5,
+              "last_station_m": 31.7,
+              "sample_count": 13,
+              "nominal_travel_during_stopped_samples_m": 1.3
+            },
+            {
+              "first_station_m": 32.5,
+              "last_station_m": 50.0,
+              "sample_count": 176,
+              "nominal_travel_during_stopped_samples_m": 17.6
+            }
+          ]
+        },
+        "single_row_cold_restart_28_to_50m": {
+          "frame_count": 221,
+          "first_scored_station_m": 28.0,
+          "last_scored_station_m": 50.0,
+          "support_percent": 0.0,
+          "mode_counts": {
+            "bilateral_delaunay": 0,
+            "single_boundary": 0,
+            "stopped": 221
+          },
+          "mode_percent": {
+            "bilateral_delaunay": 0.0,
+            "single_boundary": 0.0,
+            "stopped": 100.0
+          },
+          "stop_reason_counts": {
+            "insufficient_forward_corridor": 221
+          },
+          "first_unsupported": {
+            "first_station_m": 28.0,
+            "last_station_m": 50.0,
+            "sample_count": 221,
+            "nominal_travel_during_stopped_samples_m": 22.1
+          },
+          "first_unsupported_after_first_2m": null,
+          "longest_unsupported": {
+            "first_station_m": 28.0,
+            "last_station_m": 50.0,
+            "sample_count": 221,
+            "nominal_travel_during_stopped_samples_m": 22.1
+          },
+          "unsupported_interval_count": 1,
+          "all_unsupported_runs": [
+            {
+              "first_station_m": 28.0,
+              "last_station_m": 50.0,
+              "sample_count": 221,
+              "nominal_travel_during_stopped_samples_m": 22.1
+            }
+          ]
+        },
+        "nominal_survey_sha256": "a96fa9d12875f650d03ed16478a72dc9afe3aef0074beffc16abf1cb80efa4fe",
+        "cone_records_sha256": "148a14a8eb414b9a0736e3d727ffe123e61d9077f6596bc4e18dc72b24b4adf4"
+      },
+      "stress": {
+        "course": "s",
+        "variant": "stress",
+        "reference_path": "remembered",
+        "reference_length_m": 89.24998,
+        "cone_count": 197,
+        "policy_sha256": "e088bfdfeffc088f59b9c6cee240496cab5dbb95600f2b4e56456f1574733c49",
+        "main": {
+          "frame_count": 853,
+          "first_scored_station_m": 0.0,
+          "last_scored_station_m": 85.2,
+          "support_percent": 54.279,
+          "mode_counts": {
+            "bilateral_delaunay": 387,
+            "single_boundary": 76,
+            "stopped": 390
+          },
+          "mode_percent": {
+            "bilateral_delaunay": 45.369,
+            "single_boundary": 8.91,
+            "stopped": 45.721
+          },
+          "stop_reason_counts": {
+            "insufficient_forward_corridor": 390
+          },
+          "first_unsupported": {
+            "first_station_m": 0.0,
+            "last_station_m": 3.6,
+            "sample_count": 37,
+            "nominal_travel_during_stopped_samples_m": 3.7
+          },
+          "first_unsupported_after_first_2m": {
+            "first_station_m": 6.0,
+            "last_station_m": 6.1,
+            "sample_count": 2,
+            "nominal_travel_during_stopped_samples_m": 0.2
+          },
+          "longest_unsupported": {
+            "first_station_m": 22.5,
+            "last_station_m": 54.9,
+            "sample_count": 325,
+            "nominal_travel_during_stopped_samples_m": 32.5
+          },
+          "unsupported_interval_count": 9,
+          "all_unsupported_runs": [
+            {
+              "first_station_m": 0.0,
+              "last_station_m": 3.6,
+              "sample_count": 37,
+              "nominal_travel_during_stopped_samples_m": 3.7
+            },
+            {
+              "first_station_m": 6.0,
+              "last_station_m": 6.1,
+              "sample_count": 2,
+              "nominal_travel_during_stopped_samples_m": 0.2
+            },
+            {
+              "first_station_m": 16.8,
+              "last_station_m": 16.9,
+              "sample_count": 2,
+              "nominal_travel_during_stopped_samples_m": 0.2
+            },
+            {
+              "first_station_m": 20.3,
+              "last_station_m": 20.8,
+              "sample_count": 6,
+              "nominal_travel_during_stopped_samples_m": 0.6
+            },
+            {
+              "first_station_m": 21.1,
+              "last_station_m": 21.3,
+              "sample_count": 3,
+              "nominal_travel_during_stopped_samples_m": 0.3
+            },
+            {
+              "first_station_m": 22.5,
+              "last_station_m": 54.9,
+              "sample_count": 325,
+              "nominal_travel_during_stopped_samples_m": 32.5
+            },
+            {
+              "first_station_m": 66.5,
+              "last_station_m": 66.5,
+              "sample_count": 1,
+              "nominal_travel_during_stopped_samples_m": 0.1
+            },
+            {
+              "first_station_m": 67.3,
+              "last_station_m": 67.4,
+              "sample_count": 2,
+              "nominal_travel_during_stopped_samples_m": 0.2
+            },
+            {
+              "first_station_m": 67.7,
+              "last_station_m": 68.8,
+              "sample_count": 12,
+              "nominal_travel_during_stopped_samples_m": 1.2
+            }
+          ]
+        },
+        "single_row_history_available_28_to_50m": {
+          "frame_count": 221,
+          "first_scored_station_m": 28.0,
+          "last_scored_station_m": 50.0,
+          "support_percent": 0.0,
+          "mode_counts": {
+            "bilateral_delaunay": 0,
+            "single_boundary": 0,
+            "stopped": 221
+          },
+          "mode_percent": {
+            "bilateral_delaunay": 0.0,
+            "single_boundary": 0.0,
+            "stopped": 100.0
+          },
+          "stop_reason_counts": {
+            "insufficient_forward_corridor": 221
+          },
+          "first_unsupported": {
+            "first_station_m": 28.0,
+            "last_station_m": 50.0,
+            "sample_count": 221,
+            "nominal_travel_during_stopped_samples_m": 22.1
+          },
+          "first_unsupported_after_first_2m": null,
+          "longest_unsupported": {
+            "first_station_m": 28.0,
+            "last_station_m": 50.0,
+            "sample_count": 221,
+            "nominal_travel_during_stopped_samples_m": 22.1
+          },
+          "unsupported_interval_count": 1,
+          "all_unsupported_runs": [
+            {
+              "first_station_m": 28.0,
+              "last_station_m": 50.0,
+              "sample_count": 221,
+              "nominal_travel_during_stopped_samples_m": 22.1
+            }
+          ]
+        },
+        "single_row_cold_restart_28_to_50m": {
+          "frame_count": 221,
+          "first_scored_station_m": 28.0,
+          "last_scored_station_m": 50.0,
+          "support_percent": 0.0,
+          "mode_counts": {
+            "bilateral_delaunay": 0,
+            "single_boundary": 0,
+            "stopped": 221
+          },
+          "mode_percent": {
+            "bilateral_delaunay": 0.0,
+            "single_boundary": 0.0,
+            "stopped": 100.0
+          },
+          "stop_reason_counts": {
+            "insufficient_forward_corridor": 221
+          },
+          "first_unsupported": {
+            "first_station_m": 28.0,
+            "last_station_m": 50.0,
+            "sample_count": 221,
+            "nominal_travel_during_stopped_samples_m": 22.1
+          },
+          "first_unsupported_after_first_2m": null,
+          "longest_unsupported": {
+            "first_station_m": 28.0,
+            "last_station_m": 50.0,
+            "sample_count": 221,
+            "nominal_travel_during_stopped_samples_m": 22.1
+          },
+          "unsupported_interval_count": 1,
+          "all_unsupported_runs": [
+            {
+              "first_station_m": 28.0,
+              "last_station_m": 50.0,
+              "sample_count": 221,
+              "nominal_travel_during_stopped_samples_m": 22.1
+            }
+          ]
+        },
+        "nominal_survey_sha256": "a96fa9d12875f650d03ed16478a72dc9afe3aef0074beffc16abf1cb80efa4fe",
+        "cone_records_sha256": "7756700021a2a8809c587b35071322771e9a1f85aa61bf5fd508964877dd296e"
+      }
+    },
+    "split": {
+      "clean": {
+        "course": "split",
+        "variant": "clean",
+        "reference_path": "upper",
+        "reference_length_m": 53.66942,
+        "cone_count": 173,
+        "policy_sha256": "e088bfdfeffc088f59b9c6cee240496cab5dbb95600f2b4e56456f1574733c49",
+        "main": {
+          "frame_count": 497,
+          "first_scored_station_m": 0.0,
+          "last_scored_station_m": 49.6,
+          "support_percent": 85.513,
+          "mode_counts": {
+            "bilateral_delaunay": 348,
+            "single_boundary": 77,
+            "stopped": 72
+          },
+          "mode_percent": {
+            "bilateral_delaunay": 70.02,
+            "single_boundary": 15.493,
+            "stopped": 14.487
+          },
+          "stop_reason_counts": {
+            "insufficient_forward_corridor": 72
+          },
+          "first_unsupported": {
+            "first_station_m": 0.0,
+            "last_station_m": 7.1,
+            "sample_count": 72,
+            "nominal_travel_during_stopped_samples_m": 7.2
+          },
+          "first_unsupported_after_first_2m": null,
+          "longest_unsupported": {
+            "first_station_m": 0.0,
+            "last_station_m": 7.1,
+            "sample_count": 72,
+            "nominal_travel_during_stopped_samples_m": 7.2
+          },
+          "unsupported_interval_count": 1,
+          "all_unsupported_runs": [
+            {
+              "first_station_m": 0.0,
+              "last_station_m": 7.1,
+              "sample_count": 72,
+              "nominal_travel_during_stopped_samples_m": 7.2
+            }
+          ]
+        },
+        "nominal_survey_sha256": "7d3709011127b2defaa7aad041658d73e4fd316aead4d945a4a71a7b2aa96abd",
+        "cone_records_sha256": "4a78eceba707ce7e8a5f18b54a31fbd549d454119b4e792ed09202b4a7f7c628"
+      },
+      "regular": {
+        "course": "split",
+        "variant": "regular",
+        "reference_path": "upper",
+        "reference_length_m": 53.66942,
+        "cone_count": 182,
+        "policy_sha256": "e088bfdfeffc088f59b9c6cee240496cab5dbb95600f2b4e56456f1574733c49",
+        "main": {
+          "frame_count": 497,
+          "first_scored_station_m": 0.0,
+          "last_scored_station_m": 49.6,
+          "support_percent": 86.72,
+          "mode_counts": {
+            "bilateral_delaunay": 400,
+            "single_boundary": 31,
+            "stopped": 66
+          },
+          "mode_percent": {
+            "bilateral_delaunay": 80.483,
+            "single_boundary": 6.237,
+            "stopped": 13.28
+          },
+          "stop_reason_counts": {
+            "insufficient_forward_corridor": 66
+          },
+          "first_unsupported": {
+            "first_station_m": 0.0,
+            "last_station_m": 6.5,
+            "sample_count": 66,
+            "nominal_travel_during_stopped_samples_m": 6.6
+          },
+          "first_unsupported_after_first_2m": null,
+          "longest_unsupported": {
+            "first_station_m": 0.0,
+            "last_station_m": 6.5,
+            "sample_count": 66,
+            "nominal_travel_during_stopped_samples_m": 6.6
+          },
+          "unsupported_interval_count": 1,
+          "all_unsupported_runs": [
+            {
+              "first_station_m": 0.0,
+              "last_station_m": 6.5,
+              "sample_count": 66,
+              "nominal_travel_during_stopped_samples_m": 6.6
+            }
+          ]
+        },
+        "nominal_survey_sha256": "7d3709011127b2defaa7aad041658d73e4fd316aead4d945a4a71a7b2aa96abd",
+        "cone_records_sha256": "22132d3f7f75c68342fde0bb4ae41aeee7cd710109a211b4ac454a7ea91b7074"
+      },
+      "stress": {
+        "course": "split",
+        "variant": "stress",
+        "reference_path": "upper",
+        "reference_length_m": 53.66942,
+        "cone_count": 190,
+        "policy_sha256": "e088bfdfeffc088f59b9c6cee240496cab5dbb95600f2b4e56456f1574733c49",
+        "main": {
+          "frame_count": 497,
+          "first_scored_station_m": 0.0,
+          "last_scored_station_m": 49.6,
+          "support_percent": 96.579,
+          "mode_counts": {
+            "bilateral_delaunay": 443,
+            "single_boundary": 37,
+            "stopped": 17
+          },
+          "mode_percent": {
+            "bilateral_delaunay": 89.135,
+            "single_boundary": 7.445,
+            "stopped": 3.421
+          },
+          "stop_reason_counts": {
+            "insufficient_forward_corridor": 17
+          },
+          "first_unsupported": {
+            "first_station_m": 5.0,
+            "last_station_m": 5.2,
+            "sample_count": 3,
+            "nominal_travel_during_stopped_samples_m": 0.3
+          },
+          "first_unsupported_after_first_2m": {
+            "first_station_m": 5.0,
+            "last_station_m": 5.2,
+            "sample_count": 3,
+            "nominal_travel_during_stopped_samples_m": 0.3
+          },
+          "longest_unsupported": {
+            "first_station_m": 18.6,
+            "last_station_m": 19.2,
+            "sample_count": 7,
+            "nominal_travel_during_stopped_samples_m": 0.7
+          },
+          "unsupported_interval_count": 5,
+          "all_unsupported_runs": [
+            {
+              "first_station_m": 5.0,
+              "last_station_m": 5.2,
+              "sample_count": 3,
+              "nominal_travel_during_stopped_samples_m": 0.3
+            },
+            {
+              "first_station_m": 11.2,
+              "last_station_m": 11.3,
+              "sample_count": 2,
+              "nominal_travel_during_stopped_samples_m": 0.2
+            },
+            {
+              "first_station_m": 18.6,
+              "last_station_m": 19.2,
+              "sample_count": 7,
+              "nominal_travel_during_stopped_samples_m": 0.7
+            },
+            {
+              "first_station_m": 35.7,
+              "last_station_m": 35.9,
+              "sample_count": 3,
+              "nominal_travel_during_stopped_samples_m": 0.3
+            },
+            {
+              "first_station_m": 43.9,
+              "last_station_m": 44.0,
+              "sample_count": 2,
+              "nominal_travel_during_stopped_samples_m": 0.2
+            }
+          ]
+        },
+        "nominal_survey_sha256": "7d3709011127b2defaa7aad041658d73e4fd316aead4d945a4a71a7b2aa96abd",
+        "cone_records_sha256": "aecb884464cf9254da5f2afc8a9b291f383f7e40b310a41a1f3b8bf2a50f6da8"
+      }
+    },
+    "shuttle": {
+      "clean": {
+        "course": "shuttle",
+        "variant": "clean",
+        "reference_path": "shuttle",
+        "reference_length_m": 121.13778,
+        "cone_count": 195,
+        "policy_sha256": "e088bfdfeffc088f59b9c6cee240496cab5dbb95600f2b4e56456f1574733c49",
+        "main": {
+          "frame_count": 1212,
+          "first_scored_station_m": 0.0,
+          "last_scored_station_m": 121.1,
+          "support_percent": 95.05,
+          "mode_counts": {
+            "bilateral_delaunay": 861,
+            "single_boundary": 291,
+            "stopped": 60
+          },
+          "mode_percent": {
+            "bilateral_delaunay": 71.04,
+            "single_boundary": 24.01,
+            "stopped": 4.95
+          },
+          "stop_reason_counts": {
+            "insufficient_forward_corridor": 60
+          },
+          "first_unsupported": {
+            "first_station_m": 28.9,
+            "last_station_m": 29.5,
+            "sample_count": 7,
+            "nominal_travel_during_stopped_samples_m": 0.7
+          },
+          "first_unsupported_after_first_2m": {
+            "first_station_m": 28.9,
+            "last_station_m": 29.5,
+            "sample_count": 7,
+            "nominal_travel_during_stopped_samples_m": 0.7
+          },
+          "longest_unsupported": {
+            "first_station_m": 102.1,
+            "last_station_m": 103.5,
+            "sample_count": 15,
+            "nominal_travel_during_stopped_samples_m": 1.5
+          },
+          "unsupported_interval_count": 11,
+          "all_unsupported_runs": [
+            {
+              "first_station_m": 28.9,
+              "last_station_m": 29.5,
+              "sample_count": 7,
+              "nominal_travel_during_stopped_samples_m": 0.7
+            },
+            {
+              "first_station_m": 29.8,
+              "last_station_m": 30.0,
+              "sample_count": 3,
+              "nominal_travel_during_stopped_samples_m": 0.3
+            },
+            {
+              "first_station_m": 30.3,
+              "last_station_m": 30.4,
+              "sample_count": 2,
+              "nominal_travel_during_stopped_samples_m": 0.2
+            },
+            {
+              "first_station_m": 49.4,
+              "last_station_m": 49.6,
+              "sample_count": 3,
+              "nominal_travel_during_stopped_samples_m": 0.3
+            },
+            {
+              "first_station_m": 75.9,
+              "last_station_m": 76.4,
+              "sample_count": 6,
+              "nominal_travel_during_stopped_samples_m": 0.6
+            },
+            {
+              "first_station_m": 87.7,
+              "last_station_m": 89.0,
+              "sample_count": 14,
+              "nominal_travel_during_stopped_samples_m": 1.4
+            },
+            {
+              "first_station_m": 89.5,
+              "last_station_m": 89.6,
+              "sample_count": 2,
+              "nominal_travel_during_stopped_samples_m": 0.2
+            },
+            {
+              "first_station_m": 89.9,
+              "last_station_m": 90.1,
+              "sample_count": 3,
+              "nominal_travel_during_stopped_samples_m": 0.3
+            },
+            {
+              "first_station_m": 90.3,
+              "last_station_m": 90.5,
+              "sample_count": 3,
+              "nominal_travel_during_stopped_samples_m": 0.3
+            },
+            {
+              "first_station_m": 90.8,
+              "last_station_m": 90.9,
+              "sample_count": 2,
+              "nominal_travel_during_stopped_samples_m": 0.2
+            },
+            {
+              "first_station_m": 102.1,
+              "last_station_m": 103.5,
+              "sample_count": 15,
+              "nominal_travel_during_stopped_samples_m": 1.5
+            }
+          ]
+        },
+        "nominal_survey_sha256": "84cd19953542b289a6b0789f78a207de00489b06c968f3b06763ae03927c78e3",
+        "cone_records_sha256": "7e4bad366b12f21987a6b6016f2e3a93825330e4068e28f5c87cb8d536ba0537"
+      },
+      "regular": {
+        "course": "shuttle",
+        "variant": "regular",
+        "reference_path": "shuttle",
+        "reference_length_m": 121.13778,
+        "cone_count": 206,
+        "policy_sha256": "e088bfdfeffc088f59b9c6cee240496cab5dbb95600f2b4e56456f1574733c49",
+        "main": {
+          "frame_count": 1212,
+          "first_scored_station_m": 0.0,
+          "last_scored_station_m": 121.1,
+          "support_percent": 94.389,
+          "mode_counts": {
+            "bilateral_delaunay": 1015,
+            "single_boundary": 129,
+            "stopped": 68
+          },
+          "mode_percent": {
+            "bilateral_delaunay": 83.746,
+            "single_boundary": 10.644,
+            "stopped": 5.611
+          },
+          "stop_reason_counts": {
+            "insufficient_forward_corridor": 68
+          },
+          "first_unsupported": {
+            "first_station_m": 7.4,
+            "last_station_m": 8.5,
+            "sample_count": 12,
+            "nominal_travel_during_stopped_samples_m": 1.2
+          },
+          "first_unsupported_after_first_2m": {
+            "first_station_m": 7.4,
+            "last_station_m": 8.5,
+            "sample_count": 12,
+            "nominal_travel_during_stopped_samples_m": 1.2
+          },
+          "longest_unsupported": {
+            "first_station_m": 28.4,
+            "last_station_m": 30.2,
+            "sample_count": 19,
+            "nominal_travel_during_stopped_samples_m": 1.9
+          },
+          "unsupported_interval_count": 6,
+          "all_unsupported_runs": [
+            {
+              "first_station_m": 7.4,
+              "last_station_m": 8.5,
+              "sample_count": 12,
+              "nominal_travel_during_stopped_samples_m": 1.2
+            },
+            {
+              "first_station_m": 26.8,
+              "last_station_m": 27.0,
+              "sample_count": 3,
+              "nominal_travel_during_stopped_samples_m": 0.3
+            },
+            {
+              "first_station_m": 28.4,
+              "last_station_m": 30.2,
+              "sample_count": 19,
+              "nominal_travel_during_stopped_samples_m": 1.9
+            },
+            {
+              "first_station_m": 50.4,
+              "last_station_m": 51.7,
+              "sample_count": 14,
+              "nominal_travel_during_stopped_samples_m": 1.4
+            },
+            {
+              "first_station_m": 89.6,
+              "last_station_m": 89.6,
+              "sample_count": 1,
+              "nominal_travel_during_stopped_samples_m": 0.1
+            },
+            {
+              "first_station_m": 90.1,
+              "last_station_m": 91.9,
+              "sample_count": 19,
+              "nominal_travel_during_stopped_samples_m": 1.9
+            }
+          ]
+        },
+        "nominal_survey_sha256": "84cd19953542b289a6b0789f78a207de00489b06c968f3b06763ae03927c78e3",
+        "cone_records_sha256": "2132e1c03e922b6198186e3b6da5f339fabef48f315d6375ba948f8177d06954"
+      },
+      "stress": {
+        "course": "shuttle",
+        "variant": "stress",
+        "reference_path": "shuttle",
+        "reference_length_m": 121.13778,
+        "cone_count": 214,
+        "policy_sha256": "e088bfdfeffc088f59b9c6cee240496cab5dbb95600f2b4e56456f1574733c49",
+        "main": {
+          "frame_count": 1212,
+          "first_scored_station_m": 0.0,
+          "last_scored_station_m": 121.1,
+          "support_percent": 94.307,
+          "mode_counts": {
+            "bilateral_delaunay": 1001,
+            "single_boundary": 142,
+            "stopped": 69
+          },
+          "mode_percent": {
+            "bilateral_delaunay": 82.591,
+            "single_boundary": 11.716,
+            "stopped": 5.693
+          },
+          "stop_reason_counts": {
+            "insufficient_forward_corridor": 69
+          },
+          "first_unsupported": {
+            "first_station_m": 27.6,
+            "last_station_m": 27.7,
+            "sample_count": 2,
+            "nominal_travel_during_stopped_samples_m": 0.2
+          },
+          "first_unsupported_after_first_2m": {
+            "first_station_m": 27.6,
+            "last_station_m": 27.7,
+            "sample_count": 2,
+            "nominal_travel_during_stopped_samples_m": 0.2
+          },
+          "longest_unsupported": {
+            "first_station_m": 28.6,
+            "last_station_m": 31.4,
+            "sample_count": 29,
+            "nominal_travel_during_stopped_samples_m": 2.9
+          },
+          "unsupported_interval_count": 9,
+          "all_unsupported_runs": [
+            {
+              "first_station_m": 27.6,
+              "last_station_m": 27.7,
+              "sample_count": 2,
+              "nominal_travel_during_stopped_samples_m": 0.2
+            },
+            {
+              "first_station_m": 28.4,
+              "last_station_m": 28.4,
+              "sample_count": 1,
+              "nominal_travel_during_stopped_samples_m": 0.1
+            },
+            {
+              "first_station_m": 28.6,
+              "last_station_m": 31.4,
+              "sample_count": 29,
+              "nominal_travel_during_stopped_samples_m": 2.9
+            },
+            {
+              "first_station_m": 59.1,
+              "last_station_m": 59.9,
+              "sample_count": 9,
+              "nominal_travel_during_stopped_samples_m": 0.9
+            },
+            {
+              "first_station_m": 69.7,
+              "last_station_m": 69.9,
+              "sample_count": 3,
+              "nominal_travel_during_stopped_samples_m": 0.3
+            },
+            {
+              "first_station_m": 70.1,
+              "last_station_m": 70.3,
+              "sample_count": 3,
+              "nominal_travel_during_stopped_samples_m": 0.3
+            },
+            {
+              "first_station_m": 90.7,
+              "last_station_m": 91.0,
+              "sample_count": 4,
+              "nominal_travel_during_stopped_samples_m": 0.4
+            },
+            {
+              "first_station_m": 91.2,
+              "last_station_m": 91.9,
+              "sample_count": 8,
+              "nominal_travel_during_stopped_samples_m": 0.8
+            },
+            {
+              "first_station_m": 118.2,
+              "last_station_m": 119.1,
+              "sample_count": 10,
+              "nominal_travel_during_stopped_samples_m": 1.0
+            }
+          ]
+        },
+        "nominal_survey_sha256": "84cd19953542b289a6b0789f78a207de00489b06c968f3b06763ae03927c78e3",
+        "cone_records_sha256": "56f3659c3bea1851f31ab854d95d1d0ff99a2dc6de57c8ac7aa4cf9dc21d3eaa"
+      }
+    }
+  },
+  "comparisons": {
+    "s": {
+      "clean_to_regular": {
+        "support_change_pp": 19.343,
+        "base_supported_alt_stopped_frames": 16,
+        "base_stopped_alt_supported_frames": 181
+      },
+      "regular_to_stress": {
+        "support_change_pp": -17.116,
+        "base_supported_alt_stopped_frames": 164,
+        "base_stopped_alt_supported_frames": 18
+      },
+      "clean_to_stress": {
+        "support_change_pp": 2.227,
+        "base_supported_alt_stopped_frames": 53,
+        "base_stopped_alt_supported_frames": 72
+      }
+    },
+    "split": {
+      "clean_to_regular": {
+        "support_change_pp": 1.207,
+        "base_supported_alt_stopped_frames": 0,
+        "base_stopped_alt_supported_frames": 6
+      },
+      "regular_to_stress": {
+        "support_change_pp": 9.859,
+        "base_supported_alt_stopped_frames": 14,
+        "base_stopped_alt_supported_frames": 63
+      },
+      "clean_to_stress": {
+        "support_change_pp": 11.066,
+        "base_supported_alt_stopped_frames": 14,
+        "base_stopped_alt_supported_frames": 69
+      }
+    },
+    "shuttle": {
+      "clean_to_regular": {
+        "support_change_pp": -0.66,
+        "base_supported_alt_stopped_frames": 51,
+        "base_stopped_alt_supported_frames": 43
+      },
+      "regular_to_stress": {
+        "support_change_pp": -0.083,
+        "base_supported_alt_stopped_frames": 39,
+        "base_stopped_alt_supported_frames": 38
+      },
+      "clean_to_stress": {
+        "support_change_pp": -0.743,
+        "base_supported_alt_stopped_frames": 55,
+        "base_stopped_alt_supported_frames": 46
+      }
+    }
+  }
+}

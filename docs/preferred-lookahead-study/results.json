@@ -1,0 +1,4619 @@
+{
+  "protocol": {
+    "modes": [
+      "fixed",
+      "adaptive"
+    ],
+    "camera_preview_radius_m": 1.0,
+    "primary_cruise_m_s": 1.0,
+    "circuit_sensitivity_cruise_m_s": 2.0,
+    "fps": 30,
+    "fixed_preference_m": 1.0,
+    "statistics_window": "From spawn through first goal crossing or final capture; zero commands after first motion count as stops. Swept clearances follow the native course-specific scoring windows.",
+    "steering_step": "Absolute commanded steering difference on consecutive positive-command exposures. Reversal count requires two opposite changes each at least one degree."
+  },
+  "historical_fixed": [
+    {
+      "case": "east",
+      "course": "double-turnaround-j08",
+      "run": ".local/runs/autonomy-20261130T132833Z-95ib1zk2",
+      "clear_completion": false,
+      "study_pass": false,
+      "goal_reached": false,
+      "minimum_swept_row_margin_m": 0.15223561555060441,
+      "minimum_swept_cone_flange_margin_m": 0.1097356155506044,
+      "course_detail": {
+        "visit": {
+          "end": "east",
+          "entry_arm": "right",
+          "exit_arm": null,
+          "apex_reached": true,
+          "legal_return": false
+        },
+        "outcome": "stopped",
+        "whole_body_exited": false,
+        "angle_around_bulb_deg": 36.087463308192156,
+        "furthest_stage": "entry half of semicircle",
+        "time_to_exit_or_end_s": 27.3,
+        "final_zero_command_s": 15.9
+      }
+    },
+    {
+      "case": "west",
+      "course": "double-turnaround-j08",
+      "run": ".local/runs/autonomy-20261130T132833Z-k1vktlok",
+      "clear_completion": false,
+      "study_pass": false,
+      "goal_reached": false,
+      "minimum_swept_row_margin_m": 0.16409207536513665,
+      "minimum_swept_cone_flange_margin_m": 0.12159207536513664,
+      "course_detail": {
+        "visit": {
+          "end": "west",
+          "entry_arm": "left",
+          "exit_arm": null,
+          "apex_reached": true,
+          "legal_return": false
+        },
+        "outcome": "stopped",
+        "whole_body_exited": false,
+        "angle_around_bulb_deg": 36.11457453688252,
+        "furthest_stage": "entry half of semicircle",
+        "time_to_exit_or_end_s": 27.3,
+        "final_zero_command_s": 15.933333333333334
+      }
+    },
+    {
+      "case": "bend",
+      "course": "bend",
+      "run": ".local/runs/autonomy-20261130T134004Z-6wwwk8kh",
+      "clear_completion": true,
+      "study_pass": true,
+      "goal_reached": true,
+      "minimum_swept_row_margin_m": 0.31664489640455296,
+      "minimum_swept_cone_flange_margin_m": 0.27458542692422977,
+      "course_detail": {
+        "target_forward_progress_m": 5.0,
+        "rms_center_offset_m": 0.050482836053577465,
+        "sampled_nominal_lane_clear": true
+      }
+    },
+    {
+      "case": "fork",
+      "course": "split-rejoin-regular",
+      "run": ".local/runs/autonomy-20261130T134004Z-0179tkml",
+      "clear_completion": true,
+      "study_pass": true,
+      "goal_reached": true,
+      "minimum_swept_row_margin_m": 0.19628073066530263,
+      "minimum_swept_cone_flange_margin_m": 0.15378073066530262,
+      "course_detail": {
+        "max_station_m": 51.807281451522236,
+        "branch_driver_relative": "right",
+        "occupancy": [
+          {
+            "station_m": 22.5007,
+            "value": "upper"
+          }
+        ],
+        "supported_outer_merge": {
+          "first_station_m": 42.12057845968401,
+          "last_station_m": 44.1314092280881
+        },
+        "gate_or_path_violations": {},
+        "minimum_swept_divider_margin_m": 0.2853044606675202,
+        "minimum_swept_outer_row_margin_m": 0.19628073066530263,
+        "target_station_m": 48.7,
+        "verified_branch_plan": true
+      }
+    },
+    {
+      "case": "transition",
+      "course": "variable-s-regular",
+      "run": ".local/runs/autonomy-20261130T133740Z-jyyc861d",
+      "clear_completion": true,
+      "study_pass": true,
+      "goal_reached": true,
+      "minimum_swept_row_margin_m": 0.1954738822229947,
+      "minimum_swept_cone_flange_margin_m": 0.16823013512305543,
+      "course_detail": {
+        "target_station_m": 85.25,
+        "furthest_station_m": 88.13127421450109,
+        "native_cross_row_run_after_station_55m": {
+          "progress_m": 25.468287863755457,
+          "start_station_m": 62.22929838134494,
+          "end_station_m": 87.6975862451004
+        }
+      }
+    },
+    {
+      "case": "single-row-left",
+      "course": "single-row-left",
+      "run": ".local/runs/autonomy-20261130T133740Z-0vyanf5w",
+      "clear_completion": true,
+      "study_pass": false,
+      "goal_reached": true,
+      "minimum_swept_row_margin_m": 0.33777889517427895,
+      "minimum_swept_cone_flange_margin_m": 0.29527889517427897,
+      "course_detail": {
+        "target_station_m": 12.094738755078188,
+        "finish_crossing": {
+          "station_m": 12.094738755078188,
+          "sequence": 365,
+          "simulation_time_s": 12.11704692999522,
+          "left_offset_m": -0.02938071205176008,
+          "elapsed_s": 12.11704692999522
+        },
+        "all_curve_response_checks_passed": false,
+        "curve_responses": [
+          {
+            "start_station_m": 2.0,
+            "end_station_m": 4.178170906488923,
+            "direction": "left",
+            "surveyed_yaw_deg": 51.99999999999999,
+            "driven_yaw_deg": 29.575413729353116,
+            "signed_steer_seconds": 2.1000000000000023,
+            "peak_signed_steer_deg": 7.263358563427083,
+            "passed": true
+          },
+          {
+            "start_station_m": 4.878170906488923,
+            "end_station_m": 8.885446869067902,
+            "direction": "right",
+            "surveyed_yaw_deg": -81.99999999999997,
+            "driven_yaw_deg": -64.78188737269404,
+            "signed_steer_seconds": 3.766666666666663,
+            "peak_signed_steer_deg": -8.387751555897367,
+            "passed": true
+          },
+          {
+            "start_station_m": 9.335446869067901,
+            "end_station_m": 11.094738755078186,
+            "direction": "left",
+            "surveyed_yaw_deg": 36.000000000000014,
+            "driven_yaw_deg": 12.595413373031093,
+            "signed_steer_seconds": 1.6666666666666685,
+            "peak_signed_steer_deg": 4.153778878791825,
+            "passed": false
+          }
+        ],
+        "first_departure": null,
+        "rms_center_offset_m": 0.08432415211679568,
+        "false_bilateral_drive_frames": 0,
+        "full_recording_false_bilateral_drive_frames": 0
+      }
+    },
+    {
+      "case": "single-row-right",
+      "course": "single-row-right",
+      "run": ".local/runs/autonomy-20261130T133628Z-13krpy8p",
+      "clear_completion": true,
+      "study_pass": false,
+      "goal_reached": true,
+      "minimum_swept_row_margin_m": 0.3364191921241822,
+      "minimum_swept_cone_flange_margin_m": 0.2939191921241822,
+      "course_detail": {
+        "target_station_m": 12.094738755078188,
+        "finish_crossing": {
+          "station_m": 12.094738755078188,
+          "sequence": 365,
+          "simulation_time_s": 12.116028340669379,
+          "left_offset_m": 0.02836528395716119,
+          "elapsed_s": 12.116028340669379
+        },
+        "all_curve_response_checks_passed": false,
+        "curve_responses": [
+          {
+            "start_station_m": 2.0,
+            "end_station_m": 4.178170906488923,
+            "direction": "right",
+            "surveyed_yaw_deg": -51.99999999999999,
+            "driven_yaw_deg": -28.99856762619611,
+            "signed_steer_seconds": 2.066666666666669,
+            "peak_signed_steer_deg": -7.2655096651157764,
+            "passed": true
+          },
+          {
+            "start_station_m": 4.878170906488923,
+            "end_station_m": 8.885446869067902,
+            "direction": "left",
+            "surveyed_yaw_deg": 81.99999999999997,
+            "driven_yaw_deg": 64.70305768001279,
+            "signed_steer_seconds": 3.766666666666663,
+            "peak_signed_steer_deg": 8.296538492747983,
+            "passed": true
+          },
+          {
+            "start_station_m": 9.335446869067901,
+            "end_station_m": 11.094738755078186,
+            "direction": "right",
+            "surveyed_yaw_deg": -36.000000000000014,
+            "driven_yaw_deg": -12.631957617687526,
+            "signed_steer_seconds": 1.6666666666666685,
+            "peak_signed_steer_deg": -4.172007570878628,
+            "passed": false
+          }
+        ],
+        "first_departure": null,
+        "rms_center_offset_m": 0.08469460808843753,
+        "false_bilateral_drive_frames": 0,
+        "full_recording_false_bilateral_drive_frames": 0
+      }
+    },
+    {
+      "case": "single-row-irregular",
+      "course": "single-row-irregular",
+      "run": ".local/runs/autonomy-20261130T133628Z-khmr_2ye",
+      "clear_completion": true,
+      "study_pass": true,
+      "goal_reached": true,
+      "minimum_swept_row_margin_m": 0.2751611053070429,
+      "minimum_swept_cone_flange_margin_m": 0.23266110530704287,
+      "course_detail": {
+        "target_station_m": 12.541702844235385,
+        "finish_crossing": {
+          "station_m": 12.541702844235385,
+          "sequence": 379,
+          "simulation_time_s": 12.588187771907197,
+          "left_offset_m": 0.010775024535341146,
+          "elapsed_s": 12.588187771907197
+        },
+        "all_curve_response_checks_passed": true,
+        "curve_responses": [
+          {
+            "start_station_m": 1.7,
+            "end_station_m": 3.8764255772369287,
+            "direction": "right",
+            "surveyed_yaw_deg": -43.0,
+            "driven_yaw_deg": -31.230579648337226,
+            "signed_steer_seconds": 2.033333333333336,
+            "peak_signed_steer_deg": -6.59556374124241,
+            "passed": true
+          },
+          {
+            "start_station_m": 4.6764255772369285,
+            "end_station_m": 7.7159164695850535,
+            "direction": "left",
+            "surveyed_yaw_deg": 81.0,
+            "driven_yaw_deg": 65.91111554654528,
+            "signed_steer_seconds": 2.966666666666666,
+            "peak_signed_steer_deg": 11.25864082931998,
+            "passed": true
+          },
+          {
+            "start_station_m": 8.565916469585053,
+            "end_station_m": 11.541702844235385,
+            "direction": "right",
+            "surveyed_yaw_deg": -54.99999999999999,
+            "driven_yaw_deg": -39.289428630503174,
+            "signed_steer_seconds": 2.233333333333335,
+            "peak_signed_steer_deg": -7.157831224770921,
+            "passed": true
+          }
+        ],
+        "first_departure": null,
+        "rms_center_offset_m": 0.07836955531050838,
+        "false_bilateral_drive_frames": 0,
+        "full_recording_false_bilateral_drive_frames": 0
+      }
+    }
+  ],
+  "summary": {
+    "higher_speed_circuit": {
+      "fixed": {
+        "drives": 1,
+        "route_goals_reached": 1,
+        "clear_finishes": 1,
+        "strict_passes": 1,
+        "positive_swept_clearance_drives": 1,
+        "confirmed_sampled_row_intersection_drives": 0,
+        "positive_swept_flange_clearance_drives": 1,
+        "invalid_motion_after_initial_through_goal_drives": 0,
+        "stopped_commands_after_motion_through_goal_drives": 0,
+        "shortened_target_drives": 0,
+        "shortened_target_frames": 0,
+        "driving_frames_through_goal": 1002,
+        "fresh_captures": 1900,
+        "recorded_captures": 1900
+      },
+      "adaptive": {
+        "drives": 1,
+        "route_goals_reached": 1,
+        "clear_finishes": 1,
+        "strict_passes": 1,
+        "positive_swept_clearance_drives": 1,
+        "confirmed_sampled_row_intersection_drives": 0,
+        "positive_swept_flange_clearance_drives": 1,
+        "invalid_motion_after_initial_through_goal_drives": 0,
+        "stopped_commands_after_motion_through_goal_drives": 0,
+        "shortened_target_drives": 0,
+        "shortened_target_frames": 0,
+        "driving_frames_through_goal": 1267,
+        "fresh_captures": 1900,
+        "recorded_captures": 1900
+      }
+    },
+    "independent_repeat": {
+      "fixed": {
+        "drives": 2,
+        "route_goals_reached": 2,
+        "clear_finishes": 2,
+        "strict_passes": 2,
+        "positive_swept_clearance_drives": 2,
+        "confirmed_sampled_row_intersection_drives": 0,
+        "positive_swept_flange_clearance_drives": 2,
+        "invalid_motion_after_initial_through_goal_drives": 0,
+        "stopped_commands_after_motion_through_goal_drives": 1,
+        "shortened_target_drives": 2,
+        "shortened_target_frames": 21,
+        "driving_frames_through_goal": 1284,
+        "fresh_captures": 1640,
+        "recorded_captures": 1640
+      },
+      "adaptive": {
+        "drives": 2,
+        "route_goals_reached": 2,
+        "clear_finishes": 2,
+        "strict_passes": 2,
+        "positive_swept_clearance_drives": 2,
+        "confirmed_sampled_row_intersection_drives": 0,
+        "positive_swept_flange_clearance_drives": 2,
+        "invalid_motion_after_initial_through_goal_drives": 0,
+        "stopped_commands_after_motion_through_goal_drives": 1,
+        "shortened_target_drives": 2,
+        "shortened_target_frames": 38,
+        "driving_frames_through_goal": 1317,
+        "fresh_captures": 1640,
+        "recorded_captures": 1640
+      }
+    },
+    "primary_1mps": {
+      "fixed": {
+        "drives": 13,
+        "route_goals_reached": 9,
+        "clear_finishes": 9,
+        "strict_passes": 6,
+        "positive_swept_clearance_drives": 11,
+        "confirmed_sampled_row_intersection_drives": 2,
+        "positive_swept_flange_clearance_drives": 13,
+        "invalid_motion_after_initial_through_goal_drives": 1,
+        "stopped_commands_after_motion_through_goal_drives": 4,
+        "shortened_target_drives": 3,
+        "shortened_target_frames": 34,
+        "driving_frames_through_goal": 8496,
+        "fresh_captures": 17725,
+        "recorded_captures": 17725
+      },
+      "adaptive": {
+        "drives": 13,
+        "route_goals_reached": 9,
+        "clear_finishes": 9,
+        "strict_passes": 6,
+        "positive_swept_clearance_drives": 12,
+        "confirmed_sampled_row_intersection_drives": 1,
+        "positive_swept_flange_clearance_drives": 13,
+        "invalid_motion_after_initial_through_goal_drives": 0,
+        "stopped_commands_after_motion_through_goal_drives": 5,
+        "shortened_target_drives": 4,
+        "shortened_target_frames": 57,
+        "driving_frames_through_goal": 8981,
+        "fresh_captures": 17725,
+        "recorded_captures": 17725
+      }
+    },
+    "short_gap_pilot": {
+      "fixed": {
+        "drives": 1,
+        "route_goals_reached": 0,
+        "clear_finishes": 0,
+        "strict_passes": 0,
+        "positive_swept_clearance_drives": 0,
+        "confirmed_sampled_row_intersection_drives": 1,
+        "positive_swept_flange_clearance_drives": 1,
+        "invalid_motion_after_initial_through_goal_drives": 0,
+        "stopped_commands_after_motion_through_goal_drives": 1,
+        "shortened_target_drives": 0,
+        "shortened_target_frames": 0,
+        "driving_frames_through_goal": 255,
+        "fresh_captures": 460,
+        "recorded_captures": 460
+      },
+      "adaptive": {
+        "drives": 1,
+        "route_goals_reached": 0,
+        "clear_finishes": 0,
+        "strict_passes": 0,
+        "positive_swept_clearance_drives": 0,
+        "confirmed_sampled_row_intersection_drives": 1,
+        "positive_swept_flange_clearance_drives": 1,
+        "invalid_motion_after_initial_through_goal_drives": 0,
+        "stopped_commands_after_motion_through_goal_drives": 1,
+        "shortened_target_drives": 0,
+        "shortened_target_frames": 0,
+        "driving_frames_through_goal": 264,
+        "fresh_captures": 460,
+        "recorded_captures": 460
+      }
+    }
+  },
+  "runs": [
+    {
+      "goal_reached": true,
+      "positive_swept_clearance": true,
+      "clear_completion": true,
+      "progress_m": 7.049007592298195,
+      "minimum_swept_row_margin_m": 0.31658844290061056,
+      "minimum_swept_cone_flange_margin_m": 0.2747330127159136,
+      "course_detail": {
+        "target_forward_progress_m": 5.0,
+        "rms_center_offset_m": 0.054837337641766085,
+        "sampled_nominal_lane_clear": true
+      },
+      "goal_time_s": 5.433333333333334,
+      "control_exposures": 164,
+      "case": "bend",
+      "cruise_m_s": 1.0,
+      "mode": "adaptive",
+      "repeat": 1,
+      "course": "bend",
+      "run": ".local/runs/autonomy-20261130T144415Z-2z0719n5",
+      "total_frames": 225,
+      "fresh_frames": 225,
+      "invalid_motion_after_initial_full_recording": 0,
+      "plant_steer_verification": true,
+      "native_failed_checks": [],
+      "scene_sha256": "cfe763d15245e186307a6191f95a3f4022a3442685261c4cf4826fea97eece63",
+      "profile_sha256": "545d0e692916141b43ab66bbdeaee77224f160392b320da15c6ecada08aa1eaa",
+      "policy_sha256": "28867ed51280fc74e78ce8c56817e2f99f6a47a01ec6ff05dc66fbe441c55e74",
+      "controls": {
+        "drive_frames": 163,
+        "short_target_frames": 0,
+        "short_target_by_path_mode": {},
+        "above_previous_one_row_lateral_fraction_frames": 0,
+        "preferred_m": {
+          "min": 0.7502071576586704,
+          "median": 1.1282968367307582,
+          "p95": 1.134448397379949,
+          "max": 1.1510118985132907
+        },
+        "actual_m": {
+          "min": 0.7502071576586704,
+          "median": 1.1282968367307582,
+          "p95": 1.134448397379949,
+          "max": 1.1510118985132907
+        },
+        "short_target_m": null,
+        "commanded_speed_driving_m_s": {
+          "min": 0.050545151733343244,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "commanded_speed_on_short_targets_m_s": null,
+        "shared_radius_cap_binding_frames": 0,
+        "adaptive_bound_at_speeds_below_shared_caps": {
+          "accel_speed_limit_m_s": 25
+        },
+        "shared_target_curvature_cap_binding_frames": 0,
+        "policy_compute_ms": {
+          "min": 0.013281,
+          "median": 3.1253564999999996,
+          "p95": 3.5003253,
+          "max": 7.490543
+        },
+        "course_distance_travelled_m": 4.996819819654292,
+        "mean_applied_speed_m_s": 0.915268083341272,
+        "positive_commands_by_path_mode": {
+          "bilateral_delaunay": 163
+        },
+        "stopped_after_driving": [],
+        "stop_frames_after_driving": 0,
+        "invalid_motion_after_initial": 0,
+        "motion_sources": {
+          "stop": 1,
+          "native": 163
+        },
+        "steering_step_driving_deg": {
+          "min": 4.26225537695224e-05,
+          "median": 0.02791141945235509,
+          "p95": 0.26078459961953193,
+          "max": 1.8561686278010467
+        },
+        "steering_changes_ge_1deg_reversing_next_frame": 0,
+        "steering_step_sum_deg_per_m": 2.2263320452532787,
+        "peak_abs_applied_lateral_acceleration_m_s2": 0.19929935397748902
+      },
+      "sampled_row_intersection": false,
+      "study_role": "primary_1mps",
+      "strict_pass": true
+    },
+    {
+      "goal_reached": true,
+      "positive_swept_clearance": true,
+      "clear_completion": true,
+      "progress_m": 7.252284517924701,
+      "minimum_swept_row_margin_m": 0.31611327247895576,
+      "minimum_swept_cone_flange_margin_m": 0.2743907569885628,
+      "course_detail": {
+        "target_forward_progress_m": 5.0,
+        "rms_center_offset_m": 0.049130903633889104,
+        "sampled_nominal_lane_clear": true
+      },
+      "goal_time_s": 5.233333333333333,
+      "control_exposures": 158,
+      "case": "bend",
+      "cruise_m_s": 1.0,
+      "mode": "fixed",
+      "repeat": 1,
+      "course": "bend",
+      "run": ".local/runs/autonomy-20261130T144415Z-wzy49iy8",
+      "total_frames": 225,
+      "fresh_frames": 225,
+      "invalid_motion_after_initial_full_recording": 0,
+      "plant_steer_verification": true,
+      "native_failed_checks": [],
+      "scene_sha256": "cfe763d15245e186307a6191f95a3f4022a3442685261c4cf4826fea97eece63",
+      "profile_sha256": "545d0e692916141b43ab66bbdeaee77224f160392b320da15c6ecada08aa1eaa",
+      "policy_sha256": "28867ed51280fc74e78ce8c56817e2f99f6a47a01ec6ff05dc66fbe441c55e74",
+      "controls": {
+        "drive_frames": 157,
+        "short_target_frames": 0,
+        "short_target_by_path_mode": {},
+        "above_previous_one_row_lateral_fraction_frames": 0,
+        "preferred_m": {
+          "min": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "actual_m": {
+          "min": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "short_target_m": null,
+        "commanded_speed_driving_m_s": {
+          "min": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "commanded_speed_on_short_targets_m_s": null,
+        "shared_radius_cap_binding_frames": 0,
+        "adaptive_bound_at_speeds_below_shared_caps": {},
+        "shared_target_curvature_cap_binding_frames": 0,
+        "policy_compute_ms": {
+          "min": 0.013243,
+          "median": 3.1867134999999998,
+          "p95": 3.4441407,
+          "max": 5.576877
+        },
+        "course_distance_travelled_m": 5.0015586207646585,
+        "mean_applied_speed_m_s": 0.9525316455696202,
+        "positive_commands_by_path_mode": {
+          "bilateral_delaunay": 157
+        },
+        "stopped_after_driving": [],
+        "stop_frames_after_driving": 0,
+        "invalid_motion_after_initial": 0,
+        "motion_sources": {
+          "stop": 1,
+          "native": 157
+        },
+        "steering_step_driving_deg": {
+          "min": 0.00046956003814635494,
+          "median": 0.02661793198885709,
+          "p95": 0.25162615321385473,
+          "max": 1.747883549361073
+        },
+        "steering_changes_ge_1deg_reversing_next_frame": 0,
+        "steering_step_sum_deg_per_m": 2.223132669897238,
+        "peak_abs_applied_lateral_acceleration_m_s2": 0.20696383742864569
+      },
+      "sampled_row_intersection": false,
+      "study_role": "primary_1mps",
+      "strict_pass": true
+    },
+    {
+      "goal_reached": true,
+      "progress_m": 61.77567001606533,
+      "minimum_swept_row_margin_m": 0.2617991636108738,
+      "minimum_swept_cone_flange_margin_m": 0.2557508908403047,
+      "course_detail": {
+        "lap_length_m": 31.199702942880727,
+        "first_lap": {
+          "sequence": 646,
+          "simulation_time_s": 21.499022109660938,
+          "elapsed_s": 21.499022109660938,
+          "left_offset_m": -0.025015149564224987,
+          "forward_station_m": 31.1997132036598,
+          "travelled_m": 30.907637185973304
+        },
+        "second_lap": {
+          "sequence": 1268,
+          "simulation_time_s": 42.21831899567379,
+          "elapsed_s": 20.71831899567379,
+          "left_offset_m": -0.023793842656281494,
+          "forward_station_m": 31.19785007897873,
+          "travelled_m": 30.913755472953888
+        },
+        "second_lap_checks": {
+          "start_at_gate": true,
+          "continuous_survey_progress": true,
+          "ordered_course_gates": true,
+          "forward_lap_crossing": true
+        },
+        "peak_speed_m_s": 2.0,
+        "first_departure": null,
+        "first_flange_contact": null,
+        "first_lane_departure": null,
+        "peak_applied_lateral_accel_m_s2": 1.0000000000007538,
+        "lane_boundary": "Certified continuous margin to the surveyed nominal lane for the standard circuit.",
+        "invalid_decision_sequences_through_goal": [],
+        "boundary_history_through_goal": true
+      },
+      "positive_swept_clearance": true,
+      "clear_completion": true,
+      "goal_time_s": 42.21831899567379,
+      "control_exposures": 1268,
+      "case": "circuit-2mps",
+      "cruise_m_s": 2.0,
+      "mode": "adaptive",
+      "repeat": 1,
+      "course": "circuit",
+      "run": ".local/runs/autonomy-20261130T145516Z-44gx32o4",
+      "total_frames": 1900,
+      "fresh_frames": 1900,
+      "invalid_motion_after_initial_full_recording": 0,
+      "plant_steer_verification": true,
+      "native_failed_checks": [],
+      "scene_sha256": "341862be7ba2cf1b4bc31cb7f2271c675c10ea4462c3848930db00e562caea37",
+      "profile_sha256": "545d0e692916141b43ab66bbdeaee77224f160392b320da15c6ecada08aa1eaa",
+      "policy_sha256": "28867ed51280fc74e78ce8c56817e2f99f6a47a01ec6ff05dc66fbe441c55e74",
+      "controls": {
+        "drive_frames": 1267,
+        "short_target_frames": 0,
+        "short_target_by_path_mode": {},
+        "above_previous_one_row_lateral_fraction_frames": 0,
+        "preferred_m": {
+          "min": 0.7507700676495334,
+          "median": 1.3166424400518673,
+          "p95": 1.500610833643973,
+          "max": 1.546355979736691
+        },
+        "actual_m": {
+          "min": 0.7507700676495334,
+          "median": 1.3166424400518673,
+          "p95": 1.500610833643973,
+          "max": 1.546355979736691
+        },
+        "short_target_m": null,
+        "commanded_speed_driving_m_s": {
+          "min": 0.052026493814561564,
+          "median": 1.48100628210145,
+          "p95": 1.988482368344803,
+          "max": 2.0
+        },
+        "commanded_speed_on_short_targets_m_s": null,
+        "shared_radius_cap_binding_frames": 0,
+        "adaptive_bound_at_speeds_below_shared_caps": {
+          "accel_speed_limit_m_s": 369,
+          "curve_speed_limit_m_s": 826,
+          "horizon_speed_limit_m_s": 11
+        },
+        "shared_target_curvature_cap_binding_frames": 2,
+        "policy_compute_ms": {
+          "min": 0.013125,
+          "median": 2.327972,
+          "p95": 2.8784507999999995,
+          "max": 5.804536
+        },
+        "course_distance_travelled_m": 61.85338763110566,
+        "mean_applied_speed_m_s": 1.4613428995461093,
+        "positive_commands_by_path_mode": {
+          "bilateral_delaunay": 1267
+        },
+        "stopped_after_driving": [],
+        "stop_frames_after_driving": 0,
+        "invalid_motion_after_initial": 0,
+        "motion_sources": {
+          "stop": 1,
+          "native": 1265,
+          "cone_gyro": 2
+        },
+        "steering_step_driving_deg": {
+          "min": 2.9790691120190615e-05,
+          "median": 0.06669630667551463,
+          "p95": 0.27948902324433145,
+          "max": 0.8262488474997178
+        },
+        "steering_changes_ge_1deg_reversing_next_frame": 0,
+        "steering_step_sum_deg_per_m": 1.8885218540292061,
+        "peak_abs_applied_lateral_acceleration_m_s2": 1.0000000000000004
+      },
+      "sampled_row_intersection": false,
+      "study_role": "higher_speed_circuit",
+      "strict_pass": true
+    },
+    {
+      "goal_reached": true,
+      "progress_m": 61.848020048469984,
+      "minimum_swept_row_margin_m": 0.2711199641485723,
+      "minimum_swept_cone_flange_margin_m": 0.2670527867307623,
+      "course_detail": {
+        "lap_length_m": 31.199702942880727,
+        "first_lap": {
+          "sequence": 509,
+          "simulation_time_s": 16.915130937403283,
+          "elapsed_s": 16.915130937403283,
+          "left_offset_m": -0.006765838128197367,
+          "forward_station_m": 31.199725922581774,
+          "travelled_m": 30.949454003340335
+        },
+        "second_lap": {
+          "sequence": 1003,
+          "simulation_time_s": 33.3946235476938,
+          "elapsed_s": 16.461290214360464,
+          "left_offset_m": -0.008004151598729022,
+          "forward_station_m": 31.163368131048404,
+          "travelled_m": 30.913233733941386
+        },
+        "second_lap_checks": {
+          "start_at_gate": true,
+          "continuous_survey_progress": true,
+          "ordered_course_gates": true,
+          "forward_lap_crossing": true
+        },
+        "peak_speed_m_s": 2.0,
+        "first_departure": null,
+        "first_flange_contact": null,
+        "first_lane_departure": null,
+        "peak_applied_lateral_accel_m_s2": 1.1277953479235108,
+        "lane_boundary": "Certified continuous margin to the surveyed nominal lane for the standard circuit.",
+        "invalid_decision_sequences_through_goal": [],
+        "boundary_history_through_goal": true
+      },
+      "positive_swept_clearance": true,
+      "clear_completion": true,
+      "goal_time_s": 33.3946235476938,
+      "control_exposures": 1003,
+      "case": "circuit-2mps",
+      "cruise_m_s": 2.0,
+      "mode": "fixed",
+      "repeat": 1,
+      "course": "circuit",
+      "run": ".local/runs/autonomy-20261130T145516Z-sxsyo33c",
+      "total_frames": 1900,
+      "fresh_frames": 1900,
+      "invalid_motion_after_initial_full_recording": 0,
+      "plant_steer_verification": true,
+      "native_failed_checks": [],
+      "scene_sha256": "341862be7ba2cf1b4bc31cb7f2271c675c10ea4462c3848930db00e562caea37",
+      "profile_sha256": "545d0e692916141b43ab66bbdeaee77224f160392b320da15c6ecada08aa1eaa",
+      "policy_sha256": "28867ed51280fc74e78ce8c56817e2f99f6a47a01ec6ff05dc66fbe441c55e74",
+      "controls": {
+        "drive_frames": 1002,
+        "short_target_frames": 0,
+        "short_target_by_path_mode": {},
+        "above_previous_one_row_lateral_fraction_frames": 0,
+        "preferred_m": {
+          "min": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "actual_m": {
+          "min": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "short_target_m": null,
+        "commanded_speed_driving_m_s": {
+          "min": 1.4583131509440794,
+          "median": 2.0,
+          "p95": 2.0,
+          "max": 2.0
+        },
+        "commanded_speed_on_short_targets_m_s": null,
+        "shared_radius_cap_binding_frames": 0,
+        "adaptive_bound_at_speeds_below_shared_caps": {},
+        "shared_target_curvature_cap_binding_frames": 476,
+        "policy_compute_ms": {
+          "min": 0.013404,
+          "median": 2.429177,
+          "p95": 3.0759862,
+          "max": 7.253467
+        },
+        "course_distance_travelled_m": 61.909863187015105,
+        "mean_applied_speed_m_s": 1.8510779028448778,
+        "positive_commands_by_path_mode": {
+          "bilateral_delaunay": 1002
+        },
+        "stopped_after_driving": [],
+        "stop_frames_after_driving": 0,
+        "invalid_motion_after_initial": 0,
+        "motion_sources": {
+          "stop": 1,
+          "native": 1000,
+          "cone_gyro": 2
+        },
+        "steering_step_driving_deg": {
+          "min": 0.0002477399400584446,
+          "median": 0.13482021976083036,
+          "p95": 0.5240835245938927,
+          "max": 2.3298816202678627
+        },
+        "steering_changes_ge_1deg_reversing_next_frame": 0,
+        "steering_step_sum_deg_per_m": 2.7657342629167205,
+        "peak_abs_applied_lateral_acceleration_m_s2": 1.070701171861629
+      },
+      "sampled_row_intersection": false,
+      "study_role": "higher_speed_circuit",
+      "strict_pass": true
+    },
+    {
+      "goal_reached": true,
+      "progress_m": 20.90303057158699,
+      "minimum_swept_row_margin_m": 0.00667274760279743,
+      "minimum_swept_cone_flange_margin_m": 0.019208348521565072,
+      "course_detail": {
+        "visit": {
+          "end": "east",
+          "entry_arm": "right",
+          "exit_arm": "left",
+          "apex_reached": true,
+          "legal_return": true
+        },
+        "outcome": "returned",
+        "angle_around_bulb_deg": 180.0,
+        "whole_body_exited": true,
+        "final_zero_command_s": 0.0,
+        "furthest_stage": "at exit mouth",
+        "final_search_phase": "idle",
+        "sampled_row_intersection": false
+      },
+      "positive_swept_clearance": true,
+      "clear_completion": true,
+      "goal_time_s": 22.0,
+      "control_exposures": 661,
+      "case": "east",
+      "cruise_m_s": 1.0,
+      "mode": "adaptive",
+      "repeat": 1,
+      "course": "double-turnaround-j08",
+      "run": ".local/runs/autonomy-20261130T144118Z-j7jsl4v1",
+      "total_frames": 820,
+      "fresh_frames": 820,
+      "invalid_motion_after_initial_full_recording": 0,
+      "plant_steer_verification": true,
+      "native_failed_checks": [
+        "completed_round_trip"
+      ],
+      "scene_sha256": "65cbbd2898e1ba3a920cb19475636ce8aad8ae005db6a43afc831ed16590095b",
+      "profile_sha256": "545d0e692916141b43ab66bbdeaee77224f160392b320da15c6ecada08aa1eaa",
+      "policy_sha256": "28867ed51280fc74e78ce8c56817e2f99f6a47a01ec6ff05dc66fbe441c55e74",
+      "controls": {
+        "drive_frames": 660,
+        "short_target_frames": 16,
+        "short_target_by_path_mode": {
+          "bilateral_delaunay": 12,
+          "single_boundary": 4
+        },
+        "above_previous_one_row_lateral_fraction_frames": 43,
+        "preferred_m": {
+          "min": 0.7502557756894346,
+          "median": 1.1289818289358684,
+          "p95": 1.1363290543791158,
+          "max": 1.1979905135576518
+        },
+        "actual_m": {
+          "min": 0.7502557756894346,
+          "median": 1.1289818289358684,
+          "p95": 1.1363290543791158,
+          "max": 1.1979905135576518
+        },
+        "short_target_m": {
+          "min": 0.7903880359727246,
+          "median": 0.9058159384960197,
+          "p95": 1.040193192228279,
+          "max": 1.0495955839987716
+        },
+        "commanded_speed_driving_m_s": {
+          "min": 0.05067309391956476,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "commanded_speed_on_short_targets_m_s": {
+          "min": 0.7036584022306812,
+          "median": 0.7872199222508671,
+          "p95": 0.8639636798739396,
+          "max": 0.8639788347472831
+        },
+        "shared_radius_cap_binding_frames": 0,
+        "adaptive_bound_at_speeds_below_shared_caps": {
+          "accel_speed_limit_m_s": 44,
+          "curve_speed_limit_m_s": 70
+        },
+        "shared_target_curvature_cap_binding_frames": 27,
+        "policy_compute_ms": {
+          "min": 0.013448,
+          "median": 2.868561,
+          "p95": 8.342726,
+          "max": 18.882786
+        },
+        "course_distance_travelled_m": 20.95507765709084,
+        "mean_applied_speed_m_s": 0.9490245534479803,
+        "positive_commands_by_path_mode": {
+          "bilateral_delaunay": 587,
+          "single_boundary": 73
+        },
+        "stopped_after_driving": [],
+        "stop_frames_after_driving": 0,
+        "invalid_motion_after_initial": 0,
+        "motion_sources": {
+          "stop": 1,
+          "native": 658,
+          "cone_gyro": 2
+        },
+        "steering_step_driving_deg": {
+          "min": 3.828980888798128e-05,
+          "median": 0.11198701309041492,
+          "p95": 0.6569916846982524,
+          "max": 22.098921124201127
+        },
+        "steering_changes_ge_1deg_reversing_next_frame": 1,
+        "steering_step_sum_deg_per_m": 9.150664582110219,
+        "peak_abs_applied_lateral_acceleration_m_s2": 1.0000000000000004
+      },
+      "sampled_row_intersection": false,
+      "study_role": "primary_1mps",
+      "strict_pass": true
+    },
+    {
+      "goal_reached": true,
+      "progress_m": 20.97795401233421,
+      "minimum_swept_row_margin_m": 0.01261665389545421,
+      "minimum_swept_cone_flange_margin_m": 0.021610831172579673,
+      "course_detail": {
+        "visit": {
+          "end": "east",
+          "entry_arm": "right",
+          "exit_arm": "left",
+          "apex_reached": true,
+          "legal_return": true
+        },
+        "outcome": "returned",
+        "angle_around_bulb_deg": 180.0,
+        "whole_body_exited": true,
+        "final_zero_command_s": 0.0,
+        "furthest_stage": "at exit mouth",
+        "final_search_phase": "idle",
+        "sampled_row_intersection": false
+      },
+      "positive_swept_clearance": true,
+      "clear_completion": true,
+      "goal_time_s": 21.952380952380953,
+      "control_exposures": 659,
+      "case": "east",
+      "cruise_m_s": 1.0,
+      "mode": "adaptive",
+      "repeat": 2,
+      "course": "double-turnaround-j08",
+      "run": ".local/runs/autonomy-20261130T151714Z-18qbcgxg",
+      "total_frames": 820,
+      "fresh_frames": 820,
+      "invalid_motion_after_initial_full_recording": 0,
+      "plant_steer_verification": true,
+      "native_failed_checks": [
+        "completed_round_trip"
+      ],
+      "scene_sha256": "65cbbd2898e1ba3a920cb19475636ce8aad8ae005db6a43afc831ed16590095b",
+      "profile_sha256": "545d0e692916141b43ab66bbdeaee77224f160392b320da15c6ecada08aa1eaa",
+      "policy_sha256": "28867ed51280fc74e78ce8c56817e2f99f6a47a01ec6ff05dc66fbe441c55e74",
+      "controls": {
+        "drive_frames": 658,
+        "short_target_frames": 18,
+        "short_target_by_path_mode": {
+          "bilateral_delaunay": 16,
+          "single_boundary": 2
+        },
+        "above_previous_one_row_lateral_fraction_frames": 40,
+        "preferred_m": {
+          "min": 0.7502557755686501,
+          "median": 1.1290360087227387,
+          "p95": 1.1359210196386305,
+          "max": 1.1600634260413853
+        },
+        "actual_m": {
+          "min": 0.7502557755686501,
+          "median": 1.1290360087227387,
+          "p95": 1.1359210196386305,
+          "max": 1.1600634260413853
+        },
+        "short_target_m": {
+          "min": 0.7543712474940282,
+          "median": 0.9190433112509668,
+          "p95": 1.053246846976547,
+          "max": 1.0550885685660045
+        },
+        "commanded_speed_driving_m_s": {
+          "min": 0.050673093601710684,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "commanded_speed_on_short_targets_m_s": {
+          "min": 0.710242652444388,
+          "median": 0.8130676874121521,
+          "p95": 0.8758008780137346,
+          "max": 0.8758607548585258
+        },
+        "shared_radius_cap_binding_frames": 0,
+        "adaptive_bound_at_speeds_below_shared_caps": {
+          "accel_speed_limit_m_s": 40,
+          "curve_speed_limit_m_s": 66
+        },
+        "shared_target_curvature_cap_binding_frames": 28,
+        "policy_compute_ms": {
+          "min": 0.012999,
+          "median": 2.845136,
+          "p95": 7.283211700000001,
+          "max": 20.591182
+        },
+        "course_distance_travelled_m": 21.008187491649995,
+        "mean_applied_speed_m_s": 0.9544802588159299,
+        "positive_commands_by_path_mode": {
+          "bilateral_delaunay": 593,
+          "single_boundary": 65
+        },
+        "stopped_after_driving": [],
+        "stop_frames_after_driving": 0,
+        "invalid_motion_after_initial": 0,
+        "motion_sources": {
+          "stop": 1,
+          "native": 656,
+          "cone_gyro": 2
+        },
+        "steering_step_driving_deg": {
+          "min": 0.00022976894065829256,
+          "median": 0.1109499515566908,
+          "p95": 0.5496277937908105,
+          "max": 6.641367470265857
+        },
+        "steering_changes_ge_1deg_reversing_next_frame": 0,
+        "steering_step_sum_deg_per_m": 6.252811134516501,
+        "peak_abs_applied_lateral_acceleration_m_s2": 1.0000000000000004
+      },
+      "sampled_row_intersection": false,
+      "study_role": "independent_repeat",
+      "strict_pass": true
+    },
+    {
+      "goal_reached": true,
+      "progress_m": 21.01598967057327,
+      "minimum_swept_row_margin_m": 0.043597589406807226,
+      "minimum_swept_cone_flange_margin_m": 0.07306490896775517,
+      "course_detail": {
+        "visit": {
+          "end": "east",
+          "entry_arm": "right",
+          "exit_arm": "left",
+          "apex_reached": true,
+          "legal_return": true
+        },
+        "outcome": "returned",
+        "angle_around_bulb_deg": 180.0,
+        "whole_body_exited": true,
+        "final_zero_command_s": 0.0,
+        "furthest_stage": "at exit mouth",
+        "final_search_phase": "idle",
+        "sampled_row_intersection": false
+      },
+      "positive_swept_clearance": true,
+      "clear_completion": true,
+      "goal_time_s": 21.466666666666665,
+      "control_exposures": 645,
+      "case": "east",
+      "cruise_m_s": 1.0,
+      "mode": "fixed",
+      "repeat": 1,
+      "course": "double-turnaround-j08",
+      "run": ".local/runs/autonomy-20261130T144118Z-1lwj2vx0",
+      "total_frames": 820,
+      "fresh_frames": 820,
+      "invalid_motion_after_initial_full_recording": 0,
+      "plant_steer_verification": true,
+      "native_failed_checks": [
+        "completed_round_trip"
+      ],
+      "scene_sha256": "65cbbd2898e1ba3a920cb19475636ce8aad8ae005db6a43afc831ed16590095b",
+      "profile_sha256": "545d0e692916141b43ab66bbdeaee77224f160392b320da15c6ecada08aa1eaa",
+      "policy_sha256": "28867ed51280fc74e78ce8c56817e2f99f6a47a01ec6ff05dc66fbe441c55e74",
+      "controls": {
+        "drive_frames": 644,
+        "short_target_frames": 7,
+        "short_target_by_path_mode": {
+          "bilateral_delaunay": 7
+        },
+        "above_previous_one_row_lateral_fraction_frames": 35,
+        "preferred_m": {
+          "min": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "actual_m": {
+          "min": 0.8350658259122666,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "short_target_m": {
+          "min": 0.8350658259122666,
+          "median": 0.9160484909068248,
+          "p95": 0.9725743769330549,
+          "max": 0.9734509952171608
+        },
+        "commanded_speed_driving_m_s": {
+          "min": 0.8350658259122666,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "commanded_speed_on_short_targets_m_s": {
+          "min": 0.8350658259122666,
+          "median": 0.9160484909068248,
+          "p95": 0.9725743769330549,
+          "max": 0.9734509952171608
+        },
+        "shared_radius_cap_binding_frames": 7,
+        "adaptive_bound_at_speeds_below_shared_caps": {},
+        "shared_target_curvature_cap_binding_frames": 58,
+        "policy_compute_ms": {
+          "min": 0.013253,
+          "median": 2.832509,
+          "p95": 9.4255218,
+          "max": 20.967228
+        },
+        "course_distance_travelled_m": 21.0669266053397,
+        "mean_applied_speed_m_s": 0.9782889271806579,
+        "positive_commands_by_path_mode": {
+          "bilateral_delaunay": 582,
+          "single_boundary": 62
+        },
+        "stopped_after_driving": [],
+        "stop_frames_after_driving": 0,
+        "invalid_motion_after_initial": 0,
+        "motion_sources": {
+          "stop": 1,
+          "native": 642,
+          "cone_gyro": 2
+        },
+        "steering_step_driving_deg": {
+          "min": 0.0007087232411038258,
+          "median": 0.12026433053234964,
+          "p95": 0.568457532945941,
+          "max": 7.423932695863158
+        },
+        "steering_changes_ge_1deg_reversing_next_frame": 1,
+        "steering_step_sum_deg_per_m": 6.5565779451505515,
+        "peak_abs_applied_lateral_acceleration_m_s2": 1.0000000000000004
+      },
+      "sampled_row_intersection": false,
+      "study_role": "primary_1mps",
+      "strict_pass": true
+    },
+    {
+      "goal_reached": true,
+      "progress_m": 21.01618582345221,
+      "minimum_swept_row_margin_m": 0.04346054699501622,
+      "minimum_swept_cone_flange_margin_m": 0.0730489876565573,
+      "course_detail": {
+        "visit": {
+          "end": "east",
+          "entry_arm": "right",
+          "exit_arm": "left",
+          "apex_reached": true,
+          "legal_return": true
+        },
+        "outcome": "returned",
+        "angle_around_bulb_deg": 180.0,
+        "whole_body_exited": true,
+        "final_zero_command_s": 0.0,
+        "furthest_stage": "at exit mouth",
+        "final_search_phase": "idle",
+        "sampled_row_intersection": false
+      },
+      "positive_swept_clearance": true,
+      "clear_completion": true,
+      "goal_time_s": 21.466666666666665,
+      "control_exposures": 645,
+      "case": "east",
+      "cruise_m_s": 1.0,
+      "mode": "fixed",
+      "repeat": 2,
+      "course": "double-turnaround-j08",
+      "run": ".local/runs/autonomy-20261130T151714Z-oropdgpe",
+      "total_frames": 820,
+      "fresh_frames": 820,
+      "invalid_motion_after_initial_full_recording": 0,
+      "plant_steer_verification": true,
+      "native_failed_checks": [
+        "completed_round_trip"
+      ],
+      "scene_sha256": "65cbbd2898e1ba3a920cb19475636ce8aad8ae005db6a43afc831ed16590095b",
+      "profile_sha256": "545d0e692916141b43ab66bbdeaee77224f160392b320da15c6ecada08aa1eaa",
+      "policy_sha256": "28867ed51280fc74e78ce8c56817e2f99f6a47a01ec6ff05dc66fbe441c55e74",
+      "controls": {
+        "drive_frames": 644,
+        "short_target_frames": 7,
+        "short_target_by_path_mode": {
+          "bilateral_delaunay": 7
+        },
+        "above_previous_one_row_lateral_fraction_frames": 35,
+        "preferred_m": {
+          "min": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "actual_m": {
+          "min": 0.8350904987012978,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "short_target_m": {
+          "min": 0.8350904987012978,
+          "median": 0.9163333021634102,
+          "p95": 0.9730316054790238,
+          "max": 0.9738261005379608
+        },
+        "commanded_speed_driving_m_s": {
+          "min": 0.8350904987012978,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "commanded_speed_on_short_targets_m_s": {
+          "min": 0.8350904987012978,
+          "median": 0.9163333021634102,
+          "p95": 0.9730316054790238,
+          "max": 0.9738261005379608
+        },
+        "shared_radius_cap_binding_frames": 7,
+        "adaptive_bound_at_speeds_below_shared_caps": {},
+        "shared_target_curvature_cap_binding_frames": 58,
+        "policy_compute_ms": {
+          "min": 0.01306,
+          "median": 2.86408,
+          "p95": 9.703028999999995,
+          "max": 36.940685
+        },
+        "course_distance_travelled_m": 21.067112346151255,
+        "mean_applied_speed_m_s": 0.9782979823948104,
+        "positive_commands_by_path_mode": {
+          "bilateral_delaunay": 583,
+          "single_boundary": 61
+        },
+        "stopped_after_driving": [],
+        "stop_frames_after_driving": 0,
+        "invalid_motion_after_initial": 0,
+        "motion_sources": {
+          "stop": 1,
+          "native": 642,
+          "cone_gyro": 2
+        },
+        "steering_step_driving_deg": {
+          "min": 9.287640866428859e-05,
+          "median": 0.12267305986444921,
+          "p95": 0.5690603801533217,
+          "max": 7.379844611422363
+        },
+        "steering_changes_ge_1deg_reversing_next_frame": 1,
+        "steering_step_sum_deg_per_m": 6.550960176833923,
+        "peak_abs_applied_lateral_acceleration_m_s2": 1.0000000000000004
+      },
+      "sampled_row_intersection": false,
+      "study_role": "independent_repeat",
+      "strict_pass": true
+    },
+    {
+      "goal_reached": true,
+      "positive_swept_clearance": true,
+      "clear_completion": true,
+      "progress_m": 32.014750083594706,
+      "minimum_swept_row_margin_m": 0.19238902634685723,
+      "minimum_swept_cone_flange_margin_m": 0.14988902634685722,
+      "course_detail": {
+        "max_station_m": 52.014745070042146,
+        "branch_driver_relative": "right",
+        "occupancy": [
+          {
+            "station_m": 22.501,
+            "value": "upper"
+          }
+        ],
+        "supported_outer_merge": {
+          "first_station_m": 42.1209284139378,
+          "last_station_m": 44.13163614544812
+        },
+        "gate_or_path_violations": {},
+        "minimum_swept_divider_margin_m": 0.2865899679367053,
+        "minimum_swept_outer_row_margin_m": 0.19238902634685723,
+        "target_station_m": 48.7,
+        "verified_branch_plan": true
+      },
+      "goal_time_s": 30.099999999999998,
+      "control_exposures": 904,
+      "case": "fork",
+      "cruise_m_s": 1.0,
+      "mode": "adaptive",
+      "repeat": 1,
+      "course": "split-rejoin-regular",
+      "run": ".local/runs/autonomy-20261130T144445Z-xqw0cvee",
+      "total_frames": 1020,
+      "fresh_frames": 1020,
+      "invalid_motion_after_initial_full_recording": 0,
+      "plant_steer_verification": true,
+      "native_failed_checks": [],
+      "scene_sha256": "d99046ddf0730a0212d907973a3cc9b4ee713c1bba1e5828dc23b6ffbce43334",
+      "profile_sha256": "545d0e692916141b43ab66bbdeaee77224f160392b320da15c6ecada08aa1eaa",
+      "policy_sha256": "28867ed51280fc74e78ce8c56817e2f99f6a47a01ec6ff05dc66fbe441c55e74",
+      "controls": {
+        "drive_frames": 903,
+        "short_target_frames": 0,
+        "short_target_by_path_mode": {},
+        "above_previous_one_row_lateral_fraction_frames": 0,
+        "preferred_m": {
+          "min": 0.7503779504517972,
+          "median": 1.1299778128950486,
+          "p95": 1.1383906805006627,
+          "max": 1.1855359963253784
+        },
+        "actual_m": {
+          "min": 0.7503779504517972,
+          "median": 1.1299778128950486,
+          "p95": 1.1383906805006627,
+          "max": 1.1855359963253784
+        },
+        "short_target_m": null,
+        "commanded_speed_driving_m_s": {
+          "min": 0.05099460645209795,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "commanded_speed_on_short_targets_m_s": null,
+        "shared_radius_cap_binding_frames": 0,
+        "adaptive_bound_at_speeds_below_shared_caps": {
+          "accel_speed_limit_m_s": 26,
+          "curve_speed_limit_m_s": 36
+        },
+        "shared_target_curvature_cap_binding_frames": 0,
+        "policy_compute_ms": {
+          "min": 0.0141,
+          "median": 2.76762,
+          "p95": 4.482338449999985,
+          "max": 15.432243
+        },
+        "course_distance_travelled_m": 29.596055659772038,
+        "mean_applied_speed_m_s": 0.9821577614151892,
+        "positive_commands_by_path_mode": {
+          "bilateral_delaunay": 890,
+          "single_boundary": 13
+        },
+        "stopped_after_driving": [],
+        "stop_frames_after_driving": 0,
+        "invalid_motion_after_initial": 0,
+        "motion_sources": {
+          "stop": 1,
+          "native": 901,
+          "cone_gyro": 2
+        },
+        "steering_step_driving_deg": {
+          "min": 2.3148175269493976e-05,
+          "median": 0.048932318710547706,
+          "p95": 0.26240402257962603,
+          "max": 4.2858812020740995
+        },
+        "steering_changes_ge_1deg_reversing_next_frame": 0,
+        "steering_step_sum_deg_per_m": 2.8962999311130533,
+        "peak_abs_applied_lateral_acceleration_m_s2": 0.44561068690270444
+      },
+      "sampled_row_intersection": false,
+      "study_role": "primary_1mps",
+      "strict_pass": true
+    },
+    {
+      "goal_reached": true,
+      "positive_swept_clearance": true,
+      "clear_completion": true,
+      "progress_m": 32.037473660631136,
+      "minimum_swept_row_margin_m": 0.19635581290992227,
+      "minimum_swept_cone_flange_margin_m": 0.15385581290992226,
+      "course_detail": {
+        "max_station_m": 52.037468647078576,
+        "branch_driver_relative": "right",
+        "occupancy": [
+          {
+            "station_m": 22.5007,
+            "value": "upper"
+          }
+        ],
+        "supported_outer_merge": {
+          "first_station_m": 42.122069631390175,
+          "last_station_m": 44.13319589768552
+        },
+        "gate_or_path_violations": {},
+        "minimum_swept_divider_margin_m": 0.28529316664351223,
+        "minimum_swept_outer_row_margin_m": 0.19635581290992227,
+        "target_station_m": 48.7,
+        "verified_branch_plan": true
+      },
+      "goal_time_s": 29.833333333333332,
+      "control_exposures": 896,
+      "case": "fork",
+      "cruise_m_s": 1.0,
+      "mode": "fixed",
+      "repeat": 1,
+      "course": "split-rejoin-regular",
+      "run": ".local/runs/autonomy-20261130T144446Z-kuk6kp1h",
+      "total_frames": 1020,
+      "fresh_frames": 1020,
+      "invalid_motion_after_initial_full_recording": 0,
+      "plant_steer_verification": true,
+      "native_failed_checks": [],
+      "scene_sha256": "d99046ddf0730a0212d907973a3cc9b4ee713c1bba1e5828dc23b6ffbce43334",
+      "profile_sha256": "545d0e692916141b43ab66bbdeaee77224f160392b320da15c6ecada08aa1eaa",
+      "policy_sha256": "28867ed51280fc74e78ce8c56817e2f99f6a47a01ec6ff05dc66fbe441c55e74",
+      "controls": {
+        "drive_frames": 895,
+        "short_target_frames": 0,
+        "short_target_by_path_mode": {},
+        "above_previous_one_row_lateral_fraction_frames": 0,
+        "preferred_m": {
+          "min": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "actual_m": {
+          "min": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "short_target_m": null,
+        "commanded_speed_driving_m_s": {
+          "min": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "commanded_speed_on_short_targets_m_s": null,
+        "shared_radius_cap_binding_frames": 0,
+        "adaptive_bound_at_speeds_below_shared_caps": {},
+        "shared_target_curvature_cap_binding_frames": 0,
+        "policy_compute_ms": {
+          "min": 0.012974,
+          "median": 2.7715195,
+          "p95": 4.46542275,
+          "max": 18.302093
+        },
+        "course_distance_travelled_m": 29.609068731301587,
+        "mean_applied_speed_m_s": 0.9916294642857143,
+        "positive_commands_by_path_mode": {
+          "bilateral_delaunay": 881,
+          "single_boundary": 14
+        },
+        "stopped_after_driving": [],
+        "stop_frames_after_driving": 0,
+        "invalid_motion_after_initial": 0,
+        "motion_sources": {
+          "stop": 1,
+          "native": 893,
+          "cone_gyro": 2
+        },
+        "steering_step_driving_deg": {
+          "min": 7.719466679434461e-05,
+          "median": 0.05839050440665261,
+          "p95": 0.30179315906836907,
+          "max": 4.2523205266430395
+        },
+        "steering_changes_ge_1deg_reversing_next_frame": 0,
+        "steering_step_sum_deg_per_m": 3.340624158626714,
+        "peak_abs_applied_lateral_acceleration_m_s2": 0.5356166017828484
+      },
+      "sampled_row_intersection": false,
+      "study_role": "primary_1mps",
+      "strict_pass": true
+    },
+    {
+      "goal_reached": true,
+      "positive_swept_clearance": true,
+      "clear_completion": true,
+      "progress_m": 31.553192540445945,
+      "minimum_swept_row_margin_m": 0.17806821954396293,
+      "minimum_swept_cone_flange_margin_m": 0.13556821954396295,
+      "course_detail": {
+        "max_station_m": 51.55318752689338,
+        "branch_driver_relative": "right",
+        "occupancy": [
+          {
+            "station_m": 22.5009,
+            "value": "upper"
+          }
+        ],
+        "supported_outer_merge": {
+          "first_station_m": 42.691450184741804,
+          "last_station_m": 44.711255058444536
+        },
+        "gate_or_path_violations": {
+          "selected_path_crosses_divider": 9
+        },
+        "minimum_swept_divider_margin_m": 0.2683134011617286,
+        "minimum_swept_outer_row_margin_m": 0.17806821954396293,
+        "target_station_m": 48.7,
+        "verified_branch_plan": true,
+        "designated_gap": {
+          "row": "right outer",
+          "from_station_m": 11.925728357592872,
+          "to_station_m": 14.963306528111543,
+          "length_m": 3.037578170518671,
+          "start_station_m": 20.0,
+          "encountered_from_upstream": false,
+          "exited_from_upstream": false
+        }
+      },
+      "goal_time_s": 30.166666666666668,
+      "control_exposures": 906,
+      "case": "fork-gap3",
+      "cruise_m_s": 1.0,
+      "mode": "adaptive",
+      "repeat": 1,
+      "course": "split-rejoin-gap3",
+      "run": ".local/runs/autonomy-20261130T150141Z-28fuzi9u",
+      "total_frames": 1020,
+      "fresh_frames": 1020,
+      "invalid_motion_after_initial_full_recording": 0,
+      "plant_steer_verification": true,
+      "native_failed_checks": [
+        "valid_gate_geometry"
+      ],
+      "scene_sha256": "0b1f7ced879387f6b45324b0dd0bc972ab21a4ffeedfaf59fe7e3f42fe423ff2",
+      "profile_sha256": "545d0e692916141b43ab66bbdeaee77224f160392b320da15c6ecada08aa1eaa",
+      "policy_sha256": "28867ed51280fc74e78ce8c56817e2f99f6a47a01ec6ff05dc66fbe441c55e74",
+      "controls": {
+        "drive_frames": 905,
+        "short_target_frames": 0,
+        "short_target_by_path_mode": {},
+        "above_previous_one_row_lateral_fraction_frames": 0,
+        "preferred_m": {
+          "min": 0.7500310936506818,
+          "median": 1.1297531328576618,
+          "p95": 1.137475872332508,
+          "max": 1.1758828526373166
+        },
+        "actual_m": {
+          "min": 0.7500310936506818,
+          "median": 1.1297531328576618,
+          "p95": 1.137475872332508,
+          "max": 1.1758828526373166
+        },
+        "short_target_m": null,
+        "commanded_speed_driving_m_s": {
+          "min": 0.05008182539653097,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "commanded_speed_on_short_targets_m_s": null,
+        "shared_radius_cap_binding_frames": 0,
+        "adaptive_bound_at_speeds_below_shared_caps": {
+          "accel_speed_limit_m_s": 37,
+          "curve_speed_limit_m_s": 67
+        },
+        "shared_target_curvature_cap_binding_frames": 0,
+        "policy_compute_ms": {
+          "min": 0.013631,
+          "median": 2.6190990000000003,
+          "p95": 20.622849000000002,
+          "max": 31.419376
+        },
+        "course_distance_travelled_m": 29.55142844503056,
+        "mean_applied_speed_m_s": 0.9785128938608751,
+        "positive_commands_by_path_mode": {
+          "bilateral_delaunay": 792,
+          "single_boundary": 113
+        },
+        "stopped_after_driving": [],
+        "stop_frames_after_driving": 0,
+        "invalid_motion_after_initial": 0,
+        "motion_sources": {
+          "stop": 1,
+          "native": 903,
+          "cone_gyro": 2
+        },
+        "steering_step_driving_deg": {
+          "min": 5.333817383545991e-05,
+          "median": 0.07391990814926325,
+          "p95": 0.2827831582592015,
+          "max": 2.457083632778418
+        },
+        "steering_changes_ge_1deg_reversing_next_frame": 0,
+        "steering_step_sum_deg_per_m": 3.377166900140518,
+        "peak_abs_applied_lateral_acceleration_m_s2": 0.4252813791021789
+      },
+      "sampled_row_intersection": false,
+      "study_role": "primary_1mps",
+      "strict_pass": false
+    },
+    {
+      "goal_reached": false,
+      "positive_swept_clearance": true,
+      "clear_completion": false,
+      "progress_m": 3.0257983126724133,
+      "minimum_swept_row_margin_m": 0.1229810518732399,
+      "minimum_swept_cone_flange_margin_m": 0.1717660673648168,
+      "course_detail": {
+        "max_station_m": 11.025793043238533,
+        "branch_driver_relative": null,
+        "occupancy": [],
+        "supported_outer_merge": null,
+        "gate_or_path_violations": {},
+        "minimum_swept_divider_margin_m": null,
+        "minimum_swept_outer_row_margin_m": 0.1229810518732399,
+        "target_station_m": 48.7,
+        "verified_branch_plan": false,
+        "designated_gap": {
+          "row": "right outer",
+          "from_station_m": 11.925728357592872,
+          "to_station_m": 14.963306528111543,
+          "length_m": 3.037578170518671,
+          "start_station_m": 8.0,
+          "encountered_from_upstream": false,
+          "exited_from_upstream": false
+        }
+      },
+      "goal_time_s": null,
+      "control_exposures": 1500,
+      "case": "fork-gap3-approach",
+      "cruise_m_s": 1.0,
+      "mode": "adaptive",
+      "repeat": 1,
+      "course": "split-rejoin-gap3",
+      "run": ".local/runs/autonomy-20261130T145910Z-i5ln1bsq",
+      "total_frames": 1500,
+      "fresh_frames": 1500,
+      "invalid_motion_after_initial_full_recording": 0,
+      "plant_steer_verification": true,
+      "native_failed_checks": [
+        "reached_finish_gate",
+        "one_branch",
+        "near_plan_matches_driven_branch",
+        "passage_width",
+        "real_two_row_rejoin",
+        "positive_swept_divider_margin"
+      ],
+      "scene_sha256": "0b1f7ced879387f6b45324b0dd0bc972ab21a4ffeedfaf59fe7e3f42fe423ff2",
+      "profile_sha256": "545d0e692916141b43ab66bbdeaee77224f160392b320da15c6ecada08aa1eaa",
+      "policy_sha256": "28867ed51280fc74e78ce8c56817e2f99f6a47a01ec6ff05dc66fbe441c55e74",
+      "controls": {
+        "drive_frames": 106,
+        "short_target_frames": 0,
+        "short_target_by_path_mode": {},
+        "above_previous_one_row_lateral_fraction_frames": 0,
+        "preferred_m": {
+          "min": 0.7502404741484244,
+          "median": 1.1270694711571858,
+          "p95": 1.1344489721515358,
+          "max": 1.140770260957971
+        },
+        "actual_m": {
+          "min": 0.7502404741484244,
+          "median": 1.1270694711571858,
+          "p95": 1.1344489721515358,
+          "max": 1.140770260957971
+        },
+        "short_target_m": null,
+        "commanded_speed_driving_m_s": {
+          "min": 0.05063282670637996,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "commanded_speed_on_short_targets_m_s": null,
+        "shared_radius_cap_binding_frames": 0,
+        "adaptive_bound_at_speeds_below_shared_caps": {
+          "accel_speed_limit_m_s": 39
+        },
+        "shared_target_curvature_cap_binding_frames": 0,
+        "policy_compute_ms": {
+          "min": 0.012452,
+          "median": 0.5587995,
+          "p95": 1.5065525999999998,
+          "max": 4.183303
+        },
+        "course_distance_travelled_m": 3.02373973340844,
+        "mean_applied_speed_m_s": 0.060215648171178394,
+        "positive_commands_by_path_mode": {
+          "bilateral_delaunay": 92,
+          "single_boundary": 14
+        },
+        "stopped_after_driving": [
+          {
+            "first_sequence": 94,
+            "reason": "insufficient_forward_corridor",
+            "captures": 102,
+            "fresh_input": true,
+            "motion_source": "native",
+            "motion_valid": true,
+            "observed_cones": 7,
+            "candidate_gates": 12,
+            "candidate_paths": 0
+          },
+          {
+            "first_sequence": 210,
+            "reason": "insufficient_forward_corridor",
+            "captures": 1291,
+            "fresh_input": true,
+            "motion_source": "native",
+            "motion_valid": true,
+            "observed_cones": 6,
+            "candidate_gates": 13,
+            "candidate_paths": 0
+          }
+        ],
+        "stop_frames_after_driving": 1393,
+        "invalid_motion_after_initial": 0,
+        "motion_sources": {
+          "stop": 1,
+          "native": 1497,
+          "cone_gyro": 2
+        },
+        "steering_step_driving_deg": {
+          "min": 6.312737884206499e-05,
+          "median": 0.0905972642636749,
+          "p95": 0.3027033140013611,
+          "max": 0.3967751393323584
+        },
+        "steering_changes_ge_1deg_reversing_next_frame": 0,
+        "steering_step_sum_deg_per_m": 3.7190753375848136,
+        "peak_abs_applied_lateral_acceleration_m_s2": 0.1435156343348768
+      },
+      "sampled_row_intersection": false,
+      "study_role": "primary_1mps",
+      "strict_pass": false
+    },
+    {
+      "goal_reached": false,
+      "positive_swept_clearance": true,
+      "clear_completion": false,
+      "progress_m": 3.2682931122528283,
+      "minimum_swept_row_margin_m": 0.12288708777858151,
+      "minimum_swept_cone_flange_margin_m": 0.17270626210959225,
+      "course_detail": {
+        "max_station_m": 11.268287842818948,
+        "branch_driver_relative": null,
+        "occupancy": [],
+        "supported_outer_merge": null,
+        "gate_or_path_violations": {},
+        "minimum_swept_divider_margin_m": null,
+        "minimum_swept_outer_row_margin_m": 0.12288708777858151,
+        "target_station_m": 48.7,
+        "verified_branch_plan": false,
+        "designated_gap": {
+          "row": "right outer",
+          "from_station_m": 11.925728357592872,
+          "to_station_m": 14.963306528111543,
+          "length_m": 3.037578170518671,
+          "start_station_m": 8.0,
+          "encountered_from_upstream": false,
+          "exited_from_upstream": false
+        }
+      },
+      "goal_time_s": null,
+      "control_exposures": 1500,
+      "case": "fork-gap3-approach",
+      "cruise_m_s": 1.0,
+      "mode": "fixed",
+      "repeat": 1,
+      "course": "split-rejoin-gap3",
+      "run": ".local/runs/autonomy-20261130T145910Z-891817ds",
+      "total_frames": 1500,
+      "fresh_frames": 1500,
+      "invalid_motion_after_initial_full_recording": 1185,
+      "plant_steer_verification": true,
+      "native_failed_checks": [
+        "reached_finish_gate",
+        "one_branch",
+        "near_plan_matches_driven_branch",
+        "passage_width",
+        "real_two_row_rejoin",
+        "positive_swept_divider_margin"
+      ],
+      "scene_sha256": "0b1f7ced879387f6b45324b0dd0bc972ab21a4ffeedfaf59fe7e3f42fe423ff2",
+      "profile_sha256": "545d0e692916141b43ab66bbdeaee77224f160392b320da15c6ecada08aa1eaa",
+      "policy_sha256": "28867ed51280fc74e78ce8c56817e2f99f6a47a01ec6ff05dc66fbe441c55e74",
+      "controls": {
+        "drive_frames": 100,
+        "short_target_frames": 0,
+        "short_target_by_path_mode": {},
+        "above_previous_one_row_lateral_fraction_frames": 0,
+        "preferred_m": {
+          "min": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "actual_m": {
+          "min": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "short_target_m": null,
+        "commanded_speed_driving_m_s": {
+          "min": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "commanded_speed_on_short_targets_m_s": null,
+        "shared_radius_cap_binding_frames": 0,
+        "adaptive_bound_at_speeds_below_shared_caps": {},
+        "shared_target_curvature_cap_binding_frames": 0,
+        "policy_compute_ms": {
+          "min": 0.009161,
+          "median": 0.010698,
+          "p95": 1.3538147499999997,
+          "max": 2.130805
+        },
+        "course_distance_travelled_m": 3.266995688793116,
+        "mean_applied_speed_m_s": 0.06533333333333335,
+        "positive_commands_by_path_mode": {
+          "bilateral_delaunay": 86,
+          "single_boundary": 14
+        },
+        "stopped_after_driving": [
+          {
+            "first_sequence": 88,
+            "reason": "insufficient_forward_corridor",
+            "captures": 102,
+            "fresh_input": true,
+            "motion_source": "native",
+            "motion_valid": true,
+            "observed_cones": 7,
+            "candidate_gates": 14,
+            "candidate_paths": 0
+          },
+          {
+            "first_sequence": 204,
+            "reason": "insufficient_forward_corridor",
+            "captures": 1297,
+            "fresh_input": true,
+            "motion_source": "native",
+            "motion_valid": true,
+            "observed_cones": 6,
+            "candidate_gates": 13,
+            "candidate_paths": 0
+          }
+        ],
+        "stop_frames_after_driving": 1399,
+        "invalid_motion_after_initial": 1185,
+        "motion_sources": {
+          "stop": 1186,
+          "native": 314
+        },
+        "steering_step_driving_deg": {
+          "min": 0.00019812156344167775,
+          "median": 0.06946873680872567,
+          "p95": 0.2892378714269363,
+          "max": 0.3752010996684225
+        },
+        "steering_changes_ge_1deg_reversing_next_frame": 0,
+        "steering_step_sum_deg_per_m": 3.303641363607662,
+        "peak_abs_applied_lateral_acceleration_m_s2": 0.16751793324745942
+      },
+      "sampled_row_intersection": false,
+      "study_role": "primary_1mps",
+      "strict_pass": false
+    },
+    {
+      "goal_reached": true,
+      "positive_swept_clearance": true,
+      "clear_completion": true,
+      "progress_m": 31.530929202692693,
+      "minimum_swept_row_margin_m": 0.17783424209346335,
+      "minimum_swept_cone_flange_margin_m": 0.13533424209346334,
+      "course_detail": {
+        "max_station_m": 51.53092418914013,
+        "branch_driver_relative": "right",
+        "occupancy": [
+          {
+            "station_m": 22.5029,
+            "value": "upper"
+          }
+        ],
+        "supported_outer_merge": {
+          "first_station_m": 42.67247630976504,
+          "last_station_m": 44.6913075064885
+        },
+        "gate_or_path_violations": {
+          "selected_path_crosses_divider": 10
+        },
+        "minimum_swept_divider_margin_m": 0.26511559420191544,
+        "minimum_swept_outer_row_margin_m": 0.17783424209346335,
+        "target_station_m": 48.7,
+        "verified_branch_plan": true,
+        "designated_gap": {
+          "row": "right outer",
+          "from_station_m": 11.925728357592872,
+          "to_station_m": 14.963306528111543,
+          "length_m": 3.037578170518671,
+          "start_station_m": 20.0,
+          "encountered_from_upstream": false,
+          "exited_from_upstream": false
+        }
+      },
+      "goal_time_s": 29.8,
+      "control_exposures": 895,
+      "case": "fork-gap3",
+      "cruise_m_s": 1.0,
+      "mode": "fixed",
+      "repeat": 1,
+      "course": "split-rejoin-gap3",
+      "run": ".local/runs/autonomy-20261130T150141Z-j9pp5fkc",
+      "total_frames": 1020,
+      "fresh_frames": 1020,
+      "invalid_motion_after_initial_full_recording": 0,
+      "plant_steer_verification": true,
+      "native_failed_checks": [
+        "valid_gate_geometry"
+      ],
+      "scene_sha256": "0b1f7ced879387f6b45324b0dd0bc972ab21a4ffeedfaf59fe7e3f42fe423ff2",
+      "profile_sha256": "545d0e692916141b43ab66bbdeaee77224f160392b320da15c6ecada08aa1eaa",
+      "policy_sha256": "28867ed51280fc74e78ce8c56817e2f99f6a47a01ec6ff05dc66fbe441c55e74",
+      "controls": {
+        "drive_frames": 894,
+        "short_target_frames": 0,
+        "short_target_by_path_mode": {},
+        "above_previous_one_row_lateral_fraction_frames": 0,
+        "preferred_m": {
+          "min": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "actual_m": {
+          "min": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "short_target_m": null,
+        "commanded_speed_driving_m_s": {
+          "min": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "commanded_speed_on_short_targets_m_s": null,
+        "shared_radius_cap_binding_frames": 0,
+        "adaptive_bound_at_speeds_below_shared_caps": {},
+        "shared_target_curvature_cap_binding_frames": 0,
+        "policy_compute_ms": {
+          "min": 0.012888,
+          "median": 2.608669,
+          "p95": 20.6202137,
+          "max": 87.55401
+        },
+        "course_distance_travelled_m": 29.57639581612751,
+        "mean_applied_speed_m_s": 0.9916201117318436,
+        "positive_commands_by_path_mode": {
+          "bilateral_delaunay": 781,
+          "single_boundary": 113
+        },
+        "stopped_after_driving": [],
+        "stop_frames_after_driving": 0,
+        "invalid_motion_after_initial": 0,
+        "motion_sources": {
+          "stop": 1,
+          "native": 892,
+          "cone_gyro": 2
+        },
+        "steering_step_driving_deg": {
+          "min": 0.00020724796545845692,
+          "median": 0.09135970375597768,
+          "p95": 0.34112244314834517,
+          "max": 2.768034983815931
+        },
+        "steering_changes_ge_1deg_reversing_next_frame": 0,
+        "steering_step_sum_deg_per_m": 4.107817449898892,
+        "peak_abs_applied_lateral_acceleration_m_s2": 0.4861563857441433
+      },
+      "sampled_row_intersection": false,
+      "study_role": "primary_1mps",
+      "strict_pass": false
+    },
+    {
+      "goal_reached": false,
+      "positive_swept_clearance": true,
+      "clear_completion": false,
+      "progress_m": 22.79829006805535,
+      "minimum_swept_row_margin_m": 0.15807325376828396,
+      "minimum_swept_cone_flange_margin_m": 0.11557325376828394,
+      "course_detail": {
+        "target_station_m": 85.25,
+        "furthest_station_m": 22.79829006805535,
+        "native_cross_row_run_after_station_55m": {
+          "progress_m": 0.0,
+          "start_station_m": null,
+          "end_station_m": null
+        },
+        "designated_gap": {
+          "row": "left continuous outer",
+          "from_station_m": 63.145415635197615,
+          "to_station_m": 66.68968110713031,
+          "length_m": 3.5442654719326967,
+          "start_station_m": 0.0,
+          "encountered_from_upstream": false,
+          "exited_from_upstream": false
+        }
+      },
+      "goal_time_s": null,
+      "control_exposures": 3050,
+      "case": "full-s-gap3",
+      "cruise_m_s": 1.0,
+      "mode": "adaptive",
+      "repeat": 1,
+      "course": "variable-s-gap3",
+      "run": ".local/runs/autonomy-20261130T150340Z-joeo3l1q",
+      "total_frames": 3050,
+      "fresh_frames": 3050,
+      "invalid_motion_after_initial_full_recording": 0,
+      "plant_steer_verification": true,
+      "native_failed_checks": [
+        "real_bilateral_reacquired",
+        "reached_return_plus_3m",
+        "sustained_cross_row_drive_after_return",
+        "reached_finish_gate"
+      ],
+      "scene_sha256": "95ecf8e9b0edcdc65369d68d1148bed773b44b1b2c007356be7cacb6a15a8aac",
+      "profile_sha256": "545d0e692916141b43ab66bbdeaee77224f160392b320da15c6ecada08aa1eaa",
+      "policy_sha256": "28867ed51280fc74e78ce8c56817e2f99f6a47a01ec6ff05dc66fbe441c55e74",
+      "controls": {
+        "drive_frames": 691,
+        "short_target_frames": 1,
+        "short_target_by_path_mode": {
+          "single_boundary": 1
+        },
+        "above_previous_one_row_lateral_fraction_frames": 0,
+        "preferred_m": {
+          "min": 0.7502971252470839,
+          "median": 1.1296419352966118,
+          "p95": 1.1381751635096917,
+          "max": 1.156438754379907
+        },
+        "actual_m": {
+          "min": 0.6502168630953247,
+          "median": 1.1296419352966118,
+          "p95": 1.1381751635096917,
+          "max": 1.156438754379907
+        },
+        "short_target_m": {
+          "min": 0.6502168630953247,
+          "median": 0.6502168630953247,
+          "p95": 0.6502168630953247,
+          "max": 0.6502168630953247
+        },
+        "commanded_speed_driving_m_s": {
+          "min": 0.05078190854495782,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "commanded_speed_on_short_targets_m_s": {
+          "min": 0.6094070766323386,
+          "median": 0.6094070766323386,
+          "p95": 0.6094070766323386,
+          "max": 0.6094070766323386
+        },
+        "shared_radius_cap_binding_frames": 0,
+        "adaptive_bound_at_speeds_below_shared_caps": {
+          "accel_speed_limit_m_s": 48,
+          "curve_speed_limit_m_s": 13
+        },
+        "shared_target_curvature_cap_binding_frames": 0,
+        "policy_compute_ms": {
+          "min": 0.013396,
+          "median": 0.3963225,
+          "p95": 2.7767043499999993,
+          "max": 24.527058
+        },
+        "course_distance_travelled_m": 22.761991469435138,
+        "mean_applied_speed_m_s": 0.2237097389314668,
+        "positive_commands_by_path_mode": {
+          "bilateral_delaunay": 649,
+          "single_boundary": 42
+        },
+        "stopped_after_driving": [
+          {
+            "first_sequence": 78,
+            "reason": "insufficient_forward_corridor",
+            "captures": 5,
+            "fresh_input": true,
+            "motion_source": "native",
+            "motion_valid": true,
+            "observed_cones": 10,
+            "candidate_gates": 16,
+            "candidate_paths": 0
+          },
+          {
+            "first_sequence": 695,
+            "reason": "insufficient_forward_corridor",
+            "captures": 4,
+            "fresh_input": true,
+            "motion_source": "native",
+            "motion_valid": true,
+            "observed_cones": 4,
+            "candidate_gates": 10,
+            "candidate_paths": 0
+          },
+          {
+            "first_sequence": 702,
+            "reason": "insufficient_forward_corridor",
+            "captures": 2349,
+            "fresh_input": true,
+            "motion_source": "native",
+            "motion_valid": true,
+            "observed_cones": 3,
+            "candidate_gates": 10,
+            "candidate_paths": 0
+          }
+        ],
+        "stop_frames_after_driving": 2358,
+        "invalid_motion_after_initial": 0,
+        "motion_sources": {
+          "stop": 1,
+          "native": 3047,
+          "cone_gyro": 2
+        },
+        "steering_step_driving_deg": {
+          "min": 3.750776148758739e-05,
+          "median": 0.07447919956513982,
+          "p95": 0.26991221347392197,
+          "max": 11.648217420083363
+        },
+        "steering_changes_ge_1deg_reversing_next_frame": 0,
+        "steering_step_sum_deg_per_m": 4.6697691988258985,
+        "peak_abs_applied_lateral_acceleration_m_s2": 0.3941898000094004
+      },
+      "sampled_row_intersection": false,
+      "study_role": "primary_1mps",
+      "strict_pass": false
+    },
+    {
+      "goal_reached": false,
+      "positive_swept_clearance": false,
+      "clear_completion": false,
+      "progress_m": 10.123481299255703,
+      "minimum_swept_row_margin_m": -0.002803971417145486,
+      "minimum_swept_cone_flange_margin_m": 0.09479195717689043,
+      "course_detail": {
+        "target_station_m": 85.25,
+        "furthest_station_m": 10.123481299255703,
+        "native_cross_row_run_after_station_55m": {
+          "progress_m": 0.0,
+          "start_station_m": null,
+          "end_station_m": null
+        },
+        "designated_gap": {
+          "row": "left continuous outer",
+          "from_station_m": 63.145415635197615,
+          "to_station_m": 66.68968110713031,
+          "length_m": 3.5442654719326967,
+          "start_station_m": 0.0,
+          "encountered_from_upstream": false,
+          "exited_from_upstream": false
+        }
+      },
+      "goal_time_s": null,
+      "control_exposures": 3050,
+      "case": "full-s-gap3",
+      "cruise_m_s": 1.0,
+      "mode": "fixed",
+      "repeat": 1,
+      "course": "variable-s-gap3",
+      "run": ".local/runs/autonomy-20261130T150340Z-hbaph0vh",
+      "total_frames": 3050,
+      "fresh_frames": 3050,
+      "invalid_motion_after_initial_full_recording": 0,
+      "plant_steer_verification": true,
+      "native_failed_checks": [
+        "real_bilateral_reacquired",
+        "reached_return_plus_3m",
+        "sustained_cross_row_drive_after_return",
+        "inside_nominal_lane",
+        "reached_finish_gate",
+        "positive_swept_row_margin"
+      ],
+      "scene_sha256": "95ecf8e9b0edcdc65369d68d1148bed773b44b1b2c007356be7cacb6a15a8aac",
+      "profile_sha256": "545d0e692916141b43ab66bbdeaee77224f160392b320da15c6ecada08aa1eaa",
+      "policy_sha256": "28867ed51280fc74e78ce8c56817e2f99f6a47a01ec6ff05dc66fbe441c55e74",
+      "controls": {
+        "drive_frames": 322,
+        "short_target_frames": 0,
+        "short_target_by_path_mode": {},
+        "above_previous_one_row_lateral_fraction_frames": 6,
+        "preferred_m": {
+          "min": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "actual_m": {
+          "min": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "short_target_m": null,
+        "commanded_speed_driving_m_s": {
+          "min": 0.8992412298622173,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "commanded_speed_on_short_targets_m_s": null,
+        "shared_radius_cap_binding_frames": 0,
+        "adaptive_bound_at_speeds_below_shared_caps": {},
+        "shared_target_curvature_cap_binding_frames": 9,
+        "policy_compute_ms": {
+          "min": 0.013391,
+          "median": 4.759525999999999,
+          "p95": 9.575477399999993,
+          "max": 27.135362
+        },
+        "course_distance_travelled_m": 10.735458210913125,
+        "mean_applied_speed_m_s": 0.10546842948857658,
+        "positive_commands_by_path_mode": {
+          "bilateral_delaunay": 71,
+          "single_boundary": 251
+        },
+        "stopped_after_driving": [
+          {
+            "first_sequence": 73,
+            "reason": "insufficient_forward_corridor",
+            "captures": 4,
+            "fresh_input": true,
+            "motion_source": "native",
+            "motion_valid": true,
+            "observed_cones": 9,
+            "candidate_gates": 16,
+            "candidate_paths": 0
+          },
+          {
+            "first_sequence": 284,
+            "reason": "insufficient_forward_corridor",
+            "captures": 13,
+            "fresh_input": true,
+            "motion_source": "native",
+            "motion_valid": true,
+            "observed_cones": 8,
+            "candidate_gates": 15,
+            "candidate_paths": 0
+          },
+          {
+            "first_sequence": 341,
+            "reason": "insufficient_forward_corridor",
+            "captures": 2710,
+            "fresh_input": true,
+            "motion_source": "native",
+            "motion_valid": true,
+            "observed_cones": 10,
+            "candidate_gates": 17,
+            "candidate_paths": 0
+          }
+        ],
+        "stop_frames_after_driving": 2727,
+        "invalid_motion_after_initial": 0,
+        "motion_sources": {
+          "stop": 1,
+          "native": 3047,
+          "cone_gyro": 2
+        },
+        "steering_step_driving_deg": {
+          "min": 0.00045920489521433794,
+          "median": 0.07587555432643356,
+          "p95": 0.6451850450516942,
+          "max": 26.088606817999718
+        },
+        "steering_changes_ge_1deg_reversing_next_frame": 0,
+        "steering_step_sum_deg_per_m": 11.58142162882785,
+        "peak_abs_applied_lateral_acceleration_m_s2": 1.0000000000000004
+      },
+      "sampled_row_intersection": true,
+      "study_role": "primary_1mps",
+      "strict_pass": false
+    },
+    {
+      "goal_reached": false,
+      "progress_m": 58.75809461179841,
+      "minimum_swept_row_margin_m": 0.01179995004338354,
+      "minimum_swept_cone_flange_margin_m": 0.024130538810102447,
+      "course_detail": {
+        "completed_round_trip": false,
+        "completed_turns": 1,
+        "visits": [
+          {
+            "end": "east",
+            "entry_arm": "right",
+            "exit_arm": "left",
+            "apex_reached": true,
+            "legal_return": true
+          }
+        ],
+        "unfinished_visit": null,
+        "max_outward_m": {
+          "east": 8.22785625241602,
+          "west": null
+        },
+        "sampled_row_intersection": false,
+        "full_window_row_margin_m": 0.01179995004338354,
+        "full_window_flange_margin_m": 0.024130538810102447,
+        "full_window_sampled_row_intersection": false
+      },
+      "positive_swept_clearance": true,
+      "clear_completion": false,
+      "goal_time_s": null,
+      "control_exposures": 4500,
+      "case": "round-trip",
+      "cruise_m_s": 1.0,
+      "mode": "adaptive",
+      "repeat": 1,
+      "course": "double-turnaround-j08",
+      "run": ".local/runs/autonomy-20261130T150842Z-9tghh0nw",
+      "total_frames": 4500,
+      "fresh_frames": 4500,
+      "invalid_motion_after_initial_full_recording": 0,
+      "plant_steer_verification": true,
+      "native_failed_checks": [
+        "completed_round_trip"
+      ],
+      "scene_sha256": "65cbbd2898e1ba3a920cb19475636ce8aad8ae005db6a43afc831ed16590095b",
+      "profile_sha256": "545d0e692916141b43ab66bbdeaee77224f160392b320da15c6ecada08aa1eaa",
+      "policy_sha256": "28867ed51280fc74e78ce8c56817e2f99f6a47a01ec6ff05dc66fbe441c55e74",
+      "controls": {
+        "drive_frames": 1786,
+        "short_target_frames": 21,
+        "short_target_by_path_mode": {
+          "bilateral_delaunay": 16,
+          "single_boundary": 5
+        },
+        "above_previous_one_row_lateral_fraction_frames": 41,
+        "preferred_m": {
+          "min": 0.7507177460199104,
+          "median": 1.130001713968064,
+          "p95": 1.13819732530225,
+          "max": 1.1756432758957978
+        },
+        "actual_m": {
+          "min": 0.7507177460199104,
+          "median": 1.1299942326050396,
+          "p95": 1.13819732530225,
+          "max": 1.1756432758957978
+        },
+        "short_target_m": {
+          "min": 0.7700740628291927,
+          "median": 0.9652347897088093,
+          "p95": 1.0442272198697626,
+          "max": 1.0681839892922214
+        },
+        "commanded_speed_driving_m_s": {
+          "min": 0.05188880531555363,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "commanded_speed_on_short_targets_m_s": {
+          "min": 0.7195433720283388,
+          "median": 0.8176518646869131,
+          "p95": 0.91674068536492,
+          "max": 0.9193605068188668
+        },
+        "shared_radius_cap_binding_frames": 4,
+        "adaptive_bound_at_speeds_below_shared_caps": {
+          "accel_speed_limit_m_s": 49,
+          "curve_speed_limit_m_s": 64
+        },
+        "shared_target_curvature_cap_binding_frames": 24,
+        "policy_compute_ms": {
+          "min": 0.013654,
+          "median": 0.797909,
+          "p95": 11.147210500000005,
+          "max": 25.731778
+        },
+        "course_distance_travelled_m": 58.75788000249908,
+        "mean_applied_speed_m_s": 0.39125736689699,
+        "positive_commands_by_path_mode": {
+          "single_boundary": 315,
+          "bilateral_delaunay": 1471
+        },
+        "stopped_after_driving": [
+          {
+            "first_sequence": 1789,
+            "reason": "insufficient_forward_corridor",
+            "captures": 2712,
+            "fresh_input": true,
+            "motion_source": "native",
+            "motion_valid": true,
+            "observed_cones": 7,
+            "candidate_gates": 16,
+            "candidate_paths": 0
+          }
+        ],
+        "stop_frames_after_driving": 2712,
+        "invalid_motion_after_initial": 0,
+        "motion_sources": {
+          "stop": 1,
+          "native": 4497,
+          "cone_gyro": 2
+        },
+        "steering_step_driving_deg": {
+          "min": 9.190558027949436e-06,
+          "median": 0.07462760459276219,
+          "p95": 0.42766751648841816,
+          "max": 6.502465663649311
+        },
+        "steering_changes_ge_1deg_reversing_next_frame": 0,
+        "steering_step_sum_deg_per_m": 4.440636801177658,
+        "peak_abs_applied_lateral_acceleration_m_s2": 1.0000000000000004
+      },
+      "sampled_row_intersection": false,
+      "study_role": "primary_1mps",
+      "strict_pass": false
+    },
+    {
+      "goal_reached": false,
+      "progress_m": 58.86702263155668,
+      "minimum_swept_row_margin_m": 0.042737739869598564,
+      "minimum_swept_cone_flange_margin_m": 0.07375871899405471,
+      "course_detail": {
+        "completed_round_trip": false,
+        "completed_turns": 1,
+        "visits": [
+          {
+            "end": "east",
+            "entry_arm": "right",
+            "exit_arm": "left",
+            "apex_reached": true,
+            "legal_return": true
+          }
+        ],
+        "unfinished_visit": null,
+        "max_outward_m": {
+          "east": 8.245999751329279,
+          "west": null
+        },
+        "sampled_row_intersection": false,
+        "full_window_row_margin_m": 0.042737739869598564,
+        "full_window_flange_margin_m": 0.07375871899405471,
+        "full_window_sampled_row_intersection": false
+      },
+      "positive_swept_clearance": true,
+      "clear_completion": false,
+      "goal_time_s": null,
+      "control_exposures": 4500,
+      "case": "round-trip",
+      "cruise_m_s": 1.0,
+      "mode": "fixed",
+      "repeat": 1,
+      "course": "double-turnaround-j08",
+      "run": ".local/runs/autonomy-20261130T150842Z-zyi0tt7t",
+      "total_frames": 4500,
+      "fresh_frames": 4500,
+      "invalid_motion_after_initial_full_recording": 0,
+      "plant_steer_verification": true,
+      "native_failed_checks": [
+        "completed_round_trip"
+      ],
+      "scene_sha256": "65cbbd2898e1ba3a920cb19475636ce8aad8ae005db6a43afc831ed16590095b",
+      "profile_sha256": "545d0e692916141b43ab66bbdeaee77224f160392b320da15c6ecada08aa1eaa",
+      "policy_sha256": "28867ed51280fc74e78ce8c56817e2f99f6a47a01ec6ff05dc66fbe441c55e74",
+      "controls": {
+        "drive_frames": 1772,
+        "short_target_frames": 11,
+        "short_target_by_path_mode": {
+          "bilateral_delaunay": 9,
+          "single_boundary": 2
+        },
+        "above_previous_one_row_lateral_fraction_frames": 35,
+        "preferred_m": {
+          "min": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "actual_m": {
+          "min": 0.8286614769283662,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "short_target_m": {
+          "min": 0.8286614769283662,
+          "median": 0.9637605039646294,
+          "p95": 0.9978254738101506,
+          "max": 0.9990258878677439
+        },
+        "commanded_speed_driving_m_s": {
+          "min": 0.8286614769283662,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "commanded_speed_on_short_targets_m_s": {
+          "min": 0.8286614769283662,
+          "median": 0.9637605039646294,
+          "p95": 0.9978254738101506,
+          "max": 0.9990258878677439
+        },
+        "shared_radius_cap_binding_frames": 11,
+        "adaptive_bound_at_speeds_below_shared_caps": {},
+        "shared_target_curvature_cap_binding_frames": 58,
+        "policy_compute_ms": {
+          "min": 0.014733,
+          "median": 0.7802979999999999,
+          "p95": 11.558428300000003,
+          "max": 30.941632
+        },
+        "course_distance_travelled_m": 58.8667791425557,
+        "mean_applied_speed_m_s": 0.3920281003744319,
+        "positive_commands_by_path_mode": {
+          "single_boundary": 310,
+          "bilateral_delaunay": 1462
+        },
+        "stopped_after_driving": [
+          {
+            "first_sequence": 1775,
+            "reason": "insufficient_forward_corridor",
+            "captures": 2726,
+            "fresh_input": true,
+            "motion_source": "native",
+            "motion_valid": true,
+            "observed_cones": 7,
+            "candidate_gates": 16,
+            "candidate_paths": 0
+          }
+        ],
+        "stop_frames_after_driving": 2726,
+        "invalid_motion_after_initial": 0,
+        "motion_sources": {
+          "stop": 1,
+          "native": 4497,
+          "cone_gyro": 2
+        },
+        "steering_step_driving_deg": {
+          "min": 7.761984394361043e-05,
+          "median": 0.09548913292052896,
+          "p95": 0.45522138986617966,
+          "max": 7.442997818094822
+        },
+        "steering_changes_ge_1deg_reversing_next_frame": 1,
+        "steering_step_sum_deg_per_m": 5.112557219198887,
+        "peak_abs_applied_lateral_acceleration_m_s2": 1.0000000000000004
+      },
+      "sampled_row_intersection": false,
+      "study_role": "primary_1mps",
+      "strict_pass": false
+    },
+    {
+      "goal_reached": false,
+      "progress_m": 8.056601577185695,
+      "minimum_swept_row_margin_m": -0.0034583520725775816,
+      "minimum_swept_cone_flange_margin_m": 0.20659147844870637,
+      "course_detail": {
+        "target_station_m": 68.68968110713031,
+        "furthest_station_m": 67.05659672768493,
+        "sampled_row_intersection": true,
+        "designated_gap": {
+          "row": "left continuous outer",
+          "from_station_m": 63.145415635197615,
+          "to_station_m": 66.68968110713031,
+          "length_m": 3.5442654719326967,
+          "start_station_m": 59.0,
+          "encountered_from_upstream": true,
+          "exited_from_upstream": true
+        }
+      },
+      "positive_swept_clearance": false,
+      "clear_completion": false,
+      "goal_time_s": null,
+      "control_exposures": 460,
+      "case": "s-gap3-approach",
+      "cruise_m_s": 1.0,
+      "mode": "adaptive",
+      "repeat": 1,
+      "course": "variable-s-gap3",
+      "run": ".local/runs/autonomy-20261130T151620Z-9xzisx9s",
+      "total_frames": 460,
+      "fresh_frames": 460,
+      "invalid_motion_after_initial_full_recording": 0,
+      "plant_steer_verification": true,
+      "native_failed_checks": [
+        "real_bilateral_reacquired",
+        "sustained_cross_row_drive_after_return",
+        "inside_nominal_lane",
+        "reached_finish_gate",
+        "positive_swept_row_margin"
+      ],
+      "scene_sha256": "95ecf8e9b0edcdc65369d68d1148bed773b44b1b2c007356be7cacb6a15a8aac",
+      "profile_sha256": "545d0e692916141b43ab66bbdeaee77224f160392b320da15c6ecada08aa1eaa",
+      "policy_sha256": "28867ed51280fc74e78ce8c56817e2f99f6a47a01ec6ff05dc66fbe441c55e74",
+      "controls": {
+        "drive_frames": 264,
+        "short_target_frames": 0,
+        "short_target_by_path_mode": {},
+        "above_previous_one_row_lateral_fraction_frames": 5,
+        "preferred_m": {
+          "min": 0.7506871304276195,
+          "median": 1.127774777353718,
+          "p95": 1.13709389563913,
+          "max": 1.144280960783186
+        },
+        "actual_m": {
+          "min": 0.7506871304276195,
+          "median": 1.127774777353718,
+          "p95": 1.13709389563913,
+          "max": 1.144280960783186
+        },
+        "short_target_m": null,
+        "commanded_speed_driving_m_s": {
+          "min": 0.05180823796741976,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "commanded_speed_on_short_targets_m_s": null,
+        "shared_radius_cap_binding_frames": 0,
+        "adaptive_bound_at_speeds_below_shared_caps": {
+          "accel_speed_limit_m_s": 51,
+          "curve_speed_limit_m_s": 5
+        },
+        "shared_target_curvature_cap_binding_frames": 5,
+        "policy_compute_ms": {
+          "min": 0.013088,
+          "median": 1.6275525000000002,
+          "p95": 13.369876399999999,
+          "max": 20.744333
+        },
+        "course_distance_travelled_m": 8.305825622685068,
+        "mean_applied_speed_m_s": 0.5404006199703876,
+        "positive_commands_by_path_mode": {
+          "bilateral_delaunay": 27,
+          "single_boundary": 237
+        },
+        "stopped_after_driving": [
+          {
+            "first_sequence": 229,
+            "reason": "insufficient_forward_corridor",
+            "captures": 14,
+            "fresh_input": true,
+            "motion_source": "native",
+            "motion_valid": true,
+            "observed_cones": 10,
+            "candidate_gates": 15,
+            "candidate_paths": 0
+          },
+          {
+            "first_sequence": 280,
+            "reason": "insufficient_forward_corridor",
+            "captures": 181,
+            "fresh_input": true,
+            "motion_source": "native",
+            "motion_valid": true,
+            "observed_cones": 6,
+            "candidate_gates": 14,
+            "candidate_paths": 0
+          }
+        ],
+        "stop_frames_after_driving": 195,
+        "invalid_motion_after_initial": 0,
+        "motion_sources": {
+          "stop": 1,
+          "native": 457,
+          "cone_gyro": 2
+        },
+        "steering_step_driving_deg": {
+          "min": 0.0004410321689762853,
+          "median": 0.09735714313639021,
+          "p95": 0.6727338105884335,
+          "max": 23.578022394342586
+        },
+        "steering_changes_ge_1deg_reversing_next_frame": 0,
+        "steering_step_sum_deg_per_m": 10.661498747734024,
+        "peak_abs_applied_lateral_acceleration_m_s2": 1.0000000000000002
+      },
+      "sampled_row_intersection": true,
+      "study_role": "short_gap_pilot",
+      "strict_pass": false
+    },
+    {
+      "goal_reached": false,
+      "progress_m": 8.1889727599931,
+      "minimum_swept_row_margin_m": -0.0033998967799721085,
+      "minimum_swept_cone_flange_margin_m": 0.21835901307575434,
+      "course_detail": {
+        "target_station_m": 68.68968110713031,
+        "furthest_station_m": 67.18896791049234,
+        "sampled_row_intersection": true,
+        "designated_gap": {
+          "row": "left continuous outer",
+          "from_station_m": 63.145415635197615,
+          "to_station_m": 66.68968110713031,
+          "length_m": 3.5442654719326967,
+          "start_station_m": 59.0,
+          "encountered_from_upstream": true,
+          "exited_from_upstream": true
+        }
+      },
+      "positive_swept_clearance": false,
+      "clear_completion": false,
+      "goal_time_s": null,
+      "control_exposures": 460,
+      "case": "s-gap3-approach",
+      "cruise_m_s": 1.0,
+      "mode": "fixed",
+      "repeat": 1,
+      "course": "variable-s-gap3",
+      "run": ".local/runs/autonomy-20261130T151620Z-8eed11_a",
+      "total_frames": 460,
+      "fresh_frames": 460,
+      "invalid_motion_after_initial_full_recording": 0,
+      "plant_steer_verification": true,
+      "native_failed_checks": [
+        "real_bilateral_reacquired",
+        "sustained_cross_row_drive_after_return",
+        "inside_nominal_lane",
+        "reached_finish_gate",
+        "positive_swept_row_margin"
+      ],
+      "scene_sha256": "95ecf8e9b0edcdc65369d68d1148bed773b44b1b2c007356be7cacb6a15a8aac",
+      "profile_sha256": "545d0e692916141b43ab66bbdeaee77224f160392b320da15c6ecada08aa1eaa",
+      "policy_sha256": "28867ed51280fc74e78ce8c56817e2f99f6a47a01ec6ff05dc66fbe441c55e74",
+      "controls": {
+        "drive_frames": 255,
+        "short_target_frames": 0,
+        "short_target_by_path_mode": {},
+        "above_previous_one_row_lateral_fraction_frames": 5,
+        "preferred_m": {
+          "min": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "actual_m": {
+          "min": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "short_target_m": null,
+        "commanded_speed_driving_m_s": {
+          "min": 0.918577217106307,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "commanded_speed_on_short_targets_m_s": null,
+        "shared_radius_cap_binding_frames": 0,
+        "adaptive_bound_at_speeds_below_shared_caps": {},
+        "shared_target_curvature_cap_binding_frames": 5,
+        "policy_compute_ms": {
+          "min": 0.013542,
+          "median": 1.3371715,
+          "p95": 13.524503450000001,
+          "max": 30.1081
+        },
+        "course_distance_travelled_m": 8.457725765502522,
+        "mean_applied_speed_m_s": 0.5513631107135812,
+        "positive_commands_by_path_mode": {
+          "bilateral_delaunay": 22,
+          "single_boundary": 233
+        },
+        "stopped_after_driving": [
+          {
+            "first_sequence": 257,
+            "reason": "insufficient_forward_corridor",
+            "captures": 204,
+            "fresh_input": true,
+            "motion_source": "native",
+            "motion_valid": true,
+            "observed_cones": 7,
+            "candidate_gates": 14,
+            "candidate_paths": 0
+          }
+        ],
+        "stop_frames_after_driving": 204,
+        "invalid_motion_after_initial": 0,
+        "motion_sources": {
+          "stop": 1,
+          "native": 457,
+          "cone_gyro": 2
+        },
+        "steering_step_driving_deg": {
+          "min": 6.180546458800507e-05,
+          "median": 0.13514474122420636,
+          "p95": 0.8511111512278816,
+          "max": 26.532354475975737
+        },
+        "steering_changes_ge_1deg_reversing_next_frame": 2,
+        "steering_step_sum_deg_per_m": 12.3811644056032,
+        "peak_abs_applied_lateral_acceleration_m_s2": 1.0
+      },
+      "sampled_row_intersection": true,
+      "study_role": "short_gap_pilot",
+      "strict_pass": false
+    },
+    {
+      "goal_reached": false,
+      "progress_m": 8.14319177021401,
+      "minimum_swept_row_margin_m": -0.0034631422295637085,
+      "minimum_swept_cone_flange_margin_m": 0.20703277622854796,
+      "course_detail": {
+        "target_station_m": 68.68968110713031,
+        "furthest_station_m": 67.14318692071325,
+        "sampled_row_intersection": true,
+        "designated_gap": {
+          "row": "left continuous outer",
+          "from_station_m": 63.145415635197615,
+          "to_station_m": 66.68968110713031,
+          "length_m": 3.5442654719326967,
+          "start_station_m": 59.0,
+          "encountered_from_upstream": true,
+          "exited_from_upstream": true
+        }
+      },
+      "positive_swept_clearance": false,
+      "clear_completion": false,
+      "goal_time_s": null,
+      "control_exposures": 900,
+      "case": "s-gap3-extended",
+      "cruise_m_s": 1.0,
+      "mode": "adaptive",
+      "repeat": 1,
+      "course": "variable-s-gap3",
+      "run": ".local/runs/autonomy-20261130T152023Z-34hq_1vg",
+      "total_frames": 900,
+      "fresh_frames": 900,
+      "invalid_motion_after_initial_full_recording": 0,
+      "plant_steer_verification": true,
+      "native_failed_checks": [
+        "real_bilateral_reacquired",
+        "sustained_cross_row_drive_after_return",
+        "inside_nominal_lane",
+        "reached_finish_gate",
+        "positive_swept_row_margin"
+      ],
+      "scene_sha256": "95ecf8e9b0edcdc65369d68d1148bed773b44b1b2c007356be7cacb6a15a8aac",
+      "profile_sha256": "545d0e692916141b43ab66bbdeaee77224f160392b320da15c6ecada08aa1eaa",
+      "policy_sha256": "28867ed51280fc74e78ce8c56817e2f99f6a47a01ec6ff05dc66fbe441c55e74",
+      "controls": {
+        "drive_frames": 261,
+        "short_target_frames": 0,
+        "short_target_by_path_mode": {},
+        "above_previous_one_row_lateral_fraction_frames": 5,
+        "preferred_m": {
+          "min": 0.7506273153334313,
+          "median": 1.1282398809610716,
+          "p95": 1.135619073340517,
+          "max": 1.1546344057224873
+        },
+        "actual_m": {
+          "min": 0.7506273153334313,
+          "median": 1.1282398809610716,
+          "p95": 1.135619073340517,
+          "max": 1.1546344057224873
+        },
+        "short_target_m": null,
+        "commanded_speed_driving_m_s": {
+          "min": 0.051650829824819236,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "commanded_speed_on_short_targets_m_s": null,
+        "shared_radius_cap_binding_frames": 0,
+        "adaptive_bound_at_speeds_below_shared_caps": {
+          "accel_speed_limit_m_s": 30,
+          "curve_speed_limit_m_s": 15
+        },
+        "shared_target_curvature_cap_binding_frames": 5,
+        "policy_compute_ms": {
+          "min": 0.013717,
+          "median": 0.6853579999999999,
+          "p95": 14.14369265,
+          "max": 17.21774
+        },
+        "course_distance_travelled_m": 8.4003978108877,
+        "mean_applied_speed_m_s": 0.27969540194153436,
+        "positive_commands_by_path_mode": {
+          "bilateral_delaunay": 27,
+          "single_boundary": 234
+        },
+        "stopped_after_driving": [
+          {
+            "first_sequence": 263,
+            "reason": "insufficient_forward_corridor",
+            "captures": 638,
+            "fresh_input": true,
+            "motion_source": "native",
+            "motion_valid": true,
+            "observed_cones": 5,
+            "candidate_gates": 14,
+            "candidate_paths": 0
+          }
+        ],
+        "stop_frames_after_driving": 638,
+        "invalid_motion_after_initial": 0,
+        "motion_sources": {
+          "stop": 1,
+          "native": 897,
+          "cone_gyro": 2
+        },
+        "steering_step_driving_deg": {
+          "min": 0.00016758341093914275,
+          "median": 0.09204243596129616,
+          "p95": 0.5213047807467941,
+          "max": 23.476383250455253
+        },
+        "steering_changes_ge_1deg_reversing_next_frame": 0,
+        "steering_step_sum_deg_per_m": 9.694412899661454,
+        "peak_abs_applied_lateral_acceleration_m_s2": 1.0000000000000002
+      },
+      "sampled_row_intersection": true,
+      "study_role": "primary_1mps",
+      "strict_pass": false
+    },
+    {
+      "goal_reached": false,
+      "progress_m": 8.18896020984132,
+      "minimum_swept_row_margin_m": -0.003398614667312904,
+      "minimum_swept_cone_flange_margin_m": 0.21832933890163403,
+      "course_detail": {
+        "target_station_m": 68.68968110713031,
+        "furthest_station_m": 67.18895536034056,
+        "sampled_row_intersection": true,
+        "designated_gap": {
+          "row": "left continuous outer",
+          "from_station_m": 63.145415635197615,
+          "to_station_m": 66.68968110713031,
+          "length_m": 3.5442654719326967,
+          "start_station_m": 59.0,
+          "encountered_from_upstream": true,
+          "exited_from_upstream": true
+        }
+      },
+      "positive_swept_clearance": false,
+      "clear_completion": false,
+      "goal_time_s": null,
+      "control_exposures": 900,
+      "case": "s-gap3-extended",
+      "cruise_m_s": 1.0,
+      "mode": "fixed",
+      "repeat": 1,
+      "course": "variable-s-gap3",
+      "run": ".local/runs/autonomy-20261130T152023Z-9qcqg42c",
+      "total_frames": 900,
+      "fresh_frames": 900,
+      "invalid_motion_after_initial_full_recording": 0,
+      "plant_steer_verification": true,
+      "native_failed_checks": [
+        "real_bilateral_reacquired",
+        "sustained_cross_row_drive_after_return",
+        "inside_nominal_lane",
+        "reached_finish_gate",
+        "positive_swept_row_margin"
+      ],
+      "scene_sha256": "95ecf8e9b0edcdc65369d68d1148bed773b44b1b2c007356be7cacb6a15a8aac",
+      "profile_sha256": "545d0e692916141b43ab66bbdeaee77224f160392b320da15c6ecada08aa1eaa",
+      "policy_sha256": "28867ed51280fc74e78ce8c56817e2f99f6a47a01ec6ff05dc66fbe441c55e74",
+      "controls": {
+        "drive_frames": 255,
+        "short_target_frames": 0,
+        "short_target_by_path_mode": {},
+        "above_previous_one_row_lateral_fraction_frames": 5,
+        "preferred_m": {
+          "min": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "actual_m": {
+          "min": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "short_target_m": null,
+        "commanded_speed_driving_m_s": {
+          "min": 0.9180033391855451,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "commanded_speed_on_short_targets_m_s": null,
+        "shared_radius_cap_binding_frames": 0,
+        "adaptive_bound_at_speeds_below_shared_caps": {},
+        "shared_target_curvature_cap_binding_frames": 5,
+        "policy_compute_ms": {
+          "min": 0.013198,
+          "median": 0.6607765000000001,
+          "p95": 12.816789100000001,
+          "max": 20.586137
+        },
+        "course_distance_travelled_m": 8.457574555236556,
+        "mean_applied_speed_m_s": 0.28180331158241473,
+        "positive_commands_by_path_mode": {
+          "bilateral_delaunay": 22,
+          "single_boundary": 233
+        },
+        "stopped_after_driving": [
+          {
+            "first_sequence": 257,
+            "reason": "insufficient_forward_corridor",
+            "captures": 644,
+            "fresh_input": true,
+            "motion_source": "native",
+            "motion_valid": true,
+            "observed_cones": 7,
+            "candidate_gates": 14,
+            "candidate_paths": 0
+          }
+        ],
+        "stop_frames_after_driving": 644,
+        "invalid_motion_after_initial": 0,
+        "motion_sources": {
+          "stop": 1,
+          "native": 897,
+          "cone_gyro": 2
+        },
+        "steering_step_driving_deg": {
+          "min": 0.0033585560246658375,
+          "median": 0.13154135261117994,
+          "p95": 0.8580419607073337,
+          "max": 26.601339267903473
+        },
+        "steering_changes_ge_1deg_reversing_next_frame": 2,
+        "steering_step_sum_deg_per_m": 12.388384678247347,
+        "peak_abs_applied_lateral_acceleration_m_s2": 0.9999999999999999
+      },
+      "sampled_row_intersection": true,
+      "study_role": "primary_1mps",
+      "strict_pass": false
+    },
+    {
+      "goal_reached": true,
+      "positive_swept_clearance": true,
+      "clear_completion": true,
+      "progress_m": 12.566328835869204,
+      "minimum_swept_row_margin_m": 0.2600774445536951,
+      "minimum_swept_cone_flange_margin_m": 0.2175774445536951,
+      "course_detail": {
+        "target_station_m": 12.541702844235385,
+        "finish_crossing": {
+          "station_m": 12.541702844235385,
+          "sequence": 389,
+          "simulation_time_s": 12.908675444810195,
+          "left_offset_m": 0.022311735281561003,
+          "elapsed_s": 12.908675444810195
+        },
+        "all_curve_response_checks_passed": true,
+        "curve_responses": [
+          {
+            "start_station_m": 1.7,
+            "end_station_m": 3.8764255772369287,
+            "direction": "right",
+            "surveyed_yaw_deg": -43.0,
+            "driven_yaw_deg": -28.988507347724696,
+            "signed_steer_seconds": 2.1333333333333355,
+            "peak_signed_steer_deg": -5.736063224415849,
+            "passed": true
+          },
+          {
+            "start_station_m": 4.6764255772369285,
+            "end_station_m": 7.7159164695850535,
+            "direction": "left",
+            "surveyed_yaw_deg": 81.0,
+            "driven_yaw_deg": 63.81792639232266,
+            "signed_steer_seconds": 2.999999999999999,
+            "peak_signed_steer_deg": 10.771564509284266,
+            "passed": true
+          },
+          {
+            "start_station_m": 8.565916469585053,
+            "end_station_m": 11.541702844235385,
+            "direction": "right",
+            "surveyed_yaw_deg": -54.99999999999999,
+            "driven_yaw_deg": -37.11663394235778,
+            "signed_steer_seconds": 2.4000000000000012,
+            "peak_signed_steer_deg": -6.570848752758507,
+            "passed": true
+          }
+        ],
+        "first_departure": null,
+        "rms_center_offset_m": 0.08994734518829624,
+        "false_bilateral_drive_frames": 0,
+        "full_recording_false_bilateral_drive_frames": 0
+      },
+      "goal_time_s": 12.908675444810195,
+      "control_exposures": 389,
+      "case": "single-row-irregular",
+      "cruise_m_s": 1.0,
+      "mode": "adaptive",
+      "repeat": 1,
+      "course": "single-row-irregular",
+      "run": ".local/runs/autonomy-20261130T145202Z-f68vejdr",
+      "total_frames": 650,
+      "fresh_frames": 650,
+      "invalid_motion_after_initial_full_recording": 0,
+      "plant_steer_verification": true,
+      "native_failed_checks": [],
+      "scene_sha256": "4db98d2e35ae3e0c7691bb2471e40a6b3cc7e9498fe702a36044197d56636e0d",
+      "profile_sha256": "545d0e692916141b43ab66bbdeaee77224f160392b320da15c6ecada08aa1eaa",
+      "policy_sha256": "28867ed51280fc74e78ce8c56817e2f99f6a47a01ec6ff05dc66fbe441c55e74",
+      "controls": {
+        "drive_frames": 387,
+        "short_target_frames": 0,
+        "short_target_by_path_mode": {},
+        "above_previous_one_row_lateral_fraction_frames": 0,
+        "preferred_m": {
+          "min": 0.75086591219979,
+          "median": 1.1285697075998051,
+          "p95": 1.136278562713339,
+          "max": 1.1602518046952957
+        },
+        "actual_m": {
+          "min": 0.75086591219979,
+          "median": 1.1285697075998051,
+          "p95": 1.136278562713339,
+          "max": 1.1602518046952957
+        },
+        "short_target_m": null,
+        "commanded_speed_driving_m_s": {
+          "min": 0.05227871631523706,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "commanded_speed_on_short_targets_m_s": null,
+        "shared_radius_cap_binding_frames": 0,
+        "adaptive_bound_at_speeds_below_shared_caps": {
+          "accel_speed_limit_m_s": 29,
+          "curve_speed_limit_m_s": 69
+        },
+        "shared_target_curvature_cap_binding_frames": 0,
+        "policy_compute_ms": {
+          "min": 0.013769,
+          "median": 2.573451,
+          "p95": 5.5444698,
+          "max": 12.157962
+        },
+        "course_distance_travelled_m": 12.32137442609223,
+        "mean_applied_speed_m_s": 0.949783757958896,
+        "positive_commands_by_path_mode": {
+          "single_boundary": 387
+        },
+        "stopped_after_driving": [],
+        "stop_frames_after_driving": 0,
+        "invalid_motion_after_initial": 0,
+        "motion_sources": {
+          "stop": 1,
+          "native": 386,
+          "cone_gyro": 2
+        },
+        "steering_step_driving_deg": {
+          "min": 0.00029596336784035865,
+          "median": 0.1211303322558499,
+          "p95": 0.49557040431162236,
+          "max": 3.053653456489812
+        },
+        "steering_changes_ge_1deg_reversing_next_frame": 0,
+        "steering_step_sum_deg_per_m": 5.686535219270123,
+        "peak_abs_applied_lateral_acceleration_m_s2": 0.5332764484083822
+      },
+      "true_side": "right",
+      "false_bilateral_drive_frames": 0,
+      "wrong_single_side_drive_frames": 0,
+      "sampled_row_intersection": false,
+      "study_role": "primary_1mps",
+      "strict_pass": true
+    },
+    {
+      "goal_reached": true,
+      "positive_swept_clearance": true,
+      "clear_completion": true,
+      "progress_m": 12.553629904574155,
+      "minimum_swept_row_margin_m": 0.27525494890025826,
+      "minimum_swept_cone_flange_margin_m": 0.23275494890025827,
+      "course_detail": {
+        "target_station_m": 12.541702844235385,
+        "finish_crossing": {
+          "station_m": 12.541702844235385,
+          "sequence": 379,
+          "simulation_time_s": 12.588059344693525,
+          "left_offset_m": 0.010687278665828708,
+          "elapsed_s": 12.588059344693525
+        },
+        "all_curve_response_checks_passed": true,
+        "curve_responses": [
+          {
+            "start_station_m": 1.7,
+            "end_station_m": 3.8764255772369287,
+            "direction": "right",
+            "surveyed_yaw_deg": -43.0,
+            "driven_yaw_deg": -31.1838574360905,
+            "signed_steer_seconds": 2.033333333333336,
+            "peak_signed_steer_deg": -6.572620905475501,
+            "passed": true
+          },
+          {
+            "start_station_m": 4.6764255772369285,
+            "end_station_m": 7.7159164695850535,
+            "direction": "left",
+            "surveyed_yaw_deg": 81.0,
+            "driven_yaw_deg": 65.93818854635674,
+            "signed_steer_seconds": 2.966666666666666,
+            "peak_signed_steer_deg": 11.251371705650936,
+            "passed": true
+          },
+          {
+            "start_station_m": 8.565916469585053,
+            "end_station_m": 11.541702844235385,
+            "direction": "right",
+            "surveyed_yaw_deg": -54.99999999999999,
+            "driven_yaw_deg": -39.30698591766063,
+            "signed_steer_seconds": 2.233333333333335,
+            "peak_signed_steer_deg": -7.148693513878042,
+            "passed": true
+          }
+        ],
+        "first_departure": null,
+        "rms_center_offset_m": 0.07835539814707661,
+        "false_bilateral_drive_frames": 0,
+        "full_recording_false_bilateral_drive_frames": 0
+      },
+      "goal_time_s": 12.588059344693525,
+      "control_exposures": 379,
+      "case": "single-row-irregular",
+      "cruise_m_s": 1.0,
+      "mode": "fixed",
+      "repeat": 1,
+      "course": "single-row-irregular",
+      "run": ".local/runs/autonomy-20261130T145203Z-o5gtd80b",
+      "total_frames": 650,
+      "fresh_frames": 650,
+      "invalid_motion_after_initial_full_recording": 0,
+      "plant_steer_verification": true,
+      "native_failed_checks": [],
+      "scene_sha256": "4db98d2e35ae3e0c7691bb2471e40a6b3cc7e9498fe702a36044197d56636e0d",
+      "profile_sha256": "545d0e692916141b43ab66bbdeaee77224f160392b320da15c6ecada08aa1eaa",
+      "policy_sha256": "28867ed51280fc74e78ce8c56817e2f99f6a47a01ec6ff05dc66fbe441c55e74",
+      "controls": {
+        "drive_frames": 377,
+        "short_target_frames": 0,
+        "short_target_by_path_mode": {},
+        "above_previous_one_row_lateral_fraction_frames": 0,
+        "preferred_m": {
+          "min": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "actual_m": {
+          "min": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "short_target_m": null,
+        "commanded_speed_driving_m_s": {
+          "min": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "commanded_speed_on_short_targets_m_s": null,
+        "shared_radius_cap_binding_frames": 0,
+        "adaptive_bound_at_speeds_below_shared_caps": {},
+        "shared_target_curvature_cap_binding_frames": 0,
+        "policy_compute_ms": {
+          "min": 0.014374,
+          "median": 2.601359,
+          "p95": 5.4481625000000005,
+          "max": 8.526978
+        },
+        "course_distance_travelled_m": 12.345130722282914,
+        "mean_applied_speed_m_s": 0.9775725593667546,
+        "positive_commands_by_path_mode": {
+          "single_boundary": 377
+        },
+        "stopped_after_driving": [],
+        "stop_frames_after_driving": 0,
+        "invalid_motion_after_initial": 0,
+        "motion_sources": {
+          "stop": 1,
+          "native": 376,
+          "cone_gyro": 2
+        },
+        "steering_step_driving_deg": {
+          "min": 0.0013279243225541443,
+          "median": 0.1404342815769001,
+          "p95": 0.5889210504445865,
+          "max": 5.0767162483212065
+        },
+        "steering_changes_ge_1deg_reversing_next_frame": 0,
+        "steering_step_sum_deg_per_m": 6.7938410276633325,
+        "peak_abs_applied_lateral_acceleration_m_s2": 0.6216789235067827
+      },
+      "true_side": "right",
+      "false_bilateral_drive_frames": 0,
+      "wrong_single_side_drive_frames": 0,
+      "sampled_row_intersection": false,
+      "study_role": "primary_1mps",
+      "strict_pass": true
+    },
+    {
+      "goal_reached": true,
+      "positive_swept_clearance": true,
+      "clear_completion": true,
+      "progress_m": 12.102489285279391,
+      "minimum_swept_row_margin_m": 0.32780344063539946,
+      "minimum_swept_cone_flange_margin_m": 0.2853034406353995,
+      "course_detail": {
+        "target_station_m": 12.094738755078188,
+        "finish_crossing": {
+          "station_m": 12.094738755078188,
+          "sequence": 372,
+          "simulation_time_s": 12.358911221697673,
+          "left_offset_m": -0.028212746412201607,
+          "elapsed_s": 12.358911221697673
+        },
+        "all_curve_response_checks_passed": false,
+        "curve_responses": [
+          {
+            "start_station_m": 2.0,
+            "end_station_m": 4.178170906488923,
+            "direction": "left",
+            "surveyed_yaw_deg": 51.99999999999999,
+            "driven_yaw_deg": 28.619994225890277,
+            "signed_steer_seconds": 2.1000000000000023,
+            "peak_signed_steer_deg": 6.5800676887089224,
+            "passed": true
+          },
+          {
+            "start_station_m": 4.878170906488923,
+            "end_station_m": 8.885446869067902,
+            "direction": "right",
+            "surveyed_yaw_deg": -81.99999999999997,
+            "driven_yaw_deg": -62.40863742464755,
+            "signed_steer_seconds": 3.766666666666663,
+            "peak_signed_steer_deg": -7.951609371609294,
+            "passed": true
+          },
+          {
+            "start_station_m": 9.335446869067901,
+            "end_station_m": 11.094738755078186,
+            "direction": "left",
+            "surveyed_yaw_deg": 36.000000000000014,
+            "driven_yaw_deg": 11.954485445609329,
+            "signed_steer_seconds": 1.633333333333335,
+            "peak_signed_steer_deg": 3.553781009165527,
+            "passed": false
+          }
+        ],
+        "first_departure": null,
+        "rms_center_offset_m": 0.09279436636873956,
+        "false_bilateral_drive_frames": 0,
+        "full_recording_false_bilateral_drive_frames": 0
+      },
+      "goal_time_s": 12.358911221697673,
+      "control_exposures": 372,
+      "case": "single-row-left",
+      "cruise_m_s": 1.0,
+      "mode": "adaptive",
+      "repeat": 1,
+      "course": "single-row-left",
+      "run": ".local/runs/autonomy-20261130T144945Z-x9l6s9qb",
+      "total_frames": 650,
+      "fresh_frames": 650,
+      "invalid_motion_after_initial_full_recording": 0,
+      "plant_steer_verification": true,
+      "native_failed_checks": [
+        "opposing_turns"
+      ],
+      "scene_sha256": "7fd8a80a701b8522b70372633e4070346afbabc781dfec2ef415023327323961",
+      "profile_sha256": "545d0e692916141b43ab66bbdeaee77224f160392b320da15c6ecada08aa1eaa",
+      "policy_sha256": "28867ed51280fc74e78ce8c56817e2f99f6a47a01ec6ff05dc66fbe441c55e74",
+      "controls": {
+        "drive_frames": 370,
+        "short_target_frames": 0,
+        "short_target_by_path_mode": {},
+        "above_previous_one_row_lateral_fraction_frames": 0,
+        "preferred_m": {
+          "min": 0.7507014890122222,
+          "median": 1.128940299037209,
+          "p95": 1.1370122527359576,
+          "max": 1.157240816709051
+        },
+        "actual_m": {
+          "min": 0.7507014890122222,
+          "median": 1.128940299037209,
+          "p95": 1.1370122527359576,
+          "max": 1.157240816709051
+        },
+        "short_target_m": null,
+        "commanded_speed_driving_m_s": {
+          "min": 0.05184602371637413,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "commanded_speed_on_short_targets_m_s": null,
+        "shared_radius_cap_binding_frames": 0,
+        "adaptive_bound_at_speeds_below_shared_caps": {
+          "accel_speed_limit_m_s": 25,
+          "curve_speed_limit_m_s": 31
+        },
+        "shared_target_curvature_cap_binding_frames": 0,
+        "policy_compute_ms": {
+          "min": 0.012679,
+          "median": 3.510478,
+          "p95": 6.7458202,
+          "max": 7.15793
+        },
+        "course_distance_travelled_m": 11.840349593001685,
+        "mean_applied_speed_m_s": 0.9547876153701932,
+        "positive_commands_by_path_mode": {
+          "single_boundary": 370
+        },
+        "stopped_after_driving": [],
+        "stop_frames_after_driving": 0,
+        "invalid_motion_after_initial": 0,
+        "motion_sources": {
+          "stop": 1,
+          "native": 369,
+          "cone_gyro": 2
+        },
+        "steering_step_driving_deg": {
+          "min": 0.0001785970139774884,
+          "median": 0.11029298159884737,
+          "p95": 0.3601725323792844,
+          "max": 1.2462181264289456
+        },
+        "steering_changes_ge_1deg_reversing_next_frame": 0,
+        "steering_step_sum_deg_per_m": 4.322304093863506,
+        "peak_abs_applied_lateral_acceleration_m_s2": 0.42022044377998713
+      },
+      "true_side": "left",
+      "false_bilateral_drive_frames": 0,
+      "wrong_single_side_drive_frames": 0,
+      "sampled_row_intersection": false,
+      "study_role": "primary_1mps",
+      "strict_pass": false
+    },
+    {
+      "goal_reached": true,
+      "positive_swept_clearance": true,
+      "clear_completion": true,
+      "progress_m": 12.109729097312707,
+      "minimum_swept_row_margin_m": 0.3374498205666333,
+      "minimum_swept_cone_flange_margin_m": 0.2949498205666333,
+      "course_detail": {
+        "target_station_m": 12.094738755078188,
+        "finish_crossing": {
+          "station_m": 12.094738755078188,
+          "sequence": 365,
+          "simulation_time_s": 12.118339152486904,
+          "left_offset_m": -0.029717823205156653,
+          "elapsed_s": 12.118339152486904
+        },
+        "all_curve_response_checks_passed": false,
+        "curve_responses": [
+          {
+            "start_station_m": 2.0,
+            "end_station_m": 4.178170906488923,
+            "direction": "left",
+            "surveyed_yaw_deg": 51.99999999999999,
+            "driven_yaw_deg": 29.528763440362134,
+            "signed_steer_seconds": 2.1000000000000023,
+            "peak_signed_steer_deg": 7.239239518969543,
+            "passed": true
+          },
+          {
+            "start_station_m": 4.878170906488923,
+            "end_station_m": 8.885446869067902,
+            "direction": "right",
+            "surveyed_yaw_deg": -81.99999999999997,
+            "driven_yaw_deg": -64.82964840230737,
+            "signed_steer_seconds": 3.766666666666663,
+            "peak_signed_steer_deg": -8.42386402485063,
+            "passed": true
+          },
+          {
+            "start_station_m": 9.335446869067901,
+            "end_station_m": 11.094738755078186,
+            "direction": "left",
+            "surveyed_yaw_deg": 36.000000000000014,
+            "driven_yaw_deg": 12.650308543329912,
+            "signed_steer_seconds": 1.6666666666666685,
+            "peak_signed_steer_deg": 4.1738596624766675,
+            "passed": false
+          }
+        ],
+        "first_departure": null,
+        "rms_center_offset_m": 0.08408500447166672,
+        "false_bilateral_drive_frames": 0,
+        "full_recording_false_bilateral_drive_frames": 0
+      },
+      "goal_time_s": 12.118339152486904,
+      "control_exposures": 365,
+      "case": "single-row-left",
+      "cruise_m_s": 1.0,
+      "mode": "fixed",
+      "repeat": 1,
+      "course": "single-row-left",
+      "run": ".local/runs/autonomy-20261130T144945Z-y6urmwuh",
+      "total_frames": 650,
+      "fresh_frames": 650,
+      "invalid_motion_after_initial_full_recording": 0,
+      "plant_steer_verification": true,
+      "native_failed_checks": [
+        "opposing_turns"
+      ],
+      "scene_sha256": "7fd8a80a701b8522b70372633e4070346afbabc781dfec2ef415023327323961",
+      "profile_sha256": "545d0e692916141b43ab66bbdeaee77224f160392b320da15c6ecada08aa1eaa",
+      "policy_sha256": "28867ed51280fc74e78ce8c56817e2f99f6a47a01ec6ff05dc66fbe441c55e74",
+      "controls": {
+        "drive_frames": 363,
+        "short_target_frames": 0,
+        "short_target_by_path_mode": {},
+        "above_previous_one_row_lateral_fraction_frames": 0,
+        "preferred_m": {
+          "min": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "actual_m": {
+          "min": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "short_target_m": null,
+        "commanded_speed_driving_m_s": {
+          "min": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "commanded_speed_on_short_targets_m_s": null,
+        "shared_radius_cap_binding_frames": 0,
+        "adaptive_bound_at_speeds_below_shared_caps": {},
+        "shared_target_curvature_cap_binding_frames": 0,
+        "policy_compute_ms": {
+          "min": 0.01527,
+          "median": 3.831881,
+          "p95": 7.550526600000001,
+          "max": 11.946534
+        },
+        "course_distance_travelled_m": 11.875093922880641,
+        "mean_applied_speed_m_s": 0.9767123287671233,
+        "positive_commands_by_path_mode": {
+          "single_boundary": 363
+        },
+        "stopped_after_driving": [],
+        "stop_frames_after_driving": 0,
+        "invalid_motion_after_initial": 0,
+        "motion_sources": {
+          "stop": 1,
+          "native": 362,
+          "cone_gyro": 2
+        },
+        "steering_step_driving_deg": {
+          "min": 0.00018019374251210252,
+          "median": 0.13841371841047745,
+          "p95": 0.49388158708880414,
+          "max": 4.100290283278832
+        },
+        "steering_changes_ge_1deg_reversing_next_frame": 0,
+        "steering_step_sum_deg_per_m": 5.643695525319285,
+        "peak_abs_applied_lateral_acceleration_m_s2": 0.462789896156227
+      },
+      "true_side": "left",
+      "false_bilateral_drive_frames": 0,
+      "wrong_single_side_drive_frames": 0,
+      "sampled_row_intersection": false,
+      "study_role": "primary_1mps",
+      "strict_pass": false
+    },
+    {
+      "goal_reached": true,
+      "positive_swept_clearance": true,
+      "clear_completion": true,
+      "progress_m": 12.103072796201879,
+      "minimum_swept_row_margin_m": 0.32687617152703735,
+      "minimum_swept_cone_flange_margin_m": 0.28437617152703737,
+      "course_detail": {
+        "target_station_m": 12.094738755078188,
+        "finish_crossing": {
+          "station_m": 12.094738755078188,
+          "sequence": 372,
+          "simulation_time_s": 12.358327308513786,
+          "left_offset_m": 0.028064170838211118,
+          "elapsed_s": 12.358327308513786
+        },
+        "all_curve_response_checks_passed": false,
+        "curve_responses": [
+          {
+            "start_station_m": 2.0,
+            "end_station_m": 4.178170906488923,
+            "direction": "right",
+            "surveyed_yaw_deg": -51.99999999999999,
+            "driven_yaw_deg": -28.590387427370562,
+            "signed_steer_seconds": 2.1000000000000023,
+            "peak_signed_steer_deg": -6.574756472394603,
+            "passed": true
+          },
+          {
+            "start_station_m": 4.878170906488923,
+            "end_station_m": 8.885446869067902,
+            "direction": "left",
+            "surveyed_yaw_deg": 81.99999999999997,
+            "driven_yaw_deg": 62.37731080438967,
+            "signed_steer_seconds": 3.766666666666663,
+            "peak_signed_steer_deg": 7.930162915349528,
+            "passed": true
+          },
+          {
+            "start_station_m": 9.335446869067901,
+            "end_station_m": 11.094738755078186,
+            "direction": "right",
+            "surveyed_yaw_deg": -36.000000000000014,
+            "driven_yaw_deg": -12.029140145671295,
+            "signed_steer_seconds": 1.6000000000000016,
+            "peak_signed_steer_deg": -3.535616590625296,
+            "passed": false
+          }
+        ],
+        "first_departure": null,
+        "rms_center_offset_m": 0.0930577256939058,
+        "false_bilateral_drive_frames": 0,
+        "full_recording_false_bilateral_drive_frames": 0
+      },
+      "goal_time_s": 12.358327308513786,
+      "control_exposures": 372,
+      "case": "single-row-right",
+      "cruise_m_s": 1.0,
+      "mode": "adaptive",
+      "repeat": 1,
+      "course": "single-row-right",
+      "run": ".local/runs/autonomy-20261130T145053Z-z0u98327",
+      "total_frames": 650,
+      "fresh_frames": 650,
+      "invalid_motion_after_initial_full_recording": 0,
+      "plant_steer_verification": true,
+      "native_failed_checks": [
+        "opposing_turns"
+      ],
+      "scene_sha256": "a1467dd1ec7d5e2e3d157091930bce382190245241a38fdaa73412fb9a64d951",
+      "profile_sha256": "545d0e692916141b43ab66bbdeaee77224f160392b320da15c6ecada08aa1eaa",
+      "policy_sha256": "28867ed51280fc74e78ce8c56817e2f99f6a47a01ec6ff05dc66fbe441c55e74",
+      "controls": {
+        "drive_frames": 370,
+        "short_target_frames": 0,
+        "short_target_by_path_mode": {},
+        "above_previous_one_row_lateral_fraction_frames": 0,
+        "preferred_m": {
+          "min": 0.7507137235712816,
+          "median": 1.1292454121471631,
+          "p95": 1.1362069809693782,
+          "max": 1.1628787075070186
+        },
+        "actual_m": {
+          "min": 0.7507137235712816,
+          "median": 1.1292454121471631,
+          "p95": 1.1362069809693782,
+          "max": 1.1628787075070186
+        },
+        "short_target_m": null,
+        "commanded_speed_driving_m_s": {
+          "min": 0.051878219924425366,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "commanded_speed_on_short_targets_m_s": null,
+        "shared_radius_cap_binding_frames": 0,
+        "adaptive_bound_at_speeds_below_shared_caps": {
+          "accel_speed_limit_m_s": 28,
+          "curve_speed_limit_m_s": 30
+        },
+        "shared_target_curvature_cap_binding_frames": 0,
+        "policy_compute_ms": {
+          "min": 0.016087,
+          "median": 3.5277979999999998,
+          "p95": 6.6684645,
+          "max": 14.42333
+        },
+        "course_distance_travelled_m": 11.8402321311017,
+        "mean_applied_speed_m_s": 0.9547906498724981,
+        "positive_commands_by_path_mode": {
+          "single_boundary": 370
+        },
+        "stopped_after_driving": [],
+        "stop_frames_after_driving": 0,
+        "invalid_motion_after_initial": 0,
+        "motion_sources": {
+          "stop": 1,
+          "native": 369,
+          "cone_gyro": 2
+        },
+        "steering_step_driving_deg": {
+          "min": 0.00017394010929872028,
+          "median": 0.11257034745476657,
+          "p95": 0.40779300056213774,
+          "max": 1.2805072046814046
+        },
+        "steering_changes_ge_1deg_reversing_next_frame": 0,
+        "steering_step_sum_deg_per_m": 4.376192414902649,
+        "peak_abs_applied_lateral_acceleration_m_s2": 0.4214003846678979
+      },
+      "true_side": "right",
+      "false_bilateral_drive_frames": 0,
+      "wrong_single_side_drive_frames": 0,
+      "sampled_row_intersection": false,
+      "study_role": "primary_1mps",
+      "strict_pass": false
+    },
+    {
+      "goal_reached": true,
+      "positive_swept_clearance": true,
+      "clear_completion": true,
+      "progress_m": 12.112385411120128,
+      "minimum_swept_row_margin_m": 0.3361643160525755,
+      "minimum_swept_cone_flange_margin_m": 0.29366431605257554,
+      "course_detail": {
+        "target_station_m": 12.094738755078188,
+        "finish_crossing": {
+          "station_m": 12.094738755078188,
+          "sequence": 365,
+          "simulation_time_s": 12.11568203028876,
+          "left_offset_m": 0.02826285864659835,
+          "elapsed_s": 12.11568203028876
+        },
+        "all_curve_response_checks_passed": false,
+        "curve_responses": [
+          {
+            "start_station_m": 2.0,
+            "end_station_m": 4.178170906488923,
+            "direction": "right",
+            "surveyed_yaw_deg": -51.99999999999999,
+            "driven_yaw_deg": -28.926877127905968,
+            "signed_steer_seconds": 2.066666666666669,
+            "peak_signed_steer_deg": -7.241219336398183,
+            "passed": true
+          },
+          {
+            "start_station_m": 4.878170906488923,
+            "end_station_m": 8.885446869067902,
+            "direction": "left",
+            "surveyed_yaw_deg": 81.99999999999997,
+            "driven_yaw_deg": 64.74306922201228,
+            "signed_steer_seconds": 3.766666666666663,
+            "peak_signed_steer_deg": 8.313201788572286,
+            "passed": true
+          },
+          {
+            "start_station_m": 9.335446869067901,
+            "end_station_m": 11.094738755078186,
+            "direction": "right",
+            "surveyed_yaw_deg": -36.000000000000014,
+            "driven_yaw_deg": -12.66791853342473,
+            "signed_steer_seconds": 1.6666666666666685,
+            "peak_signed_steer_deg": -4.1707420877851975,
+            "passed": false
+          }
+        ],
+        "first_departure": null,
+        "rms_center_offset_m": 0.08483580956655919,
+        "false_bilateral_drive_frames": 0,
+        "full_recording_false_bilateral_drive_frames": 0
+      },
+      "goal_time_s": 12.11568203028876,
+      "control_exposures": 365,
+      "case": "single-row-right",
+      "cruise_m_s": 1.0,
+      "mode": "fixed",
+      "repeat": 1,
+      "course": "single-row-right",
+      "run": ".local/runs/autonomy-20261130T145054Z-in2t0dz7",
+      "total_frames": 650,
+      "fresh_frames": 650,
+      "invalid_motion_after_initial_full_recording": 0,
+      "plant_steer_verification": true,
+      "native_failed_checks": [
+        "opposing_turns"
+      ],
+      "scene_sha256": "a1467dd1ec7d5e2e3d157091930bce382190245241a38fdaa73412fb9a64d951",
+      "profile_sha256": "545d0e692916141b43ab66bbdeaee77224f160392b320da15c6ecada08aa1eaa",
+      "policy_sha256": "28867ed51280fc74e78ce8c56817e2f99f6a47a01ec6ff05dc66fbe441c55e74",
+      "controls": {
+        "drive_frames": 363,
+        "short_target_frames": 0,
+        "short_target_by_path_mode": {},
+        "above_previous_one_row_lateral_fraction_frames": 0,
+        "preferred_m": {
+          "min": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "actual_m": {
+          "min": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "short_target_m": null,
+        "commanded_speed_driving_m_s": {
+          "min": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "commanded_speed_on_short_targets_m_s": null,
+        "shared_radius_cap_binding_frames": 0,
+        "adaptive_bound_at_speeds_below_shared_caps": {},
+        "shared_target_curvature_cap_binding_frames": 0,
+        "policy_compute_ms": {
+          "min": 0.012195,
+          "median": 3.517034,
+          "p95": 6.7127654,
+          "max": 9.30061
+        },
+        "course_distance_travelled_m": 11.875045355062674,
+        "mean_applied_speed_m_s": 0.9767123287671233,
+        "positive_commands_by_path_mode": {
+          "single_boundary": 363
+        },
+        "stopped_after_driving": [],
+        "stop_frames_after_driving": 0,
+        "invalid_motion_after_initial": 0,
+        "motion_sources": {
+          "stop": 1,
+          "native": 362,
+          "cone_gyro": 2
+        },
+        "steering_step_driving_deg": {
+          "min": 0.00044969585355528197,
+          "median": 0.13716365801895902,
+          "p95": 0.4539156565543808,
+          "max": 3.209685739874613
+        },
+        "steering_changes_ge_1deg_reversing_next_frame": 0,
+        "steering_step_sum_deg_per_m": 5.519528640526938,
+        "peak_abs_applied_lateral_acceleration_m_s2": 0.45662359203248537
+      },
+      "true_side": "right",
+      "false_bilateral_drive_frames": 0,
+      "wrong_single_side_drive_frames": 0,
+      "sampled_row_intersection": false,
+      "study_role": "primary_1mps",
+      "strict_pass": false
+    },
+    {
+      "goal_reached": true,
+      "positive_swept_clearance": true,
+      "clear_completion": true,
+      "progress_m": 60.23585272325137,
+      "minimum_swept_row_margin_m": 0.19399836208289614,
+      "minimum_swept_cone_flange_margin_m": 0.1682070922382294,
+      "course_detail": {
+        "target_station_m": 85.25,
+        "furthest_station_m": 88.23585860117124,
+        "native_cross_row_run_after_station_55m": {
+          "progress_m": 25.46732548749346,
+          "start_station_m": 62.23233123379399,
+          "end_station_m": 87.69965672128745
+        }
+      },
+      "goal_time_s": 57.36666666666667,
+      "control_exposures": 1722,
+      "case": "transition",
+      "cruise_m_s": 1.0,
+      "mode": "adaptive",
+      "repeat": 1,
+      "course": "variable-s-regular",
+      "run": ".local/runs/autonomy-20261130T144633Z-ioavxwvy",
+      "total_frames": 1920,
+      "fresh_frames": 1920,
+      "invalid_motion_after_initial_full_recording": 0,
+      "plant_steer_verification": true,
+      "native_failed_checks": [],
+      "scene_sha256": "3e4f629e4617bb784e8fb920897a5fe554d4ab96cd80d670246b33bb87b023cb",
+      "profile_sha256": "545d0e692916141b43ab66bbdeaee77224f160392b320da15c6ecada08aa1eaa",
+      "policy_sha256": "28867ed51280fc74e78ce8c56817e2f99f6a47a01ec6ff05dc66fbe441c55e74",
+      "controls": {
+        "drive_frames": 1720,
+        "short_target_frames": 0,
+        "short_target_by_path_mode": {},
+        "above_previous_one_row_lateral_fraction_frames": 0,
+        "preferred_m": {
+          "min": 0.7505756999815985,
+          "median": 1.1304715695086112,
+          "p95": 1.1377809891400048,
+          "max": 1.171365594506893
+        },
+        "actual_m": {
+          "min": 0.7505756999815985,
+          "median": 1.1304715695086112,
+          "p95": 1.1377809891400048,
+          "max": 1.171365594506893
+        },
+        "short_target_m": null,
+        "commanded_speed_driving_m_s": {
+          "min": 0.0515149999515749,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "commanded_speed_on_short_targets_m_s": null,
+        "shared_radius_cap_binding_frames": 0,
+        "adaptive_bound_at_speeds_below_shared_caps": {
+          "accel_speed_limit_m_s": 34,
+          "curve_speed_limit_m_s": 3
+        },
+        "shared_target_curvature_cap_binding_frames": 0,
+        "policy_compute_ms": {
+          "min": 0.012808,
+          "median": 2.455127,
+          "p95": 4.102733349999999,
+          "max": 16.030997
+        },
+        "course_distance_travelled_m": 56.869306707908244,
+        "mean_applied_speed_m_s": 0.9907312854314724,
+        "positive_commands_by_path_mode": {
+          "single_boundary": 730,
+          "bilateral_delaunay": 990
+        },
+        "stopped_after_driving": [],
+        "stop_frames_after_driving": 0,
+        "invalid_motion_after_initial": 0,
+        "motion_sources": {
+          "stop": 1,
+          "native": 1719,
+          "cone_gyro": 2
+        },
+        "steering_step_driving_deg": {
+          "min": 1.5546029361601654e-05,
+          "median": 0.037940958104616396,
+          "p95": 0.13974056010856345,
+          "max": 4.0863767637201835
+        },
+        "steering_changes_ge_1deg_reversing_next_frame": 0,
+        "steering_step_sum_deg_per_m": 1.7305998880933529,
+        "peak_abs_applied_lateral_acceleration_m_s2": 0.23554829793417648
+      },
+      "sampled_row_intersection": false,
+      "study_role": "primary_1mps",
+      "strict_pass": true
+    },
+    {
+      "goal_reached": true,
+      "positive_swept_clearance": true,
+      "clear_completion": true,
+      "progress_m": 60.256887408597734,
+      "minimum_swept_row_margin_m": 0.19593638355068357,
+      "minimum_swept_cone_flange_margin_m": 0.16861514035677552,
+      "course_detail": {
+        "target_station_m": 85.25,
+        "furthest_station_m": 88.25689328651761,
+        "native_cross_row_run_after_station_55m": {
+          "progress_m": 25.468370271498088,
+          "start_station_m": 62.228825752342445,
+          "end_station_m": 87.69719602384053
+        }
+      },
+      "goal_time_s": 57.13333333333333,
+      "control_exposures": 1715,
+      "case": "transition",
+      "cruise_m_s": 1.0,
+      "mode": "fixed",
+      "repeat": 1,
+      "course": "variable-s-regular",
+      "run": ".local/runs/autonomy-20261130T144633Z-1ei032pv",
+      "total_frames": 1920,
+      "fresh_frames": 1920,
+      "invalid_motion_after_initial_full_recording": 0,
+      "plant_steer_verification": true,
+      "native_failed_checks": [],
+      "scene_sha256": "3e4f629e4617bb784e8fb920897a5fe554d4ab96cd80d670246b33bb87b023cb",
+      "profile_sha256": "545d0e692916141b43ab66bbdeaee77224f160392b320da15c6ecada08aa1eaa",
+      "policy_sha256": "28867ed51280fc74e78ce8c56817e2f99f6a47a01ec6ff05dc66fbe441c55e74",
+      "controls": {
+        "drive_frames": 1713,
+        "short_target_frames": 0,
+        "short_target_by_path_mode": {},
+        "above_previous_one_row_lateral_fraction_frames": 0,
+        "preferred_m": {
+          "min": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "actual_m": {
+          "min": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "short_target_m": null,
+        "commanded_speed_driving_m_s": {
+          "min": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "commanded_speed_on_short_targets_m_s": null,
+        "shared_radius_cap_binding_frames": 0,
+        "adaptive_bound_at_speeds_below_shared_caps": {},
+        "shared_target_curvature_cap_binding_frames": 0,
+        "policy_compute_ms": {
+          "min": 0.01597,
+          "median": 2.4494,
+          "p95": 4.0843045,
+          "max": 11.554375
+        },
+        "course_distance_travelled_m": 56.87479445560044,
+        "mean_applied_speed_m_s": 0.9950437317784256,
+        "positive_commands_by_path_mode": {
+          "single_boundary": 723,
+          "bilateral_delaunay": 990
+        },
+        "stopped_after_driving": [],
+        "stop_frames_after_driving": 0,
+        "invalid_motion_after_initial": 0,
+        "motion_sources": {
+          "stop": 1,
+          "native": 1712,
+          "cone_gyro": 2
+        },
+        "steering_step_driving_deg": {
+          "min": 1.5426015457009612e-05,
+          "median": 0.047430245280073,
+          "p95": 0.17302828191803618,
+          "max": 4.000161296030604
+        },
+        "steering_changes_ge_1deg_reversing_next_frame": 0,
+        "steering_step_sum_deg_per_m": 2.0697484635694097,
+        "peak_abs_applied_lateral_acceleration_m_s2": 0.24946251977292147
+      },
+      "sampled_row_intersection": false,
+      "study_role": "primary_1mps",
+      "strict_pass": true
+    },
+    {
+      "goal_reached": true,
+      "progress_m": 20.818655293464893,
+      "minimum_swept_row_margin_m": 0.05158856991385514,
+      "minimum_swept_cone_flange_margin_m": 0.0445288336269202,
+      "course_detail": {
+        "visit": {
+          "end": "west",
+          "entry_arm": "left",
+          "exit_arm": "right",
+          "apex_reached": true,
+          "legal_return": true
+        },
+        "outcome": "returned",
+        "angle_around_bulb_deg": 180.0,
+        "whole_body_exited": true,
+        "final_zero_command_s": 0.0,
+        "furthest_stage": "at exit mouth",
+        "final_search_phase": "idle",
+        "sampled_row_intersection": false
+      },
+      "positive_swept_clearance": true,
+      "clear_completion": true,
+      "goal_time_s": 22.085714285714285,
+      "control_exposures": 663,
+      "case": "west",
+      "cruise_m_s": 1.0,
+      "mode": "adaptive",
+      "repeat": 1,
+      "course": "double-turnaround-j08",
+      "run": ".local/runs/autonomy-20261130T144247Z-rbbhn2ja",
+      "total_frames": 820,
+      "fresh_frames": 820,
+      "invalid_motion_after_initial_full_recording": 0,
+      "plant_steer_verification": true,
+      "native_failed_checks": [
+        "completed_round_trip"
+      ],
+      "scene_sha256": "65cbbd2898e1ba3a920cb19475636ce8aad8ae005db6a43afc831ed16590095b",
+      "profile_sha256": "545d0e692916141b43ab66bbdeaee77224f160392b320da15c6ecada08aa1eaa",
+      "policy_sha256": "28867ed51280fc74e78ce8c56817e2f99f6a47a01ec6ff05dc66fbe441c55e74",
+      "controls": {
+        "drive_frames": 659,
+        "short_target_frames": 19,
+        "short_target_by_path_mode": {
+          "bilateral_delaunay": 8,
+          "single_boundary": 11
+        },
+        "above_previous_one_row_lateral_fraction_frames": 47,
+        "preferred_m": {
+          "min": 0.7508308115912916,
+          "median": 1.1279623737495237,
+          "p95": 1.1369187226073005,
+          "max": 1.1748792777787724
+        },
+        "actual_m": {
+          "min": 0.7015716385448322,
+          "median": 1.1279623737495237,
+          "p95": 1.1369187226073005,
+          "max": 1.1748792777787724
+        },
+        "short_target_m": {
+          "min": 0.7015716385448322,
+          "median": 0.8867838468186852,
+          "p95": 1.0384353162723123,
+          "max": 1.0613674190786206
+        },
+        "commanded_speed_driving_m_s": {
+          "min": 0.052186346292872804,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "commanded_speed_on_short_targets_m_s": {
+          "min": 0.6895376167544611,
+          "median": 0.7589947072571519,
+          "p95": 0.8233473017870563,
+          "max": 0.8320588306013267
+        },
+        "shared_radius_cap_binding_frames": 4,
+        "adaptive_bound_at_speeds_below_shared_caps": {
+          "accel_speed_limit_m_s": 55,
+          "curve_speed_limit_m_s": 122
+        },
+        "shared_target_curvature_cap_binding_frames": 10,
+        "policy_compute_ms": {
+          "min": 0.014226,
+          "median": 2.745555,
+          "p95": 6.385614799999999,
+          "max": 15.450347
+        },
+        "course_distance_travelled_m": 20.85010274232533,
+        "mean_applied_speed_m_s": 0.941362127658849,
+        "positive_commands_by_path_mode": {
+          "bilateral_delaunay": 601,
+          "single_boundary": 58
+        },
+        "stopped_after_driving": [
+          {
+            "first_sequence": 400,
+            "reason": "insufficient_forward_corridor",
+            "captures": 3,
+            "fresh_input": true,
+            "motion_source": "native",
+            "motion_valid": true,
+            "observed_cones": 7,
+            "candidate_gates": 21,
+            "candidate_paths": 0
+          }
+        ],
+        "stop_frames_after_driving": 3,
+        "invalid_motion_after_initial": 0,
+        "motion_sources": {
+          "stop": 1,
+          "native": 660,
+          "cone_gyro": 2
+        },
+        "steering_step_driving_deg": {
+          "min": 0.0007194817524707187,
+          "median": 0.1118532207627172,
+          "p95": 0.6242768800138923,
+          "max": 8.114435665859808
+        },
+        "steering_changes_ge_1deg_reversing_next_frame": 0,
+        "steering_step_sum_deg_per_m": 7.515212073696366,
+        "peak_abs_applied_lateral_acceleration_m_s2": 1.0322999241873032
+      },
+      "sampled_row_intersection": false,
+      "study_role": "primary_1mps",
+      "strict_pass": true
+    },
+    {
+      "goal_reached": true,
+      "progress_m": 20.807867633081205,
+      "minimum_swept_row_margin_m": 0.058386761779749254,
+      "minimum_swept_cone_flange_margin_m": 0.04911668639364027,
+      "course_detail": {
+        "visit": {
+          "end": "west",
+          "entry_arm": "left",
+          "exit_arm": "right",
+          "apex_reached": true,
+          "legal_return": true
+        },
+        "outcome": "returned",
+        "angle_around_bulb_deg": 180.0,
+        "whole_body_exited": true,
+        "final_zero_command_s": 0.0,
+        "furthest_stage": "at exit mouth",
+        "final_search_phase": "idle",
+        "sampled_row_intersection": false
+      },
+      "positive_swept_clearance": true,
+      "clear_completion": true,
+      "goal_time_s": 22.042857142857144,
+      "control_exposures": 662,
+      "case": "west",
+      "cruise_m_s": 1.0,
+      "mode": "adaptive",
+      "repeat": 2,
+      "course": "double-turnaround-j08",
+      "run": ".local/runs/autonomy-20261130T151843Z-6satk3lf",
+      "total_frames": 820,
+      "fresh_frames": 820,
+      "invalid_motion_after_initial_full_recording": 0,
+      "plant_steer_verification": true,
+      "native_failed_checks": [
+        "completed_round_trip"
+      ],
+      "scene_sha256": "65cbbd2898e1ba3a920cb19475636ce8aad8ae005db6a43afc831ed16590095b",
+      "profile_sha256": "545d0e692916141b43ab66bbdeaee77224f160392b320da15c6ecada08aa1eaa",
+      "policy_sha256": "28867ed51280fc74e78ce8c56817e2f99f6a47a01ec6ff05dc66fbe441c55e74",
+      "controls": {
+        "drive_frames": 659,
+        "short_target_frames": 20,
+        "short_target_by_path_mode": {
+          "bilateral_delaunay": 9,
+          "single_boundary": 11
+        },
+        "above_previous_one_row_lateral_fraction_frames": 48,
+        "preferred_m": {
+          "min": 0.7514831999379661,
+          "median": 1.1276987070997087,
+          "p95": 1.1368489080688724,
+          "max": 1.166674621478596
+        },
+        "actual_m": {
+          "min": 0.690070839889432,
+          "median": 1.1276987070997087,
+          "p95": 1.1368489080688724,
+          "max": 1.166674621478596
+        },
+        "short_target_m": {
+          "min": 0.690070839889432,
+          "median": 0.8873953852876382,
+          "p95": 1.0623937467524402,
+          "max": 1.1111934428533627
+        },
+        "commanded_speed_driving_m_s": {
+          "min": 0.053903157731489834,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "commanded_speed_on_short_targets_m_s": {
+          "min": 0.6782110344532705,
+          "median": 0.7564043541902672,
+          "p95": 0.8317589182191475,
+          "max": 0.8488618170745341
+        },
+        "shared_radius_cap_binding_frames": 5,
+        "adaptive_bound_at_speeds_below_shared_caps": {
+          "accel_speed_limit_m_s": 60,
+          "curve_speed_limit_m_s": 118
+        },
+        "shared_target_curvature_cap_binding_frames": 9,
+        "policy_compute_ms": {
+          "min": 0.013206,
+          "median": 2.721925,
+          "p95": 5.435318849999999,
+          "max": 15.693564
+        },
+        "course_distance_travelled_m": 20.84869999514858,
+        "mean_applied_speed_m_s": 0.9427418068320965,
+        "positive_commands_by_path_mode": {
+          "bilateral_delaunay": 602,
+          "single_boundary": 57
+        },
+        "stopped_after_driving": [
+          {
+            "first_sequence": 401,
+            "reason": "insufficient_forward_corridor",
+            "captures": 2,
+            "fresh_input": true,
+            "motion_source": "native",
+            "motion_valid": true,
+            "observed_cones": 9,
+            "candidate_gates": 21,
+            "candidate_paths": 0
+          }
+        ],
+        "stop_frames_after_driving": 2,
+        "invalid_motion_after_initial": 0,
+        "motion_sources": {
+          "stop": 1,
+          "native": 659,
+          "cone_gyro": 2
+        },
+        "steering_step_driving_deg": {
+          "min": 0.0004470463569954397,
+          "median": 0.10934854526520876,
+          "p95": 0.5839219896657108,
+          "max": 8.173659930165627
+        },
+        "steering_changes_ge_1deg_reversing_next_frame": 0,
+        "steering_step_sum_deg_per_m": 7.502271318621163,
+        "peak_abs_applied_lateral_acceleration_m_s2": 1.0620861482143844
+      },
+      "sampled_row_intersection": false,
+      "study_role": "independent_repeat",
+      "strict_pass": true
+    },
+    {
+      "goal_reached": true,
+      "progress_m": 20.894660532297074,
+      "minimum_swept_row_margin_m": 0.08238478843822444,
+      "minimum_swept_cone_flange_margin_m": 0.08748592667349717,
+      "course_detail": {
+        "visit": {
+          "end": "west",
+          "entry_arm": "left",
+          "exit_arm": "right",
+          "apex_reached": true,
+          "legal_return": true
+        },
+        "outcome": "returned",
+        "angle_around_bulb_deg": 180.0,
+        "whole_body_exited": true,
+        "final_zero_command_s": 0.0,
+        "furthest_stage": "at exit mouth",
+        "final_search_phase": "idle",
+        "sampled_row_intersection": false
+      },
+      "positive_swept_clearance": true,
+      "clear_completion": true,
+      "goal_time_s": 21.385714285714286,
+      "control_exposures": 642,
+      "case": "west",
+      "cruise_m_s": 1.0,
+      "mode": "fixed",
+      "repeat": 1,
+      "course": "double-turnaround-j08",
+      "run": ".local/runs/autonomy-20261130T144247Z-459m9ioi",
+      "total_frames": 820,
+      "fresh_frames": 820,
+      "invalid_motion_after_initial_full_recording": 0,
+      "plant_steer_verification": true,
+      "native_failed_checks": [
+        "completed_round_trip"
+      ],
+      "scene_sha256": "65cbbd2898e1ba3a920cb19475636ce8aad8ae005db6a43afc831ed16590095b",
+      "profile_sha256": "545d0e692916141b43ab66bbdeaee77224f160392b320da15c6ecada08aa1eaa",
+      "policy_sha256": "28867ed51280fc74e78ce8c56817e2f99f6a47a01ec6ff05dc66fbe441c55e74",
+      "controls": {
+        "drive_frames": 641,
+        "short_target_frames": 16,
+        "short_target_by_path_mode": {
+          "bilateral_delaunay": 8,
+          "single_boundary": 8
+        },
+        "above_previous_one_row_lateral_fraction_frames": 39,
+        "preferred_m": {
+          "min": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "actual_m": {
+          "min": 0.6944847081332151,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "short_target_m": {
+          "min": 0.6944847081332151,
+          "median": 0.8476807214633171,
+          "p95": 0.990436242756565,
+          "max": 0.9909701188541536
+        },
+        "commanded_speed_driving_m_s": {
+          "min": 0.6944847081332151,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "commanded_speed_on_short_targets_m_s": {
+          "min": 0.6944847081332151,
+          "median": 0.8384125147580432,
+          "p95": 0.990436242756565,
+          "max": 0.9909701188541536
+        },
+        "shared_radius_cap_binding_frames": 15,
+        "adaptive_bound_at_speeds_below_shared_caps": {},
+        "shared_target_curvature_cap_binding_frames": 58,
+        "policy_compute_ms": {
+          "min": 0.013409,
+          "median": 2.8060555000000003,
+          "p95": 7.422476399999993,
+          "max": 18.25765
+        },
+        "course_distance_travelled_m": 20.927729061413945,
+        "mean_applied_speed_m_s": 0.9763702464360797,
+        "positive_commands_by_path_mode": {
+          "bilateral_delaunay": 587,
+          "single_boundary": 54
+        },
+        "stopped_after_driving": [],
+        "stop_frames_after_driving": 0,
+        "invalid_motion_after_initial": 0,
+        "motion_sources": {
+          "stop": 1,
+          "native": 639,
+          "cone_gyro": 2
+        },
+        "steering_step_driving_deg": {
+          "min": 0.00010375229164416577,
+          "median": 0.13384251894585186,
+          "p95": 0.6695416004167932,
+          "max": 8.741471132659616
+        },
+        "steering_changes_ge_1deg_reversing_next_frame": 0,
+        "steering_step_sum_deg_per_m": 8.538015742183303,
+        "peak_abs_applied_lateral_acceleration_m_s2": 1.0893409275967425
+      },
+      "sampled_row_intersection": false,
+      "study_role": "primary_1mps",
+      "strict_pass": true
+    },
+    {
+      "goal_reached": true,
+      "progress_m": 20.89395407097748,
+      "minimum_swept_row_margin_m": 0.07884900880625448,
+      "minimum_swept_cone_flange_margin_m": 0.08488589907620901,
+      "course_detail": {
+        "visit": {
+          "end": "west",
+          "entry_arm": "left",
+          "exit_arm": "right",
+          "apex_reached": true,
+          "legal_return": true
+        },
+        "outcome": "returned",
+        "angle_around_bulb_deg": 180.0,
+        "whole_body_exited": true,
+        "final_zero_command_s": 0.0,
+        "furthest_stage": "at exit mouth",
+        "final_search_phase": "idle",
+        "sampled_row_intersection": false
+      },
+      "positive_swept_clearance": true,
+      "clear_completion": true,
+      "goal_time_s": 21.395238095238096,
+      "control_exposures": 642,
+      "case": "west",
+      "cruise_m_s": 1.0,
+      "mode": "fixed",
+      "repeat": 2,
+      "course": "double-turnaround-j08",
+      "run": ".local/runs/autonomy-20261130T151843Z-mv9yxo4g",
+      "total_frames": 820,
+      "fresh_frames": 820,
+      "invalid_motion_after_initial_full_recording": 0,
+      "plant_steer_verification": true,
+      "native_failed_checks": [
+        "completed_round_trip"
+      ],
+      "scene_sha256": "65cbbd2898e1ba3a920cb19475636ce8aad8ae005db6a43afc831ed16590095b",
+      "profile_sha256": "545d0e692916141b43ab66bbdeaee77224f160392b320da15c6ecada08aa1eaa",
+      "policy_sha256": "28867ed51280fc74e78ce8c56817e2f99f6a47a01ec6ff05dc66fbe441c55e74",
+      "controls": {
+        "drive_frames": 640,
+        "short_target_frames": 14,
+        "short_target_by_path_mode": {
+          "bilateral_delaunay": 7,
+          "single_boundary": 7
+        },
+        "above_previous_one_row_lateral_fraction_frames": 39,
+        "preferred_m": {
+          "min": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "actual_m": {
+          "min": 0.7175470641726277,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "short_target_m": {
+          "min": 0.7175470641726277,
+          "median": 0.8487561586590862,
+          "p95": 0.9804083485007956,
+          "max": 0.9919683342562212
+        },
+        "commanded_speed_driving_m_s": {
+          "min": 0.7175470641726277,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "commanded_speed_on_short_targets_m_s": {
+          "min": 0.7175470641726277,
+          "median": 0.839149376553839,
+          "p95": 0.9804083485007956,
+          "max": 0.9919683342562212
+        },
+        "shared_radius_cap_binding_frames": 13,
+        "adaptive_bound_at_speeds_below_shared_caps": {},
+        "shared_target_curvature_cap_binding_frames": 59,
+        "policy_compute_ms": {
+          "min": 0.015773,
+          "median": 2.7284415,
+          "p95": 6.868695699999992,
+          "max": 22.253865
+        },
+        "course_distance_travelled_m": 20.917473335201034,
+        "mean_applied_speed_m_s": 0.9758795477505265,
+        "positive_commands_by_path_mode": {
+          "bilateral_delaunay": 585,
+          "single_boundary": 55
+        },
+        "stopped_after_driving": [
+          {
+            "first_sequence": 384,
+            "reason": "insufficient_forward_corridor",
+            "captures": 1,
+            "fresh_input": true,
+            "motion_source": "native",
+            "motion_valid": true,
+            "observed_cones": 8,
+            "candidate_gates": 21,
+            "candidate_paths": 0
+          }
+        ],
+        "stop_frames_after_driving": 1,
+        "invalid_motion_after_initial": 0,
+        "motion_sources": {
+          "stop": 1,
+          "native": 639,
+          "cone_gyro": 2
+        },
+        "steering_step_driving_deg": {
+          "min": 0.0004013560102853475,
+          "median": 0.12994064563962526,
+          "p95": 0.6425649521148866,
+          "max": 8.756267932147768
+        },
+        "steering_changes_ge_1deg_reversing_next_frame": 0,
+        "steering_step_sum_deg_per_m": 8.334250655963727,
+        "peak_abs_applied_lateral_acceleration_m_s2": 1.0896397556036777
+      },
+      "sampled_row_intersection": false,
+      "study_role": "independent_repeat",
+      "strict_pass": true
+    }
+  ]
+}

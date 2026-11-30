@@ -1,0 +1,41 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+    subLayers = [@../variable_width_s_clean.usda@]
+)
+
+over "World"
+{
+    over "Cones"
+    {
+        over "Cone007" (active = false) {}
+        over "Cone012" (active = false) {}
+        over "Cone017" (active = false) {}
+        over "Cone025" (active = false) {}
+        over "Cone035" (active = false) {}
+        over "Cone041" (active = false) {}
+        over "Cone049" (active = false) {}
+        over "Cone054" (active = false) {}
+        over "Cone059" (active = false) {}
+        over "Cone064" (active = false) {}
+        over "Cone070" (active = false) {}
+        over "Cone077" (active = false) {}
+        over "Cone087" (active = false) {}
+        over "Cone095" (active = false) {}
+        over "Cone104" (active = false) {}
+        over "Cone111" (active = false) {}
+        over "Cone120" (active = false) {}
+        over "Cone127" (active = false) {}
+        over "Cone134" (active = false) {}
+        over "Cone142" (active = false) {}
+        over "Cone149" (active = false) {}
+        over "Cone157" (active = false) {}
+        over "Cone165" (active = false) {}
+        over "Cone175" (active = false) {}
+        over "Cone182" (active = false) {}
+        over "Cone191" (active = false) {}
+        over "Cone201" (active = false) {}
+    }
+}

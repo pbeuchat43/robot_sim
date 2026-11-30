@@ -1,0 +1,21 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+    subLayers = [@../variable_width_s.usda@]
+)
+
+over "World"
+{
+    over "Cones"
+    {
+        over "Cone013" (active = false) {}
+        over "Cone014" (active = false) {}
+        over "Cone024" (active = false) {}
+        over "Cone033" (active = false) {}
+        over "Cone039" (active = false) {}
+        over "Cone047" (active = false) {}
+        over "Cone048" (active = false) {}
+    }
+}

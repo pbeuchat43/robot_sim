@@ -12,8 +12,8 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 import numpy as np
 
-from courses import WIDTH_M, get_course
-from plot_speed_trial import INK, MUTED, style_axes
+from courses import WIDTH_M
+from plot_speed_trial import INK, MUTED, shared_course, style_axes
 
 
 MODES = {"off": ("Odometry off", "#91572e"),
@@ -85,8 +85,9 @@ def map_panel(ax, course, row, path, color):
 
 
 def comparison(manifest, runs, output):
-    course = get_course("circuit")
     trials = read_manifest(manifest)
+    displayed_runs = (runs / trials[mode, "adaptive", 2.5, 1]["run_directory"] for mode in MODES)
+    course = shared_course(displayed_runs, "circuit")
     fig = plt.figure(figsize=(11.8, 7.3), facecolor="white")
     grid = fig.add_gridspec(2, 3, left=.145, right=.965, top=.80, bottom=.12,
                             wspace=.15, hspace=.34, height_ratios=(.9, 1.45))

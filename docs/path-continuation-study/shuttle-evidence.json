@@ -1,0 +1,882 @@
+{
+  "policy_sha256": "28867ed51280fc74e78ce8c56817e2f99f6a47a01ec6ff05dc66fbe441c55e74",
+  "profile_sha256": "545d0e692916141b43ab66bbdeaee77224f160392b320da15c6ecada08aa1eaa",
+  "axes": "Recorded base coordinates in metres, x forward, y left. Previous sides +1 left and -1 right.",
+  "truth_use": "The two nearest surveyed cone centres are ranked only after replay, for evaluation.",
+  "runs": [
+    {
+      "run": "autonomy-20261130T150842Z-zyi0tt7t",
+      "course": "double-turnaround-j08",
+      "adaptive": false,
+      "stop_sequence": 1775,
+      "verified_decision_count": 1775,
+      "fresh_row_limit_s": 0.36,
+      "boundary_max_unseen_s": 0.85,
+      "min_fresh_per_side": 2,
+      "mode_history_last_two_seconds": [
+        {
+          "mode": "bilateral_delaunay",
+          "first_sequence": 1715,
+          "last_sequence": 1771
+        },
+        {
+          "mode": "single_boundary",
+          "first_sequence": 1772,
+          "last_sequence": 1774
+        },
+        {
+          "mode": "none",
+          "first_sequence": 1775,
+          "last_sequence": 1775
+        }
+      ],
+      "last_bilateral": {
+        "sequence": 1771,
+        "mode": "bilateral_delaunay",
+        "path_xy_m": [
+          [
+            -0.16,
+            0.0
+          ],
+          [
+            0.1682190763733329,
+            0.03079948393870857
+          ],
+          [
+            0.8020775965867617,
+            0.03935693043035429
+          ],
+          [
+            1.008234545997872,
+            0.08568537959187492
+          ]
+        ],
+        "endpoint_distance_from_axle_m": 1.1713726728666065,
+        "path_arclength_m": 1.1748756737401684,
+        "row_ids": [],
+        "row_side": null,
+        "gates": [
+          [
+            185,
+            186
+          ],
+          [
+            185,
+            188
+          ],
+          [
+            187,
+            188
+          ]
+        ],
+        "speed_m_s": 1.0
+      },
+      "last_supported": {
+        "sequence": 1774,
+        "mode": "single_boundary",
+        "path_xy_m": [
+          [
+            -0.16,
+            0.0
+          ],
+          [
+            0.36938383723027457,
+            0.013231774796191198
+          ],
+          [
+            0.8026247056078527,
+            0.10711347368885116
+          ]
+        ],
+        "endpoint_distance_from_axle_m": 0.9685657541397473,
+        "path_arclength_m": 0.9728452633513911,
+        "row_ids": [
+          184,
+          185,
+          187
+        ],
+        "row_side": "left",
+        "gates": [],
+        "speed_m_s": 0.9685657541397473
+      },
+      "rejection": "insufficient_forward_corridor",
+      "observations_in_base_m": [
+        [
+          0.6469456786889921,
+          0.641996157779685
+        ],
+        [
+          1.1123099164208414,
+          -0.5231268910206287
+        ],
+        [
+          3.3492802214700776,
+          -0.1837557092271186
+        ],
+        [
+          3.0980269786730026,
+          1.334646089545947
+        ],
+        [
+          3.5241329757762303,
+          1.4323038349467057
+        ],
+        [
+          0.25675099659261186,
+          0.5506746839368701
+        ],
+        [
+          4.400063339728035,
+          1.623169857235214
+        ]
+      ],
+      "candidates": [
+        {
+          "accepted": false,
+          "gates": [
+            [
+              185,
+              186
+            ],
+            [
+              185,
+              188
+            ],
+            [
+              187,
+              188
+            ]
+          ],
+          "same_ordered_undirected_gates_as_last_bilateral": true,
+          "path_xy_m": [
+            [
+              -0.16,
+              0.0
+            ],
+            [
+              0.04152181917291366,
+              0.021619029343729668
+            ],
+            [
+              0.6756025577019269,
+              0.015413705432188285
+            ],
+            [
+              0.8788986266600418,
+              0.05856226533111547
+            ]
+          ],
+          "endpoint_distance_from_axle_m": 1.0405478823181722,
+          "row_ids": {
+            "left": [
+              185,
+              187
+            ],
+            "right": [
+              186,
+              188
+            ]
+          },
+          "fresh_ids": {
+            "left": [
+              185,
+              187
+            ],
+            "right": [
+              188
+            ]
+          },
+          "would_pass_evidence_if_only_this_track_were_fresh": [
+            186
+          ]
+        }
+      ],
+      "tracks": [
+        {
+          "id": 184,
+          "xy": [
+            -0.6507246976271104,
+            0.43825933723543453
+          ],
+          "covariance": [
+            [
+              0.000446941998579334,
+              1.8541254570733919e-06
+            ],
+            [
+              1.854125457073391e-06,
+              0.00034765676193987286
+            ]
+          ],
+          "hits": 140,
+          "unseen_s": 0.8666666666666666,
+          "major_std_m": 0.02114182139299722,
+          "last_observed_sequence": 1749,
+          "previous_side": 1,
+          "current_assignment": null,
+          "nearest_two_survey_cones": [
+            {
+              "row": "right outer",
+              "index": 67,
+              "residual_m": 0.02368653750984188
+            },
+            {
+              "row": "right outer",
+              "index": 68,
+              "residual_m": 0.465745471150378
+            }
+          ]
+        },
+        {
+          "id": 185,
+          "xy": [
+            0.2386639528754547,
+            0.5564444155838779
+          ],
+          "covariance": [
+            [
+              0.00011553964824945316,
+              -3.980735910839636e-06
+            ],
+            [
+              -3.980735910839634e-06,
+              7.491274867273633e-05
+            ]
+          ],
+          "hits": 164,
+          "unseen_s": 0.0,
+          "major_std_m": 0.010766894506666888,
+          "last_observed_sequence": 1775,
+          "previous_side": 1,
+          "current_assignment": {
+            "current_observation_xy_m": [
+              0.25675099659261186,
+              0.5506746839368701
+            ],
+            "innovation_m": 0.021464747848434856,
+            "mahalanobis_squared": 0.4194513084807441
+          },
+          "nearest_two_survey_cones": [
+            {
+              "row": "right outer",
+              "index": 65,
+              "residual_m": 0.023375594839937713
+            },
+            {
+              "row": "right outer",
+              "index": 64,
+              "residual_m": 0.4323397683028322
+            }
+          ]
+        },
+        {
+          "id": 186,
+          "xy": [
+            -0.15562031452962738,
+            -0.5132063568964186
+          ],
+          "covariance": [
+            [
+              0.0003037938367337265,
+              1.3315047290266985e-06
+            ],
+            [
+              1.3315047290266976e-06,
+              0.00021807880262178676
+            ]
+          ],
+          "hits": 128,
+          "unseen_s": 0.4666666666666666,
+          "major_std_m": 0.017430275828403775,
+          "last_observed_sequence": 1761,
+          "previous_side": -1,
+          "current_assignment": null,
+          "nearest_two_survey_cones": [
+            {
+              "row": "left outer",
+              "index": 28,
+              "residual_m": 0.02101321651667895
+            },
+            {
+              "row": "right outer",
+              "index": 67,
+              "residual_m": 1.08798961638992
+            }
+          ]
+        },
+        {
+          "id": 187,
+          "xy": [
+            0.6452560907916843,
+            0.6427415353817323
+          ],
+          "covariance": [
+            [
+              0.0001323178819620616,
+              -9.423377511179865e-06
+            ],
+            [
+              -9.423377511179866e-06,
+              8.957157747866435e-05
+            ]
+          ],
+          "hits": 146,
+          "unseen_s": 0.0,
+          "major_std_m": 0.011588919788425349,
+          "last_observed_sequence": 1775,
+          "previous_side": 1,
+          "current_assignment": {
+            "current_observation_xy_m": [
+              0.6469456786889921,
+              0.641996157779685
+            ],
+            "innovation_m": 0.0020862832331552876,
+            "mahalanobis_squared": 0.0034132529718274656
+          },
+          "nearest_two_survey_cones": [
+            {
+              "row": "right outer",
+              "index": 64,
+              "residual_m": 0.02121594798560808
+            },
+            {
+              "row": "right outer",
+              "index": 65,
+              "residual_m": 0.4087019352189557
+            }
+          ]
+        },
+        {
+          "id": 188,
+          "xy": [
+            1.1125411625283992,
+            -0.5256170047195013
+          ],
+          "covariance": [
+            [
+              0.00014502600523780344,
+              1.0072488436419856e-05
+            ],
+            [
+              1.0072488436419851e-05,
+              0.00011199836574397635
+            ]
+          ],
+          "hits": 116,
+          "unseen_s": 0.0,
+          "major_std_m": 0.012159581986188644,
+          "last_observed_sequence": 1775,
+          "previous_side": -1,
+          "current_assignment": {
+            "current_observation_xy_m": [
+              1.1123099164208414,
+              -0.5231268910206287
+            ],
+            "innovation_m": 0.0028914765099125124,
+            "mahalanobis_squared": 0.00880693501507973
+          },
+          "nearest_two_survey_cones": [
+            {
+              "row": "left outer",
+              "index": 27,
+              "residual_m": 0.02034557612092449
+            },
+            {
+              "row": "left outer",
+              "index": 28,
+              "residual_m": 1.2616739152735987
+            }
+          ]
+        }
+      ],
+      "other_currently_observed_tracks": [
+        {
+          "id": 189,
+          "xy_m": [
+            3.101211128352688,
+            1.3354190588051453
+          ]
+        },
+        {
+          "id": 190,
+          "xy_m": [
+            3.349766297633842,
+            -0.18455263722690662
+          ]
+        },
+        {
+          "id": 191,
+          "xy_m": [
+            3.5251092981535908,
+            1.4337989633559325
+          ]
+        },
+        {
+          "id": 193,
+          "xy_m": [
+            4.400030001767688,
+            1.62287520460859
+          ]
+        }
+      ],
+      "transported_previous_path_xy_m": [
+        [
+          -0.19163972559298875,
+          -6.404324208973233e-05
+        ],
+        [
+          0.3378255359947782,
+          0.009362714244156543
+        ],
+        [
+          0.7717299418698848,
+          0.10012829131884307
+        ]
+      ],
+      "transported_endpoint_distance_from_axle_m": 0.9370946373228747,
+      "motion_source": "native",
+      "motion_delta": [
+        0.03163431588639587,
+        0.0014413541015025901,
+        0.007187050422158002
+      ]
+    },
+    {
+      "run": "autonomy-20261130T150842Z-9tghh0nw",
+      "course": "double-turnaround-j08",
+      "adaptive": true,
+      "stop_sequence": 1789,
+      "verified_decision_count": 1789,
+      "fresh_row_limit_s": 0.36,
+      "boundary_max_unseen_s": 0.85,
+      "min_fresh_per_side": 2,
+      "mode_history_last_two_seconds": [
+        {
+          "mode": "bilateral_delaunay",
+          "first_sequence": 1729,
+          "last_sequence": 1785
+        },
+        {
+          "mode": "single_boundary",
+          "first_sequence": 1786,
+          "last_sequence": 1788
+        },
+        {
+          "mode": "none",
+          "first_sequence": 1789,
+          "last_sequence": 1789
+        }
+      ],
+      "last_bilateral": {
+        "sequence": 1785,
+        "mode": "bilateral_delaunay",
+        "path_xy_m": [
+          [
+            -0.16,
+            0.0
+          ],
+          [
+            0.17944739050989125,
+            0.032404223786459574
+          ],
+          [
+            0.81472604938989,
+            0.043763849685523354
+          ],
+          [
+            1.0209187410931557,
+            0.09057639315223245
+          ]
+        ],
+        "endpoint_distance_from_axle_m": 1.1843872491974536,
+        "path_arclength_m": 1.1878106985653059,
+        "row_ids": [],
+        "row_side": null,
+        "gates": [
+          [
+            188,
+            189
+          ],
+          [
+            188,
+            191
+          ],
+          [
+            190,
+            191
+          ]
+        ],
+        "speed_m_s": 1.0
+      },
+      "last_supported": {
+        "sequence": 1788,
+        "mode": "single_boundary",
+        "path_xy_m": [
+          [
+            -0.16,
+            0.0
+          ],
+          [
+            0.3833086576265418,
+            0.016670342173054298
+          ],
+          [
+            0.8169695990328716,
+            0.11005438894647845
+          ]
+        ],
+        "endpoint_distance_from_axle_m": 0.9831488015355726,
+        "path_arclength_m": 0.9871659599506399,
+        "row_ids": [
+          187,
+          188,
+          190
+        ],
+        "row_side": "left",
+        "gates": [],
+        "speed_m_s": 0.8846567866291348
+      },
+      "rejection": "insufficient_forward_corridor",
+      "observations_in_base_m": [
+        [
+          0.6659253553630868,
+          0.6456970909776233
+        ],
+        [
+          1.1355107735671495,
+          -0.518993986231732
+        ],
+        [
+          0.2705244389543149,
+          0.5538733178390595
+        ],
+        [
+          3.371651918312054,
+          -0.17164064902167703
+        ],
+        [
+          3.1135794575527216,
+          1.350902784857296
+        ],
+        [
+          3.5420282976244715,
+          1.4453321340628256
+        ],
+        [
+          4.414893091181903,
+          1.642551784711702
+        ]
+      ],
+      "candidates": [
+        {
+          "accepted": false,
+          "gates": [
+            [
+              188,
+              189
+            ],
+            [
+              188,
+              191
+            ],
+            [
+              190,
+              191
+            ]
+          ],
+          "same_ordered_undirected_gates_as_last_bilateral": true,
+          "path_xy_m": [
+            [
+              -0.16,
+              0.0
+            ],
+            [
+              0.05704987915349971,
+              0.02340390158731931
+            ],
+            [
+              0.6929432708022487,
+              0.01951452008774357
+            ],
+            [
+              0.8972199511434613,
+              0.06269750593136636
+            ]
+          ],
+          "endpoint_distance_from_axle_m": 1.0590774298160623,
+          "row_ids": {
+            "left": [
+              188,
+              190
+            ],
+            "right": [
+              189,
+              191
+            ]
+          },
+          "fresh_ids": {
+            "left": [
+              188,
+              190
+            ],
+            "right": [
+              191
+            ]
+          },
+          "would_pass_evidence_if_only_this_track_were_fresh": [
+            189
+          ]
+        }
+      ],
+      "tracks": [
+        {
+          "id": 187,
+          "xy": [
+            -0.6379617611056119,
+            0.4386108474508599
+          ],
+          "covariance": [
+            [
+              0.0004461973110605785,
+              1.5553317679396934e-06
+            ],
+            [
+              1.55533176793969e-06,
+              0.00034661116802463807
+            ]
+          ],
+          "hits": 150,
+          "unseen_s": 0.8666666666666666,
+          "major_std_m": 0.021123957873416175,
+          "last_observed_sequence": 1763,
+          "previous_side": 1,
+          "current_assignment": null,
+          "nearest_two_survey_cones": [
+            {
+              "row": "right outer",
+              "index": 67,
+              "residual_m": 0.025811570938252412
+            },
+            {
+              "row": "right outer",
+              "index": 68,
+              "residual_m": 0.4583319991220311
+            }
+          ]
+        },
+        {
+          "id": 188,
+          "xy": [
+            0.25314871820678486,
+            0.5596858644048549
+          ],
+          "covariance": [
+            [
+              0.00011516177137265937,
+              -4.1184186306629145e-06
+            ],
+            [
+              -4.1184186306629145e-06,
+              7.47048370670131e-05
+            ]
+          ],
+          "hits": 164,
+          "unseen_s": 0.0,
+          "major_std_m": 0.010750663222763347,
+          "last_observed_sequence": 1789,
+          "previous_side": 1,
+          "current_assignment": {
+            "current_observation_xy_m": [
+              0.2705244389543149,
+              0.5538733178390595
+            ],
+            "innovation_m": 0.02069847555553981,
+            "mahalanobis_squared": 0.3902619860830849
+          },
+          "nearest_two_survey_cones": [
+            {
+              "row": "right outer",
+              "index": 65,
+              "residual_m": 0.02320383830769091
+            },
+            {
+              "row": "right outer",
+              "index": 64,
+              "residual_m": 0.4369397007697478
+            }
+          ]
+        },
+        {
+          "id": 189,
+          "xy": [
+            -0.13904895989978544,
+            -0.5128780612302163
+          ],
+          "covariance": [
+            [
+              0.00030360694746870743,
+              1.908986085817946e-06
+            ],
+            [
+              1.9089860858179447e-06,
+              0.00021820624914920588
+            ]
+          ],
+          "hits": 134,
+          "unseen_s": 0.4666666666666666,
+          "major_std_m": 0.017425544418372595,
+          "last_observed_sequence": 1775,
+          "previous_side": -1,
+          "current_assignment": null,
+          "nearest_two_survey_cones": [
+            {
+              "row": "left outer",
+              "index": 28,
+              "residual_m": 0.024095032499149027
+            },
+            {
+              "row": "right outer",
+              "index": 67,
+              "residual_m": 1.084910643386285
+            }
+          ]
+        },
+        {
+          "id": 190,
+          "xy": [
+            0.66170207888921,
+            0.6460518360921005
+          ],
+          "covariance": [
+            [
+              0.00013212941972287016,
+              -9.60698289694463e-06
+            ],
+            [
+              -9.606982896944623e-06,
+              8.961009974442022e-05
+            ]
+          ],
+          "hits": 143,
+          "unseen_s": 0.0,
+          "major_std_m": 0.011584441981292297,
+          "last_observed_sequence": 1789,
+          "previous_side": 1,
+          "current_assignment": {
+            "current_observation_xy_m": [
+              0.6659253553630868,
+              0.6456970909776233
+            ],
+            "innovation_m": 0.004726792466687006,
+            "mahalanobis_squared": 0.015449139627036012
+          },
+          "nearest_two_survey_cones": [
+            {
+              "row": "right outer",
+              "index": 64,
+              "residual_m": 0.023139768244375115
+            },
+            {
+              "row": "right outer",
+              "index": 65,
+              "residual_m": 0.4059399722087323
+            }
+          ]
+        },
+        {
+          "id": 191,
+          "xy": [
+            1.1327378233977126,
+            -0.5206568242293678
+          ],
+          "covariance": [
+            [
+              0.00014470470361584647,
+              1.004510960902378e-05
+            ],
+            [
+              1.0045109609023783e-05,
+              0.00011235260809025234
+            ]
+          ],
+          "hits": 102,
+          "unseen_s": 0.0,
+          "major_std_m": 0.012147834949094508,
+          "last_observed_sequence": 1789,
+          "previous_side": -1,
+          "current_assignment": {
+            "current_observation_xy_m": [
+              1.1355107735671495,
+              -0.518993986231732
+            ],
+            "innovation_m": 0.0036395546535613298,
+            "mahalanobis_squared": 0.009253815978823228
+          },
+          "nearest_two_survey_cones": [
+            {
+              "row": "left outer",
+              "index": 27,
+              "residual_m": 0.023189305647946763
+            },
+            {
+              "row": "left outer",
+              "index": 28,
+              "residual_m": 1.258229483036774
+            }
+          ]
+        }
+      ],
+      "other_currently_observed_tracks": [
+        {
+          "id": 192,
+          "xy_m": [
+            3.119441537011338,
+            1.348994544034973
+          ]
+        },
+        {
+          "id": 193,
+          "xy_m": [
+            3.3682467875142232,
+            -0.17222649753759917
+          ]
+        },
+        {
+          "id": 194,
+          "xy_m": [
+            3.5388029414494526,
+            1.4442341701577515
+          ]
+        },
+        {
+          "id": 196,
+          "xy_m": [
+            4.4124916267027805,
+            1.6400118102557835
+          ]
+        }
+      ],
+      "transported_previous_path_xy_m": [
+        [
+          -0.19070731651167996,
+          -0.0006423839018734967
+        ],
+        [
+          0.35269916767081,
+          0.012456879762425807
+        ],
+        [
+          0.7869644794273036,
+          0.10298881500210025
+        ]
+      ],
+      "transported_endpoint_distance_from_axle_m": 0.9525483826622987,
+      "motion_source": "native",
+      "motion_delta": [
+        0.03069897595487724,
+        0.001895731501193681,
+        0.006572220294419163
+      ]
+    }
+  ]
+}

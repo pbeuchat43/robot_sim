@@ -1,0 +1,196 @@
+[
+  {
+    "mode": "fixed",
+    "run": ".local/runs/autonomy-20261130T150842Z-zyi0tt7t",
+    "source_sequence": 1774,
+    "stop_sequence": 1775,
+    "capture_evidence": {
+      "selected_ego_delta": [
+        0.03163431588639587,
+        0.0014413541015025901,
+        0.007187050422158002
+      ],
+      "support": [
+        {
+          "id": 184,
+          "hits": 140,
+          "old_unseen_s": 0.8333333333333333,
+          "unseen_s": 0.8666666666666666,
+          "principal_sigma_m": 0.02114182139299722,
+          "min_distance_to_current_observation_m": 0.9144120218881482
+        },
+        {
+          "id": 185,
+          "hits": 164,
+          "old_unseen_s": 0.0,
+          "unseen_s": 0.0,
+          "principal_sigma_m": 0.01076689450666689,
+          "min_distance_to_current_observation_m": 0.021464747848434995
+        },
+        {
+          "id": 187,
+          "hits": 146,
+          "old_unseen_s": 0.0,
+          "unseen_s": 0.0,
+          "principal_sigma_m": 0.011588919788425349,
+          "min_distance_to_current_observation_m": 0.002086283233155187
+        }
+      ],
+      "transported_path": [
+        [
+          -0.16,
+          0.0
+        ],
+        [
+          0.33782553599477777,
+          0.009362714244156658
+        ],
+        [
+          0.7717299418698853,
+          0.10012829131884296
+        ]
+      ],
+      "endpoint_radius_m": 0.9370946373228752,
+      "path_length_m": 0.9412096615342675,
+      "min_centerline_to_tracked_cone_m": 0.5132250445990663,
+      "footprint_clear_on_arc_to_target": true
+    },
+    "survey_only": {
+      "support": [
+        {
+          "id": 184,
+          "row": "right outer",
+          "index": 67,
+          "nearest_residual_m": 0.02368653750984188,
+          "runner_up_residual_m": 0.465745471150378
+        },
+        {
+          "id": 185,
+          "row": "right outer",
+          "index": 65,
+          "nearest_residual_m": 0.023375594839937713,
+          "runner_up_residual_m": 0.4323397683028322
+        },
+        {
+          "id": 187,
+          "row": "right outer",
+          "index": 64,
+          "nearest_residual_m": 0.02121594798560808,
+          "runner_up_residual_m": 0.40870193521895576
+        }
+      ],
+      "hypothetical_arc_from_capture": {
+        "steering_rad": 0.07284516621681263,
+        "rear_arc_m": 0.9388869741330987,
+        "pose_samples": 151,
+        "body_to_surveyed_boundary": {
+          "at_capture_m": 0.3346075140873204,
+          "minimum_sampled_m": 0.3346075140873204,
+          "at_target_m": 0.42537030977554613
+        },
+        "body_to_cone_flange": {
+          "at_capture_m": 0.3456856395499679,
+          "minimum_sampled_m": 0.34410925331473274,
+          "at_target_m": 0.38287030977554615
+        }
+      }
+    }
+  },
+  {
+    "mode": "adaptive",
+    "run": ".local/runs/autonomy-20261130T150842Z-9tghh0nw",
+    "source_sequence": 1788,
+    "stop_sequence": 1789,
+    "capture_evidence": {
+      "selected_ego_delta": [
+        0.03069897595487724,
+        0.001895731501193681,
+        0.006572220294419163
+      ],
+      "support": [
+        {
+          "id": 187,
+          "hits": 150,
+          "old_unseen_s": 0.8333333333333333,
+          "unseen_s": 0.8666666666666666,
+          "principal_sigma_m": 0.021123957873416175,
+          "min_distance_to_current_observation_m": 0.9157688642770709
+        },
+        {
+          "id": 188,
+          "hits": 164,
+          "old_unseen_s": 0.0,
+          "unseen_s": 0.0,
+          "principal_sigma_m": 0.010750663222763347,
+          "min_distance_to_current_observation_m": 0.02069847555553997
+        },
+        {
+          "id": 190,
+          "hits": 143,
+          "old_unseen_s": 0.0,
+          "unseen_s": 0.0,
+          "principal_sigma_m": 0.011584441981292295,
+          "min_distance_to_current_observation_m": 0.004726792466687006
+        }
+      ],
+      "transported_path": [
+        [
+          -0.16,
+          0.0
+        ],
+        [
+          0.35269916767081017,
+          0.012456879762425918
+        ],
+        [
+          0.7869644794273034,
+          0.10298881500210025
+        ]
+      ],
+      "endpoint_radius_m": 0.9525483826622985,
+      "path_length_m": 0.9564520900533646,
+      "min_centerline_to_tracked_cone_m": 0.5132356353155514,
+      "footprint_clear_on_arc_to_target": true
+    },
+    "survey_only": {
+      "support": [
+        {
+          "id": 187,
+          "row": "right outer",
+          "index": 67,
+          "nearest_residual_m": 0.025811570938252412,
+          "runner_up_residual_m": 0.4583319991220311
+        },
+        {
+          "id": 188,
+          "row": "right outer",
+          "index": 65,
+          "nearest_residual_m": 0.02320383830769091,
+          "runner_up_residual_m": 0.4369397007697478
+        },
+        {
+          "id": 190,
+          "row": "right outer",
+          "index": 64,
+          "nearest_residual_m": 0.023139768244375115,
+          "runner_up_residual_m": 0.40593997220873224
+        }
+      ],
+      "hypothetical_arc_from_capture": {
+        "steering_rad": 0.07251598592937349,
+        "rear_arc_m": 0.9544140591633669,
+        "pose_samples": 151,
+        "body_to_surveyed_boundary": {
+          "at_capture_m": 0.3332933974396495,
+          "minimum_sampled_m": 0.3332933974396495,
+          "at_target_m": 0.42510138259655417
+        },
+        "body_to_cone_flange": {
+          "at_capture_m": 0.34525742411014404,
+          "minimum_sampled_m": 0.3437969153311564,
+          "at_target_m": 0.3826013825965542
+        }
+      }
+    }
+  }
+]

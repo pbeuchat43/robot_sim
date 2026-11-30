@@ -1,0 +1,19 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+    subLayers = [@../../../../blue_cone_s_bend.usda@]
+)
+
+over "World"
+{
+    over "Cones"
+    {
+        over "L08" (active = false) {}
+        over "L15" (active = false) {}
+        over "R06" (active = false) {}
+        over "R11" (active = false) {}
+        over "R17" (active = false) {}
+    }
+}

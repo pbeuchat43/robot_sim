@@ -14,6 +14,31 @@ except ImportError:
 
 
 class CourseSurveys(unittest.TestCase):
+    def test_missing_layout_removes_whole_instances_and_keeps_original_ids(self):
+        import courses
+        import re
+        for name in courses.COURSE_NAMES:
+            with self.subTest(course=name):
+                ids = set(courses.legacy_missing_cones(name))
+                self.assertTrue(ids)
+                overlay = courses.course_scene_path(name, "missing").read_text()
+                self.assertEqual(ids, set(re.findall(r'over "(\w+)" \(active = false\)', overlay)))
+                if name == "bend":
+                    continue
+                base, missing = get_course(name), get_course(name, "missing")
+                self.assertEqual(missing.cones, tuple(c for c in base.cones if c.id not in ids))
+                self.assertEqual(base.centerline, missing.centerline)
+                for side in ("left", "right"):
+                    row = [c for c in base.cones if c.side == side]
+                    omitted = [i for i,c in enumerate(row) if c.id in ids]
+                    self.assertTrue(omitted)
+                    self.assertTrue(all(5 <= b-a <= 10 for a,b in zip(omitted, omitted[1:])))
+                    if base.closed:
+                        self.assertTrue(5 <= omitted[0]+len(row)-omitted[-1] <= 10)
+                    else:
+                        self.assertGreater(omitted[0], 0)
+                        self.assertLess(omitted[-1], len(row)-1)
+
     def test_centerline_start_finish_curvature_and_sampling(self):
         s_bend = get_course("s-bend")
         circuit = get_course("circuit")

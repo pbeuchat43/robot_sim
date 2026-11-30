@@ -267,13 +267,16 @@ def stream(app, args):
             time.sleep(max(0.0, 1 / args.fps - (time.monotonic() - start)))
 
 
-def run_headless(producer, args):
+def run_headless(producer, args, *, zero_delay=False):
     from isaacsim import SimulationApp
 
     # Kit extensions must be imported only after the application starts.
     app = SimulationApp({
         "headless": True, "renderer": "RealTimePathTracing", "multi_gpu": False,
         "disable_viewport_updates": True,
+        # Same renderer fence and completion order as Isaac 6.2's zero-delay experience.
+        "extra_args": (["--/app/hydraEngine/waitIdle=true", "--/app/updateOrder/checkForHydraRenderComplete=1000"]
+                       if zero_delay else []),
     })
     try:
         producer(app, args)

@@ -1,0 +1,680 @@
+{
+  "scope": "Independent, one-capture counterfactuals on saved Isaac runs. The planner starts from the identical tracked state, history and current sensor inputs for all six radii. The capture's camera pose is fixed.",
+  "verification": "Each input prefix reproduced the logged mode, gate IDs, boundary IDs, and path before the six lookaheads were tried. The current policy source and archived parameter profile are hash checked.",
+  "lateral_margin_m": "0.54 \u00d7 lookahead minus absolute lateral target distance from the rear axle. Negative values exceed the one-sided planner's existing limit. A positive value only passes this individual test.",
+  "reproduction": [
+    ".local/export-tools/venv/bin/python autonomy/inspect_apex_decision.py .local/runs/autonomy-20261130T122037Z-8wennz_i --sequence 369 --probe-lookaheads .5 .6 .7 .8 .9 1",
+    ".local/export-tools/venv/bin/python autonomy/inspect_apex_decision.py .local/runs/autonomy-20261130T122632Z-1p0xu3e4 --sequence 344 --probe-lookaheads .5 .6 .7 .8 .9 1",
+    ".local/export-tools/venv/bin/python autonomy/inspect_apex_decision.py .local/runs/autonomy-20261130T122632Z-rc64t1tl --sequence 343 --probe-lookaheads .5 .6 .7 .8 .9 1"
+  ],
+  "captures": [
+    {
+      "run": ".local/runs/autonomy-20261130T122037Z-8wennz_i",
+      "sequence": 369,
+      "verified_replay_frames": 369,
+      "recorded_lookahead_m": 0.8,
+      "recorded_mode": "none",
+      "accepted_observations": 6,
+      "trials": [
+        {
+          "lookahead_m": 0.5,
+          "mode": "single_boundary",
+          "reason": "supported_boundary_row",
+          "candidate_gates": 18,
+          "candidate_paths": 0,
+          "selected_boundary_ids": [
+            50,
+            52,
+            51,
+            48,
+            46,
+            43,
+            36
+          ]
+        },
+        {
+          "lookahead_m": 0.6,
+          "mode": "single_boundary",
+          "reason": "supported_boundary_row",
+          "candidate_gates": 18,
+          "candidate_paths": 0,
+          "selected_boundary_ids": [
+            50,
+            52,
+            51,
+            48,
+            46,
+            43,
+            36
+          ]
+        },
+        {
+          "lookahead_m": 0.7,
+          "mode": "single_boundary",
+          "reason": "supported_boundary_row",
+          "candidate_gates": 18,
+          "candidate_paths": 0,
+          "selected_boundary_ids": [
+            50,
+            52,
+            51,
+            48,
+            46,
+            43,
+            36
+          ]
+        },
+        {
+          "lookahead_m": 0.8,
+          "mode": "none",
+          "reason": "insufficient_forward_corridor",
+          "candidate_gates": 18,
+          "candidate_paths": 0,
+          "selected_boundary_ids": []
+        },
+        {
+          "lookahead_m": 0.9,
+          "mode": "none",
+          "reason": "insufficient_forward_corridor",
+          "candidate_gates": 18,
+          "candidate_paths": 0,
+          "selected_boundary_ids": []
+        },
+        {
+          "lookahead_m": 1.0,
+          "mode": "none",
+          "reason": "insufficient_forward_corridor",
+          "candidate_gates": 18,
+          "candidate_paths": 0,
+          "selected_boundary_ids": []
+        }
+      ],
+      "selected_chains": [
+        {
+          "track_ids": [
+            50,
+            52,
+            51,
+            48,
+            46,
+            43,
+            36
+          ],
+          "side": "left",
+          "fitted_path_xy_m": [
+            [
+              -0.16,
+              0.0
+            ],
+            [
+              -0.050308071434687046,
+              0.024874824770070636
+            ],
+            [
+              0.11135958311966584,
+              -0.02486401255352383
+            ],
+            [
+              0.265438333617546,
+              -0.11435722828877404
+            ],
+            [
+              0.3942176379153711,
+              -0.23368444184297416
+            ],
+            [
+              0.48517259817603015,
+              -0.3666614576514405
+            ],
+            [
+              0.5841232213917391,
+              -0.7297043259707198
+            ]
+          ],
+          "targets": [
+            {
+              "lookahead_m": 0.5,
+              "evaluated_by_single_boundary": true,
+              "target_xy_m": [
+                0.3139437876614619,
+                -0.15930249884137748
+              ],
+              "max_abs_lateral_m": 0.27,
+              "lateral_margin_m": 0.11069750115862254
+            },
+            {
+              "lookahead_m": 0.6,
+              "evaluated_by_single_boundary": true,
+              "target_xy_m": [
+                0.3930706686542996,
+                -0.23262165736295037
+              ],
+              "max_abs_lateral_m": 0.324,
+              "lateral_margin_m": 0.09137834263704964
+            },
+            {
+              "lookahead_m": 0.7,
+              "evaluated_by_single_boundary": true,
+              "target_xy_m": [
+                0.45854228725019974,
+                -0.32772769013815606
+              ],
+              "max_abs_lateral_m": 0.378,
+              "lateral_margin_m": 0.050272309861843945
+            },
+            {
+              "lookahead_m": 0.8,
+              "evaluated_by_single_boundary": true,
+              "target_xy_m": [
+                0.5060279034341167,
+                -0.4431781039798278
+              ],
+              "max_abs_lateral_m": 0.43200000000000005,
+              "lateral_margin_m": -0.01117810397982777
+            },
+            {
+              "lookahead_m": 0.9,
+              "evaluated_by_single_boundary": true,
+              "target_xy_m": [
+                0.5395649872533825,
+                -0.5662233027783075
+              ],
+              "max_abs_lateral_m": 0.48600000000000004,
+              "lateral_margin_m": -0.08022330277830741
+            },
+            {
+              "lookahead_m": 1.0,
+              "evaluated_by_single_boundary": true,
+              "target_xy_m": [
+                0.5711732555959255,
+                -0.6821918134229226
+              ],
+              "max_abs_lateral_m": 0.54,
+              "lateral_margin_m": -0.14219181342292253
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": ".local/runs/autonomy-20261130T122632Z-1p0xu3e4",
+      "sequence": 344,
+      "verified_replay_frames": 344,
+      "recorded_lookahead_m": 1.0,
+      "recorded_mode": "none",
+      "accepted_observations": 9,
+      "trials": [
+        {
+          "lookahead_m": 0.5,
+          "mode": "bilateral_delaunay",
+          "reason": "supported_gate_path",
+          "candidate_gates": 22,
+          "candidate_paths": 3,
+          "selected_boundary_ids": []
+        },
+        {
+          "lookahead_m": 0.6,
+          "mode": "bilateral_delaunay",
+          "reason": "supported_gate_path",
+          "candidate_gates": 22,
+          "candidate_paths": 3,
+          "selected_boundary_ids": []
+        },
+        {
+          "lookahead_m": 0.7,
+          "mode": "bilateral_delaunay",
+          "reason": "supported_gate_path",
+          "candidate_gates": 22,
+          "candidate_paths": 2,
+          "selected_boundary_ids": []
+        },
+        {
+          "lookahead_m": 0.8,
+          "mode": "bilateral_delaunay",
+          "reason": "supported_gate_path",
+          "candidate_gates": 22,
+          "candidate_paths": 1,
+          "selected_boundary_ids": []
+        },
+        {
+          "lookahead_m": 0.9,
+          "mode": "single_boundary",
+          "reason": "supported_boundary_row",
+          "candidate_gates": 22,
+          "candidate_paths": 0,
+          "selected_boundary_ids": [
+            45,
+            48,
+            50,
+            52,
+            54,
+            55,
+            57
+          ]
+        },
+        {
+          "lookahead_m": 1.0,
+          "mode": "none",
+          "reason": "insufficient_forward_corridor",
+          "candidate_gates": 22,
+          "candidate_paths": 0,
+          "selected_boundary_ids": []
+        }
+      ],
+      "selected_chains": [
+        {
+          "track_ids": [
+            45,
+            48,
+            50,
+            52,
+            54,
+            55,
+            57
+          ],
+          "side": "right",
+          "fitted_path_xy_m": [
+            [
+              -0.16,
+              0.0
+            ],
+            [
+              -0.030818394941941905,
+              -0.12206743632099865
+            ],
+            [
+              0.14601229277722907,
+              -0.08353341266804554
+            ],
+            [
+              0.31598103775382147,
+              -0.003958916495889031
+            ],
+            [
+              0.463756305636649,
+              0.11158990967627219
+            ],
+            [
+              0.571838509952266,
+              0.2437928603309632
+            ],
+            [
+              0.7092192616551345,
+              0.6168250141034031
+            ]
+          ],
+          "targets": [
+            {
+              "lookahead_m": 0.5,
+              "evaluated_by_single_boundary": false,
+              "target_xy_m": [
+                0.33978521106319226,
+                0.014654105312857886
+              ],
+              "max_abs_lateral_m": 0.27,
+              "lateral_margin_m": 0.25534589468714214
+            },
+            {
+              "lookahead_m": 0.6,
+              "evaluated_by_single_boundary": false,
+              "target_xy_m": [
+                0.43351943697007966,
+                0.0879470177932124
+              ],
+              "max_abs_lateral_m": 0.324,
+              "lateral_margin_m": 0.2360529822067876
+            },
+            {
+              "lookahead_m": 0.7,
+              "evaluated_by_single_boundary": false,
+              "target_xy_m": [
+                0.5172476031852073,
+                0.17701888029216523
+              ],
+              "max_abs_lateral_m": 0.378,
+              "lateral_margin_m": 0.20098111970783478
+            },
+            {
+              "lookahead_m": 0.8,
+              "evaluated_by_single_boundary": false,
+              "target_xy_m": [
+                0.5872589534455639,
+                0.2856642373406946
+              ],
+              "max_abs_lateral_m": 0.43200000000000005,
+              "lateral_margin_m": 0.14633576265930542
+            },
+            {
+              "lookahead_m": 0.9,
+              "evaluated_by_single_boundary": true,
+              "target_xy_m": [
+                0.6364269195665496,
+                0.4191708026446221
+              ],
+              "max_abs_lateral_m": 0.48600000000000004,
+              "lateral_margin_m": 0.06682919735537796
+            },
+            {
+              "lookahead_m": 1.0,
+              "evaluated_by_single_boundary": true,
+              "target_xy_m": [
+                0.6811953740492503,
+                0.5407313035863024
+              ],
+              "max_abs_lateral_m": 0.54,
+              "lateral_margin_m": -0.0007313035863023565
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": ".local/runs/autonomy-20261130T122632Z-rc64t1tl",
+      "sequence": 343,
+      "verified_replay_frames": 343,
+      "recorded_lookahead_m": 1.0,
+      "recorded_mode": "none",
+      "accepted_observations": 9,
+      "trials": [
+        {
+          "lookahead_m": 0.5,
+          "mode": "single_boundary",
+          "reason": "supported_boundary_row",
+          "candidate_gates": 25,
+          "candidate_paths": 0,
+          "selected_boundary_ids": [
+            42,
+            43,
+            46,
+            49,
+            52,
+            54,
+            50
+          ]
+        },
+        {
+          "lookahead_m": 0.6,
+          "mode": "single_boundary",
+          "reason": "supported_boundary_row",
+          "candidate_gates": 25,
+          "candidate_paths": 0,
+          "selected_boundary_ids": [
+            42,
+            43,
+            46,
+            49,
+            52,
+            54,
+            50
+          ]
+        },
+        {
+          "lookahead_m": 0.7,
+          "mode": "single_boundary",
+          "reason": "supported_boundary_row",
+          "candidate_gates": 25,
+          "candidate_paths": 0,
+          "selected_boundary_ids": [
+            42,
+            43,
+            46,
+            49,
+            52,
+            54,
+            50
+          ]
+        },
+        {
+          "lookahead_m": 0.8,
+          "mode": "single_boundary",
+          "reason": "supported_boundary_row",
+          "candidate_gates": 25,
+          "candidate_paths": 0,
+          "selected_boundary_ids": [
+            42,
+            43,
+            46,
+            49,
+            52,
+            54,
+            51
+          ]
+        },
+        {
+          "lookahead_m": 0.9,
+          "mode": "single_boundary",
+          "reason": "supported_boundary_row",
+          "candidate_gates": 25,
+          "candidate_paths": 0,
+          "selected_boundary_ids": [
+            42,
+            43,
+            46,
+            49,
+            52,
+            54,
+            51
+          ]
+        },
+        {
+          "lookahead_m": 1.0,
+          "mode": "none",
+          "reason": "insufficient_forward_corridor",
+          "candidate_gates": 25,
+          "candidate_paths": 0,
+          "selected_boundary_ids": []
+        }
+      ],
+      "selected_chains": [
+        {
+          "track_ids": [
+            42,
+            43,
+            46,
+            49,
+            52,
+            54,
+            50
+          ],
+          "side": "left",
+          "fitted_path_xy_m": [
+            [
+              -0.16,
+              0.0
+            ],
+            [
+              -0.022155542518396618,
+              0.13568598477439553
+            ],
+            [
+              0.14631897954897252,
+              0.10116216310048398
+            ],
+            [
+              0.3098797309581923,
+              0.02619723170266025
+            ],
+            [
+              0.4534288619834219,
+              -0.08579231927894249
+            ],
+            [
+              0.55413195201534,
+              -0.2073533973904909
+            ],
+            [
+              0.6882202797707679,
+              -0.7630355236801991
+            ]
+          ],
+          "targets": [
+            {
+              "lookahead_m": 0.5,
+              "evaluated_by_single_boundary": true,
+              "target_xy_m": [
+                0.3399926846821192,
+                0.00270467453991681
+              ],
+              "max_abs_lateral_m": 0.27,
+              "lateral_margin_m": 0.2672953254600832
+            },
+            {
+              "lookahead_m": 0.6,
+              "evaluated_by_single_boundary": true,
+              "target_xy_m": [
+                0.43567169287802154,
+                -0.07193910135546604
+              ],
+              "max_abs_lateral_m": 0.324,
+              "lateral_margin_m": 0.25206089864453396
+            },
+            {
+              "lookahead_m": 0.7,
+              "evaluated_by_single_boundary": true,
+              "target_xy_m": [
+                0.5199963330855204,
+                -0.16614748565730936
+              ],
+              "max_abs_lateral_m": 0.378,
+              "lateral_margin_m": 0.21185251434269065
+            },
+            {
+              "lookahead_m": 0.8,
+              "evaluated_by_single_boundary": true,
+              "target_xy_m": [
+                0.5783871815225559,
+                -0.30787070364550134
+              ],
+              "max_abs_lateral_m": 0.43200000000000005,
+              "lateral_margin_m": 0.12412929635449871
+            },
+            {
+              "lookahead_m": 0.9,
+              "evaluated_by_single_boundary": true,
+              "target_xy_m": [
+                0.6146531112498346,
+                -0.458162151678804
+              ],
+              "max_abs_lateral_m": 0.48600000000000004,
+              "lateral_margin_m": 0.027837848321196068
+            },
+            {
+              "lookahead_m": 1.0,
+              "evaluated_by_single_boundary": true,
+              "target_xy_m": [
+                0.6466985321146271,
+                -0.5909631784503209
+              ],
+              "max_abs_lateral_m": 0.54,
+              "lateral_margin_m": -0.050963178450320834
+            }
+          ]
+        },
+        {
+          "track_ids": [
+            42,
+            43,
+            46,
+            49,
+            52,
+            54,
+            51
+          ],
+          "side": "left",
+          "fitted_path_xy_m": [
+            [
+              -0.16,
+              0.0
+            ],
+            [
+              -0.022155542518396618,
+              0.13568598477439553
+            ],
+            [
+              0.14631897954897252,
+              0.10116216310048398
+            ],
+            [
+              0.3098797309581923,
+              0.02619723170266025
+            ],
+            [
+              0.45150623499114106,
+              -0.08357355288879634
+            ],
+            [
+              0.5560599481782156,
+              -0.2100602489188902
+            ],
+            [
+              0.6901656049301829,
+              -0.5688948801538556
+            ]
+          ],
+          "targets": [
+            {
+              "lookahead_m": 0.5,
+              "evaluated_by_single_boundary": true,
+              "target_xy_m": [
+                0.33999183076137984,
+                0.0028581763213091672
+              ],
+              "max_abs_lateral_m": 0.27,
+              "lateral_margin_m": 0.2671418236786908
+            },
+            {
+              "lookahead_m": 0.6,
+              "evaluated_by_single_boundary": true,
+              "target_xy_m": [
+                0.43574193455393984,
+                -0.07135507980465917
+              ],
+              "max_abs_lateral_m": 0.324,
+              "lateral_margin_m": 0.25264492019534085
+            },
+            {
+              "lookahead_m": 0.7,
+              "evaluated_by_single_boundary": true,
+              "target_xy_m": [
+                0.5199427776754175,
+                -0.16636652033097762
+              ],
+              "max_abs_lateral_m": 0.378,
+              "lateral_margin_m": 0.21163347966902238
+            },
+            {
+              "lookahead_m": 0.8,
+              "evaluated_by_single_boundary": true,
+              "target_xy_m": [
+                0.585764644949226,
+                -0.28954290587709963
+              ],
+              "max_abs_lateral_m": 0.43200000000000005,
+              "lateral_margin_m": 0.14245709412290042
+            },
+            {
+              "lookahead_m": 0.9,
+              "evaluated_by_single_boundary": true,
+              "target_xy_m": [
+                0.6351284620523195,
+                -0.42162866225425555
+              ],
+              "max_abs_lateral_m": 0.48600000000000004,
+              "lateral_margin_m": 0.0643713377457445
+            },
+            {
+              "lookahead_m": 1.0,
+              "evaluated_by_single_boundary": true,
+              "target_xy_m": [
+                0.6802112037673977,
+                -0.5422592858252777
+              ],
+              "max_abs_lateral_m": 0.54,
+              "lateral_margin_m": -0.0022592858252776793
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

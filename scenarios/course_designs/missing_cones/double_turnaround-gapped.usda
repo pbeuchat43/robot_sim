@@ -1,0 +1,24 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+    subLayers = [@../double_turnaround.usda@]
+)
+
+over "World"
+{
+    over "Cones"
+    {
+        over "Cone006" (active = false) {}
+        over "Cone010" (active = false) {}
+        over "Cone022" (active = false) {}
+        over "Cone032" (active = false) {}
+        over "Cone043" (active = false) {}
+        over "Cone050" (active = false) {}
+        over "Cone064" (active = false) {}
+        over "Cone066" (active = false) {}
+        over "Cone073" (active = false) {}
+        over "Cone080" (active = false) {}
+    }
+}

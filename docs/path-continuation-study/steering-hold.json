@@ -1,0 +1,1147 @@
+{
+  "method": "Archived drive-to-stop transitions through each published task finish or timeout. At each fresh nominal geometry loss, use the actual pose and actuators at capture. Command 0.20 m/s with the last issued steering angle for the indicated duration, then zero speed and zero steering to rest. The zero-duration rollout reproduces the next recorded pose. Survey rows and physical cones score the entire rectangle on replayed actuator substeps; margins include an inter-sample motion bound. No new captures or policy updates are simulated after the log branches. These are open-loop stress probes of unconditional steering retention. Zero natural switches indicate no exposure to this decision.",
+  "input_sha256": "7ddeb33348edbdf654b54fdf3c1b7d58bf650d0e477645a48061c92441fd5b38",
+  "records": [
+    {
+      "case": "bend",
+      "mode": "adaptive",
+      "repeat": 1,
+      "run": ".local/runs/autonomy-20261130T144415Z-2z0719n5",
+      "control_exposures": 164,
+      "natural_drive_to_stop_events": 0,
+      "events": []
+    },
+    {
+      "case": "bend",
+      "mode": "fixed",
+      "repeat": 1,
+      "run": ".local/runs/autonomy-20261130T144415Z-wzy49iy8",
+      "control_exposures": 158,
+      "natural_drive_to_stop_events": 0,
+      "events": []
+    },
+    {
+      "case": "east",
+      "mode": "adaptive",
+      "repeat": 1,
+      "run": ".local/runs/autonomy-20261130T144118Z-j7jsl4v1",
+      "control_exposures": 661,
+      "natural_drive_to_stop_events": 0,
+      "events": []
+    },
+    {
+      "case": "east",
+      "mode": "adaptive",
+      "repeat": 2,
+      "run": ".local/runs/autonomy-20261130T151714Z-18qbcgxg",
+      "control_exposures": 659,
+      "natural_drive_to_stop_events": 0,
+      "events": []
+    },
+    {
+      "case": "east",
+      "mode": "fixed",
+      "repeat": 1,
+      "run": ".local/runs/autonomy-20261130T144118Z-1lwj2vx0",
+      "control_exposures": 645,
+      "natural_drive_to_stop_events": 0,
+      "events": []
+    },
+    {
+      "case": "east",
+      "mode": "fixed",
+      "repeat": 2,
+      "run": ".local/runs/autonomy-20261130T151714Z-oropdgpe",
+      "control_exposures": 645,
+      "natural_drive_to_stop_events": 0,
+      "events": []
+    },
+    {
+      "case": "fork",
+      "mode": "adaptive",
+      "repeat": 1,
+      "run": ".local/runs/autonomy-20261130T144445Z-xqw0cvee",
+      "control_exposures": 904,
+      "natural_drive_to_stop_events": 0,
+      "events": []
+    },
+    {
+      "case": "fork",
+      "mode": "fixed",
+      "repeat": 1,
+      "run": ".local/runs/autonomy-20261130T144446Z-kuk6kp1h",
+      "control_exposures": 896,
+      "natural_drive_to_stop_events": 0,
+      "events": []
+    },
+    {
+      "case": "fork-gap3",
+      "mode": "adaptive",
+      "repeat": 1,
+      "run": ".local/runs/autonomy-20261130T150141Z-28fuzi9u",
+      "control_exposures": 906,
+      "natural_drive_to_stop_events": 0,
+      "events": []
+    },
+    {
+      "case": "fork-gap3-approach",
+      "mode": "adaptive",
+      "repeat": 1,
+      "run": ".local/runs/autonomy-20261130T145910Z-i5ln1bsq",
+      "control_exposures": 1500,
+      "natural_drive_to_stop_events": 2,
+      "events": [
+        {
+          "sequence": 94,
+          "stopped_captures": 102,
+          "observations": 7,
+          "previous_mode": "bilateral_delaunay",
+          "previous_path_m": 1.2533242867375822,
+          "previous_target_radius_m": 1.1302873117777272,
+          "previous_support_ids": 4,
+          "previous_support_ids_seen_now": 3,
+          "starting_speed_m_s": 1.0,
+          "prior_steering_rad": -0.020759818951840453,
+          "rollouts": [
+            {
+              "hold_s": 0,
+              "rear_travel_to_rest_m": 0.166666666666667,
+              "minimum_swept_body_to_cone_flange_m": 0.32530143050583926,
+              "minimum_swept_row_margin_m": 0.3328313699056078,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 0.5,
+              "rear_travel_to_rest_m": 0.21333333333333365,
+              "minimum_swept_body_to_cone_flange_m": 0.32527697763932983,
+              "minimum_swept_row_margin_m": 0.33280691703909837,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 1.0,
+              "rear_travel_to_rest_m": 0.3133333333333323,
+              "minimum_swept_body_to_cone_flange_m": 0.32527697763932983,
+              "minimum_swept_row_margin_m": 0.33280691703909837,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 2.0,
+              "rear_travel_to_rest_m": 0.5133333333333268,
+              "minimum_swept_body_to_cone_flange_m": 0.32527697763932983,
+              "minimum_swept_row_margin_m": 0.33280691703909837,
+              "sampled_row_intersection": false
+            }
+          ]
+        },
+        {
+          "sequence": 210,
+          "stopped_captures": 1291,
+          "observations": 6,
+          "previous_mode": "single_boundary",
+          "previous_path_m": 1.3732634314505359,
+          "previous_target_radius_m": 0.9449472652446226,
+          "previous_support_ids": 3,
+          "previous_support_ids_seen_now": 1,
+          "starting_speed_m_s": 0.5630191190647964,
+          "prior_steering_rad": -0.030440885882688597,
+          "rollouts": [
+            {
+              "hold_s": 0,
+              "rear_travel_to_rest_m": 0.05283999076286819,
+              "minimum_swept_body_to_cone_flange_m": 0.3714014782870443,
+              "minimum_swept_row_margin_m": 0.37308584578159426,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 0.5,
+              "rear_travel_to_rest_m": 0.12863871615854858,
+              "minimum_swept_body_to_cone_flange_m": 0.3713877818876147,
+              "minimum_swept_row_margin_m": 0.37307214938216465,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 1.0,
+              "rear_travel_to_rest_m": 0.2286387161585488,
+              "minimum_swept_body_to_cone_flange_m": 0.3713877818876147,
+              "minimum_swept_row_margin_m": 0.37307214938216465,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 2.0,
+              "rear_travel_to_rest_m": 0.4286387161585443,
+              "minimum_swept_body_to_cone_flange_m": 0.3713877818876147,
+              "minimum_swept_row_margin_m": 0.37307214938216465,
+              "sampled_row_intersection": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "fork-gap3-approach",
+      "mode": "fixed",
+      "repeat": 1,
+      "run": ".local/runs/autonomy-20261130T145910Z-891817ds",
+      "control_exposures": 1500,
+      "natural_drive_to_stop_events": 2,
+      "events": [
+        {
+          "sequence": 88,
+          "stopped_captures": 102,
+          "observations": 7,
+          "previous_mode": "bilateral_delaunay",
+          "previous_path_m": 1.2511025684753563,
+          "previous_target_radius_m": 1.0,
+          "previous_support_ids": 4,
+          "previous_support_ids_seen_now": 3,
+          "starting_speed_m_s": 1.0,
+          "prior_steering_rad": -0.019869065115261667,
+          "rollouts": [
+            {
+              "hold_s": 0,
+              "rear_travel_to_rest_m": 0.166666666666667,
+              "minimum_swept_body_to_cone_flange_m": 0.32374729179124323,
+              "minimum_swept_row_margin_m": 0.3350994090131338,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 0.5,
+              "rear_travel_to_rest_m": 0.21333333333333365,
+              "minimum_swept_body_to_cone_flange_m": 0.3237228396541758,
+              "minimum_swept_row_margin_m": 0.33507495687606637,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 1.0,
+              "rear_travel_to_rest_m": 0.3133333333333323,
+              "minimum_swept_body_to_cone_flange_m": 0.3237228396541758,
+              "minimum_swept_row_margin_m": 0.33507495687606637,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 2.0,
+              "rear_travel_to_rest_m": 0.5133333333333268,
+              "minimum_swept_body_to_cone_flange_m": 0.3237228396541758,
+              "minimum_swept_row_margin_m": 0.33507495687606637,
+              "sampled_row_intersection": false
+            }
+          ]
+        },
+        {
+          "sequence": 204,
+          "stopped_captures": 1297,
+          "observations": 6,
+          "previous_mode": "single_boundary",
+          "previous_path_m": 1.2591756849620268,
+          "previous_target_radius_m": 1.0,
+          "previous_support_ids": 3,
+          "previous_support_ids_seen_now": 1,
+          "starting_speed_m_s": 1.0,
+          "prior_steering_rad": -0.02432129124329588,
+          "rollouts": [
+            {
+              "hold_s": 0,
+              "rear_travel_to_rest_m": 0.166666666666667,
+              "minimum_swept_body_to_cone_flange_m": 0.37409185959898933,
+              "minimum_swept_row_margin_m": 0.38707006520840453,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 0.5,
+              "rear_travel_to_rest_m": 0.21333333333333365,
+              "minimum_swept_body_to_cone_flange_m": 0.3740674034278402,
+              "minimum_swept_row_margin_m": 0.3870456090372554,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 1.0,
+              "rear_travel_to_rest_m": 0.3133333333333323,
+              "minimum_swept_body_to_cone_flange_m": 0.3740674034278402,
+              "minimum_swept_row_margin_m": 0.3870456090372554,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 2.0,
+              "rear_travel_to_rest_m": 0.5133333333333268,
+              "minimum_swept_body_to_cone_flange_m": 0.3740674034278402,
+              "minimum_swept_row_margin_m": 0.3870456090372554,
+              "sampled_row_intersection": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "fork-gap3",
+      "mode": "fixed",
+      "repeat": 1,
+      "run": ".local/runs/autonomy-20261130T150141Z-j9pp5fkc",
+      "control_exposures": 895,
+      "natural_drive_to_stop_events": 0,
+      "events": []
+    },
+    {
+      "case": "full-s-gap3",
+      "mode": "adaptive",
+      "repeat": 1,
+      "run": ".local/runs/autonomy-20261130T150340Z-joeo3l1q",
+      "control_exposures": 3050,
+      "natural_drive_to_stop_events": 3,
+      "events": [
+        {
+          "sequence": 78,
+          "stopped_captures": 5,
+          "observations": 10,
+          "previous_mode": "single_boundary",
+          "previous_path_m": 2.9293007939025015,
+          "previous_target_radius_m": 1.1273615480566912,
+          "previous_support_ids": 5,
+          "previous_support_ids_seen_now": 4,
+          "starting_speed_m_s": 1.0,
+          "prior_steering_rad": 0.06892782663020038,
+          "rollouts": [
+            {
+              "hold_s": 0,
+              "rear_travel_to_rest_m": 0.166666666666667,
+              "minimum_swept_body_to_cone_flange_m": 0.13583336610666366,
+              "minimum_swept_row_margin_m": 0.17833336610666367,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 0.5,
+              "rear_travel_to_rest_m": 0.21333333333333365,
+              "minimum_swept_body_to_cone_flange_m": 0.1355373305049358,
+              "minimum_swept_row_margin_m": 0.16469623883540163,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 1.0,
+              "rear_travel_to_rest_m": 0.3133333333333323,
+              "minimum_swept_body_to_cone_flange_m": 0.1355373305049358,
+              "minimum_swept_row_margin_m": 0.14682963059911044,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 2.0,
+              "rear_travel_to_rest_m": 0.5133333333333268,
+              "minimum_swept_body_to_cone_flange_m": 0.06692228144405471,
+              "minimum_swept_row_margin_m": 0.10942228144405472,
+              "sampled_row_intersection": false
+            }
+          ]
+        },
+        {
+          "sequence": 695,
+          "stopped_captures": 4,
+          "observations": 4,
+          "previous_mode": "bilateral_delaunay",
+          "previous_path_m": 1.4154946038487763,
+          "previous_target_radius_m": 1.126550769845438,
+          "previous_support_ids": 5,
+          "previous_support_ids_seen_now": 2,
+          "starting_speed_m_s": 1.0,
+          "prior_steering_rad": -0.03818913853634667,
+          "rollouts": [
+            {
+              "hold_s": 0,
+              "rear_travel_to_rest_m": 0.166666666666667,
+              "minimum_swept_body_to_cone_flange_m": 0.6157598564036921,
+              "minimum_swept_row_margin_m": 0.6511060526930394,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 0.5,
+              "rear_travel_to_rest_m": 0.21333333333333365,
+              "minimum_swept_body_to_cone_flange_m": 0.6075188088834856,
+              "minimum_swept_row_margin_m": 0.6500188088834856,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 1.0,
+              "rear_travel_to_rest_m": 0.3133333333333323,
+              "minimum_swept_body_to_cone_flange_m": 0.603400881642695,
+              "minimum_swept_row_margin_m": 0.645900881642695,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 2.0,
+              "rear_travel_to_rest_m": 0.5133333333333268,
+              "minimum_swept_body_to_cone_flange_m": 0.5983968116295417,
+              "minimum_swept_row_margin_m": 0.6408968116295417,
+              "sampled_row_intersection": false
+            }
+          ]
+        },
+        {
+          "sequence": 702,
+          "stopped_captures": 2349,
+          "observations": 3,
+          "previous_mode": "single_boundary",
+          "previous_path_m": 1.1540753952518992,
+          "previous_target_radius_m": 1.0006828816447433,
+          "previous_support_ids": 3,
+          "previous_support_ids_seen_now": 1,
+          "starting_speed_m_s": 0.7096917938019561,
+          "prior_steering_rad": -0.17835066053584753,
+          "rollouts": [
+            {
+              "hold_s": 0,
+              "rear_travel_to_rest_m": 0.083951160919985,
+              "minimum_swept_body_to_cone_flange_m": 0.6016957809331058,
+              "minimum_swept_row_margin_m": 0.6441957809331058,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 0.5,
+              "rear_travel_to_rest_m": 0.14997170799985468,
+              "minimum_swept_body_to_cone_flange_m": 0.575371111681956,
+              "minimum_swept_row_margin_m": 0.617871111681956,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 1.0,
+              "rear_travel_to_rest_m": 0.2499717079998549,
+              "minimum_swept_body_to_cone_flange_m": 0.5576244911680474,
+              "minimum_swept_row_margin_m": 0.6001244911680473,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 2.0,
+              "rear_travel_to_rest_m": 0.4499717079998498,
+              "minimum_swept_body_to_cone_flange_m": 0.5319489935050684,
+              "minimum_swept_row_margin_m": 0.5521833897966267,
+              "sampled_row_intersection": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "full-s-gap3",
+      "mode": "fixed",
+      "repeat": 1,
+      "run": ".local/runs/autonomy-20261130T150340Z-hbaph0vh",
+      "control_exposures": 3050,
+      "natural_drive_to_stop_events": 3,
+      "events": [
+        {
+          "sequence": 73,
+          "stopped_captures": 4,
+          "observations": 9,
+          "previous_mode": "single_boundary",
+          "previous_path_m": 2.900700713288311,
+          "previous_target_radius_m": 1.0,
+          "previous_support_ids": 5,
+          "previous_support_ids_seen_now": 4,
+          "starting_speed_m_s": 1.0,
+          "prior_steering_rad": 0.06312251892055457,
+          "rollouts": [
+            {
+              "hold_s": 0,
+              "rear_travel_to_rest_m": 0.166666666666667,
+              "minimum_swept_body_to_cone_flange_m": 0.1440796670405503,
+              "minimum_swept_row_margin_m": 0.17332933763438332,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 0.5,
+              "rear_travel_to_rest_m": 0.21333333333333365,
+              "minimum_swept_body_to_cone_flange_m": 0.14357992462584593,
+              "minimum_swept_row_margin_m": 0.15051788989619283,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 1.0,
+              "rear_travel_to_rest_m": 0.3133333333333323,
+              "minimum_swept_body_to_cone_flange_m": 0.13722021230013018,
+              "minimum_swept_row_margin_m": 0.13285123848587385,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 2.0,
+              "rear_travel_to_rest_m": 0.5133333333333268,
+              "minimum_swept_body_to_cone_flange_m": 0.05791587884033382,
+              "minimum_swept_row_margin_m": 0.10041587884033382,
+              "sampled_row_intersection": false
+            }
+          ]
+        },
+        {
+          "sequence": 284,
+          "stopped_captures": 13,
+          "observations": 8,
+          "previous_mode": "single_boundary",
+          "previous_path_m": 2.0568565552724127,
+          "previous_target_radius_m": 1.0,
+          "previous_support_ids": 3,
+          "previous_support_ids_seen_now": 2,
+          "starting_speed_m_s": 1.0,
+          "prior_steering_rad": -0.017718815837615056,
+          "rollouts": [
+            {
+              "hold_s": 0,
+              "rear_travel_to_rest_m": 0.166666666666667,
+              "minimum_swept_body_to_cone_flange_m": 0.4458706255203853,
+              "minimum_swept_row_margin_m": 0.4607950822640898,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 0.5,
+              "rear_travel_to_rest_m": 0.21333333333333365,
+              "minimum_swept_body_to_cone_flange_m": 0.4458461749841544,
+              "minimum_swept_row_margin_m": 0.46077063172785887,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 1.0,
+              "rear_travel_to_rest_m": 0.3133333333333323,
+              "minimum_swept_body_to_cone_flange_m": 0.4395198392400976,
+              "minimum_swept_row_margin_m": 0.46077063172785887,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 2.0,
+              "rear_travel_to_rest_m": 0.5133333333333268,
+              "minimum_swept_body_to_cone_flange_m": 0.4216351489886826,
+              "minimum_swept_row_margin_m": 0.46077063172785887,
+              "sampled_row_intersection": false
+            }
+          ]
+        },
+        {
+          "sequence": 341,
+          "stopped_captures": 2710,
+          "observations": 10,
+          "previous_mode": "single_boundary",
+          "previous_path_m": 3.001394193139357,
+          "previous_target_radius_m": 1.0,
+          "previous_support_ids": 4,
+          "previous_support_ids_seen_now": 4,
+          "starting_speed_m_s": 1.0,
+          "prior_steering_rad": 0.21084772722822168,
+          "rollouts": [
+            {
+              "hold_s": 0,
+              "rear_travel_to_rest_m": 0.166666666666667,
+              "minimum_swept_body_to_cone_flange_m": 0.09479195717689082,
+              "minimum_swept_row_margin_m": -0.00039115646258503655,
+              "sampled_row_intersection": true
+            },
+            {
+              "hold_s": 0.5,
+              "rear_travel_to_rest_m": 0.21333333333333365,
+              "minimum_swept_body_to_cone_flange_m": 0.039659360722220385,
+              "minimum_swept_row_margin_m": 0.010040350122762215,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 1.0,
+              "rear_travel_to_rest_m": 0.3133333333333323,
+              "minimum_swept_body_to_cone_flange_m": -0.0447598439147857,
+              "minimum_swept_row_margin_m": -0.0006237418259950573,
+              "sampled_row_intersection": true
+            },
+            {
+              "hold_s": 2.0,
+              "rear_travel_to_rest_m": 0.5133333333333268,
+              "minimum_swept_body_to_cone_flange_m": -0.0447598439147857,
+              "minimum_swept_row_margin_m": -0.0006237418259950573,
+              "sampled_row_intersection": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "round-trip",
+      "mode": "adaptive",
+      "repeat": 1,
+      "run": ".local/runs/autonomy-20261130T150842Z-9tghh0nw",
+      "control_exposures": 4500,
+      "natural_drive_to_stop_events": 1,
+      "events": [
+        {
+          "sequence": 1789,
+          "stopped_captures": 2712,
+          "observations": 7,
+          "previous_mode": "single_boundary",
+          "previous_path_m": 0.9871659599506397,
+          "previous_target_radius_m": 0.9831488015355724,
+          "previous_support_ids": 3,
+          "previous_support_ids_seen_now": 2,
+          "starting_speed_m_s": 0.8846567866291347,
+          "prior_steering_rad": 0.07274143909865716,
+          "rollouts": [
+            {
+              "hold_s": 0,
+              "rear_travel_to_rest_m": 0.13043860315907677,
+              "minimum_swept_body_to_cone_flange_m": 0.3429693983385387,
+              "minimum_swept_row_margin_m": 0.3310053716680441,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 0.5,
+              "rear_travel_to_rest_m": 0.18479481738380116,
+              "minimum_swept_body_to_cone_flange_m": 0.34294768891564414,
+              "minimum_swept_row_margin_m": 0.3309836622451496,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 1.0,
+              "rear_travel_to_rest_m": 0.28479481738380064,
+              "minimum_swept_body_to_cone_flange_m": 0.34294768891564414,
+              "minimum_swept_row_margin_m": 0.3309836622451496,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 2.0,
+              "rear_travel_to_rest_m": 0.48479481738379526,
+              "minimum_swept_body_to_cone_flange_m": 0.34294768891564414,
+              "minimum_swept_row_margin_m": 0.3309836622451496,
+              "sampled_row_intersection": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "round-trip",
+      "mode": "fixed",
+      "repeat": 1,
+      "run": ".local/runs/autonomy-20261130T150842Z-zyi0tt7t",
+      "control_exposures": 4500,
+      "natural_drive_to_stop_events": 1,
+      "events": [
+        {
+          "sequence": 1775,
+          "stopped_captures": 2726,
+          "observations": 7,
+          "previous_mode": "single_boundary",
+          "previous_path_m": 0.9728452633513918,
+          "previous_target_radius_m": 0.9685657541397478,
+          "previous_support_ids": 3,
+          "previous_support_ids_seen_now": 2,
+          "starting_speed_m_s": 0.9685657541397478,
+          "prior_steering_rad": 0.07294484644390577,
+          "rollouts": [
+            {
+              "hold_s": 0,
+              "rear_travel_to_rest_m": 0.1563587202932185,
+              "minimum_swept_body_to_cone_flange_m": 0.3431781529090578,
+              "minimum_swept_row_margin_m": 0.3321000274464103,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 0.5,
+              "rear_travel_to_rest_m": 0.20512100335056868,
+              "minimum_swept_body_to_cone_flange_m": 0.34290935199218064,
+              "minimum_swept_row_margin_m": 0.3320762414702618,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 1.0,
+              "rear_travel_to_rest_m": 0.3051210033505676,
+              "minimum_swept_body_to_cone_flange_m": 0.34290935199218064,
+              "minimum_swept_row_margin_m": 0.3320762414702618,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 2.0,
+              "rear_travel_to_rest_m": 0.505121003350562,
+              "minimum_swept_body_to_cone_flange_m": 0.34290935199218064,
+              "minimum_swept_row_margin_m": 0.3320762414702618,
+              "sampled_row_intersection": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "s-gap3-approach",
+      "mode": "adaptive",
+      "repeat": 1,
+      "run": ".local/runs/autonomy-20261130T151620Z-9xzisx9s",
+      "control_exposures": 460,
+      "natural_drive_to_stop_events": 2,
+      "events": [
+        {
+          "sequence": 229,
+          "stopped_captures": 14,
+          "observations": 10,
+          "previous_mode": "single_boundary",
+          "previous_path_m": 3.388143885916383,
+          "previous_target_radius_m": 1.1290166684769112,
+          "previous_support_ids": 3,
+          "previous_support_ids_seen_now": 3,
+          "starting_speed_m_s": 1.0,
+          "prior_steering_rad": 0.047974359809142074,
+          "rollouts": [
+            {
+              "hold_s": 0,
+              "rear_travel_to_rest_m": 0.166666666666667,
+              "minimum_swept_body_to_cone_flange_m": 0.20675553617816522,
+              "minimum_swept_row_margin_m": -0.002503764020867906,
+              "sampled_row_intersection": true
+            },
+            {
+              "hold_s": 0.5,
+              "rear_travel_to_rest_m": 0.21333333333333365,
+              "minimum_swept_body_to_cone_flange_m": 0.2182585195512179,
+              "minimum_swept_row_margin_m": -0.0025282579251877995,
+              "sampled_row_intersection": true
+            },
+            {
+              "hold_s": 1.0,
+              "rear_travel_to_rest_m": 0.3133333333333323,
+              "minimum_swept_body_to_cone_flange_m": 0.2182585195512179,
+              "minimum_swept_row_margin_m": -0.0025282579251877995,
+              "sampled_row_intersection": true
+            },
+            {
+              "hold_s": 2.0,
+              "rear_travel_to_rest_m": 0.5133333333333268,
+              "minimum_swept_body_to_cone_flange_m": 0.2182585195512179,
+              "minimum_swept_row_margin_m": -0.0025282579251877995,
+              "sampled_row_intersection": true
+            }
+          ]
+        },
+        {
+          "sequence": 280,
+          "stopped_captures": 181,
+          "observations": 6,
+          "previous_mode": "single_boundary",
+          "previous_path_m": 2.3416624245203863,
+          "previous_target_radius_m": 1.1220978654750486,
+          "previous_support_ids": 3,
+          "previous_support_ids_seen_now": 2,
+          "starting_speed_m_s": 1.0,
+          "prior_steering_rad": -0.0849104685678098,
+          "rollouts": [
+            {
+              "hold_s": 0,
+              "rear_travel_to_rest_m": 0.166666666666667,
+              "minimum_swept_body_to_cone_flange_m": 0.2823787605249522,
+              "minimum_swept_row_margin_m": 0.3021616539261132,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 0.5,
+              "rear_travel_to_rest_m": 0.21333333333333365,
+              "minimum_swept_body_to_cone_flange_m": 0.2823541524307351,
+              "minimum_swept_row_margin_m": 0.3021370458318961,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 1.0,
+              "rear_travel_to_rest_m": 0.3133333333333323,
+              "minimum_swept_body_to_cone_flange_m": 0.2823541524307351,
+              "minimum_swept_row_margin_m": 0.3021370458318961,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 2.0,
+              "rear_travel_to_rest_m": 0.5133333333333268,
+              "minimum_swept_body_to_cone_flange_m": 0.2823541524307351,
+              "minimum_swept_row_margin_m": 0.3021370458318961,
+              "sampled_row_intersection": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "s-gap3-approach",
+      "mode": "fixed",
+      "repeat": 1,
+      "run": ".local/runs/autonomy-20261130T151620Z-8eed11_a",
+      "control_exposures": 460,
+      "natural_drive_to_stop_events": 1,
+      "events": [
+        {
+          "sequence": 257,
+          "stopped_captures": 204,
+          "observations": 7,
+          "previous_mode": "single_boundary",
+          "previous_path_m": 2.198319376980553,
+          "previous_target_radius_m": 1.0,
+          "previous_support_ids": 3,
+          "previous_support_ids_seen_now": 2,
+          "starting_speed_m_s": 1.0,
+          "prior_steering_rad": -0.09521600651571759,
+          "rollouts": [
+            {
+              "hold_s": 0,
+              "rear_travel_to_rest_m": 0.166666666666667,
+              "minimum_swept_body_to_cone_flange_m": 0.387860037221925,
+              "minimum_swept_row_margin_m": 0.34668036940148095,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 0.5,
+              "rear_travel_to_rest_m": 0.21333333333333365,
+              "minimum_swept_body_to_cone_flange_m": 0.3878353851091233,
+              "minimum_swept_row_margin_m": 0.3466557172886792,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 1.0,
+              "rear_travel_to_rest_m": 0.3133333333333323,
+              "minimum_swept_body_to_cone_flange_m": 0.3878353851091233,
+              "minimum_swept_row_margin_m": 0.3466557172886792,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 2.0,
+              "rear_travel_to_rest_m": 0.5133333333333268,
+              "minimum_swept_body_to_cone_flange_m": 0.3878353851091233,
+              "minimum_swept_row_margin_m": 0.3466557172886792,
+              "sampled_row_intersection": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "s-gap3-extended",
+      "mode": "adaptive",
+      "repeat": 1,
+      "run": ".local/runs/autonomy-20261130T152023Z-34hq_1vg",
+      "control_exposures": 900,
+      "natural_drive_to_stop_events": 1,
+      "events": [
+        {
+          "sequence": 263,
+          "stopped_captures": 638,
+          "observations": 5,
+          "previous_mode": "single_boundary",
+          "previous_path_m": 2.2406499966810394,
+          "previous_target_radius_m": 1.1028952201652942,
+          "previous_support_ids": 3,
+          "previous_support_ids_seen_now": 2,
+          "starting_speed_m_s": 0.978671632013932,
+          "prior_steering_rad": -0.08658567808796971,
+          "rollouts": [
+            {
+              "hold_s": 0,
+              "rear_travel_to_rest_m": 0.1596415289460414,
+              "minimum_swept_body_to_cone_flange_m": 0.34310136839639355,
+              "minimum_swept_row_margin_m": 0.32017228094189576,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 0.5,
+              "rear_travel_to_rest_m": 0.2077300868117793,
+              "minimum_swept_body_to_cone_flange_m": 0.3430772822828922,
+              "minimum_swept_row_margin_m": 0.3201481948283944,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 1.0,
+              "rear_travel_to_rest_m": 0.3077300868117781,
+              "minimum_swept_body_to_cone_flange_m": 0.3430772822828922,
+              "minimum_swept_row_margin_m": 0.3201481948283944,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 2.0,
+              "rear_travel_to_rest_m": 0.5077300868117726,
+              "minimum_swept_body_to_cone_flange_m": 0.3430772822828922,
+              "minimum_swept_row_margin_m": 0.3201481948283944,
+              "sampled_row_intersection": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "s-gap3-extended",
+      "mode": "fixed",
+      "repeat": 1,
+      "run": ".local/runs/autonomy-20261130T152023Z-9qcqg42c",
+      "control_exposures": 900,
+      "natural_drive_to_stop_events": 1,
+      "events": [
+        {
+          "sequence": 257,
+          "stopped_captures": 644,
+          "observations": 7,
+          "previous_mode": "single_boundary",
+          "previous_path_m": 2.1959230635096296,
+          "previous_target_radius_m": 1.0,
+          "previous_support_ids": 3,
+          "previous_support_ids_seen_now": 2,
+          "starting_speed_m_s": 1.0,
+          "prior_steering_rad": -0.09560032243536318,
+          "rollouts": [
+            {
+              "hold_s": 0,
+              "rear_travel_to_rest_m": 0.166666666666667,
+              "minimum_swept_body_to_cone_flange_m": 0.38788170479224227,
+              "minimum_swept_row_margin_m": 0.3467631058770908,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 0.5,
+              "rear_travel_to_rest_m": 0.21333333333333365,
+              "minimum_swept_body_to_cone_flange_m": 0.38785705093428846,
+              "minimum_swept_row_margin_m": 0.346738452019137,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 1.0,
+              "rear_travel_to_rest_m": 0.3133333333333323,
+              "minimum_swept_body_to_cone_flange_m": 0.38785705093428846,
+              "minimum_swept_row_margin_m": 0.346738452019137,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 2.0,
+              "rear_travel_to_rest_m": 0.5133333333333268,
+              "minimum_swept_body_to_cone_flange_m": 0.38785705093428846,
+              "minimum_swept_row_margin_m": 0.346738452019137,
+              "sampled_row_intersection": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "single-row-irregular",
+      "mode": "adaptive",
+      "repeat": 1,
+      "run": ".local/runs/autonomy-20261130T145202Z-f68vejdr",
+      "control_exposures": 389,
+      "natural_drive_to_stop_events": 0,
+      "events": []
+    },
+    {
+      "case": "single-row-irregular",
+      "mode": "fixed",
+      "repeat": 1,
+      "run": ".local/runs/autonomy-20261130T145203Z-o5gtd80b",
+      "control_exposures": 379,
+      "natural_drive_to_stop_events": 0,
+      "events": []
+    },
+    {
+      "case": "single-row-left",
+      "mode": "adaptive",
+      "repeat": 1,
+      "run": ".local/runs/autonomy-20261130T144945Z-x9l6s9qb",
+      "control_exposures": 372,
+      "natural_drive_to_stop_events": 0,
+      "events": []
+    },
+    {
+      "case": "single-row-left",
+      "mode": "fixed",
+      "repeat": 1,
+      "run": ".local/runs/autonomy-20261130T144945Z-y6urmwuh",
+      "control_exposures": 365,
+      "natural_drive_to_stop_events": 0,
+      "events": []
+    },
+    {
+      "case": "single-row-right",
+      "mode": "adaptive",
+      "repeat": 1,
+      "run": ".local/runs/autonomy-20261130T145053Z-z0u98327",
+      "control_exposures": 372,
+      "natural_drive_to_stop_events": 0,
+      "events": []
+    },
+    {
+      "case": "single-row-right",
+      "mode": "fixed",
+      "repeat": 1,
+      "run": ".local/runs/autonomy-20261130T145054Z-in2t0dz7",
+      "control_exposures": 365,
+      "natural_drive_to_stop_events": 0,
+      "events": []
+    },
+    {
+      "case": "transition",
+      "mode": "adaptive",
+      "repeat": 1,
+      "run": ".local/runs/autonomy-20261130T144633Z-ioavxwvy",
+      "control_exposures": 1722,
+      "natural_drive_to_stop_events": 0,
+      "events": []
+    },
+    {
+      "case": "transition",
+      "mode": "fixed",
+      "repeat": 1,
+      "run": ".local/runs/autonomy-20261130T144633Z-1ei032pv",
+      "control_exposures": 1715,
+      "natural_drive_to_stop_events": 0,
+      "events": []
+    },
+    {
+      "case": "west",
+      "mode": "adaptive",
+      "repeat": 1,
+      "run": ".local/runs/autonomy-20261130T144247Z-rbbhn2ja",
+      "control_exposures": 663,
+      "natural_drive_to_stop_events": 1,
+      "events": [
+        {
+          "sequence": 400,
+          "stopped_captures": 3,
+          "observations": 7,
+          "previous_mode": "single_boundary",
+          "previous_path_m": 0.8138353800543832,
+          "previous_target_radius_m": 0.7015716385448322,
+          "previous_support_ids": 5,
+          "previous_support_ids_seen_now": 0,
+          "starting_speed_m_s": 0.6895376167544611,
+          "prior_steering_rad": -0.44516110177027773,
+          "rollouts": [
+            {
+              "hold_s": 0,
+              "rear_travel_to_rest_m": 0.07925035434567324,
+              "minimum_swept_body_to_cone_flange_m": 0.17090747980364007,
+              "minimum_swept_row_margin_m": 0.2056634947849716,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 0.5,
+              "rear_travel_to_rest_m": 0.14661451322870928,
+              "minimum_swept_body_to_cone_flange_m": 0.1883219378489898,
+              "minimum_swept_row_margin_m": 0.21316274993927928,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 1.0,
+              "rear_travel_to_rest_m": 0.2466145132287095,
+              "minimum_swept_body_to_cone_flange_m": 0.17177160099453545,
+              "minimum_swept_row_margin_m": 0.20560364217312563,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 2.0,
+              "rear_travel_to_rest_m": 0.4466145132287045,
+              "minimum_swept_body_to_cone_flange_m": 0.16057673876372258,
+              "minimum_swept_row_margin_m": 0.1874790991429044,
+              "sampled_row_intersection": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "west",
+      "mode": "adaptive",
+      "repeat": 2,
+      "run": ".local/runs/autonomy-20261130T151843Z-6satk3lf",
+      "control_exposures": 662,
+      "natural_drive_to_stop_events": 1,
+      "events": [
+        {
+          "sequence": 401,
+          "stopped_captures": 2,
+          "observations": 9,
+          "previous_mode": "single_boundary",
+          "previous_path_m": 0.7519741267425116,
+          "previous_target_radius_m": 0.690070839889432,
+          "previous_support_ids": 5,
+          "previous_support_ids_seen_now": 0,
+          "starting_speed_m_s": 0.6782110344532705,
+          "prior_steering_rad": -0.4467904125822395,
+          "rollouts": [
+            {
+              "hold_s": 0,
+              "rear_travel_to_rest_m": 0.07667018296306974,
+              "minimum_swept_body_to_cone_flange_m": 0.17405406565812015,
+              "minimum_swept_row_margin_m": 0.20614680468025265,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 0.5,
+              "rear_travel_to_rest_m": 0.14478944733285184,
+              "minimum_swept_body_to_cone_flange_m": 0.18922946365228058,
+              "minimum_swept_row_margin_m": 0.21388806027932805,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 1.0,
+              "rear_travel_to_rest_m": 0.24478944733285207,
+              "minimum_swept_body_to_cone_flange_m": 0.17287519618312475,
+              "minimum_swept_row_margin_m": 0.20562870198821337,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 2.0,
+              "rear_travel_to_rest_m": 0.4447894473328471,
+              "minimum_swept_body_to_cone_flange_m": 0.161804462682513,
+              "minimum_swept_row_margin_m": 0.1878893493462476,
+              "sampled_row_intersection": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "west",
+      "mode": "fixed",
+      "repeat": 1,
+      "run": ".local/runs/autonomy-20261130T144247Z-459m9ioi",
+      "control_exposures": 642,
+      "natural_drive_to_stop_events": 0,
+      "events": []
+    },
+    {
+      "case": "west",
+      "mode": "fixed",
+      "repeat": 2,
+      "run": ".local/runs/autonomy-20261130T151843Z-mv9yxo4g",
+      "control_exposures": 642,
+      "natural_drive_to_stop_events": 1,
+      "events": [
+        {
+          "sequence": 384,
+          "stopped_captures": 1,
+          "observations": 8,
+          "previous_mode": "single_boundary",
+          "previous_path_m": 0.8009492418046223,
+          "previous_target_radius_m": 0.7175470641726277,
+          "previous_support_ids": 5,
+          "previous_support_ids_seen_now": 1,
+          "starting_speed_m_s": 0.7175470641726277,
+          "prior_steering_rad": -0.43800026864227615,
+          "rollouts": [
+            {
+              "hold_s": 0,
+              "rear_travel_to_rest_m": 0.08581829060205717,
+              "minimum_swept_body_to_cone_flange_m": 0.1584921970255947,
+              "minimum_swept_row_margin_m": 0.19415520120702948,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 0.5,
+              "rear_travel_to_rest_m": 0.15131515299054876,
+              "minimum_swept_body_to_cone_flange_m": 0.1779903148271465,
+              "minimum_swept_row_margin_m": 0.2062731634266899,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 1.0,
+              "rear_travel_to_rest_m": 0.251315152990549,
+              "minimum_swept_body_to_cone_flange_m": 0.167006118134451,
+              "minimum_swept_row_margin_m": 0.2026269072621868,
+              "sampled_row_intersection": false
+            },
+            {
+              "hold_s": 2.0,
+              "rear_travel_to_rest_m": 0.4513151529905438,
+              "minimum_swept_body_to_cone_flange_m": 0.16099563609040482,
+              "minimum_swept_row_margin_m": 0.19045659879563867,
+              "sampled_row_intersection": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

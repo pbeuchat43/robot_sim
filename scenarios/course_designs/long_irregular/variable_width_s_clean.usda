@@ -1,0 +1,1983 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary cameraSettings = {
+            string boundCamera = "/World/Overview"
+        }
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    def Cube "Floor" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </World/Looks/Floor>
+        color3f[] primvars:displayColor = [(0.19, 0.175, 0.16)]
+        double size = 1
+        float3 xformOp:scale = (76.41996, 35.10286, 0.1)
+        double3 xformOp:translate = (29.8558629, 3.62420821, -0.05)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def "Looks"
+    {
+        def Material "Floor"
+        {
+            token outputs:surface.connect = </World/Looks/Floor/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.19, 0.175, 0.16)
+                float inputs:roughness = 0.93
+                token outputs:surface
+            }
+        }
+    }
+
+    def DomeLight "Fill"
+    {
+        color3f inputs:color = (0.91, 0.95, 1)
+        float inputs:intensity = 430
+    }
+
+    def DistantLight "Key"
+    {
+        float inputs:angle = 10
+        color3f inputs:color = (1, 0.95, 0.88)
+        float inputs:intensity = 1500
+        float3 xformOp:rotateXYZ = (-23, 24, -23)
+        uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+    }
+
+    def Xform "Surface"
+    {
+        def Xform "Patch_0_0" (
+            instanceable = true
+            prepend references = @../../technical_scaled_course_floor.usdc@
+        )
+        {
+            double3 xformOp:translate = (-3.1441370999999982, -9.375791790000001, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Patch_1_0" (
+            instanceable = true
+            prepend references = @../../technical_scaled_course_floor.usdc@
+        )
+        {
+            float xformOp:rotateZ = 180
+            double3 xformOp:translate = (30.8558629, 16.62420821, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "Patch_2_0" (
+            instanceable = true
+            prepend references = @../../technical_scaled_course_floor.usdc@
+        )
+        {
+            double3 xformOp:translate = (60.855862900000005, -9.375791790000001, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    def Xform "Robot" (
+        prepend references = @../../../models/slash_campus.usda@
+    )
+    {
+        double xformOp:rotateZ = -48.85885050202382
+        double3 xformOp:translate = (17.81967206, 6.24164838, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+    }
+
+    def Scope "Cones"
+    {
+        def Xform "Cone001" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (-0.17852775273048882, 0.5403082690328022, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone002" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (0.09023456762447174, 1.1770634193722684, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone003" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (0.3133804419296521, 1.825631045327354, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone004" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (0.4990769788425506, 2.483321726203391, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone005" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (0.6660966719401745, 3.1957341669981982, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone006" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (0.7954371975811829, 3.83445742081801, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone007" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (0.9161509934612796, 4.483518102457285, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone008" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (1.0360656849970107, 5.139991750256234, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone009" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (1.1722512425578027, 5.843824204333552, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone010" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (1.3114807999762113, 6.482077045489474, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone011" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (1.4804378412358767, 7.142787058917608, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone012" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (1.6934315108374136, 7.830919134583921, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone013" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (1.9546851178213316, 8.516244476605562, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone014" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (2.251895863841333, 9.151203979886361, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone015" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (2.6079937007023672, 9.789489945368326, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone016" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (2.988542119390741, 10.373830409936792, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone017" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (3.404367284887048, 10.918933903792402, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone018" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (3.8584925694379044, 11.417809631705412, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone019" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (4.348213717133768, 11.85848206587723, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone020" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (4.887270426854298, 12.24457110077651, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone021" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (5.49107601575964, 12.573850682386539, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone022" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (6.1574044136564945, 12.832542043644175, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone023" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (6.796348719835078, 12.996858125518544, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone024" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (7.4615241414912, 13.103184049638665, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone025" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (8.199089071182565, 13.165497830734271, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone026" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (8.921201526239528, 13.170113534908815, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone027" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (9.63919222718179, 13.106828259694574, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone028" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (10.370429743712318, 12.957679279778805, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone029" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (11.0009146862685, 12.755737581998423, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone030" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (11.688369811762591, 12.47081456039866, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone031" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (12.312140383336303, 12.159540739834648, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone032" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (12.928823295923596, 11.802680907769258, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone033" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (13.510766552456994, 11.421654668716432, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone034" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (14.04058519426977, 11.038237161724052, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone035" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (14.58398404657724, 10.61012015551858, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone036" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (15.144541285584536, 10.133380578491362, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone037" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (15.648459881685586, 9.676406689929593, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone038" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (16.151046520918257, 9.195954853880542, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone039" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (16.666637002087768, 8.67964106771975, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone040" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (17.179114035334514, 8.144950466087293, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone041" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (17.626420189676725, 7.662023753995325, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone042" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (18.11125059940472, 7.1223609432270765, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone043" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (18.55083656372163, 6.618735839947224, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone044" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (19.022229574713503, 6.063296721579965, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone045" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (19.44655355005226, 5.549084106503657, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone046" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (19.87179221532203, 5.019300819053251, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone047" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (20.331988562589277, 4.428343300287153, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone048" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (20.75495672178848, 3.867731326151622, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone049" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (21.189086484778493, 3.2737630131510467, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone050" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (21.56743936747213, 2.7401924827376862, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone051" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (21.958538870944814, 2.173118523287096, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone052" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (22.363936263335248, 1.5697178901043287, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone053" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (22.74284477637798, 0.9936542346112538, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone054" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (23.123258068681075, 0.40731724238248207, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone055" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (23.485402846510276, -0.15336843768948874, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone056" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (23.84500032412645, -0.7065207385783981, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone057" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (24.21476479004071, -1.2644657038043325, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone058" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (24.59424745889882, -1.8177879947855102, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone059" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (24.993348534041832, -2.370546171908591, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone060" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (25.440845012352995, -2.946523066419451, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone061" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (25.873306297677882, -3.453587985213057, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone062" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (26.365853973502777, -3.9686382718133557, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone063" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (26.90118036580105, -4.453013483454757, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone064" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (27.46930467783367, -4.884315842859483, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone065" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (28.076469566974097, -5.256502281234649, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone066" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (28.713444039988296, -5.5547293792248364, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone067" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (29.38936863704985, -5.773924695844252, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone068" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (30.105262500480634, -5.901320029472111, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone069" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (30.846557872404475, -5.920971550050674, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone070" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (31.538775729723056, -5.833179349311457, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone071" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (32.19336951922449, -5.648611216593019, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone072" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (32.865468939918934, -5.34284358524158, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone073" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (33.480787448629115, -4.939405435341531, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone074" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (33.99242001541061, -4.490893987323547, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone075" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (34.45608300031645, -3.968303741444742, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone076" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (34.84716007419318, -3.4121545770086645, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone077" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (35.17958190162297, -2.825762731845806, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone078" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (35.460119819170224, -2.2203032239793528, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone079" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (35.7092858039992, -1.5702000173449624, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone080" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (35.93442814134195, -0.8706059693103969, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone081" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (36.12687746192294, -0.18285179310684352, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone082" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (36.293473981055705, 0.4660876998802626, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone083" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (36.46978277514139, 1.1744818359252809, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone084" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (36.638860342543175, 1.8372557097218445, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone085" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (36.8144922480139, 2.47644495897631, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone086" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (37.04269470451175, 3.1825854842399193, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone087" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (37.318207539833466, 3.868114522728583, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone088" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (37.608845407679574, 4.460392062214, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone089" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (37.949055619698655, 5.045896620464838, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone090" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (38.33458880545898, 5.61849368501918, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone091" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (38.77026558514927, 6.188913027604633, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone092" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (39.22347779534448, 6.7230901344222955, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone093" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (39.67453455917799, 7.209870840454005, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone094" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (40.1696912785287, 7.699180651128769, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone095" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (40.68008939235212, 8.15141163877862, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone096" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (41.23715059297327, 8.579221173144838, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone097" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (41.801438149275384, 8.951375852009333, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone098" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (42.40159516941349, 9.28997972782876, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone099" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (43.01046343841157, 9.581582801014468, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone100" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (43.62996284813926, 9.831364414247286, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone101" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (44.28972694391237, 10.051315030450656, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone102" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (44.9221979269399, 10.222115112850526, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone103" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (45.634362872469474, 10.371917656752334, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone104" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (46.29643476155604, 10.474031260577183, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone105" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (47.03952611666256, 10.548990446003717, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone106" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (47.74882358699187, 10.58351059746517, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone107" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (48.49271072218271, 10.582279720999567, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone108" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (49.16288996462807, 10.548864645752182, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone109" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (49.81153475426263, 10.487219363117527, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone110" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (50.52762893871325, 10.384839941764064, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone111" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (51.22748626115169, 10.24837728963709, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone112" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (51.940182696599145, 10.0711808986539, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone113" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (52.62352488724501, 9.871313891676387, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone114" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (53.28128523938691, 9.653752205362528, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone115" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (53.96299667116532, 9.39630097233394, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone116" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (54.56861637696578, 9.130219272668391, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone117" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (55.14735476080601, 8.831195786854908, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone118" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (55.74927787204577, 8.459035864655863, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone119" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (56.28951680802816, 8.057567542121932, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone120" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (56.78490649238261, 7.622128675712843, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone121" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (57.29730609342147, 7.098376377672861, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone122" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (57.776182333599245, 6.532585536644345, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone123" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (58.19224430819161, 5.965676348968283, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone124" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (58.59298948960585, 5.334683121089429, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone125" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (58.91411988465928, 4.751771311645232, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone126" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (59.23559838956218, 4.079249512916358, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone127" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (59.49481026510566, 3.454856304327025, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone128" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (59.74839481431977, 2.756633508473304, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone129" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (59.956071375411035, 2.1115655657743706, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone130" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (0.6101195462277024, 0.3412225105237455, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone131" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (0.8813051487555243, 1.0085344419555304, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone132" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (1.1152205276089608, 1.712312398692092, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone133" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (1.306550541016319, 2.4135641996983743, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone134" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (1.4575149380593881, 3.070965626745844, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone135" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (1.5906043356711106, 3.7333173869631744, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone136" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (1.7215263639456653, 4.440907313583601, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone137" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (1.8412915786949449, 5.094154257406881, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone138" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (1.981851599881932, 5.808550053106788, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone139" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (2.1293313192870724, 6.462246245025414, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone140" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (2.304317670351946, 7.113190988217337, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone141" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (2.5182432014973406, 7.764014802974843, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone142" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (2.773340362382125, 8.391751261925268, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone143" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (3.084586375396299, 9.003268335824556, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone144" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (3.4758073107721166, 9.5902107084389, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone145" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (3.9140648872728927, 10.088883365617546, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone146" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (4.465221996909332, 10.565827886747238, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone147" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (5.015562591571869, 10.93207520666314, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone148" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (5.620520090637202, 11.246791104991528, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone149" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (6.317202869373407, 11.522670411903087, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone150" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (7.007643865777636, 11.713025898505158, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone151" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (7.70170295932036, 11.805914847713833, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone152" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (8.385658234485998, 11.785033303683724, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone153" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (9.040924423716405, 11.674495192240142, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone154" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (9.73318201135858, 11.491616498560559, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone155" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (10.38581916850628, 11.277130843837158, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone156" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (11.072235326914498, 10.992938024561468, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone157" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (11.662641724795687, 10.691086892754837, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone158" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (12.263908464575444, 10.330459674353094, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone159" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (12.860186212366804, 9.921694997522325, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone160" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (13.44232028076329, 9.476038403816922, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone161" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (13.99233954644139, 9.015582378534589, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone162" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (37.229413152545746, -2.070227132247061, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone163" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (37.45002412745921, -1.3869593853039779, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone164" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (37.64691640663701, -0.6922723224655036, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone165" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (37.81491826864752, -0.044463733972083294, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone166" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (37.97560029979242, 0.6000881328676455, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone167" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (38.147209567328986, 1.280383967561687, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone168" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (38.33134617567196, 1.9659557637909206, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone169" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (38.51600007612339, 2.6179381320544888, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone170" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (38.71576168057744, 3.3022761052035663, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone171" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (38.92862757161523, 3.9865607643105667, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone172" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (39.16760678883956, 4.661193318165668, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone173" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (39.42677632705784, 5.269198984774964, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone174" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (39.776081914267905, 5.921456175485301, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone175" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (40.15734926218424, 6.478429294018799, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone176" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (40.62883371566972, 7.020864982076089, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone177" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (41.135025534559205, 7.489031105555134, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone178" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (41.699462757807744, 7.926331286235009, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone179" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (42.32086839253438, 8.330295722632092, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone180" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (42.92070691837324, 8.656499600651724, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone181" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (43.58222514850941, 8.955022493223417, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone182" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (44.28004920735961, 9.210142235482937, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone183" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (44.958021668079496, 9.406730129907263, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone184" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (45.684831383459915, 9.567728539325278, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone185" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (46.37897598755116, 9.678044301899076, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone186" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (47.035581340067274, 9.746376793264321, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone187" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (47.70415279440528, 9.78206657013171, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone188" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (48.42855374486387, 9.78365769461834, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone189" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (49.104066029165104, 9.75103070479939, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone190" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (49.78703750221107, 9.684413063171698, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone191" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (50.49447773332844, 9.578728291926742, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone192" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (51.198329416951744, 9.434542808045643, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone193" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (51.88278574936738, 9.251246978217843, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone194" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (52.58827190066664, 9.000375271611414, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone195" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (53.255876296404885, 8.692939524679579, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone196" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (53.897891000487746, 8.328751622506912, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone197" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (54.49100290292465, 7.933776447963204, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone198" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (55.029568365677875, 7.529399859674987, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone199" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (55.584480695613074, 7.067387964377745, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone200" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (56.10207135617235, 6.58422572496897, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone201" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (56.547698719642135, 6.105139415166925, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone202" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (57.00021302003662, 5.537802107591495, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone203" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (57.382592016653746, 4.976631147152961, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone204" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (57.738559514207324, 4.3659790003932155, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone205" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (58.063599275728194, 3.710718132571187, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone206" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (58.35424985522998, 3.0217141690475566, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone207" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (58.579531475781366, 2.4043696819769393, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Cone208" (
+            instanceable = true
+            prepend references = @../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (58.7940189379366, 1.739683566479125, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    def Camera "Overview"
+    {
+        float2 clippingRange = (0.05, 200)
+        float focalLength = 35
+        float horizontalAperture = 36
+        float verticalAperture = 20.25
+        matrix4d xformOp:transform = ( (1, 0, -0, 0), (0, 0.9874406319167055, 0.1579905011066729, 0), (0, -0.1579905011066729, 0.9874406319167055, 0), (29.855862900000005, -8.995049037744005, 78.87035779840001, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+}
+

@@ -1,0 +1,261 @@
+{
+  "scope": "Separate exposure-timing control. An original closed-loop D455/coverage drive with 43 ms command delay was recorded for 115 captures. A second Isaac render replayed precisely the same robot poses and pan angles, with a zero-delay Hydra fence and two RTX subframes. Commands and camera poses remained those of the original drive. Exact raw IMU, exposure timestamps, estimated camera transforms and calibrations match frame by frame. The corrected images were passed to two native VIO replays. Subsequent closed-loop actions on the corrected data are outside this control.",
+  "source_settings": {
+    "cone_layout": "missing",
+    "course": "double-turnaround-j08",
+    "offset_mode": "remembered",
+    "pan_rule": "coverage",
+    "start_station_m": 24.0,
+    "fps": 30,
+    "command_delay_ms": 43.0,
+    "speed_m_s": 1.0,
+    "camera_model": "d455",
+    "odometry": "vio",
+    "vio_motion": "screened",
+    "plant": "limited",
+    "frames": 115
+  },
+  "scope_note": "Two additional attempts at a separately controlled 115-capture drive timed out before the first exposure; they are excluded. The corrected recording above uses a physically rendered camera on the original trajectory. The separate rule-ranking experiment uses aligned closed-loop rendering.",
+  "pixel_audit": "Triangulate corners across each rectified stereo pair, then track into the next left image using forward/backward Lucas\u2013Kanade. Keep at least 20 matches. Project those 3D points using logged chassis and capture-time pan transforms for candidate pose lags [0, 1, 2] in capture intervals. Aggregate median reprojection error per frame, then median across frames. The distinguishable subset requires more than one pixel of median predicted change between pose lag zero and one, independent of the following image measurements.",
+  "pixel_audit_source": "autonomy/audit_pan_images.py",
+  "pixel_audit_sha256": "725016645db4fdccf73ffb3b66a8c12254f01729afc3fc7e55f1a183e69db189",
+  "before": {
+    "run": ".local/runs/autonomy-20261129T145709Z-yhcw1ggl",
+    "per_frame_reprojection": ".local/runs/autonomy-20261129T145709Z-yhcw1ggl/pan-pixel-audit.json",
+    "native_replay": ".local/runs/autonomy-20261129T145709Z-yhcw1ggl/pan-native-replay.json",
+    "all_frame_reprojection": {
+      "comparisons": 112,
+      "median_frame_error_px_by_lag": [
+        0.9290833935672077,
+        0.12337731206251872,
+        0.9310750996897805
+      ],
+      "zero_lag_beats_one": 5,
+      "one_lag_beats_zero": 103
+    },
+    "distinguishable_frame_reprojection": {
+      "comparisons": 54,
+      "median_frame_error_px_by_lag": [
+        2.490425065733228,
+        0.1267781930865914,
+        2.0515867989320644
+      ],
+      "zero_lag_beats_one": 0,
+      "one_lag_beats_zero": 54
+    },
+    "reversal_frame_91": {
+      "sequence": 91,
+      "matched_corners": 190,
+      "median_error_px_by_lag": [
+        32.413516788812125,
+        0.17045357153747528,
+        3.834396396626633
+      ],
+      "zero_vs_one_pose_prediction_separation_px": 32.46481495214903
+    },
+    "stereo_sha256": "f81363dad0b86f4ac6fc710e26afb52a3fee35983a77605e274229201b1a1186",
+    "native_first_gravity": [
+      null,
+      null
+    ],
+    "native_replay_error_vs_truth": [
+      {
+        "jointly_valid": 114,
+        "validity_disagreements": 0,
+        "planar_increment_m": {
+          "median": 0.0008134301900663862,
+          "rms": 0.004396550985262829,
+          "maximum": 0.03414197108244802
+        },
+        "yaw_increment_deg": {
+          "median": 0.10813113233817231,
+          "rms": 0.6406565460741127,
+          "maximum": 4.323830760018698
+        }
+      },
+      {
+        "jointly_valid": 114,
+        "validity_disagreements": 0,
+        "planar_increment_m": {
+          "median": 0.0006962867216193638,
+          "rms": 0.004327923628565896,
+          "maximum": 0.033715562840478296
+        },
+        "yaw_increment_deg": {
+          "median": 0.11082735857232814,
+          "rms": 0.6402695261072021,
+          "maximum": 4.307784722551894
+        }
+      }
+    ],
+    "replay_repeatability": {
+      "jointly_valid": 114,
+      "validity_disagreements": 0,
+      "planar_increment_m": {
+        "median": 0.00031391908221821803,
+        "rms": 0.0006059928103203831,
+        "maximum": 0.0024556966933331377
+      },
+      "yaw_increment_deg": {
+        "median": 0.004079412162581251,
+        "rms": 0.009382089194921166,
+        "maximum": 0.030560157991477505
+      }
+    }
+  },
+  "aligned": {
+    "run": ".local/runs/pan-aligned-fixed-poses-145709",
+    "per_frame_reprojection": ".local/runs/pan-aligned-fixed-poses-145709/pan-pixel-audit.json",
+    "native_replay": ".local/runs/pan-aligned-fixed-poses-145709/pan-native-replay.json",
+    "all_frame_reprojection": {
+      "comparisons": 112,
+      "median_frame_error_px_by_lag": [
+        0.12533106241799774,
+        0.9268740159758286,
+        2.0992270850555137
+      ],
+      "zero_lag_beats_one": 103,
+      "one_lag_beats_zero": 5
+    },
+    "distinguishable_frame_reprojection": {
+      "comparisons": 53,
+      "median_frame_error_px_by_lag": [
+        0.12698360826497904,
+        2.6212707041352994,
+        3.736433755588232
+      ],
+      "zero_lag_beats_one": 53,
+      "one_lag_beats_zero": 0
+    },
+    "reversal_frame_91": {
+      "sequence": 91,
+      "matched_corners": 179,
+      "median_error_px_by_lag": [
+        0.1458525052740219,
+        31.757587862118125,
+        35.33619736895754
+      ],
+      "zero_vs_one_pose_prediction_separation_px": 31.598756548418987
+    },
+    "stereo_sha256": "e2ae95e096d7d69232135f49da3eb582402aa481f72d0841beb5d15a977c5299",
+    "native_first_gravity": [
+      null,
+      null
+    ],
+    "native_replay_error_vs_truth": [
+      {
+        "jointly_valid": 114,
+        "validity_disagreements": 0,
+        "planar_increment_m": {
+          "median": 0.0003145188563687803,
+          "rms": 0.0006338584015973005,
+          "maximum": 0.002363849875134846
+        },
+        "yaw_increment_deg": {
+          "median": 0.0051220714333789176,
+          "rms": 0.009535971119393354,
+          "maximum": 0.033982540259801464
+        }
+      },
+      {
+        "jointly_valid": 114,
+        "validity_disagreements": 0,
+        "planar_increment_m": {
+          "median": 0.00032328812750422834,
+          "rms": 0.0005453271118563003,
+          "maximum": 0.002296211140995929
+        },
+        "yaw_increment_deg": {
+          "median": 0.005559829511801321,
+          "rms": 0.011182628805677752,
+          "maximum": 0.05457479254227023
+        }
+      }
+    ],
+    "replay_repeatability": {
+      "jointly_valid": 114,
+      "validity_disagreements": 0,
+      "planar_increment_m": {
+        "median": 0.0002506288986512563,
+        "rms": 0.0005829305147579271,
+        "maximum": 0.0023749030472744936
+      },
+      "yaw_increment_deg": {
+        "median": 0.00400449145736385,
+        "rms": 0.009336730091533761,
+        "maximum": 0.04088946009893998
+      }
+    }
+  },
+  "live_source_details": {
+    "sim_duration_s": 3.8,
+    "checked_raw_imu_samples": 960,
+    "first_native_gravity_recorded": null,
+    "pan_range_deg": [
+      -33.252651557362974,
+      0.0
+    ],
+    "estimated_vs_plant_max_abs_deg": 0.0,
+    "estimate_vs_plant_max_command_difference": 0.0,
+    "estimate_vs_usd_max_camera_origin_difference_m": 7.669173212967844e-10,
+    "estimate_vs_usd_max_camera_axis_difference": 1.6136880252086573e-08,
+    "plant_vs_usd_max_pan_difference_deg": 9.245751328990082e-07,
+    "independent_checks": {
+      "complete": true,
+      "fresh_exact_detections": true,
+      "odometry_inputs": true,
+      "valid_motion": true,
+      "command_timing": true,
+      "independent_steering": true,
+      "boundary_history": true,
+      "actuator_replay": true,
+      "completed_round_trip": false,
+      "positive_swept_flange_margin": true,
+      "positive_swept_row_margin": true
+    },
+    "live_vs_truth": {
+      "jointly_valid": 114,
+      "validity_disagreements": 0,
+      "planar_increment_difference_m": {
+        "median": 0.0007819439438540664,
+        "rms": 0.004277868119968124,
+        "maximum": 0.03314529315511714
+      },
+      "yaw_increment_difference_deg": {
+        "median": 0.11499493116921297,
+        "rms": 0.6424883033986077,
+        "maximum": 4.31168006008569
+      }
+    },
+    "native_live_vs_replays": [
+      {
+        "jointly_valid": 114,
+        "validity_disagreements": 0,
+        "planar_increment_difference_m": {
+          "median": 0.00031578761635914514,
+          "rms": 0.0005464450299838537,
+          "maximum": 0.0020336474771439185
+        },
+        "yaw_increment_difference_deg": {
+          "median": 0.004244986360753386,
+          "rms": 0.010279281539151334,
+          "maximum": 0.03679336882575169
+        }
+      },
+      {
+        "jointly_valid": 114,
+        "validity_disagreements": 0,
+        "planar_increment_difference_m": {
+          "median": 0.00027029503224569487,
+          "rms": 0.0005710638576121491,
+          "maximum": 0.0022646616314556853
+        },
+        "yaw_increment_difference_deg": {
+          "median": 0.004063401152873318,
+          "rms": 0.009585328302713,
+          "maximum": 0.028527411775002648
+        }
+      }
+    ]
+  }
+}

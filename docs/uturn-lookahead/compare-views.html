@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camera views through the two U-turns</title>
+<style>
+  :root { color-scheme: light; font-family: "Source Sans 3", system-ui, sans-serif; color: #172e3c; }
+  body { max-width: 1400px; margin: 0 auto; padding: 1.5rem clamp(1rem, 3vw, 3rem); }
+  h1 { font-size: clamp(1.6rem, 3vw, 2.6rem); margin: 0 0 .4rem; }
+  p { margin: .25rem 0 1.4rem; line-height: 1.5; }
+  .controls { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1rem; margin-bottom: 1rem; }
+  label { font-weight: 600; }
+  output { display: inline-block; min-width: 3em; font-variant-numeric: tabular-nums; }
+  input { accent-color: #12665d; flex: 1; min-width: 8rem; }
+  button { border: 1px solid #57717e; background: #fff; color: #173f4c; border-radius: .35rem; padding: .48rem .8rem; font: inherit; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  main { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem; }
+  figure { margin: 0; }
+  figcaption { font-weight: 650; margin: .3rem 0; }
+  img { width: 100%; height: auto; display: block; background: #eceff1; }
+  a { color: #135c72; }
+  footer { margin: 1.2rem 0; }
+  @media (max-width: 760px) { main { grid-template-columns: 1fr; } }
+</style>
+<h1>Camera views through the two U-turns</h1>
+<p>Marked J08 course, 0.5 m lookahead. Rear-axle progress starts at the entry tangent and ends at the exit tangent. Select an image to open the native-resolution RGB.</p>
+<div class="controls">
+  <label for="index">Turn progress <output id="angle" for="index">0°</output></label>
+  <input id="index" type="range" min="0" max="9" step="1" value="0" aria-valuetext="0 degrees">
+  <button id="previous" type="button" disabled>Previous</button>
+  <button id="next" type="button">Next</button>
+</div>
+<main>
+  <figure data-end="east"><figcaption>East · turning left</figcaption>
+    <a href="views-east/000.png"><img src="views-east/000.png" alt="East camera at the entry tangent"></a></figure>
+  <figure data-end="west"><figcaption>West · turning right</figcaption>
+    <a href="views-west/000.png"><img src="views-west/000.png" alt="West camera at the entry tangent"></a></figure>
+</main>
+<footer>Annotated contact sheets · <a href="views-east.jpg">East</a> · <a href="views-west.jpg">West</a></footer>
+<script>
+  const index = document.getElementById("index");
+  const previous = document.getElementById("previous");
+  const next = document.getElementById("next");
+  function show(value) {
+    const i = Math.max(0, Math.min(9, value));
+    const degrees = 20 * i;
+    index.value = i;
+    index.setAttribute("aria-valuetext", degrees + " degrees");
+    document.getElementById("angle").value = degrees + "°";
+    previous.disabled = i === 0;
+    next.disabled = i === 9;
+    for (const figure of document.querySelectorAll("figure[data-end]")) {
+      const end = figure.dataset.end;
+      const file = "views-" + end + "/" + String(degrees).padStart(3, "0") + ".png";
+      figure.querySelector("a").href = file;
+      const image = figure.querySelector("img");
+      image.src = file;
+      image.alt = end + " U-turn camera at approximately " + degrees + " degrees of progress";
+    }
+  }
+  index.addEventListener("input", () => show(Number(index.value)));
+  previous.addEventListener("click", () => show(Number(index.value) - 1));
+  next.addEventListener("click", () => show(Number(index.value) + 1));
+  document.addEventListener("keydown", event => {
+    if (event.target === index || event.altKey || event.metaKey || event.ctrlKey) return;
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    show(Number(index.value) + (event.key === "ArrowLeft" ? -1 : 1));
+  });
+</script>
+</html>

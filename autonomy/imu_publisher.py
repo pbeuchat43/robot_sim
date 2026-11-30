@@ -6,7 +6,7 @@ from geometry_msgs.msg import Quaternion, TransformStamped, Vector3
 from rclpy.qos import QoSProfile, ReliabilityPolicy
 from scipy.spatial.transform import Rotation
 from sensor_msgs.msg import CameraInfo, Image, Imu
-from tf2_ros import StaticTransformBroadcaster
+from tf2_ros import StaticTransformBroadcaster, TransformBroadcaster
 
 
 def set_stamp(stamp, ns):
@@ -55,6 +55,52 @@ def publish_rig_tf(node, profile, mount, stamp_ns, calibrated_imu):
         messages.append(transform(parent, child, stamp_ns, pose[:3,3], quat))
     broadcaster.sendTransform(messages)
     return broadcaster
+
+
+class PanRigPublisher:
+    """Broadcast the estimated rig pose at each topic's actual ROS timestamp.
+
+    Detector RGB-D headers use host acquisition time. Stereo/IMU headers preserve
+    native sensor intervals independently of render speed. Distinct optical frame
+    names allow both time lines to coexist in the same TF tree.
+    """
+    def __init__(self, node, mount, neutral_rgb, neutral_left, baseline, left_from_imu,
+                 first_sensor_ns, first_ros_ns):
+        import numpy as np
+        from camera_setup import FRAMES, base_from_mount
+
+        self.base = mount["parent_frame"]
+        self.mount = mount["child_frame"]
+        self.left = FRAMES["left"]
+        self.base_from_mount = base_from_mount(mount)
+        self.base_from_left = neutral_left
+        self.epoch = first_ros_ns - first_sensor_ns
+        self.static = StaticTransformBroadcaster(node)
+        self.moving = TransformBroadcaster(node)
+        mount_from_rgb = np.linalg.solve(self.base_from_mount, neutral_rgb)
+        left_from_right = np.eye(4)
+        left_from_right[0, 3] = baseline
+        fixed = [(self.mount, FRAMES["rgb"], mount_from_rgb), (self.left, FRAMES["right"], left_from_right)]
+        if left_from_imu is not None:
+            fixed.append((self.left, FRAMES["imu"], np.asarray(left_from_imu)))
+        self.static.sendTransform([self.message(p, c, first_ros_ns, m) for p, c, m in fixed])
+
+    @staticmethod
+    def message(parent, child, stamp, pose):
+        return transform(parent, child, stamp, pose[:3,3], Rotation.from_matrix(pose[:3,:3]).as_quat())
+
+    def publish(self, servo, host_stamp_ns, exposure_ns, samples):
+        from pan_servo import panned_transform
+
+        mount = panned_transform(self.base_from_mount, servo.angle_at(exposure_ns))
+        messages = [self.message(self.base, self.mount, host_stamp_ns, mount)]
+        stamps = [s["timestamp_ns"] for s in samples]
+        if not stamps or stamps[-1] != exposure_ns:
+            stamps.append(exposure_ns)
+        for stamp in stamps:
+            left = panned_transform(self.base_from_left, servo.angle_at(stamp))
+            messages.append(self.message(self.base, self.left, self.epoch+stamp, left))
+        self.moving.sendTransform(messages)
 
 
 class CameraImuPublisher:

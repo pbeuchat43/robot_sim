@@ -66,6 +66,38 @@ class InertialContract(unittest.TestCase):
         self.tracker.register_imu_measurement.assert_not_called()
         self.tracker.track.assert_not_called()
 
+    def test_corrupt_pose_and_gravity_restart_without_bridging_world_origins(self):
+        # A bad native tracker keeps emitting a broken pose until it is replaced.
+        def fresh_tracker(*_):
+            tracker = self.tracker
+            generation = self.api.Tracker.call_count
+            def estimate(stamp, images):
+                self.assertEqual(len(images), 2)
+                xyz = [100. * generation, 0., 0.]
+                if generation == 1 and stamp >= 20_000_000:
+                    xyz[0] = float('nan')
+                return SimpleNamespace(timestamp_ns=stamp, world_from_rig=SimpleNamespace(
+                    pose=SimpleNamespace(rotation=[0,0,0,1], translation=xyz))), None
+            tracker.track.side_effect = estimate
+            tracker.get_last_gravity.return_value = [0.,9.2,3.4]
+            return tracker
+
+        self.api.Tracker.side_effect = fresh_tracker
+        for stamp, reason in ((10,'initializing'), (15,'tracked'), (20,'invalid_native_pose'),
+                              (25,'initializing'), (30,'tracked'), (35,'invalid_native_gravity'),
+                              (40,'initializing'), (45,'tracked')):
+            if stamp == 35:
+                self.tracker.get_last_gravity.return_value = [0.,float('nan'),0.]
+            row = self.vo.update(self.img, self.img, stamp*1_000_000,
+                                 imu_samples=samples(stamp*1_000_000,stamp*1_000_000))
+            self.assertEqual(row['reason'], reason)
+            self.assertEqual(row['valid'], reason == 'tracked')
+            self.assertEqual(row['delta'], [0.,0.,0.])
+            self.assertEqual(row.get('native_tracker_restarted', False), stamp in (25,40))
+            self.assertEqual(row['imu']['registered_total'], (stamp-5)//5)
+            json.dumps(row,allow_nan=False)
+        self.assertEqual(self.api.Tracker.call_count, 3)
+
     def test_mount_rotations_include_180_degree_case(self):
         for r in (np.eye(4),np.diag([-1.,-1.,1.,1.]),np.asarray(calibration()['left_from_imu'])):
             q=imu_extrinsic_quaternion(r)

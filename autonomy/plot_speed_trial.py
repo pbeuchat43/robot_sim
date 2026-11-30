@@ -31,6 +31,20 @@ class Trial:
     departure: bool
 
 
+def shared_course(runs, expected_name=None):
+    """Select the physical cone map shared by the displayed trajectories."""
+    maps = set()
+    for run in runs:
+        settings = json.loads((run / "setup.json").read_text())["settings"]
+        maps.add((settings["course"], settings.get("cone_layout", "authored")))
+    if len(maps) != 1:
+        raise ValueError(f"Trajectories require one course and cone layout, found {sorted(maps)}")
+    name, layout = maps.pop()
+    if expected_name is not None and name != expected_name:
+        raise ValueError(f"Expected recorded course {expected_name!r}, found {name!r}")
+    return get_course(name, layout)
+
+
 def read_trial(run, adaptive, course):
     settings = json.loads((run / "setup.json").read_text())["settings"]
     if settings["course"] != course.name or settings["adaptive"] != adaptive:
@@ -112,8 +126,7 @@ def track_map(ax, course, trials):
 
 
 def compare(fixed_run, adaptive_run, output):
-    name = json.loads((fixed_run / "setup.json").read_text())["settings"]["course"]
-    course = get_course(name)
+    course = shared_course((fixed_run, adaptive_run))
     if not course.closed:
         raise ValueError("A closed course is required for a lap comparison")
     fixed = read_trial(fixed_run, False, course)

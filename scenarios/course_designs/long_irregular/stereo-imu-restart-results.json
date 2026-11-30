@@ -1,0 +1,833 @@
+{
+  "sensor_pipeline": "Isaac Sim 6.2 RTX optical-Z and rendered stereo pair, TensorRT cone detector, 200 Hz D455 gyro / 100 Hz accelerometer, native cuVSLAM VIO, closed-loop limited bicycle plant",
+  "units": "metres, seconds, radians",
+  "note": "Physical cross-row support counts a commanded bilateral path with a selected gate between a tracked cone within 0.15 m of a surveyed left cone and another within 0.15 m of a surveyed right cone. The sustained-distance check requires consecutive supported driving frames at or beyond station 55. Flange clearance uses interpolated body poses at no more than 5 ms spacing. Lane margin checks six body perimeter points at each capture. Reference widths and poses are scoring inputs only.",
+  "verifier_sha256": {
+    "variable_s.py": "bd47babd20e4654a8ee3f89c1f6bf16e0330d4fd62ee3fe41dd43d9c42d7f84c",
+    "evaluate.py": "4259ce5043516cf480e984d6e102924312d809b094cfca1b1c2aeae9bd45dccd",
+    "verify_policy.py": "32abf25d3f2532d535ec1b40511a5b5f8e06bb8d8665fdecb5f1544ff64e9158"
+  },
+  "trials": {
+    "regular_warm": {
+      "run": ".local/runs/autonomy-20261128T134054Z-4vuuekmz",
+      "settings": {
+        "course": "variable-s-regular",
+        "offset_mode": "remembered",
+        "policy_version": "current",
+        "start_station_m": 12.0,
+        "fps": 30,
+        "command_delay_ms": 0.0,
+        "speed_m_s": 1.0,
+        "adaptive": false,
+        "camera_model": "d455",
+        "odometry": "vio",
+        "imu_profile": null,
+        "plant": "limited",
+        "frames": 2460,
+        "initial_y_m": 0.0,
+        "initial_yaw_deg": 0.0,
+        "timeout": 360,
+        "record_camera": true
+      },
+      "source_hashes": {
+        "autonomy/drive.py": "0a42b5eeb208d4e8ac975b44a923902229a10342a335d30b820d37f79dcd0c42",
+        "autonomy/policy.py": "a232df41c084def72a5421bd9afca04621deac6e0b59e9c4470e26e3ef56e3a1",
+        "autonomy/render_drive.py": "02e555d2f14cc4773c06a7c609623819423a9c9ef5357b60ed60b6996497eb28",
+        "autonomy/run.py": "7606d0e64fc88973af14b722f1be8f689a565798017258918136dae119623086",
+        "autonomy/odometry.py": "e2d1372ddee4ec69560176e7c8977014c6b1da67a2a6632b80314366680d1cfe",
+        "autonomy/imu.py": "a26b6e1b8998399f7ef295f32fbb609f9e8adaf83f41d7b5705a1e88e634e7e7",
+        "autonomy/plant.py": "fb28a2b79dec264f737401d213ece09272540532a0369b57872f662bf0fde850",
+        "scenarios/course_designs/long_irregular/surveys.json.gz": "a581eb3a9caf013fd027d3ea8defaeadaae5b01ddf60c0ccbd0815fd15de282e"
+      },
+      "actual_policy_sha256": "a232df41c084def72a5421bd9afca04621deac6e0b59e9c4470e26e3ef56e3a1",
+      "engine_sha256": "b7658ced65d5dcbe74177e466da8a17567e8fb8e46c9ebffbbe3f938a477d52d",
+      "verification": {
+        "passed": true,
+        "course": "variable-s-regular",
+        "checks": {
+          "complete": true,
+          "fresh_exact_detections": true,
+          "odometry_inputs": true,
+          "valid_motion": true,
+          "command_timing": true,
+          "motion_from_commands": true,
+          "steering_from_cones": true,
+          "boundary_history": true,
+          "single_boundary_drive": true,
+          "real_bilateral_reacquired": true,
+          "reached_return_plus_3m": true,
+          "sustained_cross_row_drive_after_return": true,
+          "positive_flange_clearance": true,
+          "inside_nominal_lane": true
+        },
+        "frames": 2460,
+        "exact_detector_results": 2460,
+        "fresh_results": 2460,
+        "odometry_mode": "vio",
+        "valid_motion_increments": 2459,
+        "imu_registered_samples": 16593,
+        "odometry_input_evidence": {
+          "scope": "entire_recording",
+          "recorded_frames": 2460,
+          "expected_backend": "nvidia_cuvslam_stereo_inertial",
+          "imu_registered_samples": 16593,
+          "unchanged_unobserved_track_updates": 0,
+          "checked_through_sequence": 2460,
+          "camera_calibration_verified": true,
+          "imu_calibration_verified": true,
+          "imu_rate_hz": 200,
+          "accel_rate_hz": 100,
+          "native_mode": "Multisensor",
+          "stereo_anchor_available": true,
+          "stereo_anchors": 1,
+          "supported_visual_deltas": 2459,
+          "native_gravity_frames": 2191,
+          "first_native_gravity_sequence": 270,
+          "native_warming_up_frames": 0,
+          "native_warmup_status_frames": 2460,
+          "first_stereo_timestamp_ns": 2000000000,
+          "last_accel_timestamp_ns": 83960000000,
+          "last_accel_measurement_m_s2": [
+            0.04395010550005905,
+            -9.244310030429505,
+            -3.3110820259595757
+          ],
+          "first_imu_timestamp_ns": 1005000000,
+          "last_imu_timestamp_ns": 83965000000,
+          "last_stereo_timestamp_ns": 83966666667
+        },
+        "start_station_m": 11.999999925732403,
+        "final_station_m": 88.13246377699916,
+        "furthest_station_m": 88.13246377699916,
+        "course_progress_m": 76.13246385126675,
+        "physical_bilateral_frames_after_single": 1075,
+        "first_drive": {
+          "sequence": 2,
+          "station_m": 11.999999925732403,
+          "time_s": 0.03333333333333333
+        },
+        "first_single": {
+          "sequence": 321,
+          "station_m": 22.449272269570766,
+          "time_s": 10.666666666666666
+        },
+        "first_reacquired_physical_bilateral": {
+          "sequence": 1207,
+          "station_m": 51.98604355464509,
+          "time_s": 40.2,
+          "matched_real_cross_row_gates": 6
+        },
+        "longest_continuous_cross_row_drive_after_55m": {
+          "progress_m": 32.798281121152286,
+          "start_station_m": 55.00068767427108,
+          "end_station_m": 87.79896879542336
+        },
+        "first_stop_after_driving": {
+          "sequence": 2286,
+          "station_m": 87.96571080538179,
+          "time_s": 76.16666666666667,
+          "reason": "insufficient_forward_corridor"
+        },
+        "first_stop_before_final_4m": null,
+        "one_row_29_to_49m": {
+          "driving_single_boundary_frames": 600,
+          "median_actual_rear_to_left_row_m": 0.7978667999403559,
+          "median_commanded_offset_m": 0.7806153509728999
+        },
+        "path_mode_frames": {
+          "none": 176,
+          "bilateral_delaunay": 1394,
+          "single_boundary": 890
+        },
+        "driving_commands_by_mode": {
+          "bilateral_delaunay": 1394,
+          "single_boundary": 890
+        },
+        "minimum_body_to_flange_m": 0.16685329246557812,
+        "minimum_sampled_body_to_boundary_m": 0.18384795150123762,
+        "first_flange_contact": null,
+        "single_boundary_offset_range_m": [
+          0.576102066838507,
+          0.7806153509728999
+        ],
+        "measured_gate_width_range_m": [
+          0.7762205940590243,
+          1.5819512134187481
+        ],
+        "invalid_decision_sequences": [],
+        "signed_lateral_error_by_phase": {
+          "approach": {
+            "frames": 367,
+            "mean_m": -0.01073562788970283,
+            "rms_m": 0.014130068723574307
+          },
+          "one_row": {
+            "frames": 929,
+            "mean_m": 0.009293615875371992,
+            "rms_m": 0.02163810291589487
+          },
+          "both_rows_return": {
+            "frames": 1164,
+            "mean_m": -0.0022590465194339275,
+            "rms_m": 0.017856630902098887
+          }
+        },
+        "policy_sha256": "a232df41c084def72a5421bd9afca04621deac6e0b59e9c4470e26e3ef56e3a1",
+        "policy_version": "current",
+        "offset_mode": "remembered",
+        "camera_model": "d455"
+      }
+    },
+    "regular_cold": {
+      "run": ".local/runs/autonomy-20261128T134257Z-1i7cqed1",
+      "settings": {
+        "course": "variable-s-regular",
+        "offset_mode": "fixed",
+        "policy_version": "current",
+        "start_station_m": 28.0,
+        "fps": 30,
+        "command_delay_ms": 0.0,
+        "speed_m_s": 1.0,
+        "adaptive": false,
+        "camera_model": "d455",
+        "odometry": "vio",
+        "imu_profile": null,
+        "plant": "limited",
+        "frames": 1920,
+        "initial_y_m": 0.0,
+        "initial_yaw_deg": 0.0,
+        "timeout": 360,
+        "record_camera": true
+      },
+      "source_hashes": {
+        "autonomy/drive.py": "0a42b5eeb208d4e8ac975b44a923902229a10342a335d30b820d37f79dcd0c42",
+        "autonomy/policy.py": "a232df41c084def72a5421bd9afca04621deac6e0b59e9c4470e26e3ef56e3a1",
+        "autonomy/render_drive.py": "02e555d2f14cc4773c06a7c609623819423a9c9ef5357b60ed60b6996497eb28",
+        "autonomy/run.py": "7606d0e64fc88973af14b722f1be8f689a565798017258918136dae119623086",
+        "autonomy/odometry.py": "e2d1372ddee4ec69560176e7c8977014c6b1da67a2a6632b80314366680d1cfe",
+        "autonomy/imu.py": "a26b6e1b8998399f7ef295f32fbb609f9e8adaf83f41d7b5705a1e88e634e7e7",
+        "autonomy/plant.py": "fb28a2b79dec264f737401d213ece09272540532a0369b57872f662bf0fde850",
+        "scenarios/course_designs/long_irregular/surveys.json.gz": "a581eb3a9caf013fd027d3ea8defaeadaae5b01ddf60c0ccbd0815fd15de282e"
+      },
+      "actual_policy_sha256": "a232df41c084def72a5421bd9afca04621deac6e0b59e9c4470e26e3ef56e3a1",
+      "engine_sha256": "b7658ced65d5dcbe74177e466da8a17567e8fb8e46c9ebffbbe3f938a477d52d",
+      "verification": {
+        "passed": true,
+        "course": "variable-s-regular",
+        "checks": {
+          "complete": true,
+          "fresh_exact_detections": true,
+          "odometry_inputs": true,
+          "valid_motion": true,
+          "command_timing": true,
+          "motion_from_commands": true,
+          "steering_from_cones": true,
+          "boundary_history": true,
+          "single_boundary_drive": true,
+          "real_bilateral_reacquired": true,
+          "reached_return_plus_3m": true,
+          "sustained_cross_row_drive_after_return": true,
+          "positive_flange_clearance": true,
+          "inside_nominal_lane": true
+        },
+        "frames": 1920,
+        "exact_detector_results": 1920,
+        "fresh_results": 1920,
+        "odometry_mode": "vio",
+        "valid_motion_increments": 1919,
+        "imu_registered_samples": 12993,
+        "odometry_input_evidence": {
+          "scope": "entire_recording",
+          "recorded_frames": 1920,
+          "expected_backend": "nvidia_cuvslam_stereo_inertial",
+          "imu_registered_samples": 12993,
+          "unchanged_unobserved_track_updates": 0,
+          "checked_through_sequence": 1920,
+          "camera_calibration_verified": true,
+          "imu_calibration_verified": true,
+          "imu_rate_hz": 200,
+          "accel_rate_hz": 100,
+          "native_mode": "Multisensor",
+          "stereo_anchor_available": true,
+          "stereo_anchors": 1,
+          "supported_visual_deltas": 1919,
+          "native_gravity_frames": 1671,
+          "first_native_gravity_sequence": 250,
+          "native_warming_up_frames": 0,
+          "native_warmup_status_frames": 1920,
+          "first_stereo_timestamp_ns": 2000000000,
+          "last_accel_timestamp_ns": 65960000000,
+          "last_accel_measurement_m_s2": [
+            -0.012811700677908832,
+            -9.189304318799566,
+            -3.3581970255684057
+          ],
+          "first_imu_timestamp_ns": 1005000000,
+          "last_imu_timestamp_ns": 65965000000,
+          "last_stereo_timestamp_ns": 65966666667
+        },
+        "start_station_m": 28.00000587791988,
+        "final_station_m": 88.13187561202163,
+        "furthest_station_m": 88.13187561202163,
+        "course_progress_m": 60.131869734101755,
+        "physical_bilateral_frames_after_single": 1074,
+        "first_drive": {
+          "sequence": 3,
+          "station_m": 28.00000587791988,
+          "time_s": 0.06666666666666667
+        },
+        "first_single": {
+          "sequence": 3,
+          "station_m": 28.00000587791988,
+          "time_s": 0.06666666666666667
+        },
+        "first_reacquired_physical_bilateral": {
+          "sequence": 719,
+          "station_m": 51.98364341015354,
+          "time_s": 23.933333333333334,
+          "matched_real_cross_row_gates": 6
+        },
+        "longest_continuous_cross_row_drive_after_55m": {
+          "progress_m": 32.76574619687198,
+          "start_station_m": 55.032633023699596,
+          "end_station_m": 87.79837922057158
+        },
+        "first_stop_after_driving": {
+          "sequence": 1797,
+          "station_m": 87.96512937972001,
+          "time_s": 59.86666666666667,
+          "reason": "insufficient_forward_corridor"
+        },
+        "first_stop_before_final_4m": null,
+        "one_row_29_to_49m": {
+          "driving_single_boundary_frames": 593,
+          "median_actual_rear_to_left_row_m": 0.6160151043340829,
+          "median_commanded_offset_m": 0.6
+        },
+        "path_mode_frames": {
+          "none": 126,
+          "single_boundary": 720,
+          "bilateral_delaunay": 1074
+        },
+        "driving_commands_by_mode": {
+          "single_boundary": 720,
+          "bilateral_delaunay": 1074
+        },
+        "minimum_body_to_flange_m": 0.16757166831361833,
+        "minimum_sampled_body_to_boundary_m": 0.18465526615962702,
+        "first_flange_contact": null,
+        "single_boundary_offset_range_m": [
+          0.6,
+          0.6
+        ],
+        "measured_gate_width_range_m": [
+          0.7777754885451733,
+          1.565824833597917
+        ],
+        "invalid_decision_sequences": [],
+        "signed_lateral_error_by_phase": {
+          "approach": {
+            "frames": 0,
+            "mean_m": null,
+            "rms_m": null
+          },
+          "one_row": {
+            "frames": 808,
+            "mean_m": 0.17360689065275964,
+            "rms_m": 0.17899024778183106
+          },
+          "both_rows_return": {
+            "frames": 1112,
+            "mean_m": -0.003148259924381825,
+            "rms_m": 0.019294552606560832
+          }
+        },
+        "policy_sha256": "a232df41c084def72a5421bd9afca04621deac6e0b59e9c4470e26e3ef56e3a1",
+        "policy_version": "current",
+        "offset_mode": "fixed",
+        "camera_model": "d455"
+      }
+    },
+    "clean_cold": {
+      "run": ".local/runs/autonomy-20261128T134434Z-m_uw6ku6",
+      "settings": {
+        "course": "variable-s-clean",
+        "offset_mode": "fixed",
+        "policy_version": "current",
+        "start_station_m": 28.0,
+        "fps": 30,
+        "command_delay_ms": 0.0,
+        "speed_m_s": 1.0,
+        "adaptive": false,
+        "camera_model": "d455",
+        "odometry": "vio",
+        "imu_profile": null,
+        "plant": "limited",
+        "frames": 1920,
+        "initial_y_m": 0.0,
+        "initial_yaw_deg": 0.0,
+        "timeout": 360,
+        "record_camera": true
+      },
+      "source_hashes": {
+        "autonomy/drive.py": "0a42b5eeb208d4e8ac975b44a923902229a10342a335d30b820d37f79dcd0c42",
+        "autonomy/policy.py": "a232df41c084def72a5421bd9afca04621deac6e0b59e9c4470e26e3ef56e3a1",
+        "autonomy/render_drive.py": "02e555d2f14cc4773c06a7c609623819423a9c9ef5357b60ed60b6996497eb28",
+        "autonomy/run.py": "7606d0e64fc88973af14b722f1be8f689a565798017258918136dae119623086",
+        "autonomy/odometry.py": "e2d1372ddee4ec69560176e7c8977014c6b1da67a2a6632b80314366680d1cfe",
+        "autonomy/imu.py": "a26b6e1b8998399f7ef295f32fbb609f9e8adaf83f41d7b5705a1e88e634e7e7",
+        "autonomy/plant.py": "fb28a2b79dec264f737401d213ece09272540532a0369b57872f662bf0fde850",
+        "scenarios/course_designs/long_irregular/surveys.json.gz": "a581eb3a9caf013fd027d3ea8defaeadaae5b01ddf60c0ccbd0815fd15de282e"
+      },
+      "actual_policy_sha256": "a232df41c084def72a5421bd9afca04621deac6e0b59e9c4470e26e3ef56e3a1",
+      "engine_sha256": "b7658ced65d5dcbe74177e466da8a17567e8fb8e46c9ebffbbe3f938a477d52d",
+      "verification": {
+        "passed": true,
+        "course": "variable-s-clean",
+        "checks": {
+          "complete": true,
+          "fresh_exact_detections": true,
+          "odometry_inputs": true,
+          "valid_motion": true,
+          "command_timing": true,
+          "motion_from_commands": true,
+          "steering_from_cones": true,
+          "boundary_history": true,
+          "single_boundary_drive": true,
+          "real_bilateral_reacquired": true,
+          "reached_return_plus_3m": true,
+          "sustained_cross_row_drive_after_return": true,
+          "positive_flange_clearance": true,
+          "inside_nominal_lane": true
+        },
+        "frames": 1920,
+        "exact_detector_results": 1920,
+        "fresh_results": 1920,
+        "odometry_mode": "vio",
+        "valid_motion_increments": 1919,
+        "imu_registered_samples": 12993,
+        "odometry_input_evidence": {
+          "scope": "entire_recording",
+          "recorded_frames": 1920,
+          "expected_backend": "nvidia_cuvslam_stereo_inertial",
+          "imu_registered_samples": 12993,
+          "unchanged_unobserved_track_updates": 0,
+          "checked_through_sequence": 1920,
+          "camera_calibration_verified": true,
+          "imu_calibration_verified": true,
+          "imu_rate_hz": 200,
+          "accel_rate_hz": 100,
+          "native_mode": "Multisensor",
+          "stereo_anchor_available": true,
+          "stereo_anchors": 1,
+          "supported_visual_deltas": 1919,
+          "native_gravity_frames": 1649,
+          "first_native_gravity_sequence": 272,
+          "native_warming_up_frames": 0,
+          "native_warmup_status_frames": 1920,
+          "first_stereo_timestamp_ns": 2000000000,
+          "last_accel_timestamp_ns": 65960000000,
+          "last_accel_measurement_m_s2": [
+            -0.012811700677908832,
+            -9.189304318799566,
+            -3.3581970255684057
+          ],
+          "first_imu_timestamp_ns": 1005000000,
+          "last_imu_timestamp_ns": 65965000000,
+          "last_stereo_timestamp_ns": 65966666667
+        },
+        "start_station_m": 28.00000587791988,
+        "final_station_m": 88.06134822544313,
+        "furthest_station_m": 88.06134822544313,
+        "course_progress_m": 60.06134234752325,
+        "physical_bilateral_frames_after_single": 1066,
+        "first_drive": {
+          "sequence": 3,
+          "station_m": 28.00000587791988,
+          "time_s": 0.06666666666666667
+        },
+        "first_single": {
+          "sequence": 3,
+          "station_m": 28.00000587791988,
+          "time_s": 0.06666666666666667
+        },
+        "first_reacquired_physical_bilateral": {
+          "sequence": 728,
+          "station_m": 52.30780334133753,
+          "time_s": 24.233333333333334,
+          "matched_real_cross_row_gates": 6
+        },
+        "longest_continuous_cross_row_drive_after_55m": {
+          "progress_m": 32.85047202264444,
+          "start_station_m": 55.01086479896426,
+          "end_station_m": 87.8613368216087
+        },
+        "first_stop_after_driving": {
+          "sequence": 1794,
+          "station_m": 87.89467167636155,
+          "time_s": 59.766666666666666,
+          "reason": "insufficient_forward_corridor"
+        },
+        "first_stop_before_final_4m": null,
+        "one_row_29_to_49m": {
+          "driving_single_boundary_frames": 593,
+          "median_actual_rear_to_left_row_m": 0.6140038177137761,
+          "median_commanded_offset_m": 0.6
+        },
+        "path_mode_frames": {
+          "none": 129,
+          "single_boundary": 725,
+          "bilateral_delaunay": 1066
+        },
+        "driving_commands_by_mode": {
+          "single_boundary": 725,
+          "bilateral_delaunay": 1066
+        },
+        "minimum_body_to_flange_m": 0.16890107371678675,
+        "minimum_sampled_body_to_boundary_m": 0.21089738314779774,
+        "first_flange_contact": null,
+        "single_boundary_offset_range_m": [
+          0.6,
+          0.6
+        ],
+        "measured_gate_width_range_m": [
+          0.7866153115302155,
+          1.5895614362173573
+        ],
+        "invalid_decision_sequences": [],
+        "signed_lateral_error_by_phase": {
+          "approach": {
+            "frames": 0,
+            "mean_m": null,
+            "rms_m": null
+          },
+          "one_row": {
+            "frames": 807,
+            "mean_m": 0.17557381420089838,
+            "rms_m": 0.1806161715221172
+          },
+          "both_rows_return": {
+            "frames": 1113,
+            "mean_m": -0.006679037995462629,
+            "rms_m": 0.011970812464735758
+          }
+        },
+        "policy_sha256": "a232df41c084def72a5421bd9afca04621deac6e0b59e9c4470e26e3ef56e3a1",
+        "policy_version": "current",
+        "offset_mode": "fixed",
+        "camera_model": "d455"
+      }
+    },
+    "clean_warm": {
+      "run": ".local/runs/autonomy-20261128T134612Z-zfbb06k6",
+      "settings": {
+        "course": "variable-s-clean",
+        "offset_mode": "remembered",
+        "policy_version": "current",
+        "start_station_m": 12.0,
+        "fps": 30,
+        "command_delay_ms": 0.0,
+        "speed_m_s": 1.0,
+        "adaptive": false,
+        "camera_model": "d455",
+        "odometry": "vio",
+        "imu_profile": null,
+        "plant": "limited",
+        "frames": 2460,
+        "initial_y_m": 0.0,
+        "initial_yaw_deg": 0.0,
+        "timeout": 360,
+        "record_camera": true
+      },
+      "source_hashes": {
+        "autonomy/drive.py": "0a42b5eeb208d4e8ac975b44a923902229a10342a335d30b820d37f79dcd0c42",
+        "autonomy/policy.py": "a232df41c084def72a5421bd9afca04621deac6e0b59e9c4470e26e3ef56e3a1",
+        "autonomy/render_drive.py": "02e555d2f14cc4773c06a7c609623819423a9c9ef5357b60ed60b6996497eb28",
+        "autonomy/run.py": "7606d0e64fc88973af14b722f1be8f689a565798017258918136dae119623086",
+        "autonomy/odometry.py": "e2d1372ddee4ec69560176e7c8977014c6b1da67a2a6632b80314366680d1cfe",
+        "autonomy/imu.py": "a26b6e1b8998399f7ef295f32fbb609f9e8adaf83f41d7b5705a1e88e634e7e7",
+        "autonomy/plant.py": "fb28a2b79dec264f737401d213ece09272540532a0369b57872f662bf0fde850",
+        "scenarios/course_designs/long_irregular/surveys.json.gz": "a581eb3a9caf013fd027d3ea8defaeadaae5b01ddf60c0ccbd0815fd15de282e"
+      },
+      "actual_policy_sha256": "a232df41c084def72a5421bd9afca04621deac6e0b59e9c4470e26e3ef56e3a1",
+      "engine_sha256": "b7658ced65d5dcbe74177e466da8a17567e8fb8e46c9ebffbbe3f938a477d52d",
+      "verification": {
+        "passed": true,
+        "course": "variable-s-clean",
+        "checks": {
+          "complete": true,
+          "fresh_exact_detections": true,
+          "odometry_inputs": true,
+          "valid_motion": true,
+          "command_timing": true,
+          "motion_from_commands": true,
+          "steering_from_cones": true,
+          "boundary_history": true,
+          "single_boundary_drive": true,
+          "real_bilateral_reacquired": true,
+          "reached_return_plus_3m": true,
+          "sustained_cross_row_drive_after_return": true,
+          "positive_flange_clearance": true,
+          "inside_nominal_lane": true
+        },
+        "frames": 2460,
+        "exact_detector_results": 2460,
+        "fresh_results": 2460,
+        "odometry_mode": "vio",
+        "valid_motion_increments": 2459,
+        "imu_registered_samples": 16593,
+        "odometry_input_evidence": {
+          "scope": "entire_recording",
+          "recorded_frames": 2460,
+          "expected_backend": "nvidia_cuvslam_stereo_inertial",
+          "imu_registered_samples": 16593,
+          "unchanged_unobserved_track_updates": 0,
+          "checked_through_sequence": 2460,
+          "camera_calibration_verified": true,
+          "imu_calibration_verified": true,
+          "imu_rate_hz": 200,
+          "accel_rate_hz": 100,
+          "native_mode": "Multisensor",
+          "stereo_anchor_available": true,
+          "stereo_anchors": 1,
+          "supported_visual_deltas": 2459,
+          "native_gravity_frames": 2175,
+          "first_native_gravity_sequence": 286,
+          "native_warming_up_frames": 0,
+          "native_warmup_status_frames": 2460,
+          "first_stereo_timestamp_ns": 2000000000,
+          "last_accel_timestamp_ns": 83960000000,
+          "last_accel_measurement_m_s2": [
+            0.04395010550005905,
+            -9.244310030429505,
+            -3.3110820259595757
+          ],
+          "first_imu_timestamp_ns": 1005000000,
+          "last_imu_timestamp_ns": 83965000000,
+          "last_stereo_timestamp_ns": 83966666667
+        },
+        "start_station_m": 11.999999925732403,
+        "final_station_m": 88.04337945585068,
+        "furthest_station_m": 88.04337945585068,
+        "course_progress_m": 76.04337953011827,
+        "physical_bilateral_frames_after_single": 1066,
+        "first_drive": {
+          "sequence": 2,
+          "station_m": 11.999999925732403,
+          "time_s": 0.03333333333333333
+        },
+        "first_single": {
+          "sequence": 313,
+          "station_m": 22.168649880535572,
+          "time_s": 10.4
+        },
+        "first_reacquired_physical_bilateral": {
+          "sequence": 1217,
+          "station_m": 52.31715973257196,
+          "time_s": 40.53333333333333,
+          "matched_real_cross_row_gates": 6
+        },
+        "longest_continuous_cross_row_drive_after_55m": {
+          "progress_m": 32.81821979381073,
+          "start_station_m": 55.02515239410421,
+          "end_station_m": 87.84337218791494
+        },
+        "first_stop_after_driving": {
+          "sequence": 2283,
+          "station_m": 87.87670700192434,
+          "time_s": 76.06666666666666,
+          "reason": "insufficient_forward_corridor"
+        },
+        "first_stop_before_final_4m": null,
+        "one_row_29_to_49m": {
+          "driving_single_boundary_frames": 600,
+          "median_actual_rear_to_left_row_m": 0.8008526452956339,
+          "median_commanded_offset_m": 0.7843071349536093
+        },
+        "path_mode_frames": {
+          "none": 179,
+          "bilateral_delaunay": 1377,
+          "single_boundary": 904
+        },
+        "driving_commands_by_mode": {
+          "bilateral_delaunay": 1377,
+          "single_boundary": 904
+        },
+        "minimum_body_to_flange_m": 0.17022968207694972,
+        "minimum_sampled_body_to_boundary_m": 0.2121826661573388,
+        "first_flange_contact": null,
+        "single_boundary_offset_range_m": [
+          0.7843071349536093,
+          0.7843071349536093
+        ],
+        "measured_gate_width_range_m": [
+          0.7866761025704493,
+          1.589364788279146
+        ],
+        "invalid_decision_sequences": [],
+        "signed_lateral_error_by_phase": {
+          "approach": {
+            "frames": 367,
+            "mean_m": -0.001375855370527488,
+            "rms_m": 0.0020616954122465907
+          },
+          "one_row": {
+            "frames": 930,
+            "mean_m": 0.005030778593551682,
+            "rms_m": 0.011301979087162772
+          },
+          "both_rows_return": {
+            "frames": 1163,
+            "mean_m": -0.006002528168097833,
+            "rms_m": 0.01126483827948695
+          }
+        },
+        "policy_sha256": "a232df41c084def72a5421bd9afca04621deac6e0b59e9c4470e26e3ef56e3a1",
+        "policy_version": "current",
+        "offset_mode": "remembered",
+        "camera_model": "d455"
+      }
+    }
+  },
+  "original_policy_baseline": {
+    "run": ".local/runs/autonomy-20261128T134826Z-ymy2zjqy",
+    "settings": {
+      "course": "variable-s-clean",
+      "offset_mode": "fixed",
+      "policy_version": "original",
+      "start_station_m": 28.0,
+      "fps": 30,
+      "command_delay_ms": 0.0,
+      "speed_m_s": 1.0,
+      "adaptive": false,
+      "camera_model": "d455",
+      "odometry": "vio",
+      "imu_profile": null,
+      "plant": "limited",
+      "frames": 60,
+      "initial_y_m": 0.0,
+      "initial_yaw_deg": 0.0,
+      "timeout": 100,
+      "record_camera": false
+    },
+    "source_hashes": {
+      "autonomy/drive.py": "0a42b5eeb208d4e8ac975b44a923902229a10342a335d30b820d37f79dcd0c42",
+      "autonomy/policy.py": "a232df41c084def72a5421bd9afca04621deac6e0b59e9c4470e26e3ef56e3a1",
+      "autonomy/render_drive.py": "02e555d2f14cc4773c06a7c609623819423a9c9ef5357b60ed60b6996497eb28",
+      "autonomy/run.py": "7606d0e64fc88973af14b722f1be8f689a565798017258918136dae119623086",
+      "autonomy/odometry.py": "e2d1372ddee4ec69560176e7c8977014c6b1da67a2a6632b80314366680d1cfe",
+      "autonomy/imu.py": "a26b6e1b8998399f7ef295f32fbb609f9e8adaf83f41d7b5705a1e88e634e7e7",
+      "autonomy/plant.py": "fb28a2b79dec264f737401d213ece09272540532a0369b57872f662bf0fde850",
+      "scenarios/course_designs/long_irregular/surveys.json.gz": "a581eb3a9caf013fd027d3ea8defaeadaae5b01ddf60c0ccbd0815fd15de282e"
+    },
+    "actual_policy_sha256": "e088bfdfeffc088f59b9c6cee240496cab5dbb95600f2b4e56456f1574733c49",
+    "engine_sha256": "b7658ced65d5dcbe74177e466da8a17567e8fb8e46c9ebffbbe3f938a477d52d",
+    "verification": {
+      "passed": false,
+      "course": "variable-s-clean",
+      "checks": {
+        "complete": true,
+        "fresh_exact_detections": true,
+        "odometry_inputs": true,
+        "valid_motion": true,
+        "command_timing": true,
+        "motion_from_commands": true,
+        "steering_from_cones": true,
+        "boundary_history": true,
+        "single_boundary_drive": false,
+        "real_bilateral_reacquired": false,
+        "reached_return_plus_3m": false,
+        "sustained_cross_row_drive_after_return": false,
+        "positive_flange_clearance": true,
+        "inside_nominal_lane": true
+      },
+      "frames": 60,
+      "exact_detector_results": 60,
+      "fresh_results": 60,
+      "odometry_mode": "vio",
+      "valid_motion_increments": 59,
+      "imu_registered_samples": 593,
+      "odometry_input_evidence": {
+        "scope": "entire_recording",
+        "recorded_frames": 60,
+        "expected_backend": "nvidia_cuvslam_stereo_inertial",
+        "imu_registered_samples": 593,
+        "unchanged_unobserved_track_updates": 0,
+        "checked_through_sequence": 60,
+        "camera_calibration_verified": true,
+        "imu_calibration_verified": true,
+        "imu_rate_hz": 200,
+        "accel_rate_hz": 100,
+        "native_mode": "Multisensor",
+        "stereo_anchor_available": true,
+        "stereo_anchors": 1,
+        "supported_visual_deltas": 59,
+        "native_gravity_frames": 0,
+        "first_native_gravity_sequence": null,
+        "native_warming_up_frames": 0,
+        "native_warmup_status_frames": 60,
+        "first_stereo_timestamp_ns": 2000000000,
+        "last_accel_timestamp_ns": 3960000000,
+        "last_accel_measurement_m_s2": [
+          -0.00795590055762362,
+          -9.216275683735448,
+          -3.313687956091672
+        ],
+        "first_imu_timestamp_ns": 1005000000,
+        "last_imu_timestamp_ns": 3965000000,
+        "last_stereo_timestamp_ns": 3966666667
+      },
+      "start_station_m": 28.00000587791988,
+      "final_station_m": 28.00000587791988,
+      "furthest_station_m": 28.00000587791988,
+      "course_progress_m": 0.0,
+      "physical_bilateral_frames_after_single": 0,
+      "first_drive": null,
+      "first_single": null,
+      "first_reacquired_physical_bilateral": null,
+      "longest_continuous_cross_row_drive_after_55m": {
+        "progress_m": 0.0,
+        "start_station_m": null,
+        "end_station_m": null
+      },
+      "first_stop_after_driving": null,
+      "first_stop_before_final_4m": null,
+      "one_row_29_to_49m": {
+        "driving_single_boundary_frames": 0,
+        "median_actual_rear_to_left_row_m": null,
+        "median_commanded_offset_m": null
+      },
+      "path_mode_frames": {
+        "none": 60
+      },
+      "driving_commands_by_mode": {},
+      "minimum_body_to_flange_m": 0.611180704812063,
+      "minimum_sampled_body_to_boundary_m": 0.6529756835156904,
+      "first_flange_contact": null,
+      "single_boundary_offset_range_m": null,
+      "measured_gate_width_range_m": null,
+      "invalid_decision_sequences": [],
+      "signed_lateral_error_by_phase": {
+        "approach": {
+          "frames": 0,
+          "mean_m": null,
+          "rms_m": null
+        },
+        "one_row": {
+          "frames": 60,
+          "mean_m": 1.1608264298342196e-05,
+          "rms_m": 1.1608264298342196e-05
+        },
+        "both_rows_return": {
+          "frames": 0,
+          "mean_m": null,
+          "rms_m": null
+        }
+      },
+      "policy_sha256": "e088bfdfeffc088f59b9c6cee240496cab5dbb95600f2b4e56456f1574733c49",
+      "policy_version": "original",
+      "offset_mode": "fixed",
+      "camera_model": "d455"
+    }
+  }
+}

@@ -1,0 +1,3612 @@
+{
+  "wheel_planner_lookahead_m": 1.0,
+  "camera_preview_radii_m": [
+    0.5,
+    1.0,
+    1.5
+  ],
+  "design": "One closed-loop drive per case and radius.",
+  "methods": {
+    "study_pass": "Hairpins require a legal, clear single-end return. Other courses require clear goal attainment and their native course checks. A pure row additionally requires only correctly sided single-row driving. The transition additionally requires 3 m of uninterrupted survey-matched cross-row driving from station 55 m onward.",
+    "scoring_scope": "Hairpins stop at the first whole-body exit or recording end. Pure one-row drives are scored through the finish-crossing exposure or recording end. Other drives use the whole recording.",
+    "progress": "Hairpins: rear-axle distance traveled; bend: net angular station; fork and transition: maximum station minus start; single-row courses: reported route progress.",
+    "clearance": "Conservative signed lower bounds to physical cone flanges and surveyed row lines from replayed vehicle motion. Nonpositive bounds count as lost clearance.",
+    "selected_tracks": "Per positive command, count each endpoint of selected gates or selected single-row chain once. Near means ahead of the rear axle and within 1.75 m. Fresh age is at most 0.36 s; age zero means updated on this exposure.",
+    "returning_row": "Project surveyed cone centers at 40 mm height through the calibrated RGB lens and measured pan with the detector optical depth range 0.10\u20135.0 m and positive chassis X. The geometric opportunity ignores occlusion. Match observed points and selected tracks to the nearest physical cone within 0.15 m and a 0.05 m advantage over the runner-up. A cross-row gate must match opposite installed rows on a positive drive command; sustained support spans 3 unbroken metres.",
+    "physical_pan": "Recorded shaft angle at exposure, positive left, distinct from the camera command. Search and stopped exposures enter full range and travel only.",
+    "target_source": "Counts from the controller before curvature bias and motion prediction. A short target has measured radius at least one micrometre below the request."
+  },
+  "runs": [
+    {
+      "goal_reached": false,
+      "positive_swept_clearance": true,
+      "clear_completion": false,
+      "progress_m": 11.39999932365139,
+      "minimum_swept_row_margin_m": 0.15292566313622116,
+      "minimum_swept_cone_flange_margin_m": 0.11042566313622114,
+      "course_detail": {
+        "visit": {
+          "end": "east",
+          "entry_arm": "right",
+          "exit_arm": null,
+          "apex_reached": true,
+          "legal_return": false
+        },
+        "outcome": "stopped",
+        "whole_body_exited": false,
+        "angle_around_bulb_deg": 38.7577355631663,
+        "furthest_stage": "entry half of semicircle",
+        "time_to_exit_or_end_s": 27.3,
+        "final_zero_command_s": 15.866666666666667
+      },
+      "arc_landmarks": {
+        "turn_in": {
+          "capture": 336,
+          "time_s": 11.166666666666666,
+          "polar_angle_deg": 1.1282320115196107,
+          "physical_pan_deg": 43.27441922487321,
+          "path_mode": "bilateral_delaunay",
+          "fresh_observations": 10,
+          "selected": 8,
+          "updated_selected": 3,
+          "oldest_selected_s": 0.49999999999999994
+        },
+        "first_zero_in_or_after_arc": {
+          "capture": 345,
+          "time_s": 11.466666666666667,
+          "polar_angle_deg": 25.098390589738084,
+          "physical_pan_deg": 47.240378162107405,
+          "path_mode": "none",
+          "fresh_observations": 9,
+          "selected": 0,
+          "updated_selected": 0,
+          "oldest_selected_s": null
+        },
+        "first_nose_crossing": null,
+        "post_nose_cross_row": null,
+        "arc_selected_near_tracks": {
+          "drive_frames": 9,
+          "track_selections": 60,
+          "updated_this_capture": 26,
+          "fresh_within_age_limit": 44,
+          "mean_updated_per_drive_frame": 2.888888888888889,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.08333333333333334,
+          "p95_age_s": 0.6016666666666666,
+          "max_age_s": 0.6666666666666666
+        },
+        "last_supported_before_first_arc_stop": {
+          "capture": 344,
+          "time_s": 11.433333333333334,
+          "polar_angle_deg": 22.372773660820428,
+          "physical_pan_deg": 46.493283109752454,
+          "path_mode": "single_boundary",
+          "fresh_observations": 9,
+          "selected": 7,
+          "updated_selected": 2,
+          "oldest_selected_s": 0.7666666666666666
+        }
+      },
+      "case": "east",
+      "course": "double-turnaround-j08",
+      "camera_radius_m": 0.5,
+      "run": ".local/runs/autonomy-20261130T132706Z-w7x7jjfk",
+      "frames": 820,
+      "scored_exposures": 820,
+      "matched_detector_frames": 820,
+      "fresh_detector_frames": 820,
+      "drive_frames": 343,
+      "positive_commands_by_mode": {
+        "bilateral_delaunay": 337,
+        "single_boundary": 6
+      },
+      "selected_tracks": {
+        "all": {
+          "drive_frames": 343,
+          "track_selections": 4146,
+          "updated_this_capture": 3307,
+          "fresh_within_age_limit": 3851,
+          "mean_updated_per_drive_frame": 9.641399416909621,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.4666666666666666,
+          "max_age_s": 1.7333333333333354
+        },
+        "near": {
+          "drive_frames": 343,
+          "track_selections": 1826,
+          "updated_this_capture": 1369,
+          "fresh_within_age_limit": 1672,
+          "mean_updated_per_drive_frame": 3.991253644314869,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.4666666666666666,
+          "max_age_s": 0.8333333333333333
+        },
+        "single_boundary_near": {
+          "drive_frames": 6,
+          "track_selections": 38,
+          "updated_this_capture": 15,
+          "fresh_within_age_limit": 24,
+          "mean_updated_per_drive_frame": 2.5,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.21666666666666665,
+          "p95_age_s": 0.6333333333333333,
+          "max_age_s": 0.6666666666666666
+        }
+      },
+      "camera": {
+        "target_source_frames": {
+          "circle_intersection": 343
+        },
+        "pan_mode_frames": {
+          "pursuit-preview": 358,
+          "search": 312,
+          "parked": 150
+        },
+        "supported_target_frames": 343,
+        "no_preview_target_frames": 477,
+        "actual_shorter_than_requested_frames": 0,
+        "actual_target_radius_range_m": [
+          0.4999999999999999,
+          0.5000000000000001
+        ],
+        "max_camera_vs_wheel_target_distance_m": 0.6278750880242523,
+        "exposure_pan_range_deg": [
+          -59.99999999999999,
+          59.99999999999999
+        ],
+        "drive_exposure_pan_range_deg": [
+          -23.147181553342836,
+          46.493283109752454
+        ],
+        "mean_abs_drive_exposure_pan_deg": 10.700563306609485,
+        "p95_abs_drive_exposure_pan_deg": 34.15462788226706,
+        "shaft_travel_deg": 845.2123186285371
+      },
+      "native_verifier_passed": false,
+      "native_verifier_failed_checks": [
+        "completed_round_trip"
+      ],
+      "profile_sha256": "e2fb35899a379c509954d2af0ff5606aed1890a2d38f4c332f8b6d31e6a3366f",
+      "scene_sha256": "65cbbd2898e1ba3a920cb19475636ce8aad8ae005db6a43afc831ed16590095b",
+      "study_pass": false
+    },
+    {
+      "goal_reached": false,
+      "positive_swept_clearance": true,
+      "clear_completion": false,
+      "progress_m": 11.366666030658308,
+      "minimum_swept_row_margin_m": 0.15223561555060441,
+      "minimum_swept_cone_flange_margin_m": 0.1097356155506044,
+      "course_detail": {
+        "visit": {
+          "end": "east",
+          "entry_arm": "right",
+          "exit_arm": null,
+          "apex_reached": true,
+          "legal_return": false
+        },
+        "outcome": "stopped",
+        "whole_body_exited": false,
+        "angle_around_bulb_deg": 36.087463308192156,
+        "furthest_stage": "entry half of semicircle",
+        "time_to_exit_or_end_s": 27.3,
+        "final_zero_command_s": 15.9
+      },
+      "arc_landmarks": {
+        "turn_in": {
+          "capture": 336,
+          "time_s": 11.166666666666666,
+          "polar_angle_deg": 1.1609810329062067,
+          "physical_pan_deg": 37.548913716576656,
+          "path_mode": "bilateral_delaunay",
+          "fresh_observations": 11,
+          "selected": 8,
+          "updated_selected": 4,
+          "oldest_selected_s": 0.4666666666666666
+        },
+        "first_zero_in_or_after_arc": {
+          "capture": 344,
+          "time_s": 11.433333333333334,
+          "polar_angle_deg": 22.436418461737198,
+          "physical_pan_deg": 45.913925589179044,
+          "path_mode": "none",
+          "fresh_observations": 9,
+          "selected": 0,
+          "updated_selected": 0,
+          "oldest_selected_s": null
+        },
+        "first_nose_crossing": null,
+        "post_nose_cross_row": null,
+        "arc_selected_near_tracks": {
+          "drive_frames": 8,
+          "track_selections": 54,
+          "updated_this_capture": 25,
+          "fresh_within_age_limit": 45,
+          "mean_updated_per_drive_frame": 3.125,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.03333333333333333,
+          "p95_age_s": 0.49999999999999994,
+          "max_age_s": 0.6333333333333333
+        },
+        "last_supported_before_first_arc_stop": {
+          "capture": 343,
+          "time_s": 11.4,
+          "polar_angle_deg": 19.718312964515437,
+          "physical_pan_deg": 44.53447831739128,
+          "path_mode": "single_boundary",
+          "fresh_observations": 9,
+          "selected": 7,
+          "updated_selected": 2,
+          "oldest_selected_s": 0.7
+        }
+      },
+      "historical_coupled_1m": {
+        "run": ".local/runs/autonomy-20261130T122632Z-1p0xu3e4",
+        "frames": 820,
+        "archived_spawn": [
+          25.083854952531468,
+          -2.586433054410713,
+          -0.08206726510012313
+        ],
+        "max_abs_exposure_pan_difference_deg": 2.1049129605272543,
+        "rms_exposure_pan_difference_deg": 0.18524033148350794,
+        "max_translation_difference_m": 0.004362392774466368,
+        "equal_command_frames": 445,
+        "equal_path_mode_frames": 820
+      },
+      "case": "east",
+      "course": "double-turnaround-j08",
+      "camera_radius_m": 1.0,
+      "run": ".local/runs/autonomy-20261130T132833Z-95ib1zk2",
+      "frames": 820,
+      "scored_exposures": 820,
+      "matched_detector_frames": 820,
+      "fresh_detector_frames": 820,
+      "drive_frames": 342,
+      "positive_commands_by_mode": {
+        "bilateral_delaunay": 337,
+        "single_boundary": 5
+      },
+      "selected_tracks": {
+        "all": {
+          "drive_frames": 342,
+          "track_selections": 4119,
+          "updated_this_capture": 3296,
+          "fresh_within_age_limit": 3850,
+          "mean_updated_per_drive_frame": 9.637426900584796,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.4333333333333333,
+          "max_age_s": 1.400000000000001
+        },
+        "near": {
+          "drive_frames": 342,
+          "track_selections": 1819,
+          "updated_this_capture": 1372,
+          "fresh_within_age_limit": 1690,
+          "mean_updated_per_drive_frame": 4.011695906432749,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.39999999999999997,
+          "max_age_s": 0.8333333333333333
+        },
+        "single_boundary_near": {
+          "drive_frames": 5,
+          "track_selections": 32,
+          "updated_this_capture": 13,
+          "fresh_within_age_limit": 24,
+          "mean_updated_per_drive_frame": 2.6,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.11666666666666667,
+          "p95_age_s": 0.5449999999999999,
+          "max_age_s": 0.6333333333333333
+        }
+      },
+      "camera": {
+        "target_source_frames": {
+          "circle_intersection": 342
+        },
+        "pan_mode_frames": {
+          "pursuit-preview": 357,
+          "search": 312,
+          "parked": 151
+        },
+        "supported_target_frames": 342,
+        "no_preview_target_frames": 478,
+        "actual_shorter_than_requested_frames": 0,
+        "actual_target_radius_range_m": [
+          0.9999999999999999,
+          1.0000000000000002
+        ],
+        "max_camera_vs_wheel_target_distance_m": 0.0,
+        "exposure_pan_range_deg": [
+          -59.99999999999999,
+          59.99999999999999
+        ],
+        "drive_exposure_pan_range_deg": [
+          -11.159385928374302,
+          44.53447831739128
+        ],
+        "mean_abs_drive_exposure_pan_deg": 7.535757160846902,
+        "p95_abs_drive_exposure_pan_deg": 26.642855290714706,
+        "shaft_travel_deg": 700.5346948489681
+      },
+      "native_verifier_passed": false,
+      "native_verifier_failed_checks": [
+        "completed_round_trip"
+      ],
+      "profile_sha256": "9b9569b27a7c39f6e20215473cd5148b23765863ed1e89ae38010362dabf3169",
+      "scene_sha256": "65cbbd2898e1ba3a920cb19475636ce8aad8ae005db6a43afc831ed16590095b",
+      "study_pass": false
+    },
+    {
+      "goal_reached": false,
+      "positive_swept_clearance": true,
+      "clear_completion": false,
+      "progress_m": 11.399999324603577,
+      "minimum_swept_row_margin_m": 0.14984049001879668,
+      "minimum_swept_cone_flange_margin_m": 0.10734049001879666,
+      "course_detail": {
+        "visit": {
+          "end": "east",
+          "entry_arm": "right",
+          "exit_arm": null,
+          "apex_reached": true,
+          "legal_return": false
+        },
+        "outcome": "stopped",
+        "whole_body_exited": false,
+        "angle_around_bulb_deg": 38.97486900635584,
+        "furthest_stage": "entry half of semicircle",
+        "time_to_exit_or_end_s": 27.3,
+        "final_zero_command_s": 15.866666666666667
+      },
+      "arc_landmarks": {
+        "turn_in": {
+          "capture": 336,
+          "time_s": 11.166666666666666,
+          "polar_angle_deg": 1.179353786751822,
+          "physical_pan_deg": 41.34672216979519,
+          "path_mode": "single_boundary",
+          "fresh_observations": 10,
+          "selected": 7,
+          "updated_selected": 2,
+          "oldest_selected_s": 0.7666666666666666
+        },
+        "first_zero_in_or_after_arc": {
+          "capture": 345,
+          "time_s": 11.466666666666667,
+          "polar_angle_deg": 25.253350356077455,
+          "physical_pan_deg": 48.477263320203235,
+          "path_mode": "none",
+          "fresh_observations": 9,
+          "selected": 0,
+          "updated_selected": 0,
+          "oldest_selected_s": null
+        },
+        "first_nose_crossing": null,
+        "post_nose_cross_row": null,
+        "arc_selected_near_tracks": {
+          "drive_frames": 9,
+          "track_selections": 58,
+          "updated_this_capture": 24,
+          "fresh_within_age_limit": 43,
+          "mean_updated_per_drive_frame": 2.6666666666666665,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.1,
+          "p95_age_s": 0.6383333333333333,
+          "max_age_s": 0.7666666666666666
+        },
+        "last_supported_before_first_arc_stop": {
+          "capture": 344,
+          "time_s": 11.433333333333334,
+          "polar_angle_deg": 22.51501962770237,
+          "physical_pan_deg": 47.47021115472387,
+          "path_mode": "single_boundary",
+          "fresh_observations": 9,
+          "selected": 6,
+          "updated_selected": 2,
+          "oldest_selected_s": 0.6666666666666666
+        }
+      },
+      "case": "east",
+      "course": "double-turnaround-j08",
+      "camera_radius_m": 1.5,
+      "run": ".local/runs/autonomy-20261130T133003Z-k8xz0ymu",
+      "frames": 820,
+      "scored_exposures": 820,
+      "matched_detector_frames": 820,
+      "fresh_detector_frames": 820,
+      "drive_frames": 343,
+      "positive_commands_by_mode": {
+        "bilateral_delaunay": 336,
+        "single_boundary": 7
+      },
+      "selected_tracks": {
+        "all": {
+          "drive_frames": 343,
+          "track_selections": 4016,
+          "updated_this_capture": 3225,
+          "fresh_within_age_limit": 3740,
+          "mean_updated_per_drive_frame": 9.402332361516034,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.4666666666666666,
+          "max_age_s": 1.5000000000000013
+        },
+        "near": {
+          "drive_frames": 343,
+          "track_selections": 1815,
+          "updated_this_capture": 1352,
+          "fresh_within_age_limit": 1670,
+          "mean_updated_per_drive_frame": 3.941690962099125,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.4333333333333333,
+          "max_age_s": 0.7666666666666666
+        },
+        "single_boundary_near": {
+          "drive_frames": 7,
+          "track_selections": 44,
+          "updated_this_capture": 16,
+          "fresh_within_age_limit": 29,
+          "mean_updated_per_drive_frame": 2.2857142857142856,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.18333333333333332,
+          "p95_age_s": 0.6616666666666666,
+          "max_age_s": 0.7666666666666666
+        }
+      },
+      "camera": {
+        "target_source_frames": {
+          "circle_intersection": 300,
+          "supported_endpoint": 43
+        },
+        "pan_mode_frames": {
+          "pursuit-preview": 358,
+          "search": 311,
+          "parked": 151
+        },
+        "supported_target_frames": 343,
+        "no_preview_target_frames": 477,
+        "actual_shorter_than_requested_frames": 43,
+        "actual_target_radius_range_m": [
+          1.0002172328193482,
+          1.5000000000000002
+        ],
+        "max_camera_vs_wheel_target_distance_m": 0.6208818319768601,
+        "exposure_pan_range_deg": [
+          -59.99999999999999,
+          59.99999999999999
+        ],
+        "drive_exposure_pan_range_deg": [
+          -8.658076092869743,
+          47.47021115472387
+        ],
+        "mean_abs_drive_exposure_pan_deg": 8.066963360326252,
+        "p95_abs_drive_exposure_pan_deg": 34.451858715575774,
+        "shaft_travel_deg": 642.5020552995354
+      },
+      "native_verifier_passed": false,
+      "native_verifier_failed_checks": [
+        "completed_round_trip"
+      ],
+      "profile_sha256": "bddf17cad3c821e680687ecf55e8cb4af5da56fd8f9f3544ecefdffd0012bdd4",
+      "scene_sha256": "65cbbd2898e1ba3a920cb19475636ce8aad8ae005db6a43afc831ed16590095b",
+      "study_pass": false
+    },
+    {
+      "goal_reached": false,
+      "positive_swept_clearance": true,
+      "clear_completion": false,
+      "progress_m": 11.33333269370015,
+      "minimum_swept_row_margin_m": 0.1645604710426819,
+      "minimum_swept_cone_flange_margin_m": 0.12206047104268189,
+      "course_detail": {
+        "visit": {
+          "end": "west",
+          "entry_arm": "left",
+          "exit_arm": null,
+          "apex_reached": true,
+          "legal_return": false
+        },
+        "outcome": "stopped",
+        "whole_body_exited": false,
+        "angle_around_bulb_deg": 36.0608089294167,
+        "furthest_stage": "entry half of semicircle",
+        "time_to_exit_or_end_s": 27.3,
+        "final_zero_command_s": 15.933333333333334
+      },
+      "arc_landmarks": {
+        "turn_in": {
+          "capture": 336,
+          "time_s": 11.166666666666666,
+          "polar_angle_deg": 1.464136387091397,
+          "physical_pan_deg": -40.2561556706695,
+          "path_mode": "single_boundary",
+          "fresh_observations": 11,
+          "selected": 7,
+          "updated_selected": 2,
+          "oldest_selected_s": 0.6666666666666666
+        },
+        "first_zero_in_or_after_arc": {
+          "capture": 343,
+          "time_s": 11.4,
+          "polar_angle_deg": 21.345395267273723,
+          "physical_pan_deg": -49.97529112618667,
+          "path_mode": "none",
+          "fresh_observations": 9,
+          "selected": 0,
+          "updated_selected": 0,
+          "oldest_selected_s": null
+        },
+        "first_nose_crossing": null,
+        "post_nose_cross_row": null,
+        "arc_selected_near_tracks": {
+          "drive_frames": 7,
+          "track_selections": 46,
+          "updated_this_capture": 15,
+          "fresh_within_age_limit": 29,
+          "mean_updated_per_drive_frame": 2.142857142857143,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.15,
+          "p95_age_s": 0.5666666666666667,
+          "max_age_s": 0.6333333333333333
+        },
+        "last_supported_before_first_arc_stop": {
+          "capture": 342,
+          "time_s": 11.366666666666667,
+          "polar_angle_deg": 18.431379436815917,
+          "physical_pan_deg": -48.19984220692967,
+          "path_mode": "single_boundary",
+          "fresh_observations": 10,
+          "selected": 8,
+          "updated_selected": 2,
+          "oldest_selected_s": 0.7666666666666666
+        }
+      },
+      "case": "west",
+      "course": "double-turnaround-j08",
+      "camera_radius_m": 0.5,
+      "run": ".local/runs/autonomy-20261130T132706Z-9rpp9wla",
+      "frames": 820,
+      "scored_exposures": 820,
+      "matched_detector_frames": 820,
+      "fresh_detector_frames": 820,
+      "drive_frames": 341,
+      "positive_commands_by_mode": {
+        "bilateral_delaunay": 332,
+        "single_boundary": 9
+      },
+      "selected_tracks": {
+        "all": {
+          "drive_frames": 341,
+          "track_selections": 4311,
+          "updated_this_capture": 3460,
+          "fresh_within_age_limit": 4083,
+          "mean_updated_per_drive_frame": 10.146627565982405,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.36666666666666664,
+          "max_age_s": 1.166666666666667
+        },
+        "near": {
+          "drive_frames": 341,
+          "track_selections": 1768,
+          "updated_this_capture": 1285,
+          "fresh_within_age_limit": 1619,
+          "mean_updated_per_drive_frame": 3.768328445747801,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.4333333333333333,
+          "max_age_s": 0.9333333333333332
+        },
+        "single_boundary_near": {
+          "drive_frames": 9,
+          "track_selections": 59,
+          "updated_this_capture": 21,
+          "fresh_within_age_limit": 39,
+          "mean_updated_per_drive_frame": 2.3333333333333335,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.16666666666666666,
+          "p95_age_s": 0.5666666666666667,
+          "max_age_s": 0.6333333333333333
+        }
+      },
+      "camera": {
+        "target_source_frames": {
+          "circle_intersection": 341
+        },
+        "pan_mode_frames": {
+          "pursuit-preview": 356,
+          "search": 322,
+          "parked": 142
+        },
+        "supported_target_frames": 341,
+        "no_preview_target_frames": 479,
+        "actual_shorter_than_requested_frames": 0,
+        "actual_target_radius_range_m": [
+          0.4999999999999999,
+          0.5000000000000001
+        ],
+        "max_camera_vs_wheel_target_distance_m": 0.6488717146719593,
+        "exposure_pan_range_deg": [
+          -59.99999999999999,
+          59.99999999999999
+        ],
+        "drive_exposure_pan_range_deg": [
+          -48.19984220692967,
+          20.180815524823824
+        ],
+        "mean_abs_drive_exposure_pan_deg": 10.556473432755542,
+        "p95_abs_drive_exposure_pan_deg": 30.322982488999227,
+        "shaft_travel_deg": 874.4318425552858
+      },
+      "native_verifier_passed": false,
+      "native_verifier_failed_checks": [
+        "completed_round_trip"
+      ],
+      "profile_sha256": "e2fb35899a379c509954d2af0ff5606aed1890a2d38f4c332f8b6d31e6a3366f",
+      "scene_sha256": "65cbbd2898e1ba3a920cb19475636ce8aad8ae005db6a43afc831ed16590095b",
+      "study_pass": false
+    },
+    {
+      "goal_reached": false,
+      "positive_swept_clearance": true,
+      "clear_completion": false,
+      "progress_m": 11.333332696572317,
+      "minimum_swept_row_margin_m": 0.16409207536513665,
+      "minimum_swept_cone_flange_margin_m": 0.12159207536513664,
+      "course_detail": {
+        "visit": {
+          "end": "west",
+          "entry_arm": "left",
+          "exit_arm": null,
+          "apex_reached": true,
+          "legal_return": false
+        },
+        "outcome": "stopped",
+        "whole_body_exited": false,
+        "angle_around_bulb_deg": 36.11457453688252,
+        "furthest_stage": "entry half of semicircle",
+        "time_to_exit_or_end_s": 27.3,
+        "final_zero_command_s": 15.933333333333334
+      },
+      "arc_landmarks": {
+        "turn_in": {
+          "capture": 336,
+          "time_s": 11.166666666666666,
+          "polar_angle_deg": 1.4934876749518724,
+          "physical_pan_deg": -39.56934079779194,
+          "path_mode": "single_boundary",
+          "fresh_observations": 11,
+          "selected": 7,
+          "updated_selected": 2,
+          "oldest_selected_s": 0.7
+        },
+        "first_zero_in_or_after_arc": {
+          "capture": 343,
+          "time_s": 11.4,
+          "polar_angle_deg": 21.392955618704686,
+          "physical_pan_deg": -48.130602857059756,
+          "path_mode": "none",
+          "fresh_observations": 9,
+          "selected": 0,
+          "updated_selected": 0,
+          "oldest_selected_s": null
+        },
+        "first_nose_crossing": null,
+        "post_nose_cross_row": null,
+        "arc_selected_near_tracks": {
+          "drive_frames": 7,
+          "track_selections": 46,
+          "updated_this_capture": 15,
+          "fresh_within_age_limit": 32,
+          "mean_updated_per_drive_frame": 2.142857142857143,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.15,
+          "p95_age_s": 0.5916666666666667,
+          "max_age_s": 0.6666666666666666
+        },
+        "last_supported_before_first_arc_stop": {
+          "capture": 342,
+          "time_s": 11.366666666666667,
+          "polar_angle_deg": 18.47687792907016,
+          "physical_pan_deg": -47.12482075672015,
+          "path_mode": "single_boundary",
+          "fresh_observations": 10,
+          "selected": 7,
+          "updated_selected": 2,
+          "oldest_selected_s": 0.7
+        }
+      },
+      "historical_coupled_1m": {
+        "run": ".local/runs/autonomy-20261130T122632Z-rc64t1tl",
+        "frames": 820,
+        "archived_spawn": [
+          1.2975674013378762,
+          2.88473453534499,
+          -1.7884965339360124
+        ],
+        "max_abs_exposure_pan_difference_deg": 1.474602132173318,
+        "rms_exposure_pan_difference_deg": 0.11412095822480377,
+        "max_translation_difference_m": 0.00042627407859376624,
+        "equal_command_frames": 436,
+        "equal_path_mode_frames": 820
+      },
+      "case": "west",
+      "course": "double-turnaround-j08",
+      "camera_radius_m": 1.0,
+      "run": ".local/runs/autonomy-20261130T132833Z-k1vktlok",
+      "frames": 820,
+      "scored_exposures": 820,
+      "matched_detector_frames": 820,
+      "fresh_detector_frames": 820,
+      "drive_frames": 341,
+      "positive_commands_by_mode": {
+        "bilateral_delaunay": 332,
+        "single_boundary": 9
+      },
+      "selected_tracks": {
+        "all": {
+          "drive_frames": 341,
+          "track_selections": 4297,
+          "updated_this_capture": 3476,
+          "fresh_within_age_limit": 4082,
+          "mean_updated_per_drive_frame": 10.193548387096774,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.3399999999999939,
+          "max_age_s": 1.0666666666666667
+        },
+        "near": {
+          "drive_frames": 341,
+          "track_selections": 1761,
+          "updated_this_capture": 1296,
+          "fresh_within_age_limit": 1622,
+          "mean_updated_per_drive_frame": 3.80058651026393,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.39999999999999997,
+          "max_age_s": 0.7
+        },
+        "single_boundary_near": {
+          "drive_frames": 9,
+          "track_selections": 58,
+          "updated_this_capture": 21,
+          "fresh_within_age_limit": 42,
+          "mean_updated_per_drive_frame": 2.3333333333333335,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.13333333333333333,
+          "p95_age_s": 0.5716666666666667,
+          "max_age_s": 0.6666666666666666
+        }
+      },
+      "camera": {
+        "target_source_frames": {
+          "circle_intersection": 341
+        },
+        "pan_mode_frames": {
+          "pursuit-preview": 356,
+          "search": 322,
+          "parked": 142
+        },
+        "supported_target_frames": 341,
+        "no_preview_target_frames": 479,
+        "actual_shorter_than_requested_frames": 0,
+        "actual_target_radius_range_m": [
+          0.9999999999999999,
+          1.0000000000000002
+        ],
+        "max_camera_vs_wheel_target_distance_m": 0.0,
+        "exposure_pan_range_deg": [
+          -59.99999999999999,
+          59.99999999999999
+        ],
+        "drive_exposure_pan_range_deg": [
+          -47.12482075672015,
+          10.338271283323461
+        ],
+        "mean_abs_drive_exposure_pan_deg": 7.297279207120389,
+        "p95_abs_drive_exposure_pan_deg": 26.91104975095472,
+        "shaft_travel_deg": 745.8701812970533
+      },
+      "native_verifier_passed": false,
+      "native_verifier_failed_checks": [
+        "completed_round_trip"
+      ],
+      "profile_sha256": "9b9569b27a7c39f6e20215473cd5148b23765863ed1e89ae38010362dabf3169",
+      "scene_sha256": "65cbbd2898e1ba3a920cb19475636ce8aad8ae005db6a43afc831ed16590095b",
+      "study_pass": false
+    },
+    {
+      "goal_reached": false,
+      "positive_swept_clearance": true,
+      "clear_completion": false,
+      "progress_m": 11.299999400148216,
+      "minimum_swept_row_margin_m": 0.16351228532431955,
+      "minimum_swept_cone_flange_margin_m": 0.12101228532431955,
+      "course_detail": {
+        "visit": {
+          "end": "west",
+          "entry_arm": "left",
+          "exit_arm": null,
+          "apex_reached": true,
+          "legal_return": false
+        },
+        "outcome": "stopped",
+        "whole_body_exited": false,
+        "angle_around_bulb_deg": 33.187714470350485,
+        "furthest_stage": "entry half of semicircle",
+        "time_to_exit_or_end_s": 27.3,
+        "final_zero_command_s": 15.966666666666667
+      },
+      "arc_landmarks": {
+        "turn_in": {
+          "capture": 336,
+          "time_s": 11.166666666666666,
+          "polar_angle_deg": 1.4974591640506787,
+          "physical_pan_deg": -40.9494294677866,
+          "path_mode": "single_boundary",
+          "fresh_observations": 11,
+          "selected": 7,
+          "updated_selected": 2,
+          "oldest_selected_s": 0.7999999999999999
+        },
+        "first_zero_in_or_after_arc": {
+          "capture": 342,
+          "time_s": 11.366666666666667,
+          "polar_angle_deg": 18.494900218647935,
+          "physical_pan_deg": -48.50114281366888,
+          "path_mode": "none",
+          "fresh_observations": 10,
+          "selected": 0,
+          "updated_selected": 0,
+          "oldest_selected_s": null
+        },
+        "first_nose_crossing": null,
+        "post_nose_cross_row": null,
+        "arc_selected_near_tracks": {
+          "drive_frames": 6,
+          "track_selections": 40,
+          "updated_this_capture": 13,
+          "fresh_within_age_limit": 26,
+          "mean_updated_per_drive_frame": 2.1666666666666665,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.18333333333333332,
+          "p95_age_s": 0.7683333333333332,
+          "max_age_s": 0.8333333333333333
+        },
+        "last_supported_before_first_arc_stop": {
+          "capture": 341,
+          "time_s": 11.333333333333334,
+          "polar_angle_deg": 15.595676793967128,
+          "physical_pan_deg": -47.32860388732961,
+          "path_mode": "single_boundary",
+          "fresh_observations": 10,
+          "selected": 7,
+          "updated_selected": 2,
+          "oldest_selected_s": 0.8333333333333333
+        }
+      },
+      "case": "west",
+      "course": "double-turnaround-j08",
+      "camera_radius_m": 1.5,
+      "run": ".local/runs/autonomy-20261130T133003Z-67l1qdxo",
+      "frames": 820,
+      "scored_exposures": 820,
+      "matched_detector_frames": 820,
+      "fresh_detector_frames": 820,
+      "drive_frames": 340,
+      "positive_commands_by_mode": {
+        "bilateral_delaunay": 332,
+        "single_boundary": 8
+      },
+      "selected_tracks": {
+        "all": {
+          "drive_frames": 340,
+          "track_selections": 4356,
+          "updated_this_capture": 3448,
+          "fresh_within_age_limit": 4132,
+          "mean_updated_per_drive_frame": 10.141176470588235,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.36666666666666664,
+          "max_age_s": 1.2333333333333338
+        },
+        "near": {
+          "drive_frames": 340,
+          "track_selections": 1736,
+          "updated_this_capture": 1273,
+          "fresh_within_age_limit": 1594,
+          "mean_updated_per_drive_frame": 3.7441176470588236,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.4333333333333333,
+          "max_age_s": 0.8666666666666666
+        },
+        "single_boundary_near": {
+          "drive_frames": 8,
+          "track_selections": 54,
+          "updated_this_capture": 18,
+          "fresh_within_age_limit": 34,
+          "mean_updated_per_drive_frame": 2.25,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.18333333333333332,
+          "p95_age_s": 0.7666666666666666,
+          "max_age_s": 0.8333333333333333
+        }
+      },
+      "camera": {
+        "target_source_frames": {
+          "circle_intersection": 313,
+          "supported_endpoint": 27
+        },
+        "pan_mode_frames": {
+          "pursuit-preview": 355,
+          "search": 322,
+          "parked": 143
+        },
+        "supported_target_frames": 340,
+        "no_preview_target_frames": 480,
+        "actual_shorter_than_requested_frames": 27,
+        "actual_target_radius_range_m": [
+          1.0128221044295056,
+          1.5000000000000002
+        ],
+        "max_camera_vs_wheel_target_distance_m": 0.6235305574304298,
+        "exposure_pan_range_deg": [
+          -59.99999999999999,
+          59.99999999999999
+        ],
+        "drive_exposure_pan_range_deg": [
+          -47.32860388732961,
+          9.362986582181167
+        ],
+        "mean_abs_drive_exposure_pan_deg": 8.073361639946416,
+        "p95_abs_drive_exposure_pan_deg": 34.05232028948471,
+        "shaft_travel_deg": 676.0167393512221
+      },
+      "native_verifier_passed": false,
+      "native_verifier_failed_checks": [
+        "completed_round_trip"
+      ],
+      "profile_sha256": "bddf17cad3c821e680687ecf55e8cb4af5da56fd8f9f3544ecefdffd0012bdd4",
+      "scene_sha256": "65cbbd2898e1ba3a920cb19475636ce8aad8ae005db6a43afc831ed16590095b",
+      "study_pass": false
+    },
+    {
+      "goal_reached": true,
+      "positive_swept_clearance": true,
+      "clear_completion": true,
+      "progress_m": 7.252406805224787,
+      "minimum_swept_row_margin_m": 0.3161156099447253,
+      "minimum_swept_cone_flange_margin_m": 0.2740402759881954,
+      "course_detail": {
+        "target_forward_progress_m": 5.0,
+        "rms_center_offset_m": 0.0486968694043626,
+        "sampled_nominal_lane_clear": true
+      },
+      "case": "bend",
+      "course": "bend",
+      "camera_radius_m": 0.5,
+      "run": ".local/runs/autonomy-20261130T133134Z-1ke67qz8",
+      "frames": 225,
+      "scored_exposures": 225,
+      "matched_detector_frames": 225,
+      "fresh_detector_frames": 225,
+      "drive_frames": 224,
+      "positive_commands_by_mode": {
+        "bilateral_delaunay": 211,
+        "single_boundary": 13
+      },
+      "selected_tracks": {
+        "all": {
+          "drive_frames": 224,
+          "track_selections": 2821,
+          "updated_this_capture": 2237,
+          "fresh_within_age_limit": 2624,
+          "mean_updated_per_drive_frame": 9.986607142857142,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.4333333333333333,
+          "max_age_s": 1.0666666666666667
+        },
+        "near": {
+          "drive_frames": 224,
+          "track_selections": 1161,
+          "updated_this_capture": 811,
+          "fresh_within_age_limit": 1031,
+          "mean_updated_per_drive_frame": 3.6205357142857144,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.49999999999999994,
+          "max_age_s": 0.9333333333333332
+        },
+        "single_boundary_near": {
+          "drive_frames": 13,
+          "track_selections": 37,
+          "updated_this_capture": 33,
+          "fresh_within_age_limit": 37,
+          "mean_updated_per_drive_frame": 2.5384615384615383,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.0733333333333332,
+          "max_age_s": 0.13333333333333333
+        }
+      },
+      "camera": {
+        "target_source_frames": {
+          "circle_intersection": 224
+        },
+        "pan_mode_frames": {
+          "pursuit-preview": 225
+        },
+        "supported_target_frames": 224,
+        "no_preview_target_frames": 1,
+        "actual_shorter_than_requested_frames": 0,
+        "actual_target_radius_range_m": [
+          0.4999999999999999,
+          0.5000000000000001
+        ],
+        "max_camera_vs_wheel_target_distance_m": 0.5128743498612259,
+        "exposure_pan_range_deg": [
+          -2.6994129942444127,
+          17.316942412893646
+        ],
+        "drive_exposure_pan_range_deg": [
+          -2.6994129942444127,
+          17.316942412893646
+        ],
+        "mean_abs_drive_exposure_pan_deg": 8.78731921568811,
+        "p95_abs_drive_exposure_pan_deg": 16.588197815984262,
+        "shaft_travel_deg": 52.164317096977555
+      },
+      "native_verifier_passed": true,
+      "native_verifier_failed_checks": [],
+      "profile_sha256": "e2fb35899a379c509954d2af0ff5606aed1890a2d38f4c332f8b6d31e6a3366f",
+      "scene_sha256": "cfe763d15245e186307a6191f95a3f4022a3442685261c4cf4826fea97eece63",
+      "study_pass": true
+    },
+    {
+      "goal_reached": true,
+      "positive_swept_clearance": true,
+      "clear_completion": true,
+      "progress_m": 7.2534127286688275,
+      "minimum_swept_row_margin_m": 0.31664489640455296,
+      "minimum_swept_cone_flange_margin_m": 0.27458542692422977,
+      "course_detail": {
+        "target_forward_progress_m": 5.0,
+        "rms_center_offset_m": 0.050482836053577465,
+        "sampled_nominal_lane_clear": true
+      },
+      "case": "bend",
+      "course": "bend",
+      "camera_radius_m": 1.0,
+      "run": ".local/runs/autonomy-20261130T134004Z-6wwwk8kh",
+      "frames": 225,
+      "scored_exposures": 225,
+      "matched_detector_frames": 225,
+      "fresh_detector_frames": 225,
+      "drive_frames": 224,
+      "positive_commands_by_mode": {
+        "bilateral_delaunay": 212,
+        "single_boundary": 12
+      },
+      "selected_tracks": {
+        "all": {
+          "drive_frames": 224,
+          "track_selections": 2767,
+          "updated_this_capture": 2221,
+          "fresh_within_age_limit": 2577,
+          "mean_updated_per_drive_frame": 9.915178571428571,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.4333333333333333,
+          "max_age_s": 0.8999999999999999
+        },
+        "near": {
+          "drive_frames": 224,
+          "track_selections": 1115,
+          "updated_this_capture": 787,
+          "fresh_within_age_limit": 999,
+          "mean_updated_per_drive_frame": 3.513392857142857,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.4666666666666666,
+          "max_age_s": 0.6333333333333333
+        },
+        "single_boundary_near": {
+          "drive_frames": 12,
+          "track_selections": 35,
+          "updated_this_capture": 30,
+          "fresh_within_age_limit": 35,
+          "mean_updated_per_drive_frame": 2.5,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.1099999999999999,
+          "max_age_s": 0.16666666666666666
+        }
+      },
+      "camera": {
+        "target_source_frames": {
+          "circle_intersection": 224
+        },
+        "pan_mode_frames": {
+          "pursuit-preview": 225
+        },
+        "supported_target_frames": 224,
+        "no_preview_target_frames": 1,
+        "actual_shorter_than_requested_frames": 0,
+        "actual_target_radius_range_m": [
+          0.9999999999999998,
+          1.0000000000000002
+        ],
+        "max_camera_vs_wheel_target_distance_m": 0.0,
+        "exposure_pan_range_deg": [
+          0.0,
+          8.478079842037035
+        ],
+        "drive_exposure_pan_range_deg": [
+          0.0,
+          8.478079842037035
+        ],
+        "mean_abs_drive_exposure_pan_deg": 6.578781424328325,
+        "p95_abs_drive_exposure_pan_deg": 7.9854093144833325,
+        "shaft_travel_deg": 13.364976212339808
+      },
+      "native_verifier_passed": true,
+      "native_verifier_failed_checks": [],
+      "profile_sha256": "9b9569b27a7c39f6e20215473cd5148b23765863ed1e89ae38010362dabf3169",
+      "scene_sha256": "cfe763d15245e186307a6191f95a3f4022a3442685261c4cf4826fea97eece63",
+      "study_pass": true
+    },
+    {
+      "goal_reached": true,
+      "positive_swept_clearance": true,
+      "clear_completion": true,
+      "progress_m": 7.252324327192489,
+      "minimum_swept_row_margin_m": 0.3161220436597098,
+      "minimum_swept_cone_flange_margin_m": 0.27404799390563006,
+      "course_detail": {
+        "target_forward_progress_m": 5.0,
+        "rms_center_offset_m": 0.048700660741419786,
+        "sampled_nominal_lane_clear": true
+      },
+      "case": "bend",
+      "course": "bend",
+      "camera_radius_m": 1.5,
+      "run": ".local/runs/autonomy-20261130T134035Z-bdf2h042",
+      "frames": 225,
+      "scored_exposures": 225,
+      "matched_detector_frames": 225,
+      "fresh_detector_frames": 225,
+      "drive_frames": 224,
+      "positive_commands_by_mode": {
+        "bilateral_delaunay": 210,
+        "single_boundary": 14
+      },
+      "selected_tracks": {
+        "all": {
+          "drive_frames": 224,
+          "track_selections": 2752,
+          "updated_this_capture": 2184,
+          "fresh_within_age_limit": 2542,
+          "mean_updated_per_drive_frame": 9.75,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.4666666666666666,
+          "max_age_s": 0.9666666666666666
+        },
+        "near": {
+          "drive_frames": 224,
+          "track_selections": 1162,
+          "updated_this_capture": 803,
+          "fresh_within_age_limit": 1032,
+          "mean_updated_per_drive_frame": 3.5848214285714284,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.4666666666666666,
+          "max_age_s": 0.7
+        },
+        "single_boundary_near": {
+          "drive_frames": 14,
+          "track_selections": 39,
+          "updated_this_capture": 35,
+          "fresh_within_age_limit": 39,
+          "mean_updated_per_drive_frame": 2.5,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.07000000000000005,
+          "max_age_s": 0.13333333333333333
+        }
+      },
+      "camera": {
+        "target_source_frames": {
+          "circle_intersection": 213,
+          "supported_endpoint": 11
+        },
+        "pan_mode_frames": {
+          "pursuit-preview": 225
+        },
+        "supported_target_frames": 224,
+        "no_preview_target_frames": 1,
+        "actual_shorter_than_requested_frames": 11,
+        "actual_target_radius_range_m": [
+          1.294886674197211,
+          1.5000000000000002
+        ],
+        "max_camera_vs_wheel_target_distance_m": 0.510062033828598,
+        "exposure_pan_range_deg": [
+          0.0,
+          9.682513733052534
+        ],
+        "drive_exposure_pan_range_deg": [
+          0.0,
+          9.682513733052534
+        ],
+        "mean_abs_drive_exposure_pan_deg": 8.204040144311673,
+        "p95_abs_drive_exposure_pan_deg": 9.682513733052534,
+        "shaft_travel_deg": 11.889517175169942
+      },
+      "native_verifier_passed": true,
+      "native_verifier_failed_checks": [],
+      "profile_sha256": "bddf17cad3c821e680687ecf55e8cb4af5da56fd8f9f3544ecefdffd0012bdd4",
+      "scene_sha256": "cfe763d15245e186307a6191f95a3f4022a3442685261c4cf4826fea97eece63",
+      "study_pass": true
+    },
+    {
+      "goal_reached": true,
+      "positive_swept_clearance": true,
+      "clear_completion": true,
+      "progress_m": 31.81197348808867,
+      "minimum_swept_row_margin_m": 0.19723536412263531,
+      "minimum_swept_cone_flange_margin_m": 0.1547353641226353,
+      "course_detail": {
+        "max_station_m": 51.81196847453611,
+        "branch_driver_relative": "right",
+        "occupancy": [
+          {
+            "station_m": 22.5007,
+            "value": "upper"
+          }
+        ],
+        "supported_outer_merge": {
+          "first_station_m": 42.12519095805834,
+          "last_station_m": 44.13589835846786
+        },
+        "gate_or_path_violations": {},
+        "minimum_swept_divider_margin_m": 0.28519660903227617,
+        "minimum_swept_outer_row_margin_m": 0.19723536412263531,
+        "target_station_m": 48.7,
+        "verified_branch_plan": true
+      },
+      "case": "fork",
+      "course": "split-rejoin-regular",
+      "camera_radius_m": 0.5,
+      "run": ".local/runs/autonomy-20261130T133134Z-9lokduxm",
+      "frames": 1020,
+      "scored_exposures": 1020,
+      "matched_detector_frames": 1020,
+      "fresh_detector_frames": 1020,
+      "drive_frames": 982,
+      "positive_commands_by_mode": {
+        "bilateral_delaunay": 972,
+        "single_boundary": 10
+      },
+      "selected_tracks": {
+        "all": {
+          "drive_frames": 982,
+          "track_selections": 10218,
+          "updated_this_capture": 8344,
+          "fresh_within_age_limit": 9644,
+          "mean_updated_per_drive_frame": 8.4969450101833,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.36666666666666664,
+          "max_age_s": 1.4333333333333345
+        },
+        "near": {
+          "drive_frames": 982,
+          "track_selections": 3809,
+          "updated_this_capture": 2862,
+          "fresh_within_age_limit": 3555,
+          "mean_updated_per_drive_frame": 2.914460285132383,
+          "drive_frames_without_fresh": 34,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.39999999999999997,
+          "max_age_s": 0.9999999999999999
+        },
+        "single_boundary_near": {
+          "drive_frames": 10,
+          "track_selections": 23,
+          "updated_this_capture": 20,
+          "fresh_within_age_limit": 22,
+          "mean_updated_per_drive_frame": 2.0,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.32999999999999996,
+          "max_age_s": 0.36666666666666664
+        }
+      },
+      "camera": {
+        "target_source_frames": {
+          "circle_intersection": 982
+        },
+        "pan_mode_frames": {
+          "pursuit-preview": 997,
+          "search": 23
+        },
+        "supported_target_frames": 982,
+        "no_preview_target_frames": 38,
+        "actual_shorter_than_requested_frames": 0,
+        "actual_target_radius_range_m": [
+          0.4999999999999999,
+          0.5000000000000002
+        ],
+        "max_camera_vs_wheel_target_distance_m": 0.5686750375442743,
+        "exposure_pan_range_deg": [
+          -19.26297747632864,
+          53.964928238997935
+        ],
+        "drive_exposure_pan_range_deg": [
+          -19.26297747632864,
+          27.21203527421035
+        ],
+        "mean_abs_drive_exposure_pan_deg": 7.657032214944262,
+        "p95_abs_drive_exposure_pan_deg": 16.4166731224431,
+        "shaft_travel_deg": 517.4452080040357
+      },
+      "native_verifier_passed": true,
+      "native_verifier_failed_checks": [],
+      "profile_sha256": "e2fb35899a379c509954d2af0ff5606aed1890a2d38f4c332f8b6d31e6a3366f",
+      "scene_sha256": "d99046ddf0730a0212d907973a3cc9b4ee713c1bba1e5828dc23b6ffbce43334",
+      "study_pass": true
+    },
+    {
+      "goal_reached": true,
+      "positive_swept_clearance": true,
+      "clear_completion": true,
+      "progress_m": 31.8072864650748,
+      "minimum_swept_row_margin_m": 0.19628073066530263,
+      "minimum_swept_cone_flange_margin_m": 0.15378073066530262,
+      "course_detail": {
+        "max_station_m": 51.807281451522236,
+        "branch_driver_relative": "right",
+        "occupancy": [
+          {
+            "station_m": 22.5007,
+            "value": "upper"
+          }
+        ],
+        "supported_outer_merge": {
+          "first_station_m": 42.12057845968401,
+          "last_station_m": 44.1314092280881
+        },
+        "gate_or_path_violations": {},
+        "minimum_swept_divider_margin_m": 0.2853044606675202,
+        "minimum_swept_outer_row_margin_m": 0.19628073066530263,
+        "target_station_m": 48.7,
+        "verified_branch_plan": true
+      },
+      "case": "fork",
+      "course": "split-rejoin-regular",
+      "camera_radius_m": 1.0,
+      "run": ".local/runs/autonomy-20261130T134004Z-0179tkml",
+      "frames": 1020,
+      "scored_exposures": 1020,
+      "matched_detector_frames": 1020,
+      "fresh_detector_frames": 1020,
+      "drive_frames": 982,
+      "positive_commands_by_mode": {
+        "bilateral_delaunay": 958,
+        "single_boundary": 24
+      },
+      "selected_tracks": {
+        "all": {
+          "drive_frames": 982,
+          "track_selections": 10227,
+          "updated_this_capture": 8288,
+          "fresh_within_age_limit": 9605,
+          "mean_updated_per_drive_frame": 8.439918533604889,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.39999999999999997,
+          "max_age_s": 1.6000000000000016
+        },
+        "near": {
+          "drive_frames": 982,
+          "track_selections": 3808,
+          "updated_this_capture": 2844,
+          "fresh_within_age_limit": 3535,
+          "mean_updated_per_drive_frame": 2.8961303462321792,
+          "drive_frames_without_fresh": 27,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.39999999999999997,
+          "max_age_s": 1.0333333333333332
+        },
+        "single_boundary_near": {
+          "drive_frames": 24,
+          "track_selections": 55,
+          "updated_this_capture": 38,
+          "fresh_within_age_limit": 42,
+          "mean_updated_per_drive_frame": 1.5833333333333333,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.6333333333333333,
+          "max_age_s": 0.7
+        }
+      },
+      "camera": {
+        "target_source_frames": {
+          "circle_intersection": 982
+        },
+        "pan_mode_frames": {
+          "pursuit-preview": 997,
+          "search": 23
+        },
+        "supported_target_frames": 982,
+        "no_preview_target_frames": 38,
+        "actual_shorter_than_requested_frames": 0,
+        "actual_target_radius_range_m": [
+          0.9999999999999998,
+          1.0000000000000002
+        ],
+        "max_camera_vs_wheel_target_distance_m": 0.0,
+        "exposure_pan_range_deg": [
+          -12.20153895418936,
+          53.87405181466253
+        ],
+        "drive_exposure_pan_range_deg": [
+          -12.20153895418936,
+          27.472575155536347
+        ],
+        "mean_abs_drive_exposure_pan_deg": 6.177421347086743,
+        "p95_abs_drive_exposure_pan_deg": 10.554344601600837,
+        "shaft_travel_deg": 283.65463323266715
+      },
+      "native_verifier_passed": true,
+      "native_verifier_failed_checks": [],
+      "profile_sha256": "9b9569b27a7c39f6e20215473cd5148b23765863ed1e89ae38010362dabf3169",
+      "scene_sha256": "d99046ddf0730a0212d907973a3cc9b4ee713c1bba1e5828dc23b6ffbce43334",
+      "study_pass": true
+    },
+    {
+      "goal_reached": true,
+      "positive_swept_clearance": true,
+      "clear_completion": true,
+      "progress_m": 31.809147791062987,
+      "minimum_swept_row_margin_m": 0.19623742462679167,
+      "minimum_swept_cone_flange_margin_m": 0.15373742462679166,
+      "course_detail": {
+        "max_station_m": 51.809142777510424,
+        "branch_driver_relative": "right",
+        "occupancy": [
+          {
+            "station_m": 22.5008,
+            "value": "upper"
+          }
+        ],
+        "supported_outer_merge": {
+          "first_station_m": 42.121720230280005,
+          "last_station_m": 44.13255171365095
+        },
+        "gate_or_path_violations": {},
+        "minimum_swept_divider_margin_m": 0.28558787109364714,
+        "minimum_swept_outer_row_margin_m": 0.19623742462679167,
+        "target_station_m": 48.7,
+        "verified_branch_plan": true
+      },
+      "case": "fork",
+      "course": "split-rejoin-regular",
+      "camera_radius_m": 1.5,
+      "run": ".local/runs/autonomy-20261130T134129Z-g7crzg6n",
+      "frames": 1020,
+      "scored_exposures": 1020,
+      "matched_detector_frames": 1020,
+      "fresh_detector_frames": 1020,
+      "drive_frames": 982,
+      "positive_commands_by_mode": {
+        "bilateral_delaunay": 963,
+        "single_boundary": 19
+      },
+      "selected_tracks": {
+        "all": {
+          "drive_frames": 982,
+          "track_selections": 10228,
+          "updated_this_capture": 8358,
+          "fresh_within_age_limit": 9622,
+          "mean_updated_per_drive_frame": 8.511201629327902,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.39999999999999997,
+          "max_age_s": 1.2000000000000004
+        },
+        "near": {
+          "drive_frames": 982,
+          "track_selections": 3818,
+          "updated_this_capture": 2859,
+          "fresh_within_age_limit": 3548,
+          "mean_updated_per_drive_frame": 2.9114052953156824,
+          "drive_frames_without_fresh": 28,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.39999999999999997,
+          "max_age_s": 0.9999999999999999
+        },
+        "single_boundary_near": {
+          "drive_frames": 19,
+          "track_selections": 41,
+          "updated_this_capture": 29,
+          "fresh_within_age_limit": 32,
+          "mean_updated_per_drive_frame": 1.5263157894736843,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.5666666666666667,
+          "max_age_s": 0.6333333333333333
+        }
+      },
+      "camera": {
+        "target_source_frames": {
+          "circle_intersection": 958,
+          "supported_endpoint": 24
+        },
+        "pan_mode_frames": {
+          "pursuit-preview": 997,
+          "search": 23
+        },
+        "supported_target_frames": 982,
+        "no_preview_target_frames": 38,
+        "actual_shorter_than_requested_frames": 24,
+        "actual_target_radius_range_m": [
+          1.0286183295007945,
+          1.5000000000000002
+        ],
+        "max_camera_vs_wheel_target_distance_m": 0.6174353699588194,
+        "exposure_pan_range_deg": [
+          -12.37406776874483,
+          53.83068114737866
+        ],
+        "drive_exposure_pan_range_deg": [
+          -12.37406776874483,
+          25.14984534761122
+        ],
+        "mean_abs_drive_exposure_pan_deg": 7.2380950364608765,
+        "p95_abs_drive_exposure_pan_deg": 12.37406776874483,
+        "shaft_travel_deg": 203.03117202731826
+      },
+      "native_verifier_passed": true,
+      "native_verifier_failed_checks": [],
+      "profile_sha256": "bddf17cad3c821e680687ecf55e8cb4af5da56fd8f9f3544ecefdffd0012bdd4",
+      "scene_sha256": "d99046ddf0730a0212d907973a3cc9b4ee713c1bba1e5828dc23b6ffbce43334",
+      "study_pass": true
+    },
+    {
+      "goal_reached": true,
+      "positive_swept_clearance": true,
+      "clear_completion": true,
+      "progress_m": 60.13127217739289,
+      "minimum_swept_row_margin_m": 0.19588953849616783,
+      "minimum_swept_cone_flange_margin_m": 0.16804788365983866,
+      "course_detail": {
+        "target_station_m": 85.25,
+        "furthest_station_m": 88.13127805531276,
+        "native_cross_row_run_after_station_55m": {
+          "progress_m": 25.501792135154318,
+          "start_station_m": 62.22912429897055,
+          "end_station_m": 87.73091643412486
+        }
+      },
+      "returning_row": {
+        "first_returning_cone_route_station_m": 55.17204880619245,
+        "first_returning_cone_in_forward_rgb": {
+          "capture": 661,
+          "time_s": 22.0,
+          "rear_station_m": 50.017343649785275
+        },
+        "first_observed_returning_cone": {
+          "capture": 661,
+          "time_s": 22.0,
+          "rear_station_m": 50.017343649785275
+        },
+        "first_cross_row_gate_with_returning_track_updated_now": {
+          "capture": 718,
+          "time_s": 23.9,
+          "rear_station_m": 51.97972051345932
+        },
+        "from_first_forward_rgb": {
+          "cross_row_frames": 1064,
+          "first_cross_row": {
+            "capture": 718,
+            "time_s": 23.9,
+            "rear_station_m": 51.97972051345932,
+            "matched_gates": 5,
+            "returning_cones_observed": 4,
+            "returning_cones_selected": 3,
+            "selected_returning_cones_updated_now": 3
+          },
+          "first_sustained_start": {
+            "capture": 718,
+            "time_s": 23.9,
+            "rear_station_m": 51.97972051345932
+          },
+          "sustained_confirmed": {
+            "capture": 807,
+            "time_s": 26.866666666666667,
+            "rear_station_m": 54.99313658752666
+          },
+          "longest_continuous_m": 25.501792135154318
+        },
+        "from_rear_station_55m": {
+          "cross_row_frames": 974,
+          "first_cross_row": {
+            "capture": 808,
+            "time_s": 26.9,
+            "rear_station_m": 55.02655355051906,
+            "matched_gates": 11
+          },
+          "first_sustained_start": {
+            "capture": 808,
+            "time_s": 26.9,
+            "rear_station_m": 55.02655355051906
+          },
+          "sustained_confirmed": {
+            "capture": 899,
+            "time_s": 29.933333333333334,
+            "rear_station_m": 58.05902216112756
+          },
+          "longest_continuous_m": 25.501792135154318
+        },
+        "cross_row_driving_frames_with_returning_track_updated_now": 1064,
+        "time_from_first_forward_rgb_to_sustained_start_s": 1.8999999999999986,
+        "time_from_first_forward_rgb_to_sustained_confirmation_s": 4.866666666666667,
+        "returning_cones_observed_after_first_forward_rgb": {
+          "distinct_surveyed_cones": 50,
+          "total_cone_exposures": 6502,
+          "exposures_with_at_least_one": 1183
+        },
+        "returning_cones_selected_after_first_forward_rgb": {
+          "distinct_surveyed_cones": 50,
+          "total_cone_exposures": 6226,
+          "exposures_with_at_least_one": 1078
+        },
+        "returning_cones_selected_and_updated_after_first_forward_rgb": {
+          "distinct_surveyed_cones": 50,
+          "total_cone_exposures": 5223,
+          "exposures_with_at_least_one": 1078
+        },
+        "one_row_section_29_to_49m": {
+          "known_row_side": "left",
+          "drive_frames": 592,
+          "positive_commands_by_mode": {
+            "single_boundary": 592
+          },
+          "inferred_sides_on_single_row_commands": {
+            "left": 592
+          },
+          "mean_signed_shaft_angle_toward_known_side_deg": 3.154209975847338,
+          "drive_frames_shaft_turned_toward_known_side": 413,
+          "selected_tracks": {
+            "drive_frames": 592,
+            "track_selections": 962,
+            "updated_this_capture": 680,
+            "fresh_within_age_limit": 870,
+            "mean_updated_per_drive_frame": 1.1486486486486487,
+            "drive_frames_without_fresh": 20,
+            "median_age_s": 0.0,
+            "p95_age_s": 0.4333333333333333,
+            "max_age_s": 0.6333333333333333
+          }
+        }
+      },
+      "case": "transition",
+      "course": "variable-s-regular",
+      "camera_radius_m": 0.5,
+      "run": ".local/runs/autonomy-20261130T133252Z-ibe5aohh",
+      "frames": 1920,
+      "scored_exposures": 1920,
+      "matched_detector_frames": 1920,
+      "fresh_detector_frames": 1920,
+      "drive_frames": 1793,
+      "positive_commands_by_mode": {
+        "single_boundary": 729,
+        "bilateral_delaunay": 1064
+      },
+      "selected_tracks": {
+        "all": {
+          "drive_frames": 1793,
+          "track_selections": 14794,
+          "updated_this_capture": 12150,
+          "fresh_within_age_limit": 13818,
+          "mean_updated_per_drive_frame": 6.776352481873954,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.44499999999995143,
+          "max_age_s": 1.2333333333333338
+        },
+        "near": {
+          "drive_frames": 1793,
+          "track_selections": 5028,
+          "updated_this_capture": 3714,
+          "fresh_within_age_limit": 4615,
+          "mean_updated_per_drive_frame": 2.071388733965421,
+          "drive_frames_without_fresh": 66,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.4333333333333333,
+          "max_age_s": 0.8666666666666666
+        },
+        "single_boundary_near": {
+          "drive_frames": 729,
+          "track_selections": 1178,
+          "updated_this_capture": 860,
+          "fresh_within_age_limit": 1080,
+          "mean_updated_per_drive_frame": 1.1796982167352539,
+          "drive_frames_without_fresh": 33,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.4333333333333333,
+          "max_age_s": 0.6333333333333333
+        }
+      },
+      "camera": {
+        "target_source_frames": {
+          "circle_intersection": 1793
+        },
+        "pan_mode_frames": {
+          "pursuit-preview": 1809,
+          "search": 111
+        },
+        "supported_target_frames": 1793,
+        "no_preview_target_frames": 127,
+        "actual_shorter_than_requested_frames": 0,
+        "actual_target_radius_range_m": [
+          0.4999999999999999,
+          0.5000000000000001
+        ],
+        "max_camera_vs_wheel_target_distance_m": 0.5110109370976275,
+        "exposure_pan_range_deg": [
+          -59.99999999999999,
+          59.99999999999999
+        ],
+        "drive_exposure_pan_range_deg": [
+          -12.77550973488346,
+          19.00047596049756
+        ],
+        "mean_abs_drive_exposure_pan_deg": 4.993887597686759,
+        "p95_abs_drive_exposure_pan_deg": 11.615501682914186,
+        "shaft_travel_deg": 810.4238356752212
+      },
+      "native_verifier_passed": true,
+      "native_verifier_failed_checks": [],
+      "profile_sha256": "e2fb35899a379c509954d2af0ff5606aed1890a2d38f4c332f8b6d31e6a3366f",
+      "scene_sha256": "3e4f629e4617bb784e8fb920897a5fe554d4ab96cd80d670246b33bb87b023cb",
+      "study_pass": true
+    },
+    {
+      "goal_reached": true,
+      "positive_swept_clearance": true,
+      "clear_completion": true,
+      "progress_m": 60.131268336581215,
+      "minimum_swept_row_margin_m": 0.1954738822229947,
+      "minimum_swept_cone_flange_margin_m": 0.16823013512305543,
+      "course_detail": {
+        "target_station_m": 85.25,
+        "furthest_station_m": 88.13127421450109,
+        "native_cross_row_run_after_station_55m": {
+          "progress_m": 25.468287863755457,
+          "start_station_m": 62.22929838134494,
+          "end_station_m": 87.6975862451004
+        }
+      },
+      "returning_row": {
+        "first_returning_cone_route_station_m": 55.17204880619245,
+        "first_returning_cone_in_forward_rgb": {
+          "capture": 662,
+          "time_s": 22.03333333333333,
+          "rear_station_m": 50.05106719294339
+        },
+        "first_observed_returning_cone": {
+          "capture": 661,
+          "time_s": 22.0,
+          "rear_station_m": 50.01773638406259
+        },
+        "first_cross_row_gate_with_returning_track_updated_now": {
+          "capture": 718,
+          "time_s": 23.9,
+          "rear_station_m": 51.9801687626889
+        },
+        "from_first_forward_rgb": {
+          "cross_row_frames": 1063,
+          "first_cross_row": {
+            "capture": 718,
+            "time_s": 23.9,
+            "rear_station_m": 51.9801687626889,
+            "matched_gates": 5,
+            "returning_cones_observed": 4,
+            "returning_cones_selected": 3,
+            "selected_returning_cones_updated_now": 3
+          },
+          "first_sustained_start": {
+            "capture": 718,
+            "time_s": 23.9,
+            "rear_station_m": 51.9801687626889
+          },
+          "sustained_confirmed": {
+            "capture": 807,
+            "time_s": 26.866666666666667,
+            "rear_station_m": 54.99340273223494
+          },
+          "longest_continuous_m": 25.468287863755457
+        },
+        "from_rear_station_55m": {
+          "cross_row_frames": 973,
+          "first_cross_row": {
+            "capture": 808,
+            "time_s": 26.9,
+            "rear_station_m": 55.026812632314645,
+            "matched_gates": 10
+          },
+          "first_sustained_start": {
+            "capture": 808,
+            "time_s": 26.9,
+            "rear_station_m": 55.026812632314645
+          },
+          "sustained_confirmed": {
+            "capture": 899,
+            "time_s": 29.933333333333334,
+            "rear_station_m": 58.05919733138789
+          },
+          "longest_continuous_m": 25.468287863755457
+        },
+        "cross_row_driving_frames_with_returning_track_updated_now": 1063,
+        "time_from_first_forward_rgb_to_sustained_start_s": 1.8666666666666671,
+        "time_from_first_forward_rgb_to_sustained_confirmation_s": 4.833333333333336,
+        "returning_cones_observed_after_first_forward_rgb": {
+          "distinct_surveyed_cones": 50,
+          "total_cone_exposures": 6424,
+          "exposures_with_at_least_one": 1180
+        },
+        "returning_cones_selected_after_first_forward_rgb": {
+          "distinct_surveyed_cones": 50,
+          "total_cone_exposures": 6239,
+          "exposures_with_at_least_one": 1078
+        },
+        "returning_cones_selected_and_updated_after_first_forward_rgb": {
+          "distinct_surveyed_cones": 50,
+          "total_cone_exposures": 5252,
+          "exposures_with_at_least_one": 1078
+        },
+        "one_row_section_29_to_49m": {
+          "known_row_side": "left",
+          "drive_frames": 592,
+          "positive_commands_by_mode": {
+            "single_boundary": 592
+          },
+          "inferred_sides_on_single_row_commands": {
+            "left": 592
+          },
+          "mean_signed_shaft_angle_toward_known_side_deg": 2.76422426528458,
+          "drive_frames_shaft_turned_toward_known_side": 373,
+          "selected_tracks": {
+            "drive_frames": 592,
+            "track_selections": 961,
+            "updated_this_capture": 650,
+            "fresh_within_age_limit": 840,
+            "mean_updated_per_drive_frame": 1.097972972972973,
+            "drive_frames_without_fresh": 28,
+            "median_age_s": 0.0,
+            "p95_age_s": 0.4666666666666666,
+            "max_age_s": 0.6333333333333333
+          }
+        }
+      },
+      "case": "transition",
+      "course": "variable-s-regular",
+      "camera_radius_m": 1.0,
+      "run": ".local/runs/autonomy-20261130T133740Z-jyyc861d",
+      "frames": 1920,
+      "scored_exposures": 1920,
+      "matched_detector_frames": 1920,
+      "fresh_detector_frames": 1920,
+      "drive_frames": 1793,
+      "positive_commands_by_mode": {
+        "single_boundary": 730,
+        "bilateral_delaunay": 1063
+      },
+      "selected_tracks": {
+        "all": {
+          "drive_frames": 1793,
+          "track_selections": 14903,
+          "updated_this_capture": 12207,
+          "fresh_within_age_limit": 13838,
+          "mean_updated_per_drive_frame": 6.808142777467931,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.4666666666666666,
+          "max_age_s": 3.1999999999999984
+        },
+        "near": {
+          "drive_frames": 1793,
+          "track_selections": 5037,
+          "updated_this_capture": 3664,
+          "fresh_within_age_limit": 4570,
+          "mean_updated_per_drive_frame": 2.0435025097601787,
+          "drive_frames_without_fresh": 74,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.4666666666666666,
+          "max_age_s": 3.1999999999999984
+        },
+        "single_boundary_near": {
+          "drive_frames": 730,
+          "track_selections": 1180,
+          "updated_this_capture": 820,
+          "fresh_within_age_limit": 1041,
+          "mean_updated_per_drive_frame": 1.1232876712328768,
+          "drive_frames_without_fresh": 41,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.4666666666666666,
+          "max_age_s": 0.6333333333333333
+        }
+      },
+      "camera": {
+        "target_source_frames": {
+          "circle_intersection": 1793
+        },
+        "pan_mode_frames": {
+          "pursuit-preview": 1809,
+          "search": 111
+        },
+        "supported_target_frames": 1793,
+        "no_preview_target_frames": 127,
+        "actual_shorter_than_requested_frames": 0,
+        "actual_target_radius_range_m": [
+          0.9999999999999998,
+          1.0000000000000002
+        ],
+        "max_camera_vs_wheel_target_distance_m": 0.0,
+        "exposure_pan_range_deg": [
+          -59.99999999999999,
+          59.99999999999999
+        ],
+        "drive_exposure_pan_range_deg": [
+          -7.675911578291375,
+          12.404018519381447
+        ],
+        "mean_abs_drive_exposure_pan_deg": 4.188856701169125,
+        "p95_abs_drive_exposure_pan_deg": 8.537738653076033,
+        "shaft_travel_deg": 461.88344154718635
+      },
+      "native_verifier_passed": true,
+      "native_verifier_failed_checks": [],
+      "profile_sha256": "9b9569b27a7c39f6e20215473cd5148b23765863ed1e89ae38010362dabf3169",
+      "scene_sha256": "3e4f629e4617bb784e8fb920897a5fe554d4ab96cd80d670246b33bb87b023cb",
+      "study_pass": true
+    },
+    {
+      "goal_reached": true,
+      "positive_swept_clearance": true,
+      "clear_completion": true,
+      "progress_m": 60.13353166933186,
+      "minimum_swept_row_margin_m": 0.19598290676753488,
+      "minimum_swept_cone_flange_margin_m": 0.16771635963546766,
+      "course_detail": {
+        "target_station_m": 85.25,
+        "furthest_station_m": 88.13353754725173,
+        "native_cross_row_run_after_station_55m": {
+          "progress_m": 25.469861727719184,
+          "start_station_m": 62.23000011969355,
+          "end_station_m": 87.69986184741273
+        }
+      },
+      "returning_row": {
+        "first_returning_cone_route_station_m": 55.17204880619245,
+        "first_returning_cone_in_forward_rgb": {
+          "capture": 661,
+          "time_s": 22.0,
+          "rear_station_m": 50.018169112416835
+        },
+        "first_observed_returning_cone": {
+          "capture": 661,
+          "time_s": 22.0,
+          "rear_station_m": 50.018169112416835
+        },
+        "first_cross_row_gate_with_returning_track_updated_now": {
+          "capture": 718,
+          "time_s": 23.9,
+          "rear_station_m": 51.98072500281567
+        },
+        "from_first_forward_rgb": {
+          "cross_row_frames": 1068,
+          "first_cross_row": {
+            "capture": 718,
+            "time_s": 23.9,
+            "rear_station_m": 51.98072500281567,
+            "matched_gates": 5,
+            "returning_cones_observed": 4,
+            "returning_cones_selected": 3,
+            "selected_returning_cones_updated_now": 3
+          },
+          "first_sustained_start": {
+            "capture": 718,
+            "time_s": 23.9,
+            "rear_station_m": 51.98072500281567
+          },
+          "sustained_confirmed": {
+            "capture": 807,
+            "time_s": 26.866666666666667,
+            "rear_station_m": 54.9940381347531
+          },
+          "longest_continuous_m": 25.469861727719184
+        },
+        "from_rear_station_55m": {
+          "cross_row_frames": 978,
+          "first_cross_row": {
+            "capture": 808,
+            "time_s": 26.9,
+            "rear_station_m": 55.027447288559486,
+            "matched_gates": 11
+          },
+          "first_sustained_start": {
+            "capture": 808,
+            "time_s": 26.9,
+            "rear_station_m": 55.027447288559486
+          },
+          "sustained_confirmed": {
+            "capture": 899,
+            "time_s": 29.933333333333334,
+            "rear_station_m": 58.059833918466836
+          },
+          "longest_continuous_m": 25.469861727719184
+        },
+        "cross_row_driving_frames_with_returning_track_updated_now": 1068,
+        "time_from_first_forward_rgb_to_sustained_start_s": 1.8999999999999986,
+        "time_from_first_forward_rgb_to_sustained_confirmation_s": 4.866666666666667,
+        "returning_cones_observed_after_first_forward_rgb": {
+          "distinct_surveyed_cones": 50,
+          "total_cone_exposures": 6501,
+          "exposures_with_at_least_one": 1183
+        },
+        "returning_cones_selected_after_first_forward_rgb": {
+          "distinct_surveyed_cones": 50,
+          "total_cone_exposures": 6173,
+          "exposures_with_at_least_one": 1078
+        },
+        "returning_cones_selected_and_updated_after_first_forward_rgb": {
+          "distinct_surveyed_cones": 50,
+          "total_cone_exposures": 5214,
+          "exposures_with_at_least_one": 1078
+        },
+        "one_row_section_29_to_49m": {
+          "known_row_side": "left",
+          "drive_frames": 592,
+          "positive_commands_by_mode": {
+            "single_boundary": 592
+          },
+          "inferred_sides_on_single_row_commands": {
+            "left": 592
+          },
+          "mean_signed_shaft_angle_toward_known_side_deg": 3.31168118976439,
+          "drive_frames_shaft_turned_toward_known_side": 384,
+          "selected_tracks": {
+            "drive_frames": 592,
+            "track_selections": 961,
+            "updated_this_capture": 661,
+            "fresh_within_age_limit": 851,
+            "mean_updated_per_drive_frame": 1.116554054054054,
+            "drive_frames_without_fresh": 27,
+            "median_age_s": 0.0,
+            "p95_age_s": 0.4666666666666666,
+            "max_age_s": 0.6333333333333333
+          }
+        }
+      },
+      "case": "transition",
+      "course": "variable-s-regular",
+      "camera_radius_m": 1.5,
+      "run": ".local/runs/autonomy-20261130T134236Z-s_yi92c5",
+      "frames": 1920,
+      "scored_exposures": 1920,
+      "matched_detector_frames": 1920,
+      "fresh_detector_frames": 1920,
+      "drive_frames": 1793,
+      "positive_commands_by_mode": {
+        "single_boundary": 725,
+        "bilateral_delaunay": 1068
+      },
+      "selected_tracks": {
+        "all": {
+          "drive_frames": 1793,
+          "track_selections": 14761,
+          "updated_this_capture": 12137,
+          "fresh_within_age_limit": 13772,
+          "mean_updated_per_drive_frame": 6.769102063580591,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.4333333333333333,
+          "max_age_s": 1.166666666666667
+        },
+        "near": {
+          "drive_frames": 1793,
+          "track_selections": 5021,
+          "updated_this_capture": 3696,
+          "fresh_within_age_limit": 4595,
+          "mean_updated_per_drive_frame": 2.061349693251534,
+          "drive_frames_without_fresh": 71,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.4333333333333333,
+          "max_age_s": 0.8333333333333333
+        },
+        "single_boundary_near": {
+          "drive_frames": 725,
+          "track_selections": 1169,
+          "updated_this_capture": 827,
+          "fresh_within_age_limit": 1048,
+          "mean_updated_per_drive_frame": 1.1406896551724137,
+          "drive_frames_without_fresh": 40,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.4333333333333333,
+          "max_age_s": 0.6333333333333333
+        }
+      },
+      "camera": {
+        "target_source_frames": {
+          "circle_intersection": 1767,
+          "supported_endpoint": 26
+        },
+        "pan_mode_frames": {
+          "pursuit-preview": 1809,
+          "search": 111
+        },
+        "supported_target_frames": 1793,
+        "no_preview_target_frames": 127,
+        "actual_shorter_than_requested_frames": 26,
+        "actual_target_radius_range_m": [
+          1.010052886262182,
+          1.5000000000000004
+        ],
+        "max_camera_vs_wheel_target_distance_m": 0.5131193803620071,
+        "exposure_pan_range_deg": [
+          -59.99999999999999,
+          59.99999999999999
+        ],
+        "drive_exposure_pan_range_deg": [
+          -7.007009938619322,
+          11.968061919399423
+        ],
+        "mean_abs_drive_exposure_pan_deg": 4.742278386978361,
+        "p95_abs_drive_exposure_pan_deg": 10.586283277610324,
+        "shaft_travel_deg": 334.9769556029439
+      },
+      "native_verifier_passed": true,
+      "native_verifier_failed_checks": [],
+      "profile_sha256": "bddf17cad3c821e680687ecf55e8cb4af5da56fd8f9f3544ecefdffd0012bdd4",
+      "scene_sha256": "3e4f629e4617bb784e8fb920897a5fe554d4ab96cd80d670246b33bb87b023cb",
+      "study_pass": true
+    },
+    {
+      "goal_reached": true,
+      "positive_swept_clearance": true,
+      "clear_completion": true,
+      "progress_m": 12.113409923173784,
+      "minimum_swept_row_margin_m": 0.336710508366776,
+      "minimum_swept_cone_flange_margin_m": 0.29421050836677604,
+      "course_detail": {
+        "target_station_m": 12.094738755078188,
+        "finish_crossing": {
+          "station_m": 12.094738755078188,
+          "sequence": 365,
+          "simulation_time_s": 12.114657139106892,
+          "left_offset_m": -0.028930253799069352,
+          "elapsed_s": 12.114657139106892
+        },
+        "all_curve_response_checks_passed": false,
+        "curve_responses": [
+          {
+            "start_station_m": 2.0,
+            "end_station_m": 4.178170906488923,
+            "direction": "left",
+            "surveyed_yaw_deg": 51.99999999999999,
+            "driven_yaw_deg": 28.971449513402906,
+            "signed_steer_seconds": 2.066666666666669,
+            "peak_signed_steer_deg": 7.229654086743944,
+            "passed": true
+          },
+          {
+            "start_station_m": 4.878170906488923,
+            "end_station_m": 8.885446869067902,
+            "direction": "right",
+            "surveyed_yaw_deg": -81.99999999999997,
+            "driven_yaw_deg": -64.6347695361261,
+            "signed_steer_seconds": 3.7999999999999963,
+            "peak_signed_steer_deg": -8.17328444268062,
+            "passed": true
+          },
+          {
+            "start_station_m": 9.335446869067901,
+            "end_station_m": 11.094738755078186,
+            "direction": "left",
+            "surveyed_yaw_deg": 36.000000000000014,
+            "driven_yaw_deg": 12.864674523680543,
+            "signed_steer_seconds": 1.633333333333335,
+            "peak_signed_steer_deg": 4.201212599630798,
+            "passed": false
+          }
+        ],
+        "first_departure": null,
+        "rms_center_offset_m": 0.08542921014425724,
+        "false_bilateral_drive_frames": 0,
+        "full_recording_false_bilateral_drive_frames": 0
+      },
+      "one_row_evidence": {
+        "known_row_side": "left",
+        "drive_frames": 363,
+        "positive_commands_by_mode": {
+          "single_boundary": 363
+        },
+        "inferred_sides_on_single_row_commands": {
+          "left": 363
+        },
+        "mean_signed_shaft_angle_toward_known_side_deg": 0.6183823926110756,
+        "drive_frames_shaft_turned_toward_known_side": 198,
+        "selected_tracks": {
+          "drive_frames": 363,
+          "track_selections": 647,
+          "updated_this_capture": 454,
+          "fresh_within_age_limit": 572,
+          "mean_updated_per_drive_frame": 1.2506887052341598,
+          "drive_frames_without_fresh": 2,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.5333333333333333,
+          "max_age_s": 0.8333333333333333
+        }
+      },
+      "case": "single-row-left",
+      "course": "single-row-left",
+      "camera_radius_m": 0.5,
+      "run": ".local/runs/autonomy-20261130T133252Z-w0xocwkt",
+      "frames": 650,
+      "scored_exposures": 365,
+      "matched_detector_frames": 650,
+      "fresh_detector_frames": 650,
+      "drive_frames": 363,
+      "positive_commands_by_mode": {
+        "single_boundary": 363
+      },
+      "selected_tracks": {
+        "all": {
+          "drive_frames": 363,
+          "track_selections": 2180,
+          "updated_this_capture": 1742,
+          "fresh_within_age_limit": 1997,
+          "mean_updated_per_drive_frame": 4.798898071625344,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.5333333333333333,
+          "max_age_s": 0.8333333333333333
+        },
+        "near": {
+          "drive_frames": 363,
+          "track_selections": 647,
+          "updated_this_capture": 454,
+          "fresh_within_age_limit": 572,
+          "mean_updated_per_drive_frame": 1.2506887052341598,
+          "drive_frames_without_fresh": 2,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.5333333333333333,
+          "max_age_s": 0.8333333333333333
+        },
+        "single_boundary_near": {
+          "drive_frames": 363,
+          "track_selections": 647,
+          "updated_this_capture": 454,
+          "fresh_within_age_limit": 572,
+          "mean_updated_per_drive_frame": 1.2506887052341598,
+          "drive_frames_without_fresh": 2,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.5333333333333333,
+          "max_age_s": 0.8333333333333333
+        }
+      },
+      "camera": {
+        "target_source_frames": {
+          "circle_intersection": 363
+        },
+        "pan_mode_frames": {
+          "pursuit-preview": 365
+        },
+        "supported_target_frames": 363,
+        "no_preview_target_frames": 2,
+        "actual_shorter_than_requested_frames": 0,
+        "actual_target_radius_range_m": [
+          0.4999999999999999,
+          0.5000000000000001
+        ],
+        "max_camera_vs_wheel_target_distance_m": 0.5602010064421211,
+        "exposure_pan_range_deg": [
+          -37.39166898889586,
+          34.468884519306755
+        ],
+        "drive_exposure_pan_range_deg": [
+          -37.39166898889586,
+          34.468884519306755
+        ],
+        "mean_abs_drive_exposure_pan_deg": 11.451067379129018,
+        "p95_abs_drive_exposure_pan_deg": 28.662887212595024,
+        "shaft_travel_deg": 306.3457353018321
+      },
+      "native_verifier_passed": false,
+      "native_verifier_failed_checks": [
+        "opposing_turns"
+      ],
+      "profile_sha256": "e2fb35899a379c509954d2af0ff5606aed1890a2d38f4c332f8b6d31e6a3366f",
+      "scene_sha256": "7fd8a80a701b8522b70372633e4070346afbabc781dfec2ef415023327323961",
+      "study_pass": false
+    },
+    {
+      "goal_reached": true,
+      "positive_swept_clearance": true,
+      "clear_completion": true,
+      "progress_m": 12.111021152405199,
+      "minimum_swept_row_margin_m": 0.33777889517427895,
+      "minimum_swept_cone_flange_margin_m": 0.29527889517427897,
+      "course_detail": {
+        "target_station_m": 12.094738755078188,
+        "finish_crossing": {
+          "station_m": 12.094738755078188,
+          "sequence": 365,
+          "simulation_time_s": 12.11704692999522,
+          "left_offset_m": -0.02938071205176008,
+          "elapsed_s": 12.11704692999522
+        },
+        "all_curve_response_checks_passed": false,
+        "curve_responses": [
+          {
+            "start_station_m": 2.0,
+            "end_station_m": 4.178170906488923,
+            "direction": "left",
+            "surveyed_yaw_deg": 51.99999999999999,
+            "driven_yaw_deg": 29.575413729353116,
+            "signed_steer_seconds": 2.1000000000000023,
+            "peak_signed_steer_deg": 7.263358563427083,
+            "passed": true
+          },
+          {
+            "start_station_m": 4.878170906488923,
+            "end_station_m": 8.885446869067902,
+            "direction": "right",
+            "surveyed_yaw_deg": -81.99999999999997,
+            "driven_yaw_deg": -64.78188737269404,
+            "signed_steer_seconds": 3.766666666666663,
+            "peak_signed_steer_deg": -8.387751555897367,
+            "passed": true
+          },
+          {
+            "start_station_m": 9.335446869067901,
+            "end_station_m": 11.094738755078186,
+            "direction": "left",
+            "surveyed_yaw_deg": 36.000000000000014,
+            "driven_yaw_deg": 12.595413373031093,
+            "signed_steer_seconds": 1.6666666666666685,
+            "peak_signed_steer_deg": 4.153778878791825,
+            "passed": false
+          }
+        ],
+        "first_departure": null,
+        "rms_center_offset_m": 0.08432415211679568,
+        "false_bilateral_drive_frames": 0,
+        "full_recording_false_bilateral_drive_frames": 0
+      },
+      "one_row_evidence": {
+        "known_row_side": "left",
+        "drive_frames": 363,
+        "positive_commands_by_mode": {
+          "single_boundary": 363
+        },
+        "inferred_sides_on_single_row_commands": {
+          "left": 363
+        },
+        "mean_signed_shaft_angle_toward_known_side_deg": 0.5728521500750259,
+        "drive_frames_shaft_turned_toward_known_side": 218,
+        "selected_tracks": {
+          "drive_frames": 363,
+          "track_selections": 657,
+          "updated_this_capture": 440,
+          "fresh_within_age_limit": 570,
+          "mean_updated_per_drive_frame": 1.2121212121212122,
+          "drive_frames_without_fresh": 5,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.5333333333333333,
+          "max_age_s": 0.7666666666666666
+        }
+      },
+      "case": "single-row-left",
+      "course": "single-row-left",
+      "camera_radius_m": 1.0,
+      "run": ".local/runs/autonomy-20261130T133740Z-0vyanf5w",
+      "frames": 650,
+      "scored_exposures": 365,
+      "matched_detector_frames": 650,
+      "fresh_detector_frames": 650,
+      "drive_frames": 363,
+      "positive_commands_by_mode": {
+        "single_boundary": 363
+      },
+      "selected_tracks": {
+        "all": {
+          "drive_frames": 363,
+          "track_selections": 2169,
+          "updated_this_capture": 1726,
+          "fresh_within_age_limit": 1977,
+          "mean_updated_per_drive_frame": 4.754820936639119,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.5533333333333303,
+          "max_age_s": 0.8333333333333333
+        },
+        "near": {
+          "drive_frames": 363,
+          "track_selections": 657,
+          "updated_this_capture": 440,
+          "fresh_within_age_limit": 570,
+          "mean_updated_per_drive_frame": 1.2121212121212122,
+          "drive_frames_without_fresh": 5,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.5333333333333333,
+          "max_age_s": 0.7666666666666666
+        },
+        "single_boundary_near": {
+          "drive_frames": 363,
+          "track_selections": 657,
+          "updated_this_capture": 440,
+          "fresh_within_age_limit": 570,
+          "mean_updated_per_drive_frame": 1.2121212121212122,
+          "drive_frames_without_fresh": 5,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.5333333333333333,
+          "max_age_s": 0.7666666666666666
+        }
+      },
+      "camera": {
+        "target_source_frames": {
+          "circle_intersection": 363
+        },
+        "pan_mode_frames": {
+          "pursuit-preview": 365
+        },
+        "supported_target_frames": 363,
+        "no_preview_target_frames": 2,
+        "actual_shorter_than_requested_frames": 0,
+        "actual_target_radius_range_m": [
+          0.9999999999999999,
+          1.0000000000000002
+        ],
+        "max_camera_vs_wheel_target_distance_m": 0.0,
+        "exposure_pan_range_deg": [
+          -21.265071934511134,
+          20.98788093977556
+        ],
+        "drive_exposure_pan_range_deg": [
+          -21.265071934511134,
+          20.98788093977556
+        ],
+        "mean_abs_drive_exposure_pan_deg": 8.081842952734673,
+        "p95_abs_drive_exposure_pan_deg": 17.57606486131513,
+        "shaft_travel_deg": 123.60607809692536
+      },
+      "native_verifier_passed": false,
+      "native_verifier_failed_checks": [
+        "opposing_turns"
+      ],
+      "profile_sha256": "9b9569b27a7c39f6e20215473cd5148b23765863ed1e89ae38010362dabf3169",
+      "scene_sha256": "7fd8a80a701b8522b70372633e4070346afbabc781dfec2ef415023327323961",
+      "study_pass": false
+    },
+    {
+      "goal_reached": true,
+      "positive_swept_clearance": true,
+      "clear_completion": true,
+      "progress_m": 12.112704163803574,
+      "minimum_swept_row_margin_m": 0.33792335277705077,
+      "minimum_swept_cone_flange_margin_m": 0.2954233527770508,
+      "course_detail": {
+        "target_station_m": 12.094738755078188,
+        "finish_crossing": {
+          "station_m": 12.094738755078188,
+          "sequence": 365,
+          "simulation_time_s": 12.115363241777647,
+          "left_offset_m": -0.029332019686625892,
+          "elapsed_s": 12.115363241777647
+        },
+        "all_curve_response_checks_passed": false,
+        "curve_responses": [
+          {
+            "start_station_m": 2.0,
+            "end_station_m": 4.178170906488923,
+            "direction": "left",
+            "surveyed_yaw_deg": 51.99999999999999,
+            "driven_yaw_deg": 29.617370623814686,
+            "signed_steer_seconds": 2.1000000000000023,
+            "peak_signed_steer_deg": 7.243100156587524,
+            "passed": true
+          },
+          {
+            "start_station_m": 4.878170906488923,
+            "end_station_m": 8.885446869067902,
+            "direction": "right",
+            "surveyed_yaw_deg": -81.99999999999997,
+            "driven_yaw_deg": -64.69758295796198,
+            "signed_steer_seconds": 3.766666666666663,
+            "peak_signed_steer_deg": -8.294555637125427,
+            "passed": true
+          },
+          {
+            "start_station_m": 9.335446869067901,
+            "end_station_m": 11.094738755078186,
+            "direction": "left",
+            "surveyed_yaw_deg": 36.000000000000014,
+            "driven_yaw_deg": 12.222395052066725,
+            "signed_steer_seconds": 1.6000000000000016,
+            "peak_signed_steer_deg": 4.060227806578915,
+            "passed": false
+          }
+        ],
+        "first_departure": null,
+        "rms_center_offset_m": 0.08496476300460992,
+        "false_bilateral_drive_frames": 0,
+        "full_recording_false_bilateral_drive_frames": 0
+      },
+      "one_row_evidence": {
+        "known_row_side": "left",
+        "drive_frames": 363,
+        "positive_commands_by_mode": {
+          "single_boundary": 363
+        },
+        "inferred_sides_on_single_row_commands": {
+          "left": 363
+        },
+        "mean_signed_shaft_angle_toward_known_side_deg": 0.49888730408169457,
+        "drive_frames_shaft_turned_toward_known_side": 224,
+        "selected_tracks": {
+          "drive_frames": 363,
+          "track_selections": 656,
+          "updated_this_capture": 438,
+          "fresh_within_age_limit": 568,
+          "mean_updated_per_drive_frame": 1.2066115702479339,
+          "drive_frames_without_fresh": 3,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.5666666666666667,
+          "max_age_s": 0.7999999999999999
+        }
+      },
+      "case": "single-row-left",
+      "course": "single-row-left",
+      "camera_radius_m": 1.5,
+      "run": ".local/runs/autonomy-20261130T134236Z-pooeh1ir",
+      "frames": 650,
+      "scored_exposures": 365,
+      "matched_detector_frames": 650,
+      "fresh_detector_frames": 650,
+      "drive_frames": 363,
+      "positive_commands_by_mode": {
+        "single_boundary": 363
+      },
+      "selected_tracks": {
+        "all": {
+          "drive_frames": 363,
+          "track_selections": 2155,
+          "updated_this_capture": 1699,
+          "fresh_within_age_limit": 1966,
+          "mean_updated_per_drive_frame": 4.680440771349862,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.5666666666666667,
+          "max_age_s": 0.8333333333333333
+        },
+        "near": {
+          "drive_frames": 363,
+          "track_selections": 656,
+          "updated_this_capture": 438,
+          "fresh_within_age_limit": 568,
+          "mean_updated_per_drive_frame": 1.2066115702479339,
+          "drive_frames_without_fresh": 3,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.5666666666666667,
+          "max_age_s": 0.7999999999999999
+        },
+        "single_boundary_near": {
+          "drive_frames": 363,
+          "track_selections": 656,
+          "updated_this_capture": 438,
+          "fresh_within_age_limit": 568,
+          "mean_updated_per_drive_frame": 1.2066115702479339,
+          "drive_frames_without_fresh": 3,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.5666666666666667,
+          "max_age_s": 0.7999999999999999
+        }
+      },
+      "camera": {
+        "target_source_frames": {
+          "circle_intersection": 363
+        },
+        "pan_mode_frames": {
+          "pursuit-preview": 365
+        },
+        "supported_target_frames": 363,
+        "no_preview_target_frames": 2,
+        "actual_shorter_than_requested_frames": 0,
+        "actual_target_radius_range_m": [
+          1.4999999999999996,
+          1.5000000000000004
+        ],
+        "max_camera_vs_wheel_target_distance_m": 0.5687987685437499,
+        "exposure_pan_range_deg": [
+          -20.315524163562383,
+          15.640382949811258
+        ],
+        "drive_exposure_pan_range_deg": [
+          -20.315524163562383,
+          15.640382949811258
+        ],
+        "mean_abs_drive_exposure_pan_deg": 9.719942649857018,
+        "p95_abs_drive_exposure_pan_deg": 19.05445536666185,
+        "shaft_travel_deg": 91.21982637910335
+      },
+      "native_verifier_passed": false,
+      "native_verifier_failed_checks": [
+        "opposing_turns"
+      ],
+      "profile_sha256": "bddf17cad3c821e680687ecf55e8cb4af5da56fd8f9f3544ecefdffd0012bdd4",
+      "scene_sha256": "7fd8a80a701b8522b70372633e4070346afbabc781dfec2ef415023327323961",
+      "study_pass": false
+    },
+    {
+      "goal_reached": true,
+      "positive_swept_clearance": true,
+      "clear_completion": true,
+      "progress_m": 12.11396784607487,
+      "minimum_swept_row_margin_m": 0.3360511977585284,
+      "minimum_swept_cone_flange_margin_m": 0.2935511977585284,
+      "course_detail": {
+        "target_station_m": 12.094738755078188,
+        "finish_crossing": {
+          "station_m": 12.094738755078188,
+          "sequence": 365,
+          "simulation_time_s": 12.114098714464571,
+          "left_offset_m": 0.02806929275778183,
+          "elapsed_s": 12.114098714464571
+        },
+        "all_curve_response_checks_passed": false,
+        "curve_responses": [
+          {
+            "start_station_m": 2.0,
+            "end_station_m": 4.178170906488923,
+            "direction": "right",
+            "surveyed_yaw_deg": -51.99999999999999,
+            "driven_yaw_deg": -29.011841249684696,
+            "signed_steer_seconds": 2.066666666666669,
+            "peak_signed_steer_deg": -7.24813967029113,
+            "passed": true
+          },
+          {
+            "start_station_m": 4.878170906488923,
+            "end_station_m": 8.885446869067902,
+            "direction": "left",
+            "surveyed_yaw_deg": 81.99999999999997,
+            "driven_yaw_deg": 64.62699648481193,
+            "signed_steer_seconds": 3.7999999999999963,
+            "peak_signed_steer_deg": 8.270776889953545,
+            "passed": true
+          },
+          {
+            "start_station_m": 9.335446869067901,
+            "end_station_m": 11.094738755078186,
+            "direction": "right",
+            "surveyed_yaw_deg": -36.000000000000014,
+            "driven_yaw_deg": -12.822446738118652,
+            "signed_steer_seconds": 1.633333333333335,
+            "peak_signed_steer_deg": -4.197441249032341,
+            "passed": false
+          }
+        ],
+        "first_departure": null,
+        "rms_center_offset_m": 0.08565916258940923,
+        "false_bilateral_drive_frames": 0,
+        "full_recording_false_bilateral_drive_frames": 0
+      },
+      "one_row_evidence": {
+        "known_row_side": "right",
+        "drive_frames": 363,
+        "positive_commands_by_mode": {
+          "single_boundary": 363
+        },
+        "inferred_sides_on_single_row_commands": {
+          "right": 363
+        },
+        "mean_signed_shaft_angle_toward_known_side_deg": 0.6312450501295819,
+        "drive_frames_shaft_turned_toward_known_side": 198,
+        "selected_tracks": {
+          "drive_frames": 363,
+          "track_selections": 646,
+          "updated_this_capture": 454,
+          "fresh_within_age_limit": 572,
+          "mean_updated_per_drive_frame": 1.2506887052341598,
+          "drive_frames_without_fresh": 2,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.5333333333333333,
+          "max_age_s": 0.8333333333333333
+        }
+      },
+      "case": "single-row-right",
+      "course": "single-row-right",
+      "camera_radius_m": 0.5,
+      "run": ".local/runs/autonomy-20261130T133518Z-hjbjsio8",
+      "frames": 650,
+      "scored_exposures": 365,
+      "matched_detector_frames": 650,
+      "fresh_detector_frames": 650,
+      "drive_frames": 363,
+      "positive_commands_by_mode": {
+        "single_boundary": 363
+      },
+      "selected_tracks": {
+        "all": {
+          "drive_frames": 363,
+          "track_selections": 2165,
+          "updated_this_capture": 1724,
+          "fresh_within_age_limit": 1979,
+          "mean_updated_per_drive_frame": 4.74931129476584,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.5333333333333333,
+          "max_age_s": 0.8333333333333333
+        },
+        "near": {
+          "drive_frames": 363,
+          "track_selections": 646,
+          "updated_this_capture": 454,
+          "fresh_within_age_limit": 572,
+          "mean_updated_per_drive_frame": 1.2506887052341598,
+          "drive_frames_without_fresh": 2,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.5333333333333333,
+          "max_age_s": 0.8333333333333333
+        },
+        "single_boundary_near": {
+          "drive_frames": 363,
+          "track_selections": 646,
+          "updated_this_capture": 454,
+          "fresh_within_age_limit": 572,
+          "mean_updated_per_drive_frame": 1.2506887052341598,
+          "drive_frames_without_fresh": 2,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.5333333333333333,
+          "max_age_s": 0.8333333333333333
+        }
+      },
+      "camera": {
+        "target_source_frames": {
+          "circle_intersection": 363
+        },
+        "pan_mode_frames": {
+          "pursuit-preview": 365
+        },
+        "supported_target_frames": 363,
+        "no_preview_target_frames": 2,
+        "actual_shorter_than_requested_frames": 0,
+        "actual_target_radius_range_m": [
+          0.4999999999999999,
+          0.5000000000000001
+        ],
+        "max_camera_vs_wheel_target_distance_m": 0.5606874459041303,
+        "exposure_pan_range_deg": [
+          -34.11176786806969,
+          37.20136958534076
+        ],
+        "drive_exposure_pan_range_deg": [
+          -34.11176786806969,
+          37.20136958534076
+        ],
+        "mean_abs_drive_exposure_pan_deg": 11.391799565652159,
+        "p95_abs_drive_exposure_pan_deg": 28.255664863568978,
+        "shaft_travel_deg": 307.8881147413957
+      },
+      "native_verifier_passed": false,
+      "native_verifier_failed_checks": [
+        "opposing_turns"
+      ],
+      "profile_sha256": "e2fb35899a379c509954d2af0ff5606aed1890a2d38f4c332f8b6d31e6a3366f",
+      "scene_sha256": "a1467dd1ec7d5e2e3d157091930bce382190245241a38fdaa73412fb9a64d951",
+      "study_pass": false
+    },
+    {
+      "goal_reached": true,
+      "positive_swept_clearance": true,
+      "clear_completion": true,
+      "progress_m": 12.112039361342292,
+      "minimum_swept_row_margin_m": 0.3364191921241822,
+      "minimum_swept_cone_flange_margin_m": 0.2939191921241822,
+      "course_detail": {
+        "target_station_m": 12.094738755078188,
+        "finish_crossing": {
+          "station_m": 12.094738755078188,
+          "sequence": 365,
+          "simulation_time_s": 12.116028340669379,
+          "left_offset_m": 0.02836528395716119,
+          "elapsed_s": 12.116028340669379
+        },
+        "all_curve_response_checks_passed": false,
+        "curve_responses": [
+          {
+            "start_station_m": 2.0,
+            "end_station_m": 4.178170906488923,
+            "direction": "right",
+            "surveyed_yaw_deg": -51.99999999999999,
+            "driven_yaw_deg": -28.99856762619611,
+            "signed_steer_seconds": 2.066666666666669,
+            "peak_signed_steer_deg": -7.2655096651157764,
+            "passed": true
+          },
+          {
+            "start_station_m": 4.878170906488923,
+            "end_station_m": 8.885446869067902,
+            "direction": "left",
+            "surveyed_yaw_deg": 81.99999999999997,
+            "driven_yaw_deg": 64.70305768001279,
+            "signed_steer_seconds": 3.766666666666663,
+            "peak_signed_steer_deg": 8.296538492747983,
+            "passed": true
+          },
+          {
+            "start_station_m": 9.335446869067901,
+            "end_station_m": 11.094738755078186,
+            "direction": "right",
+            "surveyed_yaw_deg": -36.000000000000014,
+            "driven_yaw_deg": -12.631957617687526,
+            "signed_steer_seconds": 1.6666666666666685,
+            "peak_signed_steer_deg": -4.172007570878628,
+            "passed": false
+          }
+        ],
+        "first_departure": null,
+        "rms_center_offset_m": 0.08469460808843753,
+        "false_bilateral_drive_frames": 0,
+        "full_recording_false_bilateral_drive_frames": 0
+      },
+      "one_row_evidence": {
+        "known_row_side": "right",
+        "drive_frames": 363,
+        "positive_commands_by_mode": {
+          "single_boundary": 363
+        },
+        "inferred_sides_on_single_row_commands": {
+          "right": 363
+        },
+        "mean_signed_shaft_angle_toward_known_side_deg": 0.6300615624848269,
+        "drive_frames_shaft_turned_toward_known_side": 218,
+        "selected_tracks": {
+          "drive_frames": 363,
+          "track_selections": 655,
+          "updated_this_capture": 442,
+          "fresh_within_age_limit": 572,
+          "mean_updated_per_drive_frame": 1.2176308539944904,
+          "drive_frames_without_fresh": 3,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.5099999999999985,
+          "max_age_s": 0.7333333333333333
+        }
+      },
+      "case": "single-row-right",
+      "course": "single-row-right",
+      "camera_radius_m": 1.0,
+      "run": ".local/runs/autonomy-20261130T133628Z-13krpy8p",
+      "frames": 650,
+      "scored_exposures": 365,
+      "matched_detector_frames": 650,
+      "fresh_detector_frames": 650,
+      "drive_frames": 363,
+      "positive_commands_by_mode": {
+        "single_boundary": 363
+      },
+      "selected_tracks": {
+        "all": {
+          "drive_frames": 363,
+          "track_selections": 2157,
+          "updated_this_capture": 1716,
+          "fresh_within_age_limit": 1969,
+          "mean_updated_per_drive_frame": 4.7272727272727275,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.5399999999999939,
+          "max_age_s": 0.8333333333333333
+        },
+        "near": {
+          "drive_frames": 363,
+          "track_selections": 655,
+          "updated_this_capture": 442,
+          "fresh_within_age_limit": 572,
+          "mean_updated_per_drive_frame": 1.2176308539944904,
+          "drive_frames_without_fresh": 3,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.5099999999999985,
+          "max_age_s": 0.7333333333333333
+        },
+        "single_boundary_near": {
+          "drive_frames": 363,
+          "track_selections": 655,
+          "updated_this_capture": 442,
+          "fresh_within_age_limit": 572,
+          "mean_updated_per_drive_frame": 1.2176308539944904,
+          "drive_frames_without_fresh": 3,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.5099999999999985,
+          "max_age_s": 0.7333333333333333
+        }
+      },
+      "camera": {
+        "target_source_frames": {
+          "circle_intersection": 363
+        },
+        "pan_mode_frames": {
+          "pursuit-preview": 365
+        },
+        "supported_target_frames": 363,
+        "no_preview_target_frames": 2,
+        "actual_shorter_than_requested_frames": 0,
+        "actual_target_radius_range_m": [
+          0.9999999999999998,
+          1.0000000000000002
+        ],
+        "max_camera_vs_wheel_target_distance_m": 0.0,
+        "exposure_pan_range_deg": [
+          -21.021273248717424,
+          20.426296805196028
+        ],
+        "drive_exposure_pan_range_deg": [
+          -21.021273248717424,
+          20.426296805196028
+        ],
+        "mean_abs_drive_exposure_pan_deg": 8.041834993832515,
+        "p95_abs_drive_exposure_pan_deg": 17.163960196739357,
+        "shaft_travel_deg": 121.96965814729994
+      },
+      "native_verifier_passed": false,
+      "native_verifier_failed_checks": [
+        "opposing_turns"
+      ],
+      "profile_sha256": "9b9569b27a7c39f6e20215473cd5148b23765863ed1e89ae38010362dabf3169",
+      "scene_sha256": "a1467dd1ec7d5e2e3d157091930bce382190245241a38fdaa73412fb9a64d951",
+      "study_pass": false
+    },
+    {
+      "goal_reached": true,
+      "positive_swept_clearance": true,
+      "clear_completion": true,
+      "progress_m": 12.113732076822274,
+      "minimum_swept_row_margin_m": 0.33609029741963387,
+      "minimum_swept_cone_flange_margin_m": 0.2935902974196339,
+      "course_detail": {
+        "target_station_m": 12.094738755078188,
+        "finish_crossing": {
+          "station_m": 12.094738755078188,
+          "sequence": 365,
+          "simulation_time_s": 12.11433510170993,
+          "left_offset_m": 0.028983735485158493,
+          "elapsed_s": 12.11433510170993
+        },
+        "all_curve_response_checks_passed": false,
+        "curve_responses": [
+          {
+            "start_station_m": 2.0,
+            "end_station_m": 4.178170906488923,
+            "direction": "right",
+            "surveyed_yaw_deg": -51.99999999999999,
+            "driven_yaw_deg": -29.014673709149182,
+            "signed_steer_seconds": 2.066666666666669,
+            "peak_signed_steer_deg": -7.184624213702952,
+            "passed": true
+          },
+          {
+            "start_station_m": 4.878170906488923,
+            "end_station_m": 8.885446869067902,
+            "direction": "left",
+            "surveyed_yaw_deg": 81.99999999999997,
+            "driven_yaw_deg": 64.55299174880602,
+            "signed_steer_seconds": 3.766666666666663,
+            "peak_signed_steer_deg": 8.305119991503126,
+            "passed": true
+          },
+          {
+            "start_station_m": 9.335446869067901,
+            "end_station_m": 11.094738755078186,
+            "direction": "right",
+            "surveyed_yaw_deg": -36.000000000000014,
+            "driven_yaw_deg": -12.195875845088148,
+            "signed_steer_seconds": 1.6000000000000016,
+            "peak_signed_steer_deg": -4.08207946950053,
+            "passed": false
+          }
+        ],
+        "first_departure": null,
+        "rms_center_offset_m": 0.08556550990964872,
+        "false_bilateral_drive_frames": 0,
+        "full_recording_false_bilateral_drive_frames": 0
+      },
+      "one_row_evidence": {
+        "known_row_side": "right",
+        "drive_frames": 363,
+        "positive_commands_by_mode": {
+          "single_boundary": 363
+        },
+        "inferred_sides_on_single_row_commands": {
+          "right": 363
+        },
+        "mean_signed_shaft_angle_toward_known_side_deg": 0.5110942055909725,
+        "drive_frames_shaft_turned_toward_known_side": 224,
+        "selected_tracks": {
+          "drive_frames": 363,
+          "track_selections": 654,
+          "updated_this_capture": 439,
+          "fresh_within_age_limit": 568,
+          "mean_updated_per_drive_frame": 1.209366391184573,
+          "drive_frames_without_fresh": 3,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.5450000000000007,
+          "max_age_s": 0.7999999999999999
+        }
+      },
+      "case": "single-row-right",
+      "course": "single-row-right",
+      "camera_radius_m": 1.5,
+      "run": ".local/runs/autonomy-20261130T134459Z-5sclfuxh",
+      "frames": 650,
+      "scored_exposures": 365,
+      "matched_detector_frames": 650,
+      "fresh_detector_frames": 650,
+      "drive_frames": 363,
+      "positive_commands_by_mode": {
+        "single_boundary": 363
+      },
+      "selected_tracks": {
+        "all": {
+          "drive_frames": 363,
+          "track_selections": 2169,
+          "updated_this_capture": 1717,
+          "fresh_within_age_limit": 1976,
+          "mean_updated_per_drive_frame": 4.7300275482093666,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.5666666666666667,
+          "max_age_s": 0.8333333333333333
+        },
+        "near": {
+          "drive_frames": 363,
+          "track_selections": 654,
+          "updated_this_capture": 439,
+          "fresh_within_age_limit": 568,
+          "mean_updated_per_drive_frame": 1.209366391184573,
+          "drive_frames_without_fresh": 3,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.5450000000000007,
+          "max_age_s": 0.7999999999999999
+        },
+        "single_boundary_near": {
+          "drive_frames": 363,
+          "track_selections": 654,
+          "updated_this_capture": 439,
+          "fresh_within_age_limit": 568,
+          "mean_updated_per_drive_frame": 1.209366391184573,
+          "drive_frames_without_fresh": 3,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.5450000000000007,
+          "max_age_s": 0.7999999999999999
+        }
+      },
+      "camera": {
+        "target_source_frames": {
+          "circle_intersection": 363
+        },
+        "pan_mode_frames": {
+          "pursuit-preview": 365
+        },
+        "supported_target_frames": 363,
+        "no_preview_target_frames": 2,
+        "actual_shorter_than_requested_frames": 0,
+        "actual_target_radius_range_m": [
+          1.4999999999999996,
+          1.5000000000000002
+        ],
+        "max_camera_vs_wheel_target_distance_m": 0.5676529114800957,
+        "exposure_pan_range_deg": [
+          -15.685742474701554,
+          20.290022098837216
+        ],
+        "drive_exposure_pan_range_deg": [
+          -15.685742474701554,
+          20.290022098837216
+        ],
+        "mean_abs_drive_exposure_pan_deg": 9.71777094181178,
+        "p95_abs_drive_exposure_pan_deg": 19.223183155115795,
+        "shaft_travel_deg": 91.10770635430433
+      },
+      "native_verifier_passed": false,
+      "native_verifier_failed_checks": [
+        "opposing_turns"
+      ],
+      "profile_sha256": "bddf17cad3c821e680687ecf55e8cb4af5da56fd8f9f3544ecefdffd0012bdd4",
+      "scene_sha256": "a1467dd1ec7d5e2e3d157091930bce382190245241a38fdaa73412fb9a64d951",
+      "study_pass": false
+    },
+    {
+      "goal_reached": true,
+      "positive_swept_clearance": true,
+      "clear_completion": true,
+      "progress_m": 12.560777398033217,
+      "minimum_swept_row_margin_m": 0.26524973974282784,
+      "minimum_swept_cone_flange_margin_m": 0.2227497397428278,
+      "course_detail": {
+        "target_station_m": 12.541702844235385,
+        "finish_crossing": {
+          "station_m": 12.541702844235385,
+          "sequence": 379,
+          "simulation_time_s": 12.580901547862824,
+          "left_offset_m": 0.011633745914457316,
+          "elapsed_s": 12.580901547862824
+        },
+        "all_curve_response_checks_passed": true,
+        "curve_responses": [
+          {
+            "start_station_m": 1.7,
+            "end_station_m": 3.8764255772369287,
+            "direction": "right",
+            "surveyed_yaw_deg": -43.0,
+            "driven_yaw_deg": -31.496032711150114,
+            "signed_steer_seconds": 2.1000000000000023,
+            "peak_signed_steer_deg": -6.616385605325938,
+            "passed": true
+          },
+          {
+            "start_station_m": 4.6764255772369285,
+            "end_station_m": 7.7159164695850535,
+            "direction": "left",
+            "surveyed_yaw_deg": 81.0,
+            "driven_yaw_deg": 65.04765649946148,
+            "signed_steer_seconds": 2.966666666666666,
+            "peak_signed_steer_deg": 10.882277369413517,
+            "passed": true
+          },
+          {
+            "start_station_m": 8.565916469585053,
+            "end_station_m": 11.541702844235385,
+            "direction": "right",
+            "surveyed_yaw_deg": -54.99999999999999,
+            "driven_yaw_deg": -38.8044737786347,
+            "signed_steer_seconds": 2.4000000000000012,
+            "peak_signed_steer_deg": -7.117905077332137,
+            "passed": true
+          }
+        ],
+        "first_departure": null,
+        "rms_center_offset_m": 0.08297748607482142,
+        "false_bilateral_drive_frames": 0,
+        "full_recording_false_bilateral_drive_frames": 0
+      },
+      "one_row_evidence": {
+        "known_row_side": "right",
+        "drive_frames": 377,
+        "positive_commands_by_mode": {
+          "single_boundary": 377
+        },
+        "inferred_sides_on_single_row_commands": {
+          "right": 377
+        },
+        "mean_signed_shaft_angle_toward_known_side_deg": 1.716090921857597,
+        "drive_frames_shaft_turned_toward_known_side": 246,
+        "selected_tracks": {
+          "drive_frames": 377,
+          "track_selections": 644,
+          "updated_this_capture": 439,
+          "fresh_within_age_limit": 558,
+          "mean_updated_per_drive_frame": 1.1644562334217508,
+          "drive_frames_without_fresh": 1,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.5616666666666674,
+          "max_age_s": 0.8333333333333333
+        }
+      },
+      "case": "single-row-irregular",
+      "course": "single-row-irregular",
+      "camera_radius_m": 0.5,
+      "run": ".local/runs/autonomy-20261130T133518Z-7kzaazje",
+      "frames": 650,
+      "scored_exposures": 379,
+      "matched_detector_frames": 650,
+      "fresh_detector_frames": 650,
+      "drive_frames": 377,
+      "positive_commands_by_mode": {
+        "single_boundary": 377
+      },
+      "selected_tracks": {
+        "all": {
+          "drive_frames": 377,
+          "track_selections": 2087,
+          "updated_this_capture": 1695,
+          "fresh_within_age_limit": 1903,
+          "mean_updated_per_drive_frame": 4.496021220159151,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.5666666666666667,
+          "max_age_s": 0.8333333333333333
+        },
+        "near": {
+          "drive_frames": 377,
+          "track_selections": 644,
+          "updated_this_capture": 439,
+          "fresh_within_age_limit": 558,
+          "mean_updated_per_drive_frame": 1.1644562334217508,
+          "drive_frames_without_fresh": 1,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.5616666666666674,
+          "max_age_s": 0.8333333333333333
+        },
+        "single_boundary_near": {
+          "drive_frames": 377,
+          "track_selections": 644,
+          "updated_this_capture": 439,
+          "fresh_within_age_limit": 558,
+          "mean_updated_per_drive_frame": 1.1644562334217508,
+          "drive_frames_without_fresh": 1,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.5616666666666674,
+          "max_age_s": 0.8333333333333333
+        }
+      },
+      "camera": {
+        "target_source_frames": {
+          "circle_intersection": 377
+        },
+        "pan_mode_frames": {
+          "pursuit-preview": 379
+        },
+        "supported_target_frames": 377,
+        "no_preview_target_frames": 2,
+        "actual_shorter_than_requested_frames": 0,
+        "actual_target_radius_range_m": [
+          0.4999999999999999,
+          0.5000000000000001
+        ],
+        "max_camera_vs_wheel_target_distance_m": 0.5885350145233583,
+        "exposure_pan_range_deg": [
+          -33.16225822001118,
+          33.79419401747522
+        ],
+        "drive_exposure_pan_range_deg": [
+          -33.16225822001118,
+          33.79419401747522
+        ],
+        "mean_abs_drive_exposure_pan_deg": 11.759353067397864,
+        "p95_abs_drive_exposure_pan_deg": 28.977179473077584,
+        "shaft_travel_deg": 339.6749552566644
+      },
+      "native_verifier_passed": true,
+      "native_verifier_failed_checks": [],
+      "profile_sha256": "e2fb35899a379c509954d2af0ff5606aed1890a2d38f4c332f8b6d31e6a3366f",
+      "scene_sha256": "4db98d2e35ae3e0c7691bb2471e40a6b3cc7e9498fe702a36044197d56636e0d",
+      "study_pass": true
+    },
+    {
+      "goal_reached": true,
+      "positive_swept_clearance": true,
+      "clear_completion": true,
+      "progress_m": 12.553501641416446,
+      "minimum_swept_row_margin_m": 0.2751611053070429,
+      "minimum_swept_cone_flange_margin_m": 0.23266110530704287,
+      "course_detail": {
+        "target_station_m": 12.541702844235385,
+        "finish_crossing": {
+          "station_m": 12.541702844235385,
+          "sequence": 379,
+          "simulation_time_s": 12.588187771907197,
+          "left_offset_m": 0.010775024535341146,
+          "elapsed_s": 12.588187771907197
+        },
+        "all_curve_response_checks_passed": true,
+        "curve_responses": [
+          {
+            "start_station_m": 1.7,
+            "end_station_m": 3.8764255772369287,
+            "direction": "right",
+            "surveyed_yaw_deg": -43.0,
+            "driven_yaw_deg": -31.230579648337226,
+            "signed_steer_seconds": 2.033333333333336,
+            "peak_signed_steer_deg": -6.59556374124241,
+            "passed": true
+          },
+          {
+            "start_station_m": 4.6764255772369285,
+            "end_station_m": 7.7159164695850535,
+            "direction": "left",
+            "surveyed_yaw_deg": 81.0,
+            "driven_yaw_deg": 65.91111554654528,
+            "signed_steer_seconds": 2.966666666666666,
+            "peak_signed_steer_deg": 11.25864082931998,
+            "passed": true
+          },
+          {
+            "start_station_m": 8.565916469585053,
+            "end_station_m": 11.541702844235385,
+            "direction": "right",
+            "surveyed_yaw_deg": -54.99999999999999,
+            "driven_yaw_deg": -39.289428630503174,
+            "signed_steer_seconds": 2.233333333333335,
+            "peak_signed_steer_deg": -7.157831224770921,
+            "passed": true
+          }
+        ],
+        "first_departure": null,
+        "rms_center_offset_m": 0.07836955531050838,
+        "false_bilateral_drive_frames": 0,
+        "full_recording_false_bilateral_drive_frames": 0
+      },
+      "one_row_evidence": {
+        "known_row_side": "right",
+        "drive_frames": 377,
+        "positive_commands_by_mode": {
+          "single_boundary": 377
+        },
+        "inferred_sides_on_single_row_commands": {
+          "right": 377
+        },
+        "mean_signed_shaft_angle_toward_known_side_deg": 1.439239766712419,
+        "drive_frames_shaft_turned_toward_known_side": 240,
+        "selected_tracks": {
+          "drive_frames": 377,
+          "track_selections": 644,
+          "updated_this_capture": 426,
+          "fresh_within_age_limit": 554,
+          "mean_updated_per_drive_frame": 1.129973474801061,
+          "drive_frames_without_fresh": 4,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.5333333333333333,
+          "max_age_s": 0.7333333333333333
+        }
+      },
+      "case": "single-row-irregular",
+      "course": "single-row-irregular",
+      "camera_radius_m": 1.0,
+      "run": ".local/runs/autonomy-20261130T133628Z-khmr_2ye",
+      "frames": 650,
+      "scored_exposures": 379,
+      "matched_detector_frames": 650,
+      "fresh_detector_frames": 650,
+      "drive_frames": 377,
+      "positive_commands_by_mode": {
+        "single_boundary": 377
+      },
+      "selected_tracks": {
+        "all": {
+          "drive_frames": 377,
+          "track_selections": 2073,
+          "updated_this_capture": 1676,
+          "fresh_within_age_limit": 1887,
+          "mean_updated_per_drive_frame": 4.445623342175066,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.5666666666666667,
+          "max_age_s": 0.8333333333333333
+        },
+        "near": {
+          "drive_frames": 377,
+          "track_selections": 644,
+          "updated_this_capture": 426,
+          "fresh_within_age_limit": 554,
+          "mean_updated_per_drive_frame": 1.129973474801061,
+          "drive_frames_without_fresh": 4,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.5333333333333333,
+          "max_age_s": 0.7333333333333333
+        },
+        "single_boundary_near": {
+          "drive_frames": 377,
+          "track_selections": 644,
+          "updated_this_capture": 426,
+          "fresh_within_age_limit": 554,
+          "mean_updated_per_drive_frame": 1.129973474801061,
+          "drive_frames_without_fresh": 4,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.5333333333333333,
+          "max_age_s": 0.7333333333333333
+        }
+      },
+      "camera": {
+        "target_source_frames": {
+          "circle_intersection": 377
+        },
+        "pan_mode_frames": {
+          "pursuit-preview": 379
+        },
+        "supported_target_frames": 377,
+        "no_preview_target_frames": 2,
+        "actual_shorter_than_requested_frames": 0,
+        "actual_target_radius_range_m": [
+          0.9999999999999998,
+          1.0000000000000002
+        ],
+        "max_camera_vs_wheel_target_distance_m": 0.0,
+        "exposure_pan_range_deg": [
+          -19.60486822987094,
+          25.8196521623287
+        ],
+        "drive_exposure_pan_range_deg": [
+          -19.60486822987094,
+          25.8196521623287
+        ],
+        "mean_abs_drive_exposure_pan_deg": 9.337393557669177,
+        "p95_abs_drive_exposure_pan_deg": 19.756417693351164,
+        "shaft_travel_deg": 154.15742827275756
+      },
+      "native_verifier_passed": true,
+      "native_verifier_failed_checks": [],
+      "profile_sha256": "9b9569b27a7c39f6e20215473cd5148b23765863ed1e89ae38010362dabf3169",
+      "scene_sha256": "4db98d2e35ae3e0c7691bb2471e40a6b3cc7e9498fe702a36044197d56636e0d",
+      "study_pass": true
+    },
+    {
+      "goal_reached": true,
+      "positive_swept_clearance": true,
+      "clear_completion": true,
+      "progress_m": 12.559355190150733,
+      "minimum_swept_row_margin_m": 0.2727216596579194,
+      "minimum_swept_cone_flange_margin_m": 0.2302216596579194,
+      "course_detail": {
+        "target_station_m": 12.541702844235385,
+        "finish_crossing": {
+          "station_m": 12.541702844235385,
+          "sequence": 379,
+          "simulation_time_s": 12.582326886711341,
+          "left_offset_m": 0.011604982963344855,
+          "elapsed_s": 12.582326886711341
+        },
+        "all_curve_response_checks_passed": true,
+        "curve_responses": [
+          {
+            "start_station_m": 1.7,
+            "end_station_m": 3.8764255772369287,
+            "direction": "right",
+            "surveyed_yaw_deg": -43.0,
+            "driven_yaw_deg": -31.23110143987567,
+            "signed_steer_seconds": 2.033333333333336,
+            "peak_signed_steer_deg": -6.53292034711309,
+            "passed": true
+          },
+          {
+            "start_station_m": 4.6764255772369285,
+            "end_station_m": 7.7159164695850535,
+            "direction": "left",
+            "surveyed_yaw_deg": 81.0,
+            "driven_yaw_deg": 65.49724077247699,
+            "signed_steer_seconds": 2.966666666666666,
+            "peak_signed_steer_deg": 10.802826682518043,
+            "passed": true
+          },
+          {
+            "start_station_m": 8.565916469585053,
+            "end_station_m": 11.541702844235385,
+            "direction": "right",
+            "surveyed_yaw_deg": -54.99999999999999,
+            "driven_yaw_deg": -38.61986784154488,
+            "signed_steer_seconds": 2.2666666666666684,
+            "peak_signed_steer_deg": -7.15177536832996,
+            "passed": true
+          }
+        ],
+        "first_departure": null,
+        "rms_center_offset_m": 0.08020756768437155,
+        "false_bilateral_drive_frames": 0,
+        "full_recording_false_bilateral_drive_frames": 0
+      },
+      "one_row_evidence": {
+        "known_row_side": "right",
+        "drive_frames": 377,
+        "positive_commands_by_mode": {
+          "single_boundary": 377
+        },
+        "inferred_sides_on_single_row_commands": {
+          "right": 377
+        },
+        "mean_signed_shaft_angle_toward_known_side_deg": 1.2794271550734397,
+        "drive_frames_shaft_turned_toward_known_side": 242,
+        "selected_tracks": {
+          "drive_frames": 377,
+          "track_selections": 646,
+          "updated_this_capture": 419,
+          "fresh_within_age_limit": 546,
+          "mean_updated_per_drive_frame": 1.1114058355437666,
+          "drive_frames_without_fresh": 1,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.6,
+          "max_age_s": 0.8333333333333333
+        }
+      },
+      "case": "single-row-irregular",
+      "course": "single-row-irregular",
+      "camera_radius_m": 1.5,
+      "run": ".local/runs/autonomy-20261130T134459Z-vpnppacq",
+      "frames": 650,
+      "scored_exposures": 379,
+      "matched_detector_frames": 650,
+      "fresh_detector_frames": 650,
+      "drive_frames": 377,
+      "positive_commands_by_mode": {
+        "single_boundary": 377
+      },
+      "selected_tracks": {
+        "all": {
+          "drive_frames": 377,
+          "track_selections": 2062,
+          "updated_this_capture": 1651,
+          "fresh_within_age_limit": 1876,
+          "mean_updated_per_drive_frame": 4.379310344827586,
+          "drive_frames_without_fresh": 0,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.5666666666666667,
+          "max_age_s": 0.8333333333333333
+        },
+        "near": {
+          "drive_frames": 377,
+          "track_selections": 646,
+          "updated_this_capture": 419,
+          "fresh_within_age_limit": 546,
+          "mean_updated_per_drive_frame": 1.1114058355437666,
+          "drive_frames_without_fresh": 1,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.6,
+          "max_age_s": 0.8333333333333333
+        },
+        "single_boundary_near": {
+          "drive_frames": 377,
+          "track_selections": 646,
+          "updated_this_capture": 419,
+          "fresh_within_age_limit": 546,
+          "mean_updated_per_drive_frame": 1.1114058355437666,
+          "drive_frames_without_fresh": 1,
+          "median_age_s": 0.0,
+          "p95_age_s": 0.6,
+          "max_age_s": 0.8333333333333333
+        }
+      },
+      "camera": {
+        "target_source_frames": {
+          "circle_intersection": 377
+        },
+        "pan_mode_frames": {
+          "pursuit-preview": 379
+        },
+        "supported_target_frames": 377,
+        "no_preview_target_frames": 2,
+        "actual_shorter_than_requested_frames": 0,
+        "actual_target_radius_range_m": [
+          1.4999999999999998,
+          1.5000000000000004
+        ],
+        "max_camera_vs_wheel_target_distance_m": 0.561167912430813,
+        "exposure_pan_range_deg": [
+          -15.772561909621395,
+          26.8584660828657
+        ],
+        "drive_exposure_pan_range_deg": [
+          -15.772561909621395,
+          26.8584660828657
+        ],
+        "mean_abs_drive_exposure_pan_deg": 10.554819974206344,
+        "p95_abs_drive_exposure_pan_deg": 24.937258528926435,
+        "shaft_travel_deg": 119.45382584934265
+      },
+      "native_verifier_passed": true,
+      "native_verifier_failed_checks": [],
+      "profile_sha256": "bddf17cad3c821e680687ecf55e8cb4af5da56fd8f9f3544ecefdffd0012bdd4",
+      "scene_sha256": "4db98d2e35ae3e0c7691bb2471e40a6b3cc7e9498fe702a36044197d56636e0d",
+      "study_pass": true
+    }
+  ]
+}

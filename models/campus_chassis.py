@@ -3,13 +3,7 @@
 from math import cos, pi, sin
 
 from pxr import Gf, UsdGeom
-
-
-FRONT_AXLE_X = .160
-REAR_AXLE_X = -.160
-WHEEL_WIDTH = .045
-WHEEL_CENTRE_Y = (.290 - WHEEL_WIDTH) / 2
-WHEEL_RADIUS = .105 / 2
+from campus_dimensions import FRONT_AXLE_X, REAR_AXLE_X, WHEEL_CENTRE_Y, WHEEL_RADIUS, WHEEL_WIDTH
 
 ROOT = "/Robot/Chassis"
 DARK = "ChassisNylon"
@@ -281,13 +275,6 @@ def build_drivetrain(g):
     g.box(path + "/RadioReceiver",(-.018,.050,.065),(.048,.026,.018),DARK)
     for i,x in enumerate((-.086,-.070)):
         g.box(path + f"/IvoryPlug{i}",(x,.060,.078),(.014,.029,.028),"ChassisIvory")
-    # Parallel servo leads loop around the tub alongside the pan and receiver.
-    for i,mat in enumerate(("ChassisCopper","ChassisIvory",BLACK)):
-        d = i*.0021
-        cable = [(-.077,.060+d,.078),(-.050,.058+d,.072),(-.003,.053+d,.070),
-                 (.023,.058+d,.065),(.052,.065+d,.059),(.058,.071+d,.057),
-                 (.048,.074+d,.056),(.015,.069+d,.057),(-.016,.063+d,.071)]
-        path_rods(g,path + f"/ServoLead{i}",cable,.00095,mat)
     motor = ROOT + "/RunningGear/Rear/Motor"
     g.cylinder(motor + "/EndBell",(-.195,.037,.064),.0195,.018,"Y",BLACK)
     g.cylinder(motor + "/BrushedCan",(-.195,.059,.064),.0190,.033,"Y",SILVER)
@@ -295,10 +282,6 @@ def build_drivetrain(g):
         g.cylinder(motor + f"/StampedBand{i}",(-.195,y,.064),.0193,.0020,"Y",STEEL)
     g.cylinder(motor + "/Insulator",(-.195,.078,.064),.0165,.005,"Y",BLACK)
     g.cylinder(motor + "/Bearing",(-.195,.081,.064),.0060,.002,"Y","ChassisBrass")
-    for i, (offset, mat) in enumerate(((0.0,RED),(.011,"ChassisCopper"))):
-        lead = [(-.200+offset,.080,.068),(-.208+offset,.083,.084),(-.196+offset,.084,.096),
-                (-.174+offset,.079,.099),(-.146+offset,.070,.087),(-.112+offset,.063,.077)]
-        path_rods(g,path + f"/MotorLead{i}",lead,.0021,mat)
 
 
 def build_chassis(g):
@@ -308,7 +291,7 @@ def build_chassis(g):
         (RED,(.55,.038,.015),.36,.31),(SILVER,(.65,.68,.69),.78,.26),
         (STEEL,(.21,.23,.24),.66,.38),("ChassisBrass",(.47,.33,.12),.68,.30),
         ("ChassisBirch",(.71,.49,.24),.01,.58),("ChassisBurntPly",(.21,.113,.040),.01,.67),
-        ("ChassisIvory",(.68,.57,.37),.03,.51),("ChassisCopper",(.64,.14,.034),.12,.46)
+        ("ChassisIvory",(.68,.57,.37),.03,.51)
     ):
         g.material(name,rgb,metal,roughness)
     build_wheels(g)

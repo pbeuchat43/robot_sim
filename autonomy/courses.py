@@ -9,6 +9,7 @@ sampled independently on the actual offset arcs, including the circular seam.
 import argparse
 from dataclasses import dataclass
 from functools import lru_cache
+import json
 import math
 from pathlib import Path
 import random
@@ -20,6 +21,32 @@ TECHNICAL_SEEDS = (72839, 190121)
 SEEDS = {"s-bend": (49639, 81233), "circuit": (60103, 97367),
          "technical": TECHNICAL_SEEDS, "technical-scaled": TECHNICAL_SEEDS}
 COURSE_NAMES = ("bend", *SEEDS)
+SINGLE_ROW_COURSES = ("single-row-left", "single-row-right", "single-row-irregular")
+MISSING_LAYOUT_DIR = SCENARIOS / "course_designs/long_irregular/missing_cones/legacy"
+
+
+def legacy_layout_manifest_path():
+    return MISSING_LAYOUT_DIR / "manifest.json"
+
+
+@lru_cache(maxsize=len(COURSE_NAMES))
+def legacy_missing_cones(name):
+    """Original prim names omitted from the physical fixture and the evaluation survey."""
+    data = json.loads(legacy_layout_manifest_path().read_text())
+    return tuple(c["id"] for c in data["courses"][name]["omissions"])
+
+
+def course_scene_path(name, cone_layout="authored"):
+    if name in SINGLE_ROW_COURSES:
+        if cone_layout != "authored":
+            raise ValueError(f"{name} uses its authored single-row placement")
+        return SCENARIOS / f"blue_cone_{name.replace('-', '_')}.usda"
+    if name not in COURSE_NAMES or cone_layout not in ("authored", "missing"):
+        raise ValueError(f"Unknown course/layout {name!r} {cone_layout!r}")
+    if cone_layout == "missing":
+        return MISSING_LAYOUT_DIR / f"{name}.usda"
+    stem = "track" if name == "bend" else name.replace("-", "_")
+    return SCENARIOS / f"blue_cone_{stem}.usda"
 
 
 def surface_path(name):
@@ -144,9 +171,45 @@ def technical_circuit():
             (dx + 2*half_straight, 0.), *inner, (half_straight, 0.))
 
 
-@lru_cache(maxsize=len(SEEDS))
-def get_course(name):
-    if name == "s-bend":
+def single_row_spec(name):
+    if name == "single-row-irregular":
+        return ((1.70, 0.), arc(2.90, -43), (.80, 0.), arc(2.15, 81),
+                (.85, 0.), arc(3.10, -55), (3.50, 0.))
+    turn = 1 if name == "single-row-left" else -1
+    return ((2., 0.), arc(2.40, turn*52), (.70, 0.), arc(2.80, -turn*82),
+            (.45, 0.), arc(2.80, turn*36), (3.50, 0.))
+
+
+def single_row_cones(name, parts):
+    """Place a single physical row, measured in metres along its nominal offset arc."""
+    from cone_omissions import omission_indices
+
+    side = "left" if name == "single-row-left" else "right"
+    lateral = WIDTH_M/2 if side == "left" else -WIDTH_M/2
+    length = sum(p.length * (1 - lateral*p.curvature) for p in parts)
+    irregular = name == "single-row-irregular"
+    seed = 47629 if irregular else 87123
+    rng = random.Random(seed)
+    station = .18
+    cones = []
+    while station < length:
+        x, y, center_station = boundary_location(parts, lateral, station)
+        if irregular:
+            yaw = pose_at(parts, center_station)[2]
+            jitter = rng.uniform(-.085, .085)
+            x, y = x-jitter*math.sin(yaw), y+jitter*math.cos(yaw)
+        cones.append(Cone(f"{side[0].upper()}{len(cones)+1:02}", side, x, y, center_station, station))
+        station += rng.uniform(.50, 1.15) if irregular else rng.uniform(.65, .80)
+    omitted = set(omission_indices(len(cones), seed))
+    return [cone for i, cone in enumerate(cones) if i not in omitted]
+
+
+@lru_cache(maxsize=2*len(SEEDS)+len(SINGLE_ROW_COURSES))
+def get_course(name, cone_layout="authored"):
+    if name in SINGLE_ROW_COURSES:
+        spec = single_row_spec(name)
+        closed = False
+    elif name == "s-bend":
         spec = ((2., 0.), arc(2.35, 55), (.80, 0.), arc(3.20, -92), (4.50, 0.))
         closed = False
     elif name == "circuit":
@@ -169,16 +232,19 @@ def get_course(name):
     line = [pose_at(parts, length*i/bins)[:2] for i in range(bins + 1)]
     if closed:
         line[-1] = line[0]
-    cones = []
-    for side, lateral, seed in zip(("left", "right"), (WIDTH_M/2, -WIDTH_M/2), SEEDS[name]):
+    cones = single_row_cones(name, parts) if name in SINGLE_ROW_COURSES else []
+    for side, lateral, seed in zip(("left", "right"), (WIDTH_M/2, -WIDTH_M/2), SEEDS.get(name, ())):
         boundary_length = sum(p.length * (1 - lateral*p.curvature) for p in parts)
         stations = cone_stations(random.Random(seed), boundary_length, closed)
         for i, boundary_station in enumerate(stations, 1):
             x, y, station = boundary_location(parts, lateral, boundary_station)
             cones.append(Cone(f"{side[0].upper()}{i:02}", side, x, y, station, boundary_station))
     completion = length if closed else length - spec[-1][0] + 1.
-    return Course(name, parts, tuple(cones), tuple(line), closed, length, completion,
-                  SCENARIOS / f"blue_cone_{name.replace('-', '_')}.usda")
+    scene = course_scene_path(name, cone_layout)
+    if cone_layout == "missing":
+        omitted = set(legacy_missing_cones(name))
+        cones = [c for c in cones if c.id not in omitted]
+    return Course(name, parts, tuple(cones), tuple(line), closed, length, completion, scene)
 
 
 def surface_bounds(courses):
@@ -199,12 +265,12 @@ def export_surface(courses, path):
     surface.GetRootLayer().Save()
 
 
-def export_assets(names=SEEDS):
+def export_assets(names=(*SEEDS, *SINGLE_ROW_COURSES)):
     """Export selected scenes and their world-fixed surfaces using portable references."""
     from pxr import Gf, Sdf, Usd, UsdGeom
 
     courses = [get_course(name) for name in names]
-    for path in dict.fromkeys(surface_path(c.name) for c in courses):
+    for path in dict.fromkeys(surface_path(c.name) for c in courses if c.name in SEEDS):
         # Preserve the extent and seeded material features of the shared original floor.
         members = [get_course(name) for name in SEEDS if surface_path(name) == path]
         export_surface(members, path)
@@ -249,15 +315,20 @@ def export_assets(names=SEEDS):
         overview.CreateVerticalApertureAttr(.2025)
         overview.CreateClippingRangeAttr(Gf.Vec2f(.05, 100))
         overview.AddTransformOp().Set(Gf.Matrix4d().SetLookAt(eye, mid, Gf.Vec3d(0, 0, 1)).GetInverse())
-        left_seed, right_seed = SEEDS[course.name]
-        stage.GetRootLayer().customLayerData = dict(
+        metadata = dict(
             cameraSettings={"boundCamera": "/World/Overview"}, courseName=course.name,
-            closed=course.closed, centerlineLengthM=course.length_m, completionStationM=course.completion_station_m,
-            laneWidthM=WIDTH_M, leftBoundarySeed=left_seed, rightBoundarySeed=right_seed)
+            closed=course.closed, centerlineLengthM=course.length_m, completionStationM=course.completion_station_m)
+        if course.name in SINGLE_ROW_COURSES:
+            metadata.update(physicalRow=course.cones[0].side, nominalOffsetM=WIDTH_M/2)
+        else:
+            left_seed, right_seed = SEEDS[course.name]
+            metadata.update(laneWidthM=WIDTH_M, leftBoundarySeed=left_seed, rightBoundarySeed=right_seed)
+        stage.GetRootLayer().customLayerData = metadata
         stage.GetRootLayer().Save()
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Export surveyed course scenes and their aggregate floor layers.")
-    parser.add_argument("--course", choices=SEEDS, action="append", help="export selected course (default: all)")
-    export_assets(parser.parse_args().course or SEEDS)
+    names = (*SEEDS, *SINGLE_ROW_COURSES)
+    parser.add_argument("--course", choices=names, action="append", help="export selected course (default: all)")
+    export_assets(parser.parse_args().course or names)

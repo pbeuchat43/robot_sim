@@ -1,0 +1,1339 @@
+{
+  "coordinates": "Metres from bulb centre, x towards the nose, y left of the inbound axis.",
+  "visibility": "Geometric image bounds at cone midheight, z = 0.04 m, using calibrated RGB and physical pan. Occlusion is not tested.",
+  "matching": "Offline nearest cone within 0.10 m, with a runner-up distance gap of at least 0.05 m.",
+  "runs": {
+    "east": {
+      "run": ".local/runs/autonomy-20261130T121315Z-78djk7yn",
+      "mode_intervals_340_to_450": [
+        {
+          "first_capture": 340,
+          "last_capture": 346,
+          "mode": "bilateral_delaunay"
+        },
+        {
+          "first_capture": 347,
+          "last_capture": 362,
+          "mode": "single_boundary"
+        },
+        {
+          "first_capture": 363,
+          "last_capture": 368,
+          "mode": "bilateral_delaunay"
+        },
+        {
+          "first_capture": 369,
+          "last_capture": 379,
+          "mode": "single_boundary"
+        },
+        {
+          "first_capture": 380,
+          "last_capture": 450,
+          "mode": "bilateral_delaunay"
+        }
+      ],
+      "snapshots": [
+        {
+          "sequence": 375,
+          "rear_xy_m": [
+            0.8124773473461963,
+            -0.006703511904692594
+          ],
+          "rear_polar_progress_deg": 89.52728008197224,
+          "physical_pan_deg": 58.959820598771856,
+          "path_mode": "single_boundary",
+          "accepted_observations": 6,
+          "candidate_gates": 20,
+          "candidate_paths": 0,
+          "selected_gates": [],
+          "selected_tracks": [
+            {
+              "id": 54,
+              "xy_m": [
+                1.2263894769681736,
+                0.1341412371339477
+              ],
+              "unseen_s": 0.7,
+              "survey": {
+                "source_index": 221,
+                "row": "left outer",
+                "index": 59,
+                "distance_m": 0.024138874026157865,
+                "uniform_outer_arc": true,
+                "xy_m": [
+                  1.2495931039407506,
+                  0.14079532869991024
+                ]
+              },
+              "last_update_capture": 354,
+              "survey_center_in_rgb": false
+            },
+            {
+              "id": 53,
+              "xy_m": [
+                1.1647024508130925,
+                0.40546599467874667
+              ],
+              "unseen_s": 0.5333333333333333,
+              "survey": {
+                "source_index": 222,
+                "row": "left outer",
+                "index": 60,
+                "distance_m": 0.024319297920130375,
+                "uniform_outer_arc": true,
+                "xy_m": [
+                  1.1869332878627716,
+                  0.41532592040862276
+                ]
+              },
+              "last_update_capture": 359,
+              "survey_center_in_rgb": false
+            },
+            {
+              "id": 57,
+              "xy_m": [
+                1.0482819946386683,
+                0.6530619833100954
+              ],
+              "unseen_s": 0.36666666666666664,
+              "survey": {
+                "source_index": 223,
+                "row": "left outer",
+                "index": 61,
+                "distance_m": 0.022942768390595853,
+                "uniform_outer_arc": true,
+                "xy_m": [
+                  1.0647556805295673,
+                  0.6690303362180355
+                ]
+              },
+              "last_update_capture": 364,
+              "survey_center_in_rgb": false
+            },
+            {
+              "id": 51,
+              "xy_m": [
+                0.8792751186287461,
+                0.870092723718994
+              ],
+              "unseen_s": 0.2333333333333333,
+              "survey": {
+                "source_index": 224,
+                "row": "left outer",
+                "index": 62,
+                "distance_m": 0.021513341493387024,
+                "uniform_outer_arc": true,
+                "xy_m": [
+                  0.8891867773420838,
+                  0.8891867773420832
+                ]
+              },
+              "last_update_capture": 368,
+              "survey_center_in_rgb": false
+            },
+            {
+              "id": 52,
+              "xy_m": [
+                0.6630088480214975,
+                1.0438846266322601
+              ],
+              "unseen_s": 0.06666666666666667,
+              "survey": {
+                "source_index": 225,
+                "row": "left outer",
+                "index": 63,
+                "distance_m": 0.021722320568607373,
+                "uniform_outer_arc": true,
+                "xy_m": [
+                  0.6690303362180383,
+                  1.0647556805295664
+                ]
+              },
+              "last_update_capture": 373,
+              "survey_center_in_rgb": false
+            },
+            {
+              "id": 35,
+              "xy_m": [
+                0.14658516165365715,
+                1.2307416541107323
+              ],
+              "unseen_s": 0.0,
+              "survey": {
+                "source_index": 227,
+                "row": "left outer",
+                "index": 65,
+                "distance_m": 0.019720530579223447,
+                "uniform_outer_arc": true,
+                "xy_m": [
+                  0.1407953286999084,
+                  1.2495931039407526
+                ]
+              },
+              "last_update_capture": 375,
+              "survey_center_in_rgb": true
+            }
+          ],
+          "outer_arc_observation_matches": [
+            {
+              "source_index": 226,
+              "row": "left outer",
+              "index": 64,
+              "distance_m": 0.022438066072073867,
+              "uniform_outer_arc": true,
+              "xy_m": [
+                0.4153259204086235,
+                1.1869332878627719
+              ]
+            },
+            {
+              "source_index": 227,
+              "row": "left outer",
+              "index": 65,
+              "distance_m": 0.020732671216923727,
+              "uniform_outer_arc": true,
+              "xy_m": [
+                0.1407953286999084,
+                1.2495931039407526
+              ]
+            }
+          ]
+        },
+        {
+          "sequence": 380,
+          "rear_xy_m": [
+            0.7918420842267523,
+            0.15837900422090503
+          ],
+          "rear_polar_progress_deg": 101.31066908453757,
+          "physical_pan_deg": 58.959820598771856,
+          "path_mode": "bilateral_delaunay",
+          "accepted_observations": 9,
+          "candidate_gates": 22,
+          "candidate_paths": 1,
+          "selected_gates": [
+            [
+              57,
+              44
+            ],
+            [
+              44,
+              51
+            ],
+            [
+              42,
+              51
+            ],
+            [
+              42,
+              52
+            ],
+            [
+              42,
+              45
+            ],
+            [
+              35,
+              42
+            ],
+            [
+              35,
+              34
+            ]
+          ],
+          "selected_tracks": [
+            {
+              "id": 34,
+              "xy_m": [
+                -0.5613087675662799,
+                0.4229242010748743
+              ],
+              "unseen_s": 0.0,
+              "survey": {
+                "source_index": 194,
+                "row": "east inner bulb divider",
+                "index": 0,
+                "distance_m": 0.01937246202728301,
+                "uniform_outer_arc": false,
+                "xy_m": [
+                  -0.5806020149389273,
+                  0.4246743127331285
+                ]
+              }
+            },
+            {
+              "id": 35,
+              "xy_m": [
+                0.14685475303776924,
+                1.23002317213078
+              ],
+              "unseen_s": 0.0,
+              "survey": {
+                "source_index": 227,
+                "row": "left outer",
+                "index": 65,
+                "distance_m": 0.02048655301297026,
+                "uniform_outer_arc": true,
+                "xy_m": [
+                  0.1407953286999084,
+                  1.2495931039407526
+                ]
+              }
+            },
+            {
+              "id": 42,
+              "xy_m": [
+                -0.09625158210347834,
+                0.39922583534359335
+              ],
+              "unseen_s": 0.0,
+              "survey": {
+                "source_index": 195,
+                "row": "east inner bulb divider",
+                "index": 1,
+                "distance_m": 0.019133664906191044,
+                "uniform_outer_arc": false,
+                "xy_m": [
+                  -0.11478606794424574,
+                  0.40397662131654555
+                ]
+              }
+            },
+            {
+              "id": 44,
+              "xy_m": [
+                0.4437341782033607,
+                -0.14535813738677061
+              ],
+              "unseen_s": 0.7333333333333333,
+              "survey": {
+                "source_index": 197,
+                "row": "east inner bulb divider",
+                "index": 3,
+                "distance_m": 0.017030052685290405,
+                "uniform_outer_arc": false,
+                "xy_m": [
+                  0.4389287289505308,
+                  -0.12902013408336038
+                ]
+              }
+            },
+            {
+              "id": 45,
+              "xy_m": [
+                0.4143857417763602,
+                1.1658637482797742
+              ],
+              "unseen_s": 0.06666666666666667,
+              "survey": {
+                "source_index": 226,
+                "row": "left outer",
+                "index": 64,
+                "distance_m": 0.021090505781039676,
+                "uniform_outer_arc": true,
+                "xy_m": [
+                  0.4153259204086235,
+                  1.1869332878627719
+                ]
+              }
+            },
+            {
+              "id": 51,
+              "xy_m": [
+                0.8797139399365225,
+                0.8708910712157114
+              ],
+              "unseen_s": 0.39999999999999997,
+              "survey": {
+                "source_index": 224,
+                "row": "left outer",
+                "index": 62,
+                "distance_m": 0.02060260932927575,
+                "uniform_outer_arc": true,
+                "xy_m": [
+                  0.8891867773420838,
+                  0.8891867773420832
+                ]
+              }
+            },
+            {
+              "id": 52,
+              "xy_m": [
+                0.6633156618966367,
+                1.0445185764732452
+              ],
+              "unseen_s": 0.2333333333333333,
+              "survey": {
+                "source_index": 225,
+                "row": "left outer",
+                "index": 63,
+                "distance_m": 0.021028501686664647,
+                "uniform_outer_arc": true,
+                "xy_m": [
+                  0.6690303362180383,
+                  1.0647556805295664
+                ]
+              }
+            },
+            {
+              "id": 57,
+              "xy_m": [
+                1.048885695564219,
+                0.6539888270620167
+              ],
+              "unseen_s": 0.5333333333333333,
+              "survey": {
+                "source_index": 223,
+                "row": "left outer",
+                "index": 61,
+                "distance_m": 0.021865576152733338,
+                "uniform_outer_arc": true,
+                "xy_m": [
+                  1.0647556805295673,
+                  0.6690303362180355
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "sequence": 404,
+          "rear_xy_m": [
+            0.27799543103052543,
+            0.736721925653552
+          ],
+          "rear_polar_progress_deg": 159.32644954483357,
+          "physical_pan_deg": 47.67924493486887,
+          "path_mode": "bilateral_delaunay",
+          "accepted_observations": 16,
+          "candidate_gates": 39,
+          "candidate_paths": 6,
+          "selected_gates": [
+            [
+              42,
+              45
+            ],
+            [
+              35,
+              42
+            ],
+            [
+              34,
+              35
+            ],
+            [
+              34,
+              59
+            ],
+            [
+              64,
+              59
+            ],
+            [
+              64,
+              60
+            ],
+            [
+              63,
+              60
+            ],
+            [
+              60,
+              61
+            ],
+            [
+              62,
+              61
+            ],
+            [
+              75,
+              62
+            ],
+            [
+              70,
+              62
+            ]
+          ],
+          "selected_tracks": [
+            {
+              "id": 34,
+              "xy_m": [
+                -0.5629206006705709,
+                0.42994974413338244
+              ],
+              "unseen_s": 0.0,
+              "survey": {
+                "source_index": 194,
+                "row": "east inner bulb divider",
+                "index": 0,
+                "distance_m": 0.018451628301806335,
+                "uniform_outer_arc": false,
+                "xy_m": [
+                  -0.5806020149389273,
+                  0.4246743127331285
+                ]
+              }
+            },
+            {
+              "id": 35,
+              "xy_m": [
+                0.14470391317493142,
+                1.2283815969871368
+              ],
+              "unseen_s": 0.6333333333333333,
+              "survey": {
+                "source_index": 227,
+                "row": "left outer",
+                "index": 65,
+                "distance_m": 0.021568612839997017,
+                "uniform_outer_arc": true,
+                "xy_m": [
+                  0.1407953286999084,
+                  1.2495931039407526
+                ]
+              }
+            },
+            {
+              "id": 42,
+              "xy_m": [
+                -0.09931962131368359,
+                0.41568747350739454
+              ],
+              "unseen_s": 0.0,
+              "survey": {
+                "source_index": 195,
+                "row": "east inner bulb divider",
+                "index": 1,
+                "distance_m": 0.019399871917410695,
+                "uniform_outer_arc": false,
+                "xy_m": [
+                  -0.11478606794424574,
+                  0.40397662131654555
+                ]
+              }
+            },
+            {
+              "id": 45,
+              "xy_m": [
+                0.41486050486333,
+                1.165962277929854
+              ],
+              "unseen_s": 0.8666666666666666,
+              "survey": {
+                "source_index": 226,
+                "row": "left outer",
+                "index": 64,
+                "distance_m": 0.020976173846446396,
+                "uniform_outer_arc": true,
+                "xy_m": [
+                  0.4153259204086235,
+                  1.1869332878627719
+                ]
+              }
+            },
+            {
+              "id": 59,
+              "xy_m": [
+                -1.0455128844713393,
+                1.0630651485113929
+              ],
+              "unseen_s": 0.0,
+              "survey": {
+                "source_index": 49,
+                "row": "left outer",
+                "index": 49,
+                "distance_m": 0.02069012716661348,
+                "uniform_outer_arc": false,
+                "xy_m": [
+                  -1.0631742132790782,
+                  1.073842848957943
+                ]
+              }
+            },
+            {
+              "id": 60,
+              "xy_m": [
+                -2.163612381012491,
+                1.030177855933536
+              ],
+              "unseen_s": 0.0,
+              "survey": {
+                "source_index": 48,
+                "row": "left outer",
+                "index": 48,
+                "distance_m": 0.020399656691317,
+                "uniform_outer_arc": false,
+                "xy_m": [
+                  -2.18235838971839,
+                  1.038223547371937
+                ]
+              }
+            },
+            {
+              "id": 61,
+              "xy_m": [
+                -2.891719865275998,
+                0.06007459095514911
+              ],
+              "unseen_s": 0.0,
+              "survey": {
+                "source_index": 190,
+                "row": "east approach divider",
+                "index": 5,
+                "distance_m": 0.01796095152587846,
+                "uniform_outer_arc": false,
+                "xy_m": [
+                  -2.9095677936809166,
+                  0.058062817765184294
+                ]
+              }
+            },
+            {
+              "id": 62,
+              "xy_m": [
+                -3.2768202068174,
+                1.0012938691675901
+              ],
+              "unseen_s": 0.0,
+              "survey": {
+                "source_index": 47,
+                "row": "left outer",
+                "index": 47,
+                "distance_m": 0.019263334170855878,
+                "uniform_outer_arc": false,
+                "xy_m": [
+                  -3.295776363246473,
+                  1.0047202633093342
+                ]
+              }
+            },
+            {
+              "id": 63,
+              "xy_m": [
+                -2.0425446072438067,
+                -0.014869126761844154
+              ],
+              "unseen_s": 0.0,
+              "survey": {
+                "source_index": 192,
+                "row": "east approach divider",
+                "index": 7,
+                "distance_m": 0.019583374477755492,
+                "uniform_outer_arc": false,
+                "xy_m": [
+                  -2.061301559868486,
+                  -0.020498095066208588
+                ]
+              }
+            },
+            {
+              "id": 64,
+              "xy_m": [
+                -1.5656324505016992,
+                -0.04172897132764841
+              ],
+              "unseen_s": 0.0,
+              "survey": {
+                "source_index": 193,
+                "row": "east approach divider",
+                "index": 8,
+                "distance_m": 0.019547937732912787,
+                "uniform_outer_arc": false,
+                "xy_m": [
+                  -1.5836161860274762,
+                  -0.049391028893912226
+                ]
+              }
+            },
+            {
+              "id": 70,
+              "xy_m": [
+                -3.7188034206733,
+                0.029262897505452745
+              ],
+              "unseen_s": 0.0,
+              "survey": {
+                "source_index": 188,
+                "row": "east approach divider",
+                "index": 3,
+                "distance_m": 0.016417868448207612,
+                "uniform_outer_arc": false,
+                "xy_m": [
+                  -3.735218833317469,
+                  0.02954685543246094
+                ]
+              }
+            },
+            {
+              "id": 75,
+              "xy_m": [
+                -3.296407036625694,
+                0.02912428687289781
+              ],
+              "unseen_s": 0.0,
+              "survey": {
+                "source_index": 189,
+                "row": "east approach divider",
+                "index": 4,
+                "distance_m": 0.020528963290713936,
+                "uniform_outer_arc": false,
+                "xy_m": [
+                  -3.313848214584622,
+                  0.01829637640058257
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "west": {
+      "run": ".local/runs/autonomy-20261130T121315Z-jwmsuyrs",
+      "mode_intervals_340_to_450": [
+        {
+          "first_capture": 340,
+          "last_capture": 341,
+          "mode": "bilateral_delaunay"
+        },
+        {
+          "first_capture": 342,
+          "last_capture": 356,
+          "mode": "single_boundary"
+        },
+        {
+          "first_capture": 357,
+          "last_capture": 362,
+          "mode": "bilateral_delaunay"
+        },
+        {
+          "first_capture": 363,
+          "last_capture": 382,
+          "mode": "single_boundary"
+        },
+        {
+          "first_capture": 383,
+          "last_capture": 419,
+          "mode": "bilateral_delaunay"
+        },
+        {
+          "first_capture": 420,
+          "last_capture": 442,
+          "mode": "single_boundary"
+        },
+        {
+          "first_capture": 443,
+          "last_capture": 450,
+          "mode": "bilateral_delaunay"
+        }
+      ],
+      "snapshots": [
+        {
+          "sequence": 373,
+          "rear_xy_m": [
+            0.7767093206584431,
+            0.007071560379246444
+          ],
+          "rear_polar_progress_deg": 89.4783642233607,
+          "physical_pan_deg": -58.92501594071395,
+          "path_mode": "single_boundary",
+          "accepted_observations": 6,
+          "candidate_gates": 18,
+          "candidate_paths": 0,
+          "selected_gates": [],
+          "selected_tracks": [
+            {
+              "id": 54,
+              "xy_m": [
+                1.2217537313081772,
+                -0.13589946602449354
+              ],
+              "unseen_s": 0.7333333333333333,
+              "survey": {
+                "source_index": 214,
+                "row": "left outer",
+                "index": 52,
+                "distance_m": 0.02826659052506895,
+                "uniform_outer_arc": true,
+                "xy_m": [
+                  1.2495931039407526,
+                  -0.1407953286999093
+                ]
+              },
+              "last_update_capture": 351,
+              "survey_center_in_rgb": false
+            },
+            {
+              "id": 53,
+              "xy_m": [
+                1.1600330932278027,
+                -0.4071106334591718
+              ],
+              "unseen_s": 0.5333333333333333,
+              "survey": {
+                "source_index": 215,
+                "row": "left outer",
+                "index": 53,
+                "distance_m": 0.028126702811760287,
+                "uniform_outer_arc": true,
+                "xy_m": [
+                  1.1869332878627725,
+                  -0.41532592040862304
+                ]
+              },
+              "last_update_capture": 357,
+              "survey_center_in_rgb": false
+            },
+            {
+              "id": 51,
+              "xy_m": [
+                1.0446236947423668,
+                -0.6547236363202946
+              ],
+              "unseen_s": 0.39999999999999997,
+              "survey": {
+                "source_index": 216,
+                "row": "left outer",
+                "index": 54,
+                "distance_m": 0.024697743089198365,
+                "uniform_outer_arc": true,
+                "xy_m": [
+                  1.0647556805295668,
+                  -0.6690303362180356
+                ]
+              },
+              "last_update_capture": 361,
+              "survey_center_in_rgb": false
+            },
+            {
+              "id": 46,
+              "xy_m": [
+                0.8737292182288559,
+                -0.8722630910606823
+              ],
+              "unseen_s": 0.2333333333333333,
+              "survey": {
+                "source_index": 217,
+                "row": "left outer",
+                "index": 55,
+                "distance_m": 0.022920455734784382,
+                "uniform_outer_arc": true,
+                "xy_m": [
+                  0.8891867773420834,
+                  -0.8891867773420835
+                ]
+              },
+              "last_update_capture": 366,
+              "survey_center_in_rgb": false
+            },
+            {
+              "id": 44,
+              "xy_m": [
+                0.6582359904878149,
+                -1.0457223204111368
+              ],
+              "unseen_s": 0.06666666666666667,
+              "survey": {
+                "source_index": 218,
+                "row": "left outer",
+                "index": 56,
+                "distance_m": 0.021881195057432114,
+                "uniform_outer_arc": true,
+                "xy_m": [
+                  0.6690303362180359,
+                  -1.064755680529567
+                ]
+              },
+              "last_update_capture": 371,
+              "survey_center_in_rgb": false
+            },
+            {
+              "id": 33,
+              "xy_m": [
+                0.14404554143068438,
+                -1.2317399200111596
+              ],
+              "unseen_s": 0.0,
+              "survey": {
+                "source_index": 220,
+                "row": "left outer",
+                "index": 58,
+                "distance_m": 0.0181466266622526,
+                "uniform_outer_arc": true,
+                "xy_m": [
+                  0.14079532869990952,
+                  -1.2495931039407528
+                ]
+              },
+              "last_update_capture": 373,
+              "survey_center_in_rgb": true
+            }
+          ],
+          "outer_arc_observation_matches": [
+            {
+              "source_index": 219,
+              "row": "left outer",
+              "index": 57,
+              "distance_m": 0.021783636288080402,
+              "uniform_outer_arc": true,
+              "xy_m": [
+                0.41532592040862304,
+                -1.1869332878627725
+              ]
+            },
+            {
+              "source_index": 220,
+              "row": "left outer",
+              "index": 58,
+              "distance_m": 0.020560704105909912,
+              "uniform_outer_arc": true,
+              "xy_m": [
+                0.14079532869990952,
+                -1.2495931039407528
+              ]
+            }
+          ]
+        },
+        {
+          "sequence": 383,
+          "rear_xy_m": [
+            0.704369766012003,
+            -0.31573835022026914
+          ],
+          "rear_polar_progress_deg": 114.14461985458176,
+          "physical_pan_deg": -58.92501594071395,
+          "path_mode": "bilateral_delaunay",
+          "accepted_observations": 9,
+          "candidate_gates": 21,
+          "candidate_paths": 1,
+          "selected_gates": [
+            [
+              51,
+              35
+            ],
+            [
+              35,
+              46
+            ],
+            [
+              35,
+              44
+            ],
+            [
+              36,
+              35
+            ],
+            [
+              33,
+              35
+            ],
+            [
+              35,
+              59
+            ],
+            [
+              59,
+              32
+            ]
+          ],
+          "selected_tracks": [
+            {
+              "id": 32,
+              "xy_m": [
+                -0.5223980442895969,
+                -0.39726224615700273
+              ],
+              "unseen_s": 0.0,
+              "survey": {
+                "source_index": 213,
+                "row": "west inner bulb divider",
+                "index": 5,
+                "distance_m": 0.01965211716310233,
+                "uniform_outer_arc": false,
+                "xy_m": [
+                  -0.541919805989832,
+                  -0.3995220092223559
+                ]
+              }
+            },
+            {
+              "id": 33,
+              "xy_m": [
+                0.14159726956431895,
+                -1.229195913231973
+              ],
+              "unseen_s": 0.06666666666666667,
+              "survey": {
+                "source_index": 220,
+                "row": "left outer",
+                "index": 58,
+                "distance_m": 0.020412949271488085,
+                "uniform_outer_arc": true,
+                "xy_m": [
+                  0.14079532869990952,
+                  -1.2495931039407528
+                ]
+              }
+            },
+            {
+              "id": 35,
+              "xy_m": [
+                -0.04108613239346337,
+                -0.47775118104160536
+              ],
+              "unseen_s": 0.0,
+              "survey": {
+                "source_index": 212,
+                "row": "west inner bulb divider",
+                "index": 4,
+                "distance_m": 0.01867968093718647,
+                "uniform_outer_arc": false,
+                "xy_m": [
+                  -0.05876224755419732,
+                  -0.4837914983130373
+                ]
+              }
+            },
+            {
+              "id": 36,
+              "xy_m": [
+                0.40928471688101487,
+                -1.1666107017338612
+              ],
+              "unseen_s": 0.2333333333333333,
+              "survey": {
+                "source_index": 219,
+                "row": "left outer",
+                "index": 57,
+                "distance_m": 0.02120150105603388,
+                "uniform_outer_arc": true,
+                "xy_m": [
+                  0.41532592040862304,
+                  -1.1869332878627725
+                ]
+              }
+            },
+            {
+              "id": 44,
+              "xy_m": [
+                0.6577590332653571,
+                -1.04675967602453
+              ],
+              "unseen_s": 0.39999999999999997,
+              "survey": {
+                "source_index": 218,
+                "row": "left outer",
+                "index": 56,
+                "distance_m": 0.021234369507861107,
+                "uniform_outer_arc": true,
+                "xy_m": [
+                  0.6690303362180359,
+                  -1.064755680529567
+                ]
+              }
+            },
+            {
+              "id": 46,
+              "xy_m": [
+                0.8739596731418705,
+                -0.8741829720170312
+              ],
+              "unseen_s": 0.5666666666666667,
+              "survey": {
+                "source_index": 217,
+                "row": "left outer",
+                "index": 55,
+                "distance_m": 0.021377064264211043,
+                "uniform_outer_arc": true,
+                "xy_m": [
+                  0.8891867773420834,
+                  -0.8891867773420835
+                ]
+              }
+            },
+            {
+              "id": 51,
+              "xy_m": [
+                1.0457421629990564,
+                -0.6573440625703226
+              ],
+              "unseen_s": 0.7333333333333333,
+              "survey": {
+                "source_index": 216,
+                "row": "left outer",
+                "index": 54,
+                "distance_m": 0.022317769616434745,
+                "uniform_outer_arc": true,
+                "xy_m": [
+                  1.0647556805295668,
+                  -0.6690303362180356
+                ]
+              }
+            },
+            {
+              "id": 59,
+              "xy_m": [
+                -0.7298699907520727,
+                -1.1940872435701482
+              ],
+              "unseen_s": 0.0,
+              "survey": {
+                "source_index": 2,
+                "row": "left outer",
+                "index": 2,
+                "distance_m": 0.019661107054406737,
+                "uniform_outer_arc": false,
+                "xy_m": [
+                  -0.7433016376426005,
+                  -1.2084451679470565
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "sequence": 402,
+          "rear_xy_m": [
+            0.27733305114160955,
+            -0.7674380932967112
+          ],
+          "rear_polar_progress_deg": 160.1314039493853,
+          "physical_pan_deg": -46.14078958886831,
+          "path_mode": "bilateral_delaunay",
+          "accepted_observations": 18,
+          "candidate_gates": 39,
+          "candidate_paths": 4,
+          "selected_gates": [
+            [
+              36,
+              35
+            ],
+            [
+              35,
+              33
+            ],
+            [
+              35,
+              59
+            ],
+            [
+              59,
+              32
+            ],
+            [
+              59,
+              62
+            ],
+            [
+              62,
+              60
+            ],
+            [
+              61,
+              60
+            ],
+            [
+              60,
+              63
+            ],
+            [
+              65,
+              60
+            ]
+          ],
+          "selected_tracks": [
+            {
+              "id": 32,
+              "xy_m": [
+                -0.5271914856201274,
+                -0.4056610342837138
+              ],
+              "unseen_s": 0.0,
+              "survey": {
+                "source_index": 213,
+                "row": "west inner bulb divider",
+                "index": 5,
+                "distance_m": 0.015956536266265187,
+                "uniform_outer_arc": false,
+                "xy_m": [
+                  -0.541919805989832,
+                  -0.3995220092223559
+                ]
+              }
+            },
+            {
+              "id": 33,
+              "xy_m": [
+                0.1387121293229181,
+                -1.2269389614276596
+              ],
+              "unseen_s": 0.7,
+              "survey": {
+                "source_index": 220,
+                "row": "left outer",
+                "index": 58,
+                "distance_m": 0.022749722913649687,
+                "uniform_outer_arc": true,
+                "xy_m": [
+                  0.14079532869990952,
+                  -1.2495931039407528
+                ]
+              }
+            },
+            {
+              "id": 35,
+              "xy_m": [
+                -0.044843775455123774,
+                -0.49375780438622585
+              ],
+              "unseen_s": 0.0,
+              "survey": {
+                "source_index": 212,
+                "row": "west inner bulb divider",
+                "index": 4,
+                "distance_m": 0.01711873600232107,
+                "uniform_outer_arc": false,
+                "xy_m": [
+                  -0.05876224755419732,
+                  -0.4837914983130373
+                ]
+              }
+            },
+            {
+              "id": 36,
+              "xy_m": [
+                0.40625442161801484,
+                -1.163736113527603
+              ],
+              "unseen_s": 0.8666666666666666,
+              "survey": {
+                "source_index": 219,
+                "row": "left outer",
+                "index": 57,
+                "distance_m": 0.024907849916125935,
+                "uniform_outer_arc": true,
+                "xy_m": [
+                  0.41532592040862304,
+                  -1.1869332878627725
+                ]
+              }
+            },
+            {
+              "id": 59,
+              "xy_m": [
+                -0.7298341166631344,
+                -1.1951921546060502
+              ],
+              "unseen_s": 0.0,
+              "survey": {
+                "source_index": 2,
+                "row": "left outer",
+                "index": 2,
+                "distance_m": 0.018894879834210385,
+                "uniform_outer_arc": false,
+                "xy_m": [
+                  -0.7433016376426005,
+                  -1.2084451679470565
+                ]
+              }
+            },
+            {
+              "id": 60,
+              "xy_m": [
+                -1.858993262827328,
+                -1.0371038100359868
+              ],
+              "unseen_s": 0.0,
+              "survey": {
+                "source_index": 3,
+                "row": "left outer",
+                "index": 3,
+                "distance_m": 0.01714708167270141,
+                "uniform_outer_arc": false,
+                "xy_m": [
+                  -1.874398329112799,
+                  -1.0446341714237648
+                ]
+              }
+            },
+            {
+              "id": 61,
+              "xy_m": [
+                -2.0196059009986547,
+                -0.047254797120917624
+              ],
+              "unseen_s": 0.0,
+              "survey": {
+                "source_index": 206,
+                "row": "west approach divider",
+                "index": 6,
+                "distance_m": 0.015514854524661465,
+                "uniform_outer_arc": false,
+                "xy_m": [
+                  -2.0341832805390574,
+                  -0.04194342096624204
+                ]
+              }
+            },
+            {
+              "id": 62,
+              "xy_m": [
+                -1.5626189479968167,
+                -0.032016965983196255
+              ],
+              "unseen_s": 0.0,
+              "survey": {
+                "source_index": 207,
+                "row": "west approach divider",
+                "index": 7,
+                "distance_m": 0.016913977263573948,
+                "uniform_outer_arc": false,
+                "xy_m": [
+                  -1.5776758744068287,
+                  -0.024311669495962307
+                ]
+              }
+            },
+            {
+              "id": 63,
+              "xy_m": [
+                -2.427479481515219,
+                -0.035886182771943886
+              ],
+              "unseen_s": 0.0,
+              "survey": {
+                "source_index": 205,
+                "row": "west approach divider",
+                "index": 5,
+                "distance_m": 0.016642827911178798,
+                "uniform_outer_arc": false,
+                "xy_m": [
+                  -2.4435351808100574,
+                  -0.03150460303001923
+                ]
+              }
+            },
+            {
+              "id": 65,
+              "xy_m": [
+                -3.3328857547342583,
+                0.04549035364487097
+              ],
+              "unseen_s": 0.0,
+              "survey": {
+                "source_index": 203,
+                "row": "west approach divider",
+                "index": 3,
+                "distance_m": 0.015350108065432624,
+                "uniform_outer_arc": false,
+                "xy_m": [
+                  -3.348024494551699,
+                  0.048028930876373055
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

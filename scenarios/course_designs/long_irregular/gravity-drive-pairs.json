@@ -1,0 +1,71 @@
+{
+  "pairs": [
+    {
+      "case": "regular-fork-control",
+      "baseline": ".local/runs/autonomy-20261129T130139Z-s8f1i6cb",
+      "candidate": ".local/runs/autonomy-20261129T130139Z-h_vpacib"
+    },
+    {
+      "case": "clean-fork-control",
+      "baseline": ".local/runs/autonomy-20261129T130407Z-2qvco26g",
+      "candidate": ".local/runs/autonomy-20261129T130407Z-bjly2v4d"
+    },
+    {
+      "case": "regular-fork-gaps",
+      "baseline": ".local/runs/autonomy-20261129T130540Z-t7wwpw84",
+      "candidate": ".local/runs/autonomy-20261129T130540Z-30r2qvru"
+    },
+    {
+      "case": "clean-fork-gaps",
+      "baseline": ".local/runs/autonomy-20261129T130713Z-w97yse6o",
+      "candidate": ".local/runs/autonomy-20261129T130713Z-j0lsklk0"
+    },
+    {
+      "case": "regular-cold-one-row",
+      "baseline": ".local/runs/autonomy-20261129T130845Z-szc4dfwh",
+      "candidate": ".local/runs/autonomy-20261129T130845Z-wetuzldo"
+    },
+    {
+      "case": "clean-enter-one-row",
+      "baseline": ".local/runs/autonomy-20261129T131125Z-vn699ax5",
+      "candidate": ".local/runs/autonomy-20261129T131125Z-823k1sq5"
+    },
+    {
+      "case": "stress-enter-one-row",
+      "baseline": ".local/runs/autonomy-20261129T131455Z-d7o1l0z2",
+      "candidate": ".local/runs/autonomy-20261129T131455Z-7pnh71q0"
+    },
+    {
+      "case": "stress-split",
+      "baseline": ".local/runs/autonomy-20261129T131819Z-64zytt3c",
+      "candidate": ".local/runs/autonomy-20261129T131819Z-p7afywm8"
+    },
+    {
+      "case": "stress-turnaround",
+      "baseline": ".local/runs/autonomy-20261129T132034Z-e5xbl3h9",
+      "candidate": ".local/runs/autonomy-20261129T132034Z-971mg32x"
+    },
+    {
+      "case": "extreme-cold-one-row",
+      "baseline": ".local/runs/autonomy-20261129T132615Z-7szmy5ai",
+      "candidate": ".local/runs/autonomy-20261129T132615Z-th5e3yns"
+    },
+    {
+      "case": "long-gap-cold-one-row",
+      "baseline": ".local/runs/autonomy-20261129T132853Z-hapqf8au",
+      "candidate": ".local/runs/autonomy-20261129T132853Z-019btpre"
+    },
+    {
+      "case": "repeat-regular-fork-gaps",
+      "baseline": ".local/runs/autonomy-20261129T133133Z-ix501tia",
+      "candidate": ".local/runs/autonomy-20261129T133133Z-jtxjspnm",
+      "repeat_of": "regular-fork-gaps"
+    },
+    {
+      "case": "repeat-regular-cold-one-row",
+      "baseline": ".local/runs/autonomy-20261129T133306Z-bbdlgiqq",
+      "candidate": ".local/runs/autonomy-20261129T133306Z-4v9lfiv5",
+      "repeat_of": "regular-cold-one-row"
+    }
+  ]
+}

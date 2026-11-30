@@ -1,0 +1,1056 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+    subLayers = [@../double_turnaround_regular.usda@]
+)
+
+over "World"
+{
+    over "Cones"
+    {
+        over "Cone001"
+        {
+            double3 xformOp:translate = (-5.565459189240, -6.752841395253, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone002"
+        {
+            double3 xformOp:translate = (-5.741024868254, -6.532682382975, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone003"
+        {
+            double3 xformOp:translate = (-5.863198760115, -6.278976177922, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone004"
+        {
+            double3 xformOp:translate = (-5.925854555731, -6.004444668600, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone005"
+        {
+            double3 xformOp:translate = (-5.925850431882, -5.722854011231, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone006"
+        {
+            double3 xformOp:translate = (-5.863186595356, -5.448324337194, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone007"
+        {
+            double3 xformOp:translate = (-5.741005272577, -5.194621710683, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone008" (active = false) {}
+        over "Cone009"
+        {
+            double3 xformOp:translate = (-4.533261794984, -4.059173470823, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone010"
+        {
+            double3 xformOp:translate = (-3.974200201849, -3.432838985859, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone011"
+        {
+            double3 xformOp:translate = (-3.510169329814, -2.721116730584, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone012"
+        {
+            double3 xformOp:translate = (-2.906704034374, -2.087060565472, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone013"
+        {
+            double3 xformOp:translate = (-2.370194398515, -1.378711837479, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone014"
+        {
+            double3 xformOp:translate = (-1.868085515381, -0.743283419047, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone015"
+        {
+            double3 xformOp:translate = (-1.119686935700, -0.242495487340, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone016"
+        {
+            double3 xformOp:translate = (-0.519512781304, 0.344129342096, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone017"
+        {
+            double3 xformOp:translate = (0.032235937286, 1.035308785142, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone018" (active = false) {}
+        over "Cone019"
+        {
+            double3 xformOp:translate = (0.763580312433, 2.568243516358, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone020"
+        {
+            double3 xformOp:translate = (0.992415078004, 3.360662639290, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone021"
+        {
+            double3 xformOp:translate = (1.127553572692, 4.204802331471, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone022"
+        {
+            double3 xformOp:translate = (1.331872075561, 5.054074505904, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone023"
+        {
+            double3 xformOp:translate = (1.435200834250, 5.890946203331, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone024"
+        {
+            double3 xformOp:translate = (1.668065923026, 6.743168877937, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone025" (active = false) {}
+        over "Cone026"
+        {
+            double3 xformOp:translate = (2.405484768477, 8.272849996480, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone027"
+        {
+            double3 xformOp:translate = (2.907244339327, 9.002089577624, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone028"
+        {
+            double3 xformOp:translate = (3.429886223005, 9.674091442757, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone029"
+        {
+            double3 xformOp:translate = (4.075727882199, 10.165619991058, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone030"
+        {
+            double3 xformOp:translate = (4.831625330749, 10.608076566305, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone031"
+        {
+            double3 xformOp:translate = (5.579218781267, 11.029408601590, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone032"
+        {
+            double3 xformOp:translate = (6.369009910160, 11.386358052709, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone033"
+        {
+            double3 xformOp:translate = (7.181450512508, 11.626023203670, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone034"
+        {
+            double3 xformOp:translate = (7.985263811619, 11.755984612980, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone035" (active = false) {}
+        over "Cone036"
+        {
+            double3 xformOp:translate = (9.647333035966, 11.882198463081, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone037"
+        {
+            double3 xformOp:translate = (10.480708497511, 11.818849584790, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone038"
+        {
+            double3 xformOp:translate = (11.316354957243, 11.755930201861, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone039"
+        {
+            double3 xformOp:translate = (12.109942666359, 11.626460629624, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone040"
+        {
+            double3 xformOp:translate = (12.989148474449, 11.485955888689, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone041"
+        {
+            double3 xformOp:translate = (13.827469905839, 11.295761984302, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone042"
+        {
+            double3 xformOp:translate = (14.633519602712, 10.993444008696, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone043"
+        {
+            double3 xformOp:translate = (15.417936052806, 10.663189234930, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone044" (active = false) {}
+        over "Cone045"
+        {
+            double3 xformOp:translate = (16.815392369697, 9.713466208885, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone046"
+        {
+            double3 xformOp:translate = (17.464420263514, 9.135909812066, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone047"
+        {
+            double3 xformOp:translate = (18.066913056209, 8.591723346975, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone048"
+        {
+            double3 xformOp:translate = (19.009609307191, 7.325001324598, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone049"
+        {
+            double3 xformOp:translate = (19.399020508507, 6.588174568899, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone050"
+        {
+            double3 xformOp:translate = (19.711435268339, 5.769832852897, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone051"
+        {
+            double3 xformOp:translate = (19.917617716040, 4.936212180250, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone052" (active = false) {}
+        over "Cone053"
+        {
+            double3 xformOp:translate = (20.173193979655, 3.273358861238, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone054"
+        {
+            double3 xformOp:translate = (20.547556522617, 2.504877945739, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone055"
+        {
+            double3 xformOp:translate = (20.750108003013, 1.731162893760, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone056"
+        {
+            double3 xformOp:translate = (21.070947592276, 0.929561774933, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone057"
+        {
+            double3 xformOp:translate = (21.463044650271, 0.192000146379, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone058" (active = false) {}
+        over "Cone059"
+        {
+            double3 xformOp:translate = (22.633200855409, -0.994792955680, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone060"
+        {
+            double3 xformOp:translate = (23.319073107454, -1.494658860899, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone061"
+        {
+            double3 xformOp:translate = (24.140204646413, -1.826817108374, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone062"
+        {
+            double3 xformOp:translate = (24.961850551981, -2.002618276636, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone063"
+        {
+            double3 xformOp:translate = (25.848380159692, -1.953178017305, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone064"
+        {
+            double3 xformOp:translate = (26.742183396136, -1.892788923166, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone065"
+        {
+            double3 xformOp:translate = (27.553915131897, -1.687964469372, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone066" (active = false) {}
+        over "Cone067"
+        {
+            double3 xformOp:translate = (29.093183406399, -0.874467769553, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone068"
+        {
+            double3 xformOp:translate = (29.864705223163, -0.436766150666, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone069"
+        {
+            double3 xformOp:translate = (30.622651677068, -0.142705370854, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone070"
+        {
+            double3 xformOp:translate = (31.419998963022, 0.081952083308, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone071"
+        {
+            double3 xformOp:translate = (32.231556332369, 0.470048359394, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone072"
+        {
+            double3 xformOp:translate = (33.087324791939, 0.681550928159, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone073"
+        {
+            double3 xformOp:translate = (33.895366278200, 1.063854640654, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone074" (active = false) {}
+        over "Cone075"
+        {
+            double3 xformOp:translate = (35.004758719690, 1.655223646344, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone076"
+        {
+            double3 xformOp:translate = (35.284549872342, 1.687007435172, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone077"
+        {
+            double3 xformOp:translate = (35.564398635019, 1.655734949453, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone078"
+        {
+            double3 xformOp:translate = (35.830272222214, 1.562974322206, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone079"
+        {
+            double3 xformOp:translate = (36.068838622072, 1.413376958614, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone080"
+        {
+            double3 xformOp:translate = (36.268135119138, 1.214444295153, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone081"
+        {
+            double3 xformOp:translate = (36.418168154861, 0.976151646238, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone082"
+        {
+            double3 xformOp:translate = (-5.345305319317, -6.928413522577, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone083"
+        {
+            double3 xformOp:translate = (-5.091602692806, -7.050594845356, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone084"
+        {
+            double3 xformOp:translate = (-4.817073018769, -7.113258681882, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone085"
+        {
+            double3 xformOp:translate = (-4.535482361400, -7.113262805731, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone086"
+        {
+            double3 xformOp:translate = (-4.260950852078, -7.050607010115, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone087"
+        {
+            double3 xformOp:translate = (-4.007244647025, -6.928433118254, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone088"
+        {
+            double3 xformOp:translate = (-3.787085634747, -6.752867439240, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone089" (active = false) {}
+        over "Cone090"
+        {
+            double3 xformOp:translate = (-3.182489691949, -5.791728320917, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone091"
+        {
+            double3 xformOp:translate = (-2.927628354966, -5.358191155368, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone092"
+        {
+            double3 xformOp:translate = (-2.659651775155, -4.900544852182, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone093"
+        {
+            double3 xformOp:translate = (-2.311007574582, -4.498742615622, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone094"
+        {
+            double3 xformOp:translate = (-1.998077061525, -4.066578582500, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone095" (active = false) {}
+        over "Cone096"
+        {
+            double3 xformOp:translate = (-1.304506105893, -3.162456217277, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone097"
+        {
+            double3 xformOp:translate = (-0.867637681931, -2.770881931121, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone098"
+        {
+            double3 xformOp:translate = (-0.584867651869, -2.297780551219, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone099"
+        {
+            double3 xformOp:translate = (-0.318040223147, -1.815200569607, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone100"
+        {
+            double3 xformOp:translate = (-0.141446305388, -1.347908233641, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone101" (active = false) {}
+        over "Cone102"
+        {
+            double3 xformOp:translate = (0.444551976682, -0.410135778590, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone103"
+        {
+            double3 xformOp:translate = (0.758077547843, 0.006626368555, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone104"
+        {
+            double3 xformOp:translate = (1.047798113014, 0.460890331584, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone105"
+        {
+            double3 xformOp:translate = (1.251836704972, 0.935479808759, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone106"
+        {
+            double3 xformOp:translate = (1.388783894205, 1.460327338278, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone107"
+        {
+            double3 xformOp:translate = (1.545427681206, 2.012572232922, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone108"
+        {
+            double3 xformOp:translate = (1.694129731756, 2.535933849100, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone109" (active = false) {}
+        over "Cone110"
+        {
+            double3 xformOp:translate = (1.813809340959, 3.589513895505, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone111"
+        {
+            double3 xformOp:translate = (1.918217086970, 4.103186688478, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone112"
+        {
+            double3 xformOp:translate = (2.044127885525, 4.675131445880, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone113"
+        {
+            double3 xformOp:translate = (2.188503535576, 5.193321724483, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone114" (active = false) {}
+        over "Cone115"
+        {
+            double3 xformOp:translate = (2.440069598105, 6.255841667952, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone116"
+        {
+            double3 xformOp:translate = (2.530151906999, 6.831181098333, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone117"
+        {
+            double3 xformOp:translate = (2.729990584022, 7.309491803293, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone118"
+        {
+            double3 xformOp:translate = (3.005183452650, 7.764913879396, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone119"
+        {
+            double3 xformOp:translate = (3.306675603072, 8.247458938158, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone120"
+        {
+            double3 xformOp:translate = (3.663280559908, 8.641603364546, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone121"
+        {
+            double3 xformOp:translate = (3.997383331838, 9.087153953711, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone122"
+        {
+            double3 xformOp:translate = (4.395820077423, 9.429221323790, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone123" (active = false) {}
+        over "Cone124"
+        {
+            double3 xformOp:translate = (5.377474585150, 10.004964680153, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone125"
+        {
+            double3 xformOp:translate = (5.845464093445, 10.187250134610, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone126"
+        {
+            double3 xformOp:translate = (6.341959157331, 10.294805026854, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone127"
+        {
+            double3 xformOp:translate = (7.960382515943, 10.407391294888, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone128"
+        {
+            double3 xformOp:translate = (8.537193135222, 10.411800870978, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone129"
+        {
+            double3 xformOp:translate = (9.050516238651, 10.370555220094, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone130"
+        {
+            double3 xformOp:translate = (9.554572973916, 10.360810671507, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone131"
+        {
+            double3 xformOp:translate = (10.148063081670, 10.367819373546, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone132" (active = false) {}
+        over "Cone133"
+        {
+            double3 xformOp:translate = (11.282443220866, 10.196301602391, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone134"
+        {
+            double3 xformOp:translate = (11.863474631391, 10.143541263724, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone135"
+        {
+            double3 xformOp:translate = (12.402191825941, 10.082476857245, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone136"
+        {
+            double3 xformOp:translate = (12.918303676493, 9.945706323037, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone137"
+        {
+            double3 xformOp:translate = (13.451540811590, 9.812052121933, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone138" (active = false) {}
+        over "Cone139"
+        {
+            double3 xformOp:translate = (14.586363535455, 9.619475672634, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone140"
+        {
+            double3 xformOp:translate = (15.127699305917, 9.411698648895, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone141"
+        {
+            double3 xformOp:translate = (15.684168399148, 9.264423977536, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone142"
+        {
+            double3 xformOp:translate = (16.190456387291, 9.017664924515, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone143"
+        {
+            double3 xformOp:translate = (16.708837404942, 8.788289042169, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone144" (active = false) {}
+        over "Cone145"
+        {
+            double3 xformOp:translate = (17.514537178127, 7.988398006279, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone146"
+        {
+            double3 xformOp:translate = (17.869819075332, 7.512439777633, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone147"
+        {
+            double3 xformOp:translate = (18.197689251788, 7.102485487975, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone148"
+        {
+            double3 xformOp:translate = (18.493612026157, 6.648544626840, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone149"
+        {
+            double3 xformOp:translate = (18.751525476086, 6.138451098007, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone150" (active = false) {}
+        over "Cone151"
+        {
+            double3 xformOp:translate = (19.031325227395, 5.078879411200, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone152"
+        {
+            double3 xformOp:translate = (19.148086961536, 4.585806166248, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone153"
+        {
+            double3 xformOp:translate = (19.263671270995, 4.086701981340, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone154"
+        {
+            double3 xformOp:translate = (19.391973391722, 3.560445629967, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone155"
+        {
+            double3 xformOp:translate = (19.506130962562, 3.052955486407, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone156"
+        {
+            double3 xformOp:translate = (19.592364997693, 2.488966506603, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone157" (active = false) {}
+        over "Cone158"
+        {
+            double3 xformOp:translate = (19.871537469818, 1.362161881884, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone159"
+        {
+            double3 xformOp:translate = (19.999979931874, 0.879720743769, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone160"
+        {
+            double3 xformOp:translate = (20.073022339800, 0.349905262167, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone161"
+        {
+            double3 xformOp:translate = (20.344600535405, -0.122964440425, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone162"
+        {
+            double3 xformOp:translate = (20.555232432785, -0.644275276897, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone163"
+        {
+            double3 xformOp:translate = (20.904423477286, -1.053683729712, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone164"
+        {
+            double3 xformOp:translate = (21.205932997669, -1.530085809700, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone165"
+        {
+            double3 xformOp:translate = (21.565100576470, -1.975702192308, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone166"
+        {
+            double3 xformOp:translate = (21.978354883366, -2.320112446128, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone167" (active = false) {}
+        over "Cone168"
+        {
+            double3 xformOp:translate = (23.042842133972, -2.748461851865, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone169"
+        {
+            double3 xformOp:translate = (23.585169451767, -2.949863232675, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone170"
+        {
+            double3 xformOp:translate = (24.088406316670, -3.047334116773, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone171"
+        {
+            double3 xformOp:translate = (24.657047453866, -3.177856834847, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone172"
+        {
+            double3 xformOp:translate = (25.250376449782, -3.239244546231, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone173"
+        {
+            double3 xformOp:translate = (25.762042411247, -3.204711927583, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone174"
+        {
+            double3 xformOp:translate = (26.292420115779, -3.180025335055, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone175"
+        {
+            double3 xformOp:translate = (26.842906296565, -3.059782115679, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone176" (active = false) {}
+        over "Cone177"
+        {
+            double3 xformOp:translate = (27.923564437803, -2.768627847474, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone178"
+        {
+            double3 xformOp:translate = (28.496115460136, -2.608276925420, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone179"
+        {
+            double3 xformOp:translate = (29.037814658284, -2.487257976970, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone180"
+        {
+            double3 xformOp:translate = (29.562996249356, -2.425240609682, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone181"
+        {
+            double3 xformOp:translate = (30.149718421861, -2.422907640451, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone182"
+        {
+            double3 xformOp:translate = (30.687670048838, -2.220990618975, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone183"
+        {
+            double3 xformOp:translate = (31.203191359467, -2.045623298912, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone184"
+        {
+            double3 xformOp:translate = (31.749693495745, -1.908521121162, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone185"
+        {
+            double3 xformOp:translate = (32.304896140271, -1.703778522996, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone186" (active = false) {}
+        over "Cone187"
+        {
+            double3 xformOp:translate = (33.257352597250, -1.342435146474, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone188"
+        {
+            double3 xformOp:translate = (33.759628766499, -1.124182470183, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone189"
+        {
+            double3 xformOp:translate = (34.340859778551, -1.027018572953, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone190"
+        {
+            double3 xformOp:translate = (34.869397279109, -0.961187632946, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone191" (active = false) {}
+        over "Cone192"
+        {
+            double3 xformOp:translate = (35.832342446238, -0.702961434861, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone193"
+        {
+            double3 xformOp:translate = (36.070635095153, -0.552928399138, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone194"
+        {
+            double3 xformOp:translate = (36.269567758614, -0.353631902072, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone195"
+        {
+            double3 xformOp:translate = (36.419165122206, -0.115065502214, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone196"
+        {
+            double3 xformOp:translate = (36.511925749453, 0.150808084981, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone197"
+        {
+            double3 xformOp:translate = (36.543198235172, 0.430656847658, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone198"
+        {
+            double3 xformOp:translate = (36.511414446344, 0.710448000310, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone199"
+        {
+            double3 xformOp:translate = (30.920125062232, -1.063310961918, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone200"
+        {
+            double3 xformOp:translate = (31.483493702656, -0.934141622775, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone201"
+        {
+            double3 xformOp:translate = (32.001123163272, -0.758561615684, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone202" (active = false) {}
+        over "Cone203"
+        {
+            double3 xformOp:translate = (33.023578225713, -0.336682247872, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone204"
+        {
+            double3 xformOp:translate = (33.494178513441, -0.157059781338, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone205"
+        {
+            double3 xformOp:translate = (34.781690013353, 0.679407098667, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        over "Cone206"
+        {
+            double3 xformOp:translate = (35.325705097538, 0.884972159390, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        def Xform "Cone207" (
+            instanceable = true
+            prepend references = @../../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (35.745335594616, 0.523571062608, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        def Xform "Cone208" (
+            instanceable = true
+            prepend references = @../../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (35.509906710627, 0.071028216131, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        def Xform "Cone209" (
+            instanceable = true
+            prepend references = @../../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (34.994732720689, -0.068146539350, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        def Xform "Cone210" (
+            instanceable = true
+            prepend references = @../../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (-1.626202581343, -2.113665957580, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        def Xform "Cone211" (
+            instanceable = true
+            prepend references = @../../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (-1.962946842196, -2.506476774731, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        def Xform "Cone213" (
+            instanceable = true
+            prepend references = @../../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (-2.656605009625, -3.392554957846, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        def Xform "Cone214" (
+            instanceable = true
+            prepend references = @../../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (-3.020176962950, -3.835684787099, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        def Xform "Cone215" (
+            instanceable = true
+            prepend references = @../../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (-3.419711827793, -4.210047524956, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        def Xform "Cone216" (
+            instanceable = true
+            prepend references = @../../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (-3.701009921110, -4.690552939576, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        def Xform "Cone217" (
+            instanceable = true
+            prepend references = @../../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (-4.166373727383, -5.808008405650, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        def Xform "Cone218" (
+            instanceable = true
+            prepend references = @../../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (-4.476809664611, -6.257168077511, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        def Xform "Cone219" (
+            instanceable = true
+            prepend references = @../../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (-5.031825713563, -6.134232462645, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        def Xform "Cone220" (
+            instanceable = true
+            prepend references = @../../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (-5.016668317120, -5.573587841217, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        def Xform "Cone221" (
+            instanceable = true
+            prepend references = @../../../../models/blue_cone.usda@
+        )
+        {
+            double3 xformOp:translate = (-4.629280776559, -5.193252988878, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+}

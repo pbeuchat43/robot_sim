@@ -4,7 +4,6 @@
 import argparse
 from datetime import datetime, timezone
 import json
-import math
 import os
 from pathlib import Path
 import secrets
@@ -14,6 +13,7 @@ import sys
 import tempfile
 import time
 
+from manual_ipc import DEFAULT_GRIP, MAX_SPEED_M_S
 from report import summarize
 
 HERE = Path(__file__).resolve().parent
@@ -47,6 +47,7 @@ def launch(args, folder, ipc):
         metadata["engine"] = json.loads(Path(str(engine) + ".json").read_text())
     (folder / "setup.json").write_text(json.dumps(metadata, indent=2) + "\n")
     children = {}
+    pace_args = [] if args.pace_car else ["--no-pace-car"]
 
     def start(name, command):
         child_env = env.copy()
@@ -68,6 +69,7 @@ def launch(args, folder, ipc):
     try:
         start("view", ["/usr/bin/python3", HERE / "view.py", "--ipc", ipc, "--run", folder,
                        "--pipeline", args.pipeline, "--view", args.view, "--max-speed", str(args.max_speed),
+                       "--grip", str(args.grip), *pace_args,
                        *(["--demo"] if args.demo else [])])
         if detector:
             start("detector", [*ros, "ros2", "run", "rgbd_object_detector", "detector_node", "--ros-args",
@@ -89,7 +91,7 @@ def launch(args, folder, ipc):
                 time.sleep(.05)
         start("renderer", [isaac / "python.sh", HERE / "render.py", "--ipc", ipc, "--run", folder,
                            "--course", args.course, "--pipeline", args.pipeline, "--fps", str(args.fps),
-                           "--frames", str(args.frames)])
+                           "--frames", str(args.frames), *pace_args])
         deadline = time.monotonic() + 180
         while True:
             if children["view"].poll() == 0:
@@ -107,9 +109,10 @@ def launch(args, folder, ipc):
                 time.sleep(.1)
                 return "recording completed"
             check("renderer")
-            if detector and children["perception"].poll() is not None:
-                if children["perception"].returncode != 0 or not (ipc / "render.done").exists():
-                    check("perception")
+            # A clean perception exit follows EOF on the renderer socket. Let Kit
+            # finish shutting down so a renderer failure reports its own traceback.
+            if detector and children["perception"].poll() not in (None, 0):
+                check("perception")
             if not (ipc / "camera.rgb").exists() and time.monotonic() > deadline:
                 raise RuntimeError("Timed out waiting for the first camera frame. Check renderer.log.")
             time.sleep(.025)
@@ -127,24 +130,36 @@ def launch(args, folder, ipc):
                 time.sleep(.04)
 
 
-def main():
+def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pipeline", choices=VIEWS, default="filtered",
                         help="highest available processing level (default: all three views)")
     parser.add_argument("--view", choices=VIEWS, help="initial display (default: camera)")
     parser.add_argument("--course", choices=("technical-scaled", "technical", "circuit", "s-bend"), default="technical-scaled")
     parser.add_argument("--fps", type=int, default=30)
-    parser.add_argument("--max-speed", type=float, default=1., help="full throttle in m/s (default: 1)")
+    parser.add_argument("--max-speed", type=float, default=MAX_SPEED_M_S,
+                        help=f"initial full-throttle speed in m/s, adjustable while driving (default {MAX_SPEED_M_S:g})")
+    parser.add_argument("--grip", type=float, default=DEFAULT_GRIP,
+                        help=f"initial tire grip from 0 (slippery) to 1 (kinematic), adjustable while driving (default {DEFAULT_GRIP:g})")
+    parser.add_argument("--no-pace-car", dest="pace_car", action="store_false",
+                        help="start solo and enable the pace car later in the driving window")
     parser.add_argument("--demo", action="store_true", help="exercise the normal input and display path with scripted controls")
     parser.add_argument("--frames", type=int, help="stop after this many captures (default: unlimited, or 900 in demo)")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     args.view = args.view or "camera"
     if args.frames is None:
         args.frames = 900 if args.demo else 0
     if VIEWS.index(args.view) > VIEWS.index(args.pipeline):
         parser.error("the initial view must be available in the selected pipeline")
-    if not 1 <= args.fps <= 60 or not math.isfinite(args.max_speed) or not 0 < args.max_speed <= 2.5 or args.frames < 0:
-        parser.error("use 1–60 fps, a positive max speed up to 2.5 m/s, and a nonnegative frame count")
+    if not 1 <= args.fps <= 60 or args.frames < 0:
+        parser.error("use 1–60 fps and a nonnegative frame count")
+    if not 0 < args.max_speed <= MAX_SPEED_M_S or not 0 <= args.grip <= 1:
+        parser.error(f"use a positive max speed up to {MAX_SPEED_M_S:g} m/s and a grip from 0 to 1")
+    return args
+
+
+def main():
+    args = parse_args()
     runs = ROOT / ".local/runs"
     runs.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
@@ -169,10 +184,12 @@ def main():
         # A powered-down or unmapped desktop may let estimation run without painting.
         # The demo must exercise the driver's window as well as the sensor pipeline.
         visible = all(report["display"].get(view, {}).get("frames", 0) >= 2 for view in needed)
+        cones_drawn = all(report["display"].get(view, {}).get("nonempty", 0) >= 2
+                          for view in needed if view != "camera")
         matched = all(view in report["stage"] and report["stage"][view]["source_mismatches"] == 0
                       for view in needed)
-        if outcome != "recording completed" or not (report["moving_demo_observed"] and visible and matched):
-            print("Demo incomplete. Check vehicle motion and drawn frames for each view in the timing report.", file=sys.stderr)
+        if outcome != "recording completed" or not (report["moving_demo_observed"] and visible and cones_drawn and matched):
+            print("Demo incomplete. Check vehicle motion, drawn frames and visible cones in the timing report.", file=sys.stderr)
             code = 1
     return code
 

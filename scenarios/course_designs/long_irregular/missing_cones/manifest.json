@@ -1,0 +1,2470 @@
+{
+  "schema": 1,
+  "source": "surveys.json.gz",
+  "survey_sha256": "a581eb3a9caf013fd027d3ea8defaeadaae5b01ddf60c0ccbd0815fd15de282e",
+  "index_convention": "Zero-based row ordinals in the selected authored fixture; source index i maps to Cone{i+1:03d}.",
+  "courses": {
+    "variable-s-clean": {
+      "base": "variable_width_s_clean.usda",
+      "base_sha256": "2ef58fc18ccda59982657f72736b89b7b8ddf1f955aaec5d4b0dd6097b85026e",
+      "overlay_sha256": "572ee0f6d6acedd1de5db5a33adf76e4c7839b777c2c3e54ce8ac70ac8131d19",
+      "removed": 27,
+      "rows": {
+        "left continuous outer": {
+          "seed": "long-isolated-v1/s/clean/left continuous outer",
+          "authored_count": 129,
+          "removed_row_indices": [
+            6,
+            11,
+            16,
+            24,
+            34,
+            40,
+            48,
+            53,
+            58,
+            63,
+            69,
+            76,
+            86,
+            94,
+            103,
+            110,
+            119,
+            126
+          ],
+          "removed_source_indices": [
+            6,
+            11,
+            16,
+            24,
+            34,
+            40,
+            48,
+            53,
+            58,
+            63,
+            69,
+            76,
+            86,
+            94,
+            103,
+            110,
+            119,
+            126
+          ]
+        },
+        "right entry outer": {
+          "seed": "long-isolated-v1/s/clean/right entry outer",
+          "authored_count": 32,
+          "removed_row_indices": [
+            4,
+            12,
+            19,
+            27
+          ],
+          "removed_source_indices": [
+            133,
+            141,
+            148,
+            156
+          ]
+        },
+        "right exit outer": {
+          "seed": "long-isolated-v1/s/clean/right exit outer",
+          "authored_count": 47,
+          "removed_row_indices": [
+            3,
+            13,
+            20,
+            29,
+            39
+          ],
+          "removed_source_indices": [
+            164,
+            174,
+            181,
+            190,
+            200
+          ]
+        }
+      }
+    },
+    "variable-s-regular": {
+      "base": "variable_width_s_regular.usda",
+      "base_sha256": "cb8382af832b4e0a51a56dbe312feca04e0b00f14864b2e0f955319a7f9dd25f",
+      "overlay_sha256": "3e4f629e4617bb784e8fb920897a5fe554d4ab96cd80d670246b33bb87b023cb",
+      "removed": 28,
+      "rows": {
+        "left continuous outer": {
+          "seed": "long-isolated-v1/s/regular/left continuous outer",
+          "authored_count": 105,
+          "removed_row_indices": [
+            2,
+            8,
+            17,
+            26,
+            35,
+            44,
+            50,
+            56,
+            63,
+            68,
+            74,
+            81,
+            87,
+            94,
+            102
+          ],
+          "removed_source_indices": [
+            2,
+            8,
+            17,
+            26,
+            35,
+            44,
+            50,
+            56,
+            63,
+            68,
+            74,
+            81,
+            87,
+            94,
+            102
+          ]
+        },
+        "right entry outer": {
+          "seed": "long-isolated-v1/s/regular/right entry outer",
+          "authored_count": 41,
+          "removed_row_indices": [
+            6,
+            12,
+            19,
+            26,
+            35
+          ],
+          "removed_source_indices": [
+            111,
+            117,
+            124,
+            131,
+            140
+          ]
+        },
+        "right exit outer": {
+          "seed": "long-isolated-v1/s/regular/right exit outer",
+          "authored_count": 58,
+          "removed_row_indices": [
+            4,
+            13,
+            22,
+            28,
+            36,
+            41,
+            47,
+            52
+          ],
+          "removed_source_indices": [
+            150,
+            159,
+            168,
+            174,
+            182,
+            187,
+            193,
+            198
+          ]
+        }
+      }
+    },
+    "variable-s-stress": {
+      "base": "variable_width_s_stress.usda",
+      "base_sha256": "47bf4b7d0b08a2ef623c0a5e8d40c61c68d07119bd82a65f1a5393598e8bb237",
+      "overlay_sha256": "0814f79830b2015882c81019c69a5ac0375ef7e2b7ef037f3a4a468cefdfa67b",
+      "removed": 26,
+      "rows": {
+        "left continuous outer": {
+          "seed": "long-isolated-v1/s/stress/left continuous outer",
+          "authored_count": 77,
+          "removed_row_indices": [
+            6,
+            15,
+            20,
+            29,
+            35,
+            45,
+            50,
+            59,
+            64,
+            71
+          ],
+          "removed_source_indices": [
+            6,
+            15,
+            20,
+            29,
+            35,
+            45,
+            50,
+            59,
+            64,
+            71
+          ]
+        },
+        "right entry outer": {
+          "seed": "long-isolated-v1/s/stress/right entry outer",
+          "authored_count": 50,
+          "removed_row_indices": [
+            7,
+            14,
+            22,
+            28,
+            37,
+            44
+          ],
+          "removed_source_indices": [
+            84,
+            91,
+            99,
+            105,
+            114,
+            121
+          ]
+        },
+        "right exit outer": {
+          "seed": "long-isolated-v1/s/stress/right exit outer",
+          "authored_count": 70,
+          "removed_row_indices": [
+            3,
+            10,
+            15,
+            25,
+            32,
+            37,
+            42,
+            52,
+            58,
+            65
+          ],
+          "removed_source_indices": [
+            130,
+            137,
+            142,
+            152,
+            159,
+            164,
+            169,
+            179,
+            185,
+            192
+          ]
+        }
+      }
+    },
+    "split-rejoin-clean": {
+      "base": "split_rejoin_clean.usda",
+      "base_sha256": "5ee6a114fe981c2ed53e9eb33e5ac3acc954bb3468af78d504e3d846f43ed196",
+      "overlay_sha256": "c62bc2989adbbf9d5af753d09a7e6cc39196f9b2694b67f7c868c07baeeae8a9",
+      "removed": 24,
+      "rows": {
+        "left outer": {
+          "seed": "long-isolated-v1/split/clean/left outer",
+          "authored_count": 77,
+          "removed_row_indices": [
+            4,
+            9,
+            17,
+            23,
+            33,
+            40,
+            46,
+            53,
+            58,
+            66,
+            73
+          ],
+          "removed_source_indices": [
+            4,
+            9,
+            17,
+            23,
+            33,
+            40,
+            46,
+            53,
+            58,
+            66,
+            73
+          ]
+        },
+        "right outer": {
+          "seed": "long-isolated-v1/split/clean/right outer",
+          "authored_count": 75,
+          "removed_row_indices": [
+            3,
+            11,
+            16,
+            25,
+            30,
+            37,
+            46,
+            52,
+            59,
+            64,
+            71
+          ],
+          "removed_source_indices": [
+            80,
+            88,
+            93,
+            102,
+            107,
+            114,
+            123,
+            129,
+            136,
+            141,
+            148
+          ]
+        },
+        "shared divider": {
+          "seed": "long-isolated-v1/split/clean/shared divider",
+          "authored_count": 21,
+          "removed_row_indices": [
+            4,
+            12
+          ],
+          "removed_source_indices": [
+            156,
+            164
+          ]
+        }
+      }
+    },
+    "split-rejoin-regular": {
+      "base": "split_rejoin_regular.usda",
+      "base_sha256": "296590e2cb0f6f23882c655f9c89616570edf6740e32247cad6c9f1393bdeb3b",
+      "overlay_sha256": "d99046ddf0730a0212d907973a3cc9b4ee713c1bba1e5828dc23b6ffbce43334",
+      "removed": 23,
+      "rows": {
+        "left outer": {
+          "seed": "long-isolated-v1/split/regular/left outer",
+          "authored_count": 62,
+          "removed_row_indices": [
+            5,
+            15,
+            20,
+            30,
+            36,
+            45,
+            52,
+            58
+          ],
+          "removed_source_indices": [
+            5,
+            15,
+            20,
+            30,
+            36,
+            45,
+            52,
+            58
+          ]
+        },
+        "right outer": {
+          "seed": "long-isolated-v1/split/regular/right outer",
+          "authored_count": 94,
+          "removed_row_indices": [
+            4,
+            13,
+            22,
+            29,
+            34,
+            41,
+            49,
+            58,
+            66,
+            73,
+            82,
+            89
+          ],
+          "removed_source_indices": [
+            66,
+            75,
+            84,
+            91,
+            96,
+            103,
+            111,
+            120,
+            128,
+            135,
+            144,
+            151
+          ]
+        },
+        "shared divider": {
+          "seed": "long-isolated-v1/split/regular/shared divider",
+          "authored_count": 26,
+          "removed_row_indices": [
+            6,
+            12,
+            20
+          ],
+          "removed_source_indices": [
+            162,
+            168,
+            176
+          ]
+        }
+      }
+    },
+    "split-rejoin-stress": {
+      "base": "split_rejoin_stress.usda",
+      "base_sha256": "edc1e32794952a7cb8d69b19f368a8e41509fcd6cd72f7c949629552e25663ce",
+      "overlay_sha256": "0b36d63551deab9cc41b3543aa681cfe65eb940ed34b36fae03a6cbf4c1806b8",
+      "removed": 25,
+      "rows": {
+        "left outer": {
+          "seed": "long-isolated-v1/split/stress/left outer",
+          "authored_count": 46,
+          "removed_row_indices": [
+            2,
+            11,
+            20,
+            29,
+            39
+          ],
+          "removed_source_indices": [
+            2,
+            11,
+            20,
+            29,
+            39
+          ]
+        },
+        "right outer": {
+          "seed": "long-isolated-v1/split/stress/right outer",
+          "authored_count": 112,
+          "removed_row_indices": [
+            5,
+            10,
+            17,
+            24,
+            29,
+            36,
+            45,
+            51,
+            58,
+            64,
+            72,
+            79,
+            87,
+            97,
+            103,
+            108
+          ],
+          "removed_source_indices": [
+            51,
+            56,
+            63,
+            70,
+            75,
+            82,
+            91,
+            97,
+            104,
+            110,
+            118,
+            125,
+            133,
+            143,
+            149,
+            154
+          ]
+        },
+        "shared divider": {
+          "seed": "long-isolated-v1/split/stress/shared divider",
+          "authored_count": 32,
+          "removed_row_indices": [
+            5,
+            13,
+            23,
+            29
+          ],
+          "removed_source_indices": [
+            163,
+            171,
+            181,
+            187
+          ]
+        }
+      }
+    },
+    "double-turnaround-clean": {
+      "base": "double_turnaround_clean.usda",
+      "base_sha256": "15132365a099ebfbfb7bd023a8245f20721cacc16fe24249bc3904e3ca89f76b",
+      "overlay_sha256": "3d58e7c8dfd1eb21e42a7a59ac3ea6223c8286387a4e0ed718cf08d1ed4879bf",
+      "removed": 21,
+      "rows": {
+        "left outer": {
+          "seed": "long-isolated-v1/shuttle/clean/left outer",
+          "authored_count": 88,
+          "removed_row_indices": [
+            7,
+            17,
+            27,
+            36,
+            46,
+            55,
+            63,
+            71,
+            81
+          ],
+          "removed_source_indices": [
+            7,
+            17,
+            27,
+            36,
+            46,
+            55,
+            63,
+            71,
+            81
+          ]
+        },
+        "right outer": {
+          "seed": "long-isolated-v1/shuttle/clean/right outer",
+          "authored_count": 88,
+          "removed_row_indices": [
+            5,
+            15,
+            24,
+            32,
+            40,
+            47,
+            54,
+            63,
+            68,
+            74,
+            80
+          ],
+          "removed_source_indices": [
+            93,
+            103,
+            112,
+            120,
+            128,
+            135,
+            142,
+            151,
+            156,
+            162,
+            168
+          ]
+        },
+        "east approach divider": {
+          "seed": "long-isolated-v1/shuttle/clean/east approach divider",
+          "authored_count": 6,
+          "removed_row_indices": [
+            3
+          ],
+          "removed_source_indices": [
+            179
+          ]
+        },
+        "east inner bulb divider": {
+          "seed": "long-isolated-v1/shuttle/clean/east inner bulb divider",
+          "authored_count": 4,
+          "removed_row_indices": [],
+          "removed_source_indices": []
+        },
+        "west approach divider": {
+          "seed": "long-isolated-v1/shuttle/clean/west approach divider",
+          "authored_count": 5,
+          "removed_row_indices": [],
+          "removed_source_indices": []
+        },
+        "west inner bulb divider": {
+          "seed": "long-isolated-v1/shuttle/clean/west inner bulb divider",
+          "authored_count": 4,
+          "removed_row_indices": [],
+          "removed_source_indices": []
+        }
+      }
+    },
+    "double-turnaround-regular": {
+      "base": "double_turnaround_regular.usda",
+      "base_sha256": "009ba510e42367ccdb4ecb2c33632f18cfbf678521dc881744d86ecbb8022f12",
+      "overlay_sha256": "78453126966b7f7b72bca2b21c6173ca2e6d84664b4a6e7ca87fb95b7621801d",
+      "removed": 24,
+      "rows": {
+        "left outer": {
+          "seed": "long-isolated-v1/shuttle/regular/left outer",
+          "authored_count": 72,
+          "removed_row_indices": [
+            6,
+            13,
+            19,
+            28,
+            35,
+            41,
+            49,
+            58,
+            64
+          ],
+          "removed_source_indices": [
+            6,
+            13,
+            19,
+            28,
+            35,
+            41,
+            49,
+            58,
+            64
+          ]
+        },
+        "right outer": {
+          "seed": "long-isolated-v1/shuttle/regular/right outer",
+          "authored_count": 110,
+          "removed_row_indices": [
+            5,
+            14,
+            24,
+            33,
+            39,
+            48,
+            55,
+            64,
+            74,
+            82,
+            91,
+            96,
+            103
+          ],
+          "removed_source_indices": [
+            77,
+            86,
+            96,
+            105,
+            111,
+            120,
+            127,
+            136,
+            146,
+            154,
+            163,
+            168,
+            175
+          ]
+        },
+        "east approach divider": {
+          "seed": "long-isolated-v1/shuttle/regular/east approach divider",
+          "authored_count": 7,
+          "removed_row_indices": [
+            2
+          ],
+          "removed_source_indices": [
+            184
+          ]
+        },
+        "east inner bulb divider": {
+          "seed": "long-isolated-v1/shuttle/regular/east inner bulb divider",
+          "authored_count": 5,
+          "removed_row_indices": [],
+          "removed_source_indices": []
+        },
+        "west approach divider": {
+          "seed": "long-isolated-v1/shuttle/regular/west approach divider",
+          "authored_count": 7,
+          "removed_row_indices": [
+            2
+          ],
+          "removed_source_indices": [
+            196
+          ]
+        },
+        "west inner bulb divider": {
+          "seed": "long-isolated-v1/shuttle/regular/west inner bulb divider",
+          "authored_count": 5,
+          "removed_row_indices": [],
+          "removed_source_indices": []
+        }
+      }
+    },
+    "double-turnaround-stress": {
+      "base": "double_turnaround_stress.usda",
+      "base_sha256": "307776b638373e0e30fdddadd4d7db09194cf6d23383963fea50998243202748",
+      "overlay_sha256": "0a1214689d38771292a988f6a38b2f722d2cb5d90eb532f98f3aff67578b2d63",
+      "removed": 29,
+      "rows": {
+        "left outer": {
+          "seed": "long-isolated-v1/shuttle/stress/left outer",
+          "authored_count": 52,
+          "removed_row_indices": [
+            4,
+            13,
+            20,
+            26,
+            31,
+            37,
+            45
+          ],
+          "removed_source_indices": [
+            4,
+            13,
+            20,
+            26,
+            31,
+            37,
+            45
+          ]
+        },
+        "right outer": {
+          "seed": "long-isolated-v1/shuttle/stress/right outer",
+          "authored_count": 133,
+          "removed_row_indices": [
+            7,
+            13,
+            19,
+            26,
+            31,
+            38,
+            48,
+            55,
+            61,
+            66,
+            71,
+            78,
+            84,
+            94,
+            101,
+            110,
+            120,
+            126
+          ],
+          "removed_source_indices": [
+            59,
+            65,
+            71,
+            78,
+            83,
+            90,
+            100,
+            107,
+            113,
+            118,
+            123,
+            130,
+            136,
+            146,
+            153,
+            162,
+            172,
+            178
+          ]
+        },
+        "east approach divider": {
+          "seed": "long-isolated-v1/shuttle/stress/east approach divider",
+          "authored_count": 9,
+          "removed_row_indices": [
+            6
+          ],
+          "removed_source_indices": [
+            191
+          ]
+        },
+        "east inner bulb divider": {
+          "seed": "long-isolated-v1/shuttle/stress/east inner bulb divider",
+          "authored_count": 6,
+          "removed_row_indices": [
+            2
+          ],
+          "removed_source_indices": [
+            196
+          ]
+        },
+        "west approach divider": {
+          "seed": "long-isolated-v1/shuttle/stress/west approach divider",
+          "authored_count": 8,
+          "removed_row_indices": [
+            4
+          ],
+          "removed_source_indices": [
+            204
+          ]
+        },
+        "west inner bulb divider": {
+          "seed": "long-isolated-v1/shuttle/stress/west inner bulb divider",
+          "authored_count": 6,
+          "removed_row_indices": [
+            3
+          ],
+          "removed_source_indices": [
+            211
+          ]
+        }
+      }
+    },
+    "variable-s-j05": {
+      "base": "stress_series/variable-s-j05.usda",
+      "base_sha256": "8ad581142d006bbba054a9910a34ec79d511c507d849d3b41266f4afa402948f",
+      "overlay_sha256": "f2b2a8f9caaeed6958f97fd184d9e4c2d13c32ee40607378f5044bfcc4072fd4",
+      "removed": 26,
+      "rows": {
+        "left continuous outer": {
+          "seed": "long-isolated-v1/s/stress/left continuous outer",
+          "authored_count": 77,
+          "removed_row_indices": [
+            6,
+            15,
+            20,
+            29,
+            35,
+            45,
+            50,
+            59,
+            64,
+            71
+          ],
+          "removed_source_indices": [
+            6,
+            15,
+            20,
+            29,
+            35,
+            45,
+            50,
+            59,
+            64,
+            71
+          ]
+        },
+        "right entry outer": {
+          "seed": "long-isolated-v1/s/stress/right entry outer",
+          "authored_count": 50,
+          "removed_row_indices": [
+            7,
+            14,
+            22,
+            28,
+            37,
+            44
+          ],
+          "removed_source_indices": [
+            84,
+            91,
+            99,
+            105,
+            114,
+            121
+          ]
+        },
+        "right exit outer": {
+          "seed": "long-isolated-v1/s/stress/right exit outer",
+          "authored_count": 70,
+          "removed_row_indices": [
+            3,
+            10,
+            15,
+            25,
+            32,
+            37,
+            42,
+            52,
+            58,
+            65
+          ],
+          "removed_source_indices": [
+            130,
+            137,
+            142,
+            152,
+            159,
+            164,
+            169,
+            179,
+            185,
+            192
+          ]
+        }
+      }
+    },
+    "variable-s-j08": {
+      "base": "stress_series/variable-s-j08.usda",
+      "base_sha256": "224d7926e46050087b77ce19efd40ab136e950ec574420a3b4c8aac995b9382a",
+      "overlay_sha256": "92babe66664c15d7d49638b6de40a01fd4956673d43c0396b451abbdd3ea3835",
+      "removed": 26,
+      "rows": {
+        "left continuous outer": {
+          "seed": "long-isolated-v1/s/stress/left continuous outer",
+          "authored_count": 77,
+          "removed_row_indices": [
+            6,
+            15,
+            20,
+            29,
+            35,
+            45,
+            50,
+            59,
+            64,
+            71
+          ],
+          "removed_source_indices": [
+            6,
+            15,
+            20,
+            29,
+            35,
+            45,
+            50,
+            59,
+            64,
+            71
+          ]
+        },
+        "right entry outer": {
+          "seed": "long-isolated-v1/s/stress/right entry outer",
+          "authored_count": 50,
+          "removed_row_indices": [
+            7,
+            14,
+            22,
+            28,
+            37,
+            44
+          ],
+          "removed_source_indices": [
+            84,
+            91,
+            99,
+            105,
+            114,
+            121
+          ]
+        },
+        "right exit outer": {
+          "seed": "long-isolated-v1/s/stress/right exit outer",
+          "authored_count": 70,
+          "removed_row_indices": [
+            3,
+            10,
+            15,
+            25,
+            32,
+            37,
+            42,
+            52,
+            58,
+            65
+          ],
+          "removed_source_indices": [
+            130,
+            137,
+            142,
+            152,
+            159,
+            164,
+            169,
+            179,
+            185,
+            192
+          ]
+        }
+      }
+    },
+    "variable-s-j12": {
+      "base": "stress_series/variable-s-j12.usda",
+      "base_sha256": "bb263835243a80d30c5bfe0666510905ebf6be992374f6d618310d13ced32172",
+      "overlay_sha256": "2c0148fa2093c535895d1452a854fe9caa76a9a72d94392401ca390e43db9905",
+      "removed": 26,
+      "rows": {
+        "left continuous outer": {
+          "seed": "long-isolated-v1/s/stress/left continuous outer",
+          "authored_count": 77,
+          "removed_row_indices": [
+            6,
+            15,
+            20,
+            29,
+            35,
+            45,
+            50,
+            59,
+            64,
+            71
+          ],
+          "removed_source_indices": [
+            6,
+            15,
+            20,
+            29,
+            35,
+            45,
+            50,
+            59,
+            64,
+            71
+          ]
+        },
+        "right entry outer": {
+          "seed": "long-isolated-v1/s/stress/right entry outer",
+          "authored_count": 50,
+          "removed_row_indices": [
+            7,
+            14,
+            22,
+            28,
+            37,
+            44
+          ],
+          "removed_source_indices": [
+            84,
+            91,
+            99,
+            105,
+            114,
+            121
+          ]
+        },
+        "right exit outer": {
+          "seed": "long-isolated-v1/s/stress/right exit outer",
+          "authored_count": 70,
+          "removed_row_indices": [
+            3,
+            10,
+            15,
+            25,
+            32,
+            37,
+            42,
+            52,
+            58,
+            65
+          ],
+          "removed_source_indices": [
+            130,
+            137,
+            142,
+            152,
+            159,
+            164,
+            169,
+            179,
+            185,
+            192
+          ]
+        }
+      }
+    },
+    "variable-s-gap3": {
+      "base": "stress_series/variable-s-gap3.usda",
+      "base_sha256": "7d7df8149a6d5aa59d47a7f83ce0df137b907221671a178aae656f74fdfd8fa6",
+      "overlay_sha256": "95ecf8e9b0edcdc65369d68d1148bed773b44b1b2c007356be7cacb6a15a8aac",
+      "removed": 27,
+      "rows": {
+        "left continuous outer": {
+          "seed": "long-isolated-v1/s/stress/left continuous outer",
+          "authored_count": 76,
+          "removed_row_indices": [
+            3,
+            10,
+            17,
+            23,
+            28,
+            33,
+            38,
+            43,
+            53,
+            58,
+            68
+          ],
+          "removed_source_indices": [
+            3,
+            10,
+            17,
+            23,
+            28,
+            33,
+            38,
+            43,
+            53,
+            59,
+            69
+          ]
+        },
+        "right entry outer": {
+          "seed": "long-isolated-v1/s/stress/right entry outer",
+          "authored_count": 50,
+          "removed_row_indices": [
+            7,
+            14,
+            22,
+            28,
+            37,
+            45
+          ],
+          "removed_source_indices": [
+            84,
+            91,
+            99,
+            105,
+            114,
+            122
+          ]
+        },
+        "right exit outer": {
+          "seed": "long-isolated-v1/s/stress/right exit outer",
+          "authored_count": 70,
+          "removed_row_indices": [
+            3,
+            8,
+            18,
+            27,
+            33,
+            40,
+            45,
+            51,
+            58,
+            65
+          ],
+          "removed_source_indices": [
+            130,
+            135,
+            145,
+            154,
+            160,
+            167,
+            172,
+            178,
+            185,
+            192
+          ]
+        }
+      }
+    },
+    "variable-s-gap4": {
+      "base": "stress_series/variable-s-gap4.usda",
+      "base_sha256": "e69dd963a3469fbc508d12999f8b0168ebe503dc804cc34e286b5e3e76459c76",
+      "overlay_sha256": "ffcbbc019293314a9e30494c90b2972afe3acda388e2922198e5d8c7d4bf6b0e",
+      "removed": 26,
+      "rows": {
+        "left continuous outer": {
+          "seed": "long-isolated-v1/s/stress/left continuous outer",
+          "authored_count": 75,
+          "removed_row_indices": [
+            6,
+            15,
+            20,
+            29,
+            35,
+            45,
+            50,
+            59,
+            64,
+            71
+          ],
+          "removed_source_indices": [
+            6,
+            15,
+            20,
+            29,
+            35,
+            45,
+            50,
+            61,
+            66,
+            73
+          ]
+        },
+        "right entry outer": {
+          "seed": "long-isolated-v1/s/stress/right entry outer",
+          "authored_count": 50,
+          "removed_row_indices": [
+            7,
+            14,
+            22,
+            28,
+            37,
+            44
+          ],
+          "removed_source_indices": [
+            84,
+            91,
+            99,
+            105,
+            114,
+            121
+          ]
+        },
+        "right exit outer": {
+          "seed": "long-isolated-v1/s/stress/right exit outer",
+          "authored_count": 70,
+          "removed_row_indices": [
+            3,
+            10,
+            15,
+            25,
+            32,
+            37,
+            42,
+            52,
+            58,
+            65
+          ],
+          "removed_source_indices": [
+            130,
+            137,
+            142,
+            152,
+            159,
+            164,
+            169,
+            179,
+            185,
+            192
+          ]
+        }
+      }
+    },
+    "variable-s-gap6": {
+      "base": "stress_series/variable-s-gap6.usda",
+      "base_sha256": "1520d90126b295fa17be2132060a3d60000ab3207e17867ded0b4c53344172f7",
+      "overlay_sha256": "967602470b16bf41b2465207b196af65fd300b8d28ad6dc0d954e17ba287f458",
+      "removed": 24,
+      "rows": {
+        "left continuous outer": {
+          "seed": "long-isolated-v1/s/stress/left continuous outer",
+          "authored_count": 73,
+          "removed_row_indices": [
+            7,
+            12,
+            20,
+            30,
+            39,
+            47,
+            55,
+            65
+          ],
+          "removed_source_indices": [
+            7,
+            12,
+            20,
+            30,
+            39,
+            47,
+            59,
+            69
+          ]
+        },
+        "right entry outer": {
+          "seed": "long-isolated-v1/s/stress/right entry outer",
+          "authored_count": 50,
+          "removed_row_indices": [
+            7,
+            14,
+            22,
+            28,
+            37,
+            44
+          ],
+          "removed_source_indices": [
+            84,
+            91,
+            99,
+            105,
+            114,
+            121
+          ]
+        },
+        "right exit outer": {
+          "seed": "long-isolated-v1/s/stress/right exit outer",
+          "authored_count": 70,
+          "removed_row_indices": [
+            3,
+            8,
+            18,
+            27,
+            33,
+            40,
+            45,
+            51,
+            58,
+            65
+          ],
+          "removed_source_indices": [
+            130,
+            135,
+            145,
+            154,
+            160,
+            167,
+            172,
+            178,
+            185,
+            192
+          ]
+        }
+      }
+    },
+    "split-rejoin-j05": {
+      "base": "stress_series/split-rejoin-j05.usda",
+      "base_sha256": "c3a005ea73a88d1dc2d622acc26544a19b9384a9527daefc53fdb1ed56d90c9a",
+      "overlay_sha256": "ddd514a7b57fdf466fa132c065abc8bdccff412c559087d2c1e206f2a92ba3c9",
+      "removed": 25,
+      "rows": {
+        "left outer": {
+          "seed": "long-isolated-v1/split/stress/left outer",
+          "authored_count": 46,
+          "removed_row_indices": [
+            2,
+            11,
+            20,
+            29,
+            39
+          ],
+          "removed_source_indices": [
+            2,
+            11,
+            20,
+            29,
+            39
+          ]
+        },
+        "right outer": {
+          "seed": "long-isolated-v1/split/stress/right outer",
+          "authored_count": 112,
+          "removed_row_indices": [
+            5,
+            10,
+            17,
+            24,
+            29,
+            36,
+            45,
+            51,
+            58,
+            64,
+            72,
+            79,
+            87,
+            97,
+            103,
+            108
+          ],
+          "removed_source_indices": [
+            51,
+            56,
+            63,
+            70,
+            75,
+            82,
+            91,
+            97,
+            104,
+            110,
+            118,
+            125,
+            133,
+            143,
+            149,
+            154
+          ]
+        },
+        "shared divider": {
+          "seed": "long-isolated-v1/split/stress/shared divider",
+          "authored_count": 32,
+          "removed_row_indices": [
+            5,
+            13,
+            23,
+            29
+          ],
+          "removed_source_indices": [
+            163,
+            171,
+            181,
+            187
+          ]
+        }
+      }
+    },
+    "split-rejoin-j08": {
+      "base": "stress_series/split-rejoin-j08.usda",
+      "base_sha256": "66e27259516868c8c712b8eb73cdcd38cf0eca70fb535f7d345b31190c83672b",
+      "overlay_sha256": "8652134d3dda6a95f248aef34b755ea8d8e6ed0bcd81b98742add601c358c8ca",
+      "removed": 25,
+      "rows": {
+        "left outer": {
+          "seed": "long-isolated-v1/split/stress/left outer",
+          "authored_count": 46,
+          "removed_row_indices": [
+            2,
+            11,
+            20,
+            29,
+            39
+          ],
+          "removed_source_indices": [
+            2,
+            11,
+            20,
+            29,
+            39
+          ]
+        },
+        "right outer": {
+          "seed": "long-isolated-v1/split/stress/right outer",
+          "authored_count": 112,
+          "removed_row_indices": [
+            5,
+            10,
+            17,
+            24,
+            29,
+            36,
+            45,
+            51,
+            58,
+            64,
+            72,
+            79,
+            87,
+            97,
+            103,
+            108
+          ],
+          "removed_source_indices": [
+            51,
+            56,
+            63,
+            70,
+            75,
+            82,
+            91,
+            97,
+            104,
+            110,
+            118,
+            125,
+            133,
+            143,
+            149,
+            154
+          ]
+        },
+        "shared divider": {
+          "seed": "long-isolated-v1/split/stress/shared divider",
+          "authored_count": 32,
+          "removed_row_indices": [
+            5,
+            13,
+            23,
+            29
+          ],
+          "removed_source_indices": [
+            163,
+            171,
+            181,
+            187
+          ]
+        }
+      }
+    },
+    "split-rejoin-j12": {
+      "base": "stress_series/split-rejoin-j12.usda",
+      "base_sha256": "cd8fd77093e5f3d1f63c599099b1165318831c3021c605454c0991b347857724",
+      "overlay_sha256": "24c9d1d08dfa67004920ad97387e47650385d7f93aabf7036849bf85fccd04f8",
+      "removed": 25,
+      "rows": {
+        "left outer": {
+          "seed": "long-isolated-v1/split/stress/left outer",
+          "authored_count": 46,
+          "removed_row_indices": [
+            2,
+            11,
+            20,
+            29,
+            39
+          ],
+          "removed_source_indices": [
+            2,
+            11,
+            20,
+            29,
+            39
+          ]
+        },
+        "right outer": {
+          "seed": "long-isolated-v1/split/stress/right outer",
+          "authored_count": 112,
+          "removed_row_indices": [
+            5,
+            10,
+            17,
+            24,
+            29,
+            36,
+            45,
+            51,
+            58,
+            64,
+            72,
+            79,
+            87,
+            97,
+            103,
+            108
+          ],
+          "removed_source_indices": [
+            51,
+            56,
+            63,
+            70,
+            75,
+            82,
+            91,
+            97,
+            104,
+            110,
+            118,
+            125,
+            133,
+            143,
+            149,
+            154
+          ]
+        },
+        "shared divider": {
+          "seed": "long-isolated-v1/split/stress/shared divider",
+          "authored_count": 32,
+          "removed_row_indices": [
+            5,
+            13,
+            23,
+            29
+          ],
+          "removed_source_indices": [
+            163,
+            171,
+            181,
+            187
+          ]
+        }
+      }
+    },
+    "split-rejoin-gap3": {
+      "base": "stress_series/split-rejoin-gap3.usda",
+      "base_sha256": "a4dfe879c32db623f5684a8b1555e9b32bcc3cb0f2f8f89f7dec9d831e1acb48",
+      "overlay_sha256": "0b1f7ced879387f6b45324b0dd0bc972ab21a4ffeedfaf59fe7e3f42fe423ff2",
+      "removed": 24,
+      "rows": {
+        "left outer": {
+          "seed": "long-isolated-v1/split/stress/left outer",
+          "authored_count": 46,
+          "removed_row_indices": [
+            2,
+            11,
+            20,
+            29,
+            39
+          ],
+          "removed_source_indices": [
+            2,
+            11,
+            20,
+            29,
+            39
+          ]
+        },
+        "right outer": {
+          "seed": "long-isolated-v1/split/stress/right outer",
+          "authored_count": 110,
+          "removed_row_indices": [
+            8,
+            15,
+            23,
+            31,
+            36,
+            45,
+            51,
+            58,
+            64,
+            72,
+            78,
+            85,
+            95,
+            100,
+            106
+          ],
+          "removed_source_indices": [
+            54,
+            61,
+            69,
+            79,
+            84,
+            93,
+            99,
+            106,
+            112,
+            120,
+            126,
+            133,
+            143,
+            148,
+            154
+          ]
+        },
+        "shared divider": {
+          "seed": "long-isolated-v1/split/stress/shared divider",
+          "authored_count": 32,
+          "removed_row_indices": [
+            6,
+            12,
+            20,
+            29
+          ],
+          "removed_source_indices": [
+            164,
+            170,
+            178,
+            187
+          ]
+        }
+      }
+    },
+    "split-rejoin-gap4": {
+      "base": "stress_series/split-rejoin-gap4.usda",
+      "base_sha256": "1406525813be2948f070d3b9d58a2434fbb339a809519fe780524ead3ea30202",
+      "overlay_sha256": "9f6ed6d3a036cca13b4753b2fea028f7238f500177e949f4d6241589738945fa",
+      "removed": 22,
+      "rows": {
+        "left outer": {
+          "seed": "long-isolated-v1/split/stress/left outer",
+          "authored_count": 46,
+          "removed_row_indices": [
+            2,
+            11,
+            20,
+            29,
+            39
+          ],
+          "removed_source_indices": [
+            2,
+            11,
+            20,
+            29,
+            39
+          ]
+        },
+        "right outer": {
+          "seed": "long-isolated-v1/split/stress/right outer",
+          "authored_count": 107,
+          "removed_row_indices": [
+            4,
+            14,
+            21,
+            26,
+            33,
+            42,
+            47,
+            56,
+            66,
+            73,
+            80,
+            88,
+            98
+          ],
+          "removed_source_indices": [
+            50,
+            60,
+            67,
+            77,
+            84,
+            93,
+            98,
+            107,
+            117,
+            124,
+            131,
+            139,
+            149
+          ]
+        },
+        "shared divider": {
+          "seed": "long-isolated-v1/split/stress/shared divider",
+          "authored_count": 32,
+          "removed_row_indices": [
+            6,
+            12,
+            20,
+            28
+          ],
+          "removed_source_indices": [
+            164,
+            170,
+            178,
+            186
+          ]
+        }
+      }
+    },
+    "split-rejoin-gap6": {
+      "base": "stress_series/split-rejoin-gap6.usda",
+      "base_sha256": "379d89bfb4338821809aab8d4ba20b5cbfdf39912d734ab2f06067d2de1fc510",
+      "overlay_sha256": "d44342fe3b3fdbbe4cb94f0c638e152aeaa4fd6ced8f83f0c90b9cf09433cba2",
+      "removed": 23,
+      "rows": {
+        "left outer": {
+          "seed": "long-isolated-v1/split/stress/left outer",
+          "authored_count": 46,
+          "removed_row_indices": [
+            2,
+            11,
+            20,
+            29,
+            39
+          ],
+          "removed_source_indices": [
+            2,
+            11,
+            20,
+            29,
+            39
+          ]
+        },
+        "right outer": {
+          "seed": "long-isolated-v1/split/stress/right outer",
+          "authored_count": 103,
+          "removed_row_indices": [
+            2,
+            10,
+            17,
+            24,
+            29,
+            36,
+            45,
+            51,
+            58,
+            64,
+            72,
+            78,
+            85,
+            95
+          ],
+          "removed_source_indices": [
+            48,
+            56,
+            63,
+            79,
+            84,
+            91,
+            100,
+            106,
+            113,
+            119,
+            127,
+            133,
+            140,
+            150
+          ]
+        },
+        "shared divider": {
+          "seed": "long-isolated-v1/split/stress/shared divider",
+          "authored_count": 32,
+          "removed_row_indices": [
+            6,
+            12,
+            20,
+            29
+          ],
+          "removed_source_indices": [
+            164,
+            170,
+            178,
+            187
+          ]
+        }
+      }
+    },
+    "double-turnaround-j05": {
+      "base": "stress_series/double-turnaround-j05.usda",
+      "base_sha256": "9ad81a68b3f72d17c2c5cbd6540159b6101725c42830a1146a818f25f159dcca",
+      "overlay_sha256": "030a1b78423a5888d99bb4198e794543b3e3ac8257af7756f859d0a2e48cf57c",
+      "removed": 29,
+      "rows": {
+        "left outer": {
+          "seed": "long-isolated-v1/shuttle/stress/left outer",
+          "authored_count": 52,
+          "removed_row_indices": [
+            4,
+            13,
+            20,
+            26,
+            31,
+            37,
+            45
+          ],
+          "removed_source_indices": [
+            4,
+            13,
+            20,
+            26,
+            31,
+            37,
+            45
+          ]
+        },
+        "right outer": {
+          "seed": "long-isolated-v1/shuttle/stress/right outer",
+          "authored_count": 133,
+          "removed_row_indices": [
+            7,
+            13,
+            19,
+            26,
+            31,
+            38,
+            48,
+            55,
+            61,
+            66,
+            71,
+            78,
+            84,
+            94,
+            101,
+            110,
+            120,
+            126
+          ],
+          "removed_source_indices": [
+            59,
+            65,
+            71,
+            78,
+            83,
+            90,
+            100,
+            107,
+            113,
+            118,
+            123,
+            130,
+            136,
+            146,
+            153,
+            162,
+            172,
+            178
+          ]
+        },
+        "east approach divider": {
+          "seed": "long-isolated-v1/shuttle/stress/east approach divider",
+          "authored_count": 9,
+          "removed_row_indices": [
+            6
+          ],
+          "removed_source_indices": [
+            191
+          ]
+        },
+        "east inner bulb divider": {
+          "seed": "long-isolated-v1/shuttle/stress/east inner bulb divider",
+          "authored_count": 6,
+          "removed_row_indices": [
+            2
+          ],
+          "removed_source_indices": [
+            196
+          ]
+        },
+        "west approach divider": {
+          "seed": "long-isolated-v1/shuttle/stress/west approach divider",
+          "authored_count": 8,
+          "removed_row_indices": [
+            4
+          ],
+          "removed_source_indices": [
+            204
+          ]
+        },
+        "west inner bulb divider": {
+          "seed": "long-isolated-v1/shuttle/stress/west inner bulb divider",
+          "authored_count": 6,
+          "removed_row_indices": [
+            3
+          ],
+          "removed_source_indices": [
+            211
+          ]
+        }
+      }
+    },
+    "double-turnaround-j08": {
+      "base": "stress_series/double-turnaround-j08.usda",
+      "base_sha256": "0f8a10e3dbd4eb868e23b8cd284203b3255f4725c4eb349b84f59bce567954e7",
+      "overlay_sha256": "b401cfb4303947141823cce911be4273f673b7919aa93bd74aa1524234a83ac6",
+      "removed": 29,
+      "rows": {
+        "left outer": {
+          "seed": "long-isolated-v1/shuttle/stress/left outer",
+          "authored_count": 52,
+          "removed_row_indices": [
+            4,
+            13,
+            20,
+            26,
+            31,
+            37,
+            45
+          ],
+          "removed_source_indices": [
+            4,
+            13,
+            20,
+            26,
+            31,
+            37,
+            45
+          ]
+        },
+        "right outer": {
+          "seed": "long-isolated-v1/shuttle/stress/right outer",
+          "authored_count": 133,
+          "removed_row_indices": [
+            7,
+            13,
+            19,
+            26,
+            31,
+            38,
+            48,
+            55,
+            61,
+            66,
+            71,
+            78,
+            84,
+            94,
+            101,
+            110,
+            120,
+            126
+          ],
+          "removed_source_indices": [
+            59,
+            65,
+            71,
+            78,
+            83,
+            90,
+            100,
+            107,
+            113,
+            118,
+            123,
+            130,
+            136,
+            146,
+            153,
+            162,
+            172,
+            178
+          ]
+        },
+        "east approach divider": {
+          "seed": "long-isolated-v1/shuttle/stress/east approach divider",
+          "authored_count": 9,
+          "removed_row_indices": [
+            6
+          ],
+          "removed_source_indices": [
+            191
+          ]
+        },
+        "east inner bulb divider": {
+          "seed": "long-isolated-v1/shuttle/stress/east inner bulb divider",
+          "authored_count": 6,
+          "removed_row_indices": [
+            2
+          ],
+          "removed_source_indices": [
+            196
+          ]
+        },
+        "west approach divider": {
+          "seed": "long-isolated-v1/shuttle/stress/west approach divider",
+          "authored_count": 8,
+          "removed_row_indices": [
+            4
+          ],
+          "removed_source_indices": [
+            204
+          ]
+        },
+        "west inner bulb divider": {
+          "seed": "long-isolated-v1/shuttle/stress/west inner bulb divider",
+          "authored_count": 6,
+          "removed_row_indices": [
+            3
+          ],
+          "removed_source_indices": [
+            211
+          ]
+        }
+      }
+    },
+    "double-turnaround-j12": {
+      "base": "stress_series/double-turnaround-j12.usda",
+      "base_sha256": "eb0b09578f5b806a3f7bc99b003222a859053bdd20cfaaa067ef45461df89de5",
+      "overlay_sha256": "6801058ccf097c54879bd219171080b959aed9b377d621c0d55fc996d32fdf91",
+      "removed": 29,
+      "rows": {
+        "left outer": {
+          "seed": "long-isolated-v1/shuttle/stress/left outer",
+          "authored_count": 52,
+          "removed_row_indices": [
+            4,
+            13,
+            20,
+            26,
+            31,
+            37,
+            45
+          ],
+          "removed_source_indices": [
+            4,
+            13,
+            20,
+            26,
+            31,
+            37,
+            45
+          ]
+        },
+        "right outer": {
+          "seed": "long-isolated-v1/shuttle/stress/right outer",
+          "authored_count": 133,
+          "removed_row_indices": [
+            7,
+            13,
+            19,
+            26,
+            31,
+            38,
+            48,
+            55,
+            61,
+            66,
+            71,
+            78,
+            84,
+            94,
+            101,
+            110,
+            120,
+            126
+          ],
+          "removed_source_indices": [
+            59,
+            65,
+            71,
+            78,
+            83,
+            90,
+            100,
+            107,
+            113,
+            118,
+            123,
+            130,
+            136,
+            146,
+            153,
+            162,
+            172,
+            178
+          ]
+        },
+        "east approach divider": {
+          "seed": "long-isolated-v1/shuttle/stress/east approach divider",
+          "authored_count": 9,
+          "removed_row_indices": [
+            6
+          ],
+          "removed_source_indices": [
+            191
+          ]
+        },
+        "east inner bulb divider": {
+          "seed": "long-isolated-v1/shuttle/stress/east inner bulb divider",
+          "authored_count": 6,
+          "removed_row_indices": [
+            2
+          ],
+          "removed_source_indices": [
+            196
+          ]
+        },
+        "west approach divider": {
+          "seed": "long-isolated-v1/shuttle/stress/west approach divider",
+          "authored_count": 8,
+          "removed_row_indices": [
+            4
+          ],
+          "removed_source_indices": [
+            204
+          ]
+        },
+        "west inner bulb divider": {
+          "seed": "long-isolated-v1/shuttle/stress/west inner bulb divider",
+          "authored_count": 6,
+          "removed_row_indices": [
+            3
+          ],
+          "removed_source_indices": [
+            211
+          ]
+        }
+      }
+    },
+    "double-turnaround-gap3": {
+      "base": "stress_series/double-turnaround-gap3.usda",
+      "base_sha256": "f0a9c1f857ba399e988e37a76d112020b6d743d0377811bd6c5ce7bfcf338eca",
+      "overlay_sha256": "f036cc70fb4cb9d6bcb663f60ac2d02b56325cc32d1a83be6142e3b1b794ef3f",
+      "removed": 28,
+      "rows": {
+        "left outer": {
+          "seed": "long-isolated-v1/shuttle/stress/left outer",
+          "authored_count": 52,
+          "removed_row_indices": [
+            4,
+            13,
+            20,
+            26,
+            31,
+            37,
+            45
+          ],
+          "removed_source_indices": [
+            4,
+            13,
+            20,
+            26,
+            31,
+            37,
+            45
+          ]
+        },
+        "right outer": {
+          "seed": "long-isolated-v1/shuttle/stress/right outer",
+          "authored_count": 131,
+          "removed_row_indices": [
+            2,
+            10,
+            19,
+            26,
+            31,
+            38,
+            48,
+            56,
+            64,
+            69,
+            78,
+            83,
+            93,
+            101,
+            110,
+            120,
+            126
+          ],
+          "removed_source_indices": [
+            54,
+            62,
+            71,
+            78,
+            83,
+            90,
+            100,
+            108,
+            118,
+            123,
+            132,
+            137,
+            147,
+            155,
+            164,
+            174,
+            180
+          ]
+        },
+        "east approach divider": {
+          "seed": "long-isolated-v1/shuttle/stress/east approach divider",
+          "authored_count": 9,
+          "removed_row_indices": [
+            6
+          ],
+          "removed_source_indices": [
+            191
+          ]
+        },
+        "east inner bulb divider": {
+          "seed": "long-isolated-v1/shuttle/stress/east inner bulb divider",
+          "authored_count": 6,
+          "removed_row_indices": [
+            2
+          ],
+          "removed_source_indices": [
+            196
+          ]
+        },
+        "west approach divider": {
+          "seed": "long-isolated-v1/shuttle/stress/west approach divider",
+          "authored_count": 8,
+          "removed_row_indices": [
+            4
+          ],
+          "removed_source_indices": [
+            204
+          ]
+        },
+        "west inner bulb divider": {
+          "seed": "long-isolated-v1/shuttle/stress/west inner bulb divider",
+          "authored_count": 6,
+          "removed_row_indices": [
+            3
+          ],
+          "removed_source_indices": [
+            211
+          ]
+        }
+      }
+    },
+    "double-turnaround-gap4": {
+      "base": "stress_series/double-turnaround-gap4.usda",
+      "base_sha256": "ed709ef30fb53226d8d33098cb5273b971fe2ddcbf432faa192fcd2e9c1cc945",
+      "overlay_sha256": "0db37e584b7d067533f5234837966a0f0d87a2c8b1870be5e17e011304d8bd73",
+      "removed": 28,
+      "rows": {
+        "left outer": {
+          "seed": "long-isolated-v1/shuttle/stress/left outer",
+          "authored_count": 52,
+          "removed_row_indices": [
+            4,
+            13,
+            20,
+            26,
+            31,
+            37,
+            45
+          ],
+          "removed_source_indices": [
+            4,
+            13,
+            20,
+            26,
+            31,
+            37,
+            45
+          ]
+        },
+        "right outer": {
+          "seed": "long-isolated-v1/shuttle/stress/right outer",
+          "authored_count": 129,
+          "removed_row_indices": [
+            5,
+            15,
+            24,
+            31,
+            38,
+            48,
+            55,
+            60,
+            67,
+            74,
+            80,
+            90,
+            95,
+            103,
+            110,
+            120,
+            125
+          ],
+          "removed_source_indices": [
+            57,
+            67,
+            76,
+            83,
+            90,
+            100,
+            107,
+            112,
+            123,
+            130,
+            136,
+            146,
+            151,
+            159,
+            166,
+            176,
+            181
+          ]
+        },
+        "east approach divider": {
+          "seed": "long-isolated-v1/shuttle/stress/east approach divider",
+          "authored_count": 9,
+          "removed_row_indices": [
+            4
+          ],
+          "removed_source_indices": [
+            189
+          ]
+        },
+        "east inner bulb divider": {
+          "seed": "long-isolated-v1/shuttle/stress/east inner bulb divider",
+          "authored_count": 6,
+          "removed_row_indices": [
+            2
+          ],
+          "removed_source_indices": [
+            196
+          ]
+        },
+        "west approach divider": {
+          "seed": "long-isolated-v1/shuttle/stress/west approach divider",
+          "authored_count": 8,
+          "removed_row_indices": [
+            4
+          ],
+          "removed_source_indices": [
+            204
+          ]
+        },
+        "west inner bulb divider": {
+          "seed": "long-isolated-v1/shuttle/stress/west inner bulb divider",
+          "authored_count": 6,
+          "removed_row_indices": [
+            3
+          ],
+          "removed_source_indices": [
+            211
+          ]
+        }
+      }
+    },
+    "double-turnaround-gap6": {
+      "base": "stress_series/double-turnaround-gap6.usda",
+      "base_sha256": "89ab9638de2506392b98ed834041b9f90d9d2ef5e44a3be4a8495285ff319ef4",
+      "overlay_sha256": "63e632d7a08f260853071d94b55185e54e611fd212fd82a02cacb5a26fe24ad7",
+      "removed": 27,
+      "rows": {
+        "left outer": {
+          "seed": "long-isolated-v1/shuttle/stress/left outer",
+          "authored_count": 52,
+          "removed_row_indices": [
+            4,
+            13,
+            20,
+            26,
+            31,
+            37,
+            45
+          ],
+          "removed_source_indices": [
+            4,
+            13,
+            20,
+            26,
+            31,
+            37,
+            45
+          ]
+        },
+        "right outer": {
+          "seed": "long-isolated-v1/shuttle/stress/right outer",
+          "authored_count": 125,
+          "removed_row_indices": [
+            2,
+            10,
+            19,
+            26,
+            31,
+            38,
+            48,
+            55,
+            63,
+            71,
+            77,
+            86,
+            95,
+            103,
+            111,
+            116
+          ],
+          "removed_source_indices": [
+            54,
+            62,
+            71,
+            78,
+            83,
+            90,
+            100,
+            107,
+            123,
+            131,
+            137,
+            146,
+            155,
+            163,
+            171,
+            176
+          ]
+        },
+        "east approach divider": {
+          "seed": "long-isolated-v1/shuttle/stress/east approach divider",
+          "authored_count": 9,
+          "removed_row_indices": [
+            6
+          ],
+          "removed_source_indices": [
+            191
+          ]
+        },
+        "east inner bulb divider": {
+          "seed": "long-isolated-v1/shuttle/stress/east inner bulb divider",
+          "authored_count": 6,
+          "removed_row_indices": [
+            2
+          ],
+          "removed_source_indices": [
+            196
+          ]
+        },
+        "west approach divider": {
+          "seed": "long-isolated-v1/shuttle/stress/west approach divider",
+          "authored_count": 8,
+          "removed_row_indices": [
+            4
+          ],
+          "removed_source_indices": [
+            204
+          ]
+        },
+        "west inner bulb divider": {
+          "seed": "long-isolated-v1/shuttle/stress/west inner bulb divider",
+          "authored_count": 6,
+          "removed_row_indices": [
+            3
+          ],
+          "removed_source_indices": [
+            211
+          ]
+        }
+      }
+    }
+  }
+}

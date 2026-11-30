@@ -1,0 +1,309 @@
+{
+  "method": "Offline command replay at recorded capture times and native gyro cadence. Nominal 115 RPM, nominal time of application, same controls in every counterfactual. Errors describe the camera extrinsic and the residual joint-only gyro term about the pan axis. Motion-screen turn error uses the production gyro_turn integration at the recorded native sample timestamps (partial first sample, latest sample held to exposure) for each capture interval.",
+  "timing": "Each counterfactual uses the recorded application time for the nominal estimator and adds the indicated delay to the physical servo only. The ranked trials apply each new target at its source exposure (0 ms nominal delay). At 30 Hz the 75 deg/s policy slew limits changes to 2.5 deg per frame, giving 33.3 ms until the next exposure. Settling within that interval explains zero capture-angle error in these perturbations. Different physical latency phases, backlash or settling could change this result.",
+  "percentile": "Nearest rank, pooled by sample across the listed runs, including stationary intervals.",
+  "runs": [
+    {
+      "name": "angled-start-coverage-1",
+      "run": ".local/runs/autonomy-20261129T151026Z-s4359jh8",
+      "gyro_hz": 200,
+      "fps": 30,
+      "captures": 460,
+      "nominal_command_delay_ms": 0.0
+    },
+    {
+      "name": "angled-start-coverage-2",
+      "run": ".local/runs/autonomy-20261129T152447Z-28oee_th",
+      "gyro_hz": 200,
+      "fps": 30,
+      "captures": 460,
+      "nominal_command_delay_ms": 0.0
+    },
+    {
+      "name": "angled-start-hybrid-1",
+      "run": ".local/runs/autonomy-20261129T151027Z-haxdvo71",
+      "gyro_hz": 200,
+      "fps": 30,
+      "captures": 460,
+      "nominal_command_delay_ms": 0.0
+    },
+    {
+      "name": "angled-start-hybrid-2",
+      "run": ".local/runs/autonomy-20261129T152449Z-o4wtae4m",
+      "gyro_hz": 200,
+      "fps": 30,
+      "captures": 460,
+      "nominal_command_delay_ms": 0.0
+    },
+    {
+      "name": "angled-start-preview-1",
+      "run": ".local/runs/autonomy-20261129T150930Z-krjo2fow",
+      "gyro_hz": 200,
+      "fps": 30,
+      "captures": 460,
+      "nominal_command_delay_ms": 0.0
+    },
+    {
+      "name": "angled-start-preview-2",
+      "run": ".local/runs/autonomy-20261129T152401Z-k7tqwt50",
+      "gyro_hz": 200,
+      "fps": 30,
+      "captures": 460,
+      "nominal_command_delay_ms": 0.0
+    },
+    {
+      "name": "fork-coverage-1",
+      "run": ".local/runs/autonomy-20261129T151303Z-s994mk4d",
+      "gyro_hz": 200,
+      "fps": 30,
+      "captures": 1020,
+      "nominal_command_delay_ms": 0.0
+    },
+    {
+      "name": "fork-coverage-2",
+      "run": ".local/runs/autonomy-20261129T152720Z-5rlte74c",
+      "gyro_hz": 200,
+      "fps": 30,
+      "captures": 1020,
+      "nominal_command_delay_ms": 0.0
+    },
+    {
+      "name": "fork-hybrid-1",
+      "run": ".local/runs/autonomy-20261129T151304Z-dhjl_gtn",
+      "gyro_hz": 200,
+      "fps": 30,
+      "captures": 1020,
+      "nominal_command_delay_ms": 0.0
+    },
+    {
+      "name": "fork-hybrid-2",
+      "run": ".local/runs/autonomy-20261129T152723Z-mwfdvfkk",
+      "gyro_hz": 200,
+      "fps": 30,
+      "captures": 1020,
+      "nominal_command_delay_ms": 0.0
+    },
+    {
+      "name": "fork-preview-1",
+      "run": ".local/runs/autonomy-20261129T151118Z-k57vdcb8",
+      "gyro_hz": 200,
+      "fps": 30,
+      "captures": 1020,
+      "nominal_command_delay_ms": 0.0
+    },
+    {
+      "name": "fork-preview-2",
+      "run": ".local/runs/autonomy-20261129T152538Z-37vyn_rk",
+      "gyro_hz": 200,
+      "fps": 30,
+      "captures": 1020,
+      "nominal_command_delay_ms": 0.0
+    },
+    {
+      "name": "hairpin-coverage-1",
+      "run": ".local/runs/autonomy-20261129T150537Z-rtu41tn6",
+      "gyro_hz": 200,
+      "fps": 30,
+      "captures": 820,
+      "nominal_command_delay_ms": 0.0
+    },
+    {
+      "name": "hairpin-coverage-2",
+      "run": ".local/runs/autonomy-20261129T152236Z-qujfi4be",
+      "gyro_hz": 200,
+      "fps": 30,
+      "captures": 820,
+      "nominal_command_delay_ms": 0.0
+    },
+    {
+      "name": "hairpin-hybrid-1",
+      "run": ".local/runs/autonomy-20261129T150537Z-yfydrr_x",
+      "gyro_hz": 200,
+      "fps": 30,
+      "captures": 820,
+      "nominal_command_delay_ms": 0.0
+    },
+    {
+      "name": "hairpin-hybrid-2",
+      "run": ".local/runs/autonomy-20261129T152237Z-1prz0ff4",
+      "gyro_hz": 200,
+      "fps": 30,
+      "captures": 820,
+      "nominal_command_delay_ms": 0.0
+    },
+    {
+      "name": "hairpin-preview-1",
+      "run": ".local/runs/autonomy-20261129T150336Z-yqecdx43",
+      "gyro_hz": 200,
+      "fps": 30,
+      "captures": 820,
+      "nominal_command_delay_ms": 0.0
+    },
+    {
+      "name": "hairpin-preview-2",
+      "run": ".local/runs/autonomy-20261129T152112Z-jqa7a5yd",
+      "gyro_hz": 200,
+      "fps": 30,
+      "captures": 820,
+      "nominal_command_delay_ms": 0.0
+    },
+    {
+      "name": "moderate-start-coverage-1",
+      "run": ".local/runs/autonomy-20261129T153624Z-9u0fxz6f",
+      "gyro_hz": 200,
+      "fps": 30,
+      "captures": 460,
+      "nominal_command_delay_ms": 0.0
+    },
+    {
+      "name": "moderate-start-coverage-2",
+      "run": ".local/runs/autonomy-20261129T153809Z-1err9163",
+      "gyro_hz": 200,
+      "fps": 30,
+      "captures": 460,
+      "nominal_command_delay_ms": 0.0
+    },
+    {
+      "name": "moderate-start-hybrid-1",
+      "run": ".local/runs/autonomy-20261129T153624Z-8rvadb94",
+      "gyro_hz": 200,
+      "fps": 30,
+      "captures": 460,
+      "nominal_command_delay_ms": 0.0
+    },
+    {
+      "name": "moderate-start-hybrid-2",
+      "run": ".local/runs/autonomy-20261129T153805Z-coiazd1q",
+      "gyro_hz": 200,
+      "fps": 30,
+      "captures": 460,
+      "nominal_command_delay_ms": 0.0
+    },
+    {
+      "name": "moderate-start-preview-1",
+      "run": ".local/runs/autonomy-20261129T153532Z-m2ucv74o",
+      "gyro_hz": 200,
+      "fps": 30,
+      "captures": 460,
+      "nominal_command_delay_ms": 0.0
+    },
+    {
+      "name": "moderate-start-preview-2",
+      "run": ".local/runs/autonomy-20261129T153716Z-5uhhbsiw",
+      "gyro_hz": 200,
+      "fps": 30,
+      "captures": 460,
+      "nominal_command_delay_ms": 0.0
+    },
+    {
+      "name": "one-row-coverage-1",
+      "run": ".local/runs/autonomy-20261129T151800Z-kc2aqv7r",
+      "gyro_hz": 200,
+      "fps": 30,
+      "captures": 1920,
+      "nominal_command_delay_ms": 0.0
+    },
+    {
+      "name": "one-row-coverage-2",
+      "run": ".local/runs/autonomy-20261129T153211Z-j78cfbk9",
+      "gyro_hz": 200,
+      "fps": 30,
+      "captures": 1920,
+      "nominal_command_delay_ms": 0.0
+    },
+    {
+      "name": "one-row-hybrid-1",
+      "run": ".local/runs/autonomy-20261129T151801Z-k2h8dkzp",
+      "gyro_hz": 200,
+      "fps": 30,
+      "captures": 1920,
+      "nominal_command_delay_ms": 0.0
+    },
+    {
+      "name": "one-row-hybrid-2",
+      "run": ".local/runs/autonomy-20261129T153215Z-z5fuykg8",
+      "gyro_hz": 200,
+      "fps": 30,
+      "captures": 1920,
+      "nominal_command_delay_ms": 0.0
+    },
+    {
+      "name": "one-row-preview-1",
+      "run": ".local/runs/autonomy-20261129T151450Z-dgykdlhz",
+      "gyro_hz": 200,
+      "fps": 30,
+      "captures": 1920,
+      "nominal_command_delay_ms": 0.0
+    },
+    {
+      "name": "one-row-preview-2",
+      "run": ".local/runs/autonomy-20261129T152907Z-op0tukru",
+      "gyro_hz": 200,
+      "fps": 30,
+      "captures": 1920,
+      "nominal_command_delay_ms": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "extra_onset_ms": 5.0,
+      "physical_rpm": 115.0,
+      "captures": 28080,
+      "gyro_intervals": 186996,
+      "p95_angle_deg": 0.0,
+      "max_angle_deg": 0.0,
+      "fraction_angle_over_2_deg": 0.0,
+      "max_cone_displacement_at_2m_m": 0.0,
+      "p95_pan_gyro_residual_deg_s": 198.20266583963226,
+      "max_pan_gyro_residual_deg_s": 500.0000000000007,
+      "fraction_gyro_over_stillness_threshold": 0.16398211726454043,
+      "p95_motion_screen_turn_error_deg": 0.7666667433333162,
+      "max_motion_screen_turn_error_deg": 0.766666743333319
+    },
+    {
+      "extra_onset_ms": 15.0,
+      "physical_rpm": 115.0,
+      "captures": 28080,
+      "gyro_intervals": 186996,
+      "p95_angle_deg": 0.0,
+      "max_angle_deg": 0.0,
+      "fraction_angle_over_2_deg": 0.0,
+      "max_cone_displacement_at_2m_m": 0.0,
+      "p95_pan_gyro_residual_deg_s": 219.8547175627693,
+      "max_pan_gyro_residual_deg_s": 500.0000000000007,
+      "fraction_gyro_over_stillness_threshold": 0.17208924255064278,
+      "p95_motion_screen_turn_error_deg": 0.7666667433333164,
+      "max_motion_screen_turn_error_deg": 0.7666667433333187
+    },
+    {
+      "extra_onset_ms": 0.0,
+      "physical_rpm": 100.0,
+      "captures": 28080,
+      "gyro_intervals": 186996,
+      "p95_angle_deg": 0.0,
+      "max_angle_deg": 0.0,
+      "fraction_angle_over_2_deg": 0.0,
+      "max_cone_displacement_at_2m_m": 0.0,
+      "p95_pan_gyro_residual_deg_s": 0.0,
+      "max_pan_gyro_residual_deg_s": 59.99999400000009,
+      "fraction_gyro_over_stillness_threshold": 0.01986138740935635,
+      "p95_motion_screen_turn_error_deg": 0.10000000999999799,
+      "max_motion_screen_turn_error_deg": 0.10000001000000029
+    },
+    {
+      "extra_onset_ms": 15.0,
+      "physical_rpm": 100.0,
+      "captures": 28080,
+      "gyro_intervals": 186996,
+      "p95_angle_deg": 0.0,
+      "max_angle_deg": 0.0,
+      "fraction_angle_over_2_deg": 0.0,
+      "max_cone_displacement_at_2m_m": 0.0,
+      "p95_pan_gyro_residual_deg_s": 200.00004000000007,
+      "max_pan_gyro_residual_deg_s": 500.0000000000007,
+      "fraction_gyro_over_stillness_threshold": 0.17403046054461058,
+      "p95_motion_screen_turn_error_deg": 0.7666667433333162,
+      "max_motion_screen_turn_error_deg": 0.7666667433333187
+    }
+  ]
+}

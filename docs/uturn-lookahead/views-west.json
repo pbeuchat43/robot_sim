@@ -1,0 +1,212 @@
+{
+  "run": ".local/runs/autonomy-20261130T121315Z-jwmsuyrs",
+  "end": "west",
+  "lookahead_m": 0.5,
+  "sampling": "Nearest 30 Hz exposure to each 20 degree increment of rear-axle polar progress around the surveyed bend center. Entry and exit are the two tangencies.",
+  "heading_reference": "Chassis yaw relative to incoming arm direction. Positive heading and physical pan are left.",
+  "rgb_source": "Isaac Sim reconstructed each exposure in capture order from truth_xy_yaw and the physical shaft angle recorded at the stereo exposure timestamp. Original RGB is used where archived.",
+  "rgb_grid": {
+    "width": 1280,
+    "height": 720,
+    "fx": 647.1416015625,
+    "fy": 646.3919067382812,
+    "cx": 646.1024169921875,
+    "cy": 367.3412780761719
+  },
+  "scene_sha256": "65cbbd2898e1ba3a920cb19475636ce8aad8ae005db6a43afc831ed16590095b",
+  "frames_sha256": "401ab8c0ea81ab737e506457c449f4ba300674ba5df13e6e5f3cee5afb08b8c6",
+  "pan_truth_sha256": "c694828a76e9dd5f6520440ae6c8ec27ad8780a7186a1ff64b808abaec2652e2",
+  "comparison_units": "Absolute RGB channel difference in the 0 to 255 range, before encoding.",
+  "original_rgb_checkpoint_checks": [
+    {
+      "capture": 1,
+      "mean_abs_channel_error": 0.2063331886574074,
+      "p99_abs_channel_error": 1.0,
+      "max_abs_channel_error": 16
+    },
+    {
+      "capture": 410,
+      "mean_abs_channel_error": 0.31421875,
+      "p99_abs_channel_error": 3.0,
+      "max_abs_channel_error": 44
+    },
+    {
+      "capture": 820,
+      "mean_abs_channel_error": 0.3630515769675926,
+      "p99_abs_channel_error": 4.0,
+      "max_abs_channel_error": 75
+    }
+  ],
+  "samples": [
+    {
+      "target_deg": 0,
+      "capture": 337,
+      "simulation_time_s": 11.2,
+      "rear_axle_progress_deg": 0.37961945131276537,
+      "chassis_heading_from_entry_axis_deg": -5.769068316665364,
+      "physical_pan_deg": -49.357112652347695,
+      "truth_xy_yaw": [
+        -4.185508022948955,
+        -6.4652205659206725,
+        -2.3446986342970497
+      ],
+      "path_mode": "bilateral_delaunay",
+      "accepted_observations": 11,
+      "image": "views-west/000.png",
+      "source": "Isaac pose replay"
+    },
+    {
+      "target_deg": 20,
+      "capture": 345,
+      "simulation_time_s": 11.466666666666667,
+      "rear_axle_progress_deg": 20.28402774795368,
+      "chassis_heading_from_entry_axis_deg": -20.56952681190223,
+      "physical_pan_deg": -56.953563644196784,
+      "truth_xy_yaw": [
+        -4.419418479416073,
+        -6.598066731286573,
+        -2.6030153658436985
+      ],
+      "path_mode": "single_boundary",
+      "accepted_observations": 9,
+      "image": "views-west/020.png",
+      "source": "Isaac pose replay"
+    },
+    {
+      "target_deg": 40,
+      "capture": 353,
+      "simulation_time_s": 11.733333333333333,
+      "rear_axle_progress_deg": 40.27753306128425,
+      "chassis_heading_from_entry_axis_deg": -38.15950450121915,
+      "physical_pan_deg": -58.92501594071395,
+      "truth_xy_yaw": [
+        -4.683547077414901,
+        -6.6535076897381575,
+        -2.910018391874623
+      ],
+      "path_mode": "single_boundary",
+      "accepted_observations": 7,
+      "image": "views-west/040.png",
+      "source": "Isaac pose replay"
+    },
+    {
+      "target_deg": 60,
+      "capture": 361,
+      "simulation_time_s": 12.0,
+      "rear_axle_progress_deg": 60.03710989521393,
+      "chassis_heading_from_entry_axis_deg": -58.56513192035001,
+      "physical_pan_deg": -58.92501594071395,
+      "truth_xy_yaw": [
+        -4.951400318373283,
+        -6.6124687663929445,
+        -3.2661637762736895
+      ],
+      "path_mode": "bilateral_delaunay",
+      "accepted_observations": 7,
+      "image": "views-west/060.png",
+      "source": "Isaac pose replay"
+    },
+    {
+      "target_deg": 80,
+      "capture": 369,
+      "simulation_time_s": 12.266666666666666,
+      "rear_axle_progress_deg": 79.65572021880135,
+      "chassis_heading_from_entry_axis_deg": -80.23043271219242,
+      "physical_pan_deg": -58.92501594071395,
+      "truth_xy_yaw": [
+        -5.1846820687385575,
+        -6.472497953599966,
+        -3.644294608526274
+      ],
+      "path_mode": "single_boundary",
+      "accepted_observations": 7,
+      "image": "views-west/080.png",
+      "source": "Isaac pose replay"
+    },
+    {
+      "target_deg": 100,
+      "capture": 377,
+      "simulation_time_s": 12.533333333333333,
+      "rear_axle_progress_deg": 99.32572095708271,
+      "chassis_heading_from_entry_axis_deg": -100.18167062394299,
+      "physical_pan_deg": -58.92501594071395,
+      "truth_xy_yaw": [
+        -5.356485290904844,
+        -6.262719062200505,
+        -3.9925093999350394
+      ],
+      "path_mode": "single_boundary",
+      "accepted_observations": 7,
+      "image": "views-west/100.png",
+      "source": "Isaac pose replay"
+    },
+    {
+      "target_deg": 120,
+      "capture": 385,
+      "simulation_time_s": 12.8,
+      "rear_axle_progress_deg": 119.09453851258425,
+      "chassis_heading_from_entry_axis_deg": -118.80664481257219,
+      "physical_pan_deg": -58.587071112948074,
+      "truth_xy_yaw": [
+        -5.4515283703578215,
+        -6.009180730593567,
+        -4.317576522625578
+      ],
+      "path_mode": "bilateral_delaunay",
+      "accepted_observations": 12,
+      "image": "views-west/120.png",
+      "source": "Isaac pose replay"
+    },
+    {
+      "target_deg": 140,
+      "capture": 394,
+      "simulation_time_s": 13.1,
+      "rear_axle_progress_deg": 141.1727708967365,
+      "chassis_heading_from_entry_axis_deg": -135.82346639458945,
+      "physical_pan_deg": -51.02062657809338,
+      "truth_xy_yaw": [
+        -5.479234273711227,
+        -5.707936082895996,
+        -4.61457608745621
+      ],
+      "path_mode": "bilateral_delaunay",
+      "accepted_observations": 14,
+      "image": "views-west/140.png",
+      "source": "Isaac pose replay"
+    },
+    {
+      "target_deg": 160,
+      "capture": 402,
+      "simulation_time_s": 13.366666666666667,
+      "rear_axle_progress_deg": 160.1314039493853,
+      "chassis_heading_from_entry_axis_deg": -153.62614952280387,
+      "physical_pan_deg": -46.14078958886831,
+      "truth_xy_yaw": [
+        -5.41536950202859,
+        -5.445606729407137,
+        -4.925291523732795
+      ],
+      "path_mode": "bilateral_delaunay",
+      "accepted_observations": 18,
+      "image": "views-west/160.png",
+      "source": "Isaac pose replay"
+    },
+    {
+      "target_deg": 180,
+      "capture": 411,
+      "simulation_time_s": 13.666666666666666,
+      "rear_axle_progress_deg": 180.55706311471326,
+      "chassis_heading_from_entry_axis_deg": -171.98708484843672,
+      "physical_pan_deg": -34.68443446501772,
+      "truth_xy_yaw": [
+        -5.25812720054298,
+        -5.186345588534616,
+        -5.245750298910826
+      ],
+      "path_mode": "bilateral_delaunay",
+      "accepted_observations": 17,
+      "image": "views-west/180.png",
+      "source": "Isaac pose replay"
+    }
+  ]
+}

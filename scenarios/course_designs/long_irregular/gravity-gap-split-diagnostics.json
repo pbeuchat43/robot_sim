@@ -1,0 +1,423 @@
+{
+  "method": "The physical survey includes retained cones only. Each divided gate is matched against world coordinates at capture time, with a 0.150 m radius and a 0.050 m advantage over other rows. Replay re-runs policy association on ordered original D455 observations and the preceding recorded issued commands with each version of the motion screen. Each live version reproduces every selected gate. The depth attribution uses projected retained cone centers 0.04 m above the floor, the logged RGB calibration, bounding boxes and optical depths.",
+  "limitations": "No stereo/RGB image sequence was saved for this run. Two projected centers in one detector box establish overlapping bearings. They do not determine the physical depth of individual pixels or prove that omissions caused the report.",
+  "course": "split-rejoin-regular",
+  "cone_layout": "missing",
+  "orientation": "mirrored",
+  "start_station_m": 20.0,
+  "lateral_offset_m": -0.15,
+  "offset_mode": "remembered",
+  "source_hashes": {
+    "autonomy/policy.py": "498f3590266f1867681a257644858feb37cc237f17925efc168649b250db63b7",
+    "autonomy/motion_filter.py": "6613e2ba14c1e8f70486ce5741ef0dcb9a5780e1c0aaabbb75b07b8fbe386444",
+    "scenarios/course_designs/long_irregular/split_score.py": "c821ea599402c80758c2e14c097232b51a729785f520f8549ed4041b5f290901",
+    "scenarios/course_designs/long_irregular/missing_cones/manifest.json": "7c2a7601dff29ad52732ef399c85e87757e9557851337c6511bf4446fe900b79",
+    "scenarios/course_designs/long_irregular/missing_cones/split-rejoin-regular.usda": "d99046ddf0730a0212d907973a3cc9b4ee713c1bba1e5828dc23b6ffbce43334"
+  },
+  "arms": {
+    "candidate": {
+      "run": ".local/runs/autonomy-20261129T130540Z-30r2qvru",
+      "hashes": {
+        "frames.jsonl": "0a7d1d6fa74b0cc340a59c37e5a8090e0efdd83ae1d32743907c789ffbcbfa57",
+        "verification.json": "0d934f65e262b085b50f845ec7c7271780d2d75cddd9f3a8aab97463e69e2e73",
+        "setup.json": "2b52c3680055c904ce3518ee83d2658fa9fbc849522fcbf201eb7ec03d5ad0b6"
+      },
+      "qualified": false,
+      "physical_branch": [
+        {
+          "station_m": 22.5039,
+          "value": "upper"
+        }
+      ],
+      "near_planned_branches": [
+        {
+          "station_m": 20.5601,
+          "value": "upper"
+        }
+      ],
+      "gate_or_path_violations": {
+        "unmatched_divided_gate": 44
+      },
+      "finish_station_m": 51.86489311501598,
+      "minimum_flange_m": 0.1564965024024801,
+      "minimum_divider_m": 0.2857261666768376,
+      "first_gravity": 292,
+      "selected_unmatched_divided_gates_on_recorded_inputs": {
+        "legacy": 44,
+        "combined": 44
+      },
+      "mandatory_rejection": 293
+    },
+    "baseline": {
+      "run": ".local/runs/autonomy-20261129T130540Z-t7wwpw84",
+      "hashes": {
+        "frames.jsonl": "5e53254549e4b58550f38747ce07e9f8b7bf72257ffe2316fade017dbce4a7fa",
+        "verification.json": "b69208638d98ee374379c1fbf5b7a1ac02345be0ac6d099544d042b0817d9e3d",
+        "setup.json": "1f996481d1f8d579cbccaa0fc9341ad70de14f2208b5bdf87131e2a03a4a4667"
+      },
+      "qualified": true,
+      "physical_branch": [
+        {
+          "station_m": 22.5039,
+          "value": "upper"
+        }
+      ],
+      "near_planned_branches": [
+        {
+          "station_m": 20.5601,
+          "value": "upper"
+        }
+      ],
+      "gate_or_path_violations": {},
+      "finish_station_m": 51.85807612348779,
+      "minimum_flange_m": 0.15565760989884014,
+      "minimum_divider_m": 0.28510059893015327,
+      "first_gravity": 363,
+      "selected_unmatched_divided_gates_on_recorded_inputs": {
+        "legacy": 0,
+        "combined": 0
+      }
+    }
+  },
+  "first_unmatched_gate": {
+    "rear_station_m": 32.7354,
+    "sequence": 408,
+    "gate_station_m": 35.695984529588486,
+    "gate_reach_m": 3.071013744390699,
+    "track_ids": [
+      72,
+      62
+    ],
+    "endpoints": [
+      {
+        "id": 72,
+        "physical": "Cone182",
+        "row": "shared divider",
+        "distance": 0.16572490119927075,
+        "margin": 0.8363833756408969,
+        "unseen": 0.0,
+        "hits": 2,
+        "track_xy": [
+          29.655973236323355,
+          -9.641798773416129
+        ]
+      },
+      {
+        "id": 62,
+        "physical": "Cone043",
+        "row": "left outer",
+        "distance": 0.029230025874832512,
+        "margin": 0.9588018259776057,
+        "unseen": 0.0,
+        "hits": 65,
+        "track_xy": [
+          30.27407244967484,
+          -10.498718300844082
+        ]
+      }
+    ]
+  },
+  "selection": {
+    "frame_ranges_inclusive": [
+      [
+        408,
+        443
+      ],
+      [
+        449,
+        450
+      ],
+      [
+        454,
+        455
+      ],
+      [
+        460,
+        461
+      ],
+      [
+        469,
+        470
+      ]
+    ],
+    "all_44_same_unordered_gate": true,
+    "near_reach_limit_m": 1.75,
+    "gate_observations_in_near_reach": 8,
+    "minimum_reach_m": 1.0024236761920233,
+    "last_violation_sequence": 470,
+    "last_violation_unseen_s": 2.066666666666669,
+    "last_logged_sequence_for_track": 504,
+    "maximum_track_error_in_flagged_gates_m": 0.19022838090496802
+  },
+  "candidate_track_72_observations": [
+    {
+      "sequence": 400,
+      "hits": 1,
+      "score": 0.9032941460609436,
+      "box_xywh_pixels": [
+        363.5686950683594,
+        200.55013275146484,
+        15.07513427734375,
+        22.260875701904297
+      ],
+      "median_depth_m": 2.9725,
+      "flat_floor": false,
+      "body_xyz_m": [
+        2.9720216968950193,
+        1.2953499472147432,
+        0.05106003007441684
+      ],
+      "inferred_xy_world": [
+        29.607379436765925,
+        -9.706539713320753
+      ],
+      "raw_nearest_cones_and_errors_m": [
+        [
+          "Cone182",
+          0.24656198137392923
+        ],
+        [
+          "Cone181",
+          0.285509619156935
+        ]
+      ],
+      "posterior_error_to_Cone182_m": 0.24656198137392923,
+      "installed_cone_centers_in_box": [
+        {
+          "prim": "Cone181",
+          "row": "shared divider",
+          "expected_optical_depth_m": 2.732
+        },
+        {
+          "prim": "Cone182",
+          "row": "shared divider",
+          "expected_optical_depth_m": 3.191
+        }
+      ]
+    },
+    {
+      "sequence": 408,
+      "hits": 2,
+      "score": 0.7892334461212158,
+      "box_xywh_pixels": [
+        377.5668029785156,
+        207.97206687927246,
+        17.27783203125,
+        30.535572052001953
+      ],
+      "median_depth_m": 2.9139999999999997,
+      "flat_floor": false,
+      "body_xyz_m": [
+        2.9008353387228154,
+        1.2064479464388456,
+        0.025492817841220927
+      ],
+      "inferred_xy_world": [
+        29.691886992237883,
+        -9.585061133612683
+      ],
+      "raw_nearest_cones_and_errors_m": [
+        [
+          "Cone182",
+          0.09858949919060848
+        ],
+        [
+          "Cone181",
+          0.43340840964463617
+        ]
+      ],
+      "posterior_error_to_Cone182_m": 0.16572490119927075,
+      "installed_cone_centers_in_box": [
+        {
+          "prim": "Cone181",
+          "row": "shared divider",
+          "expected_optical_depth_m": 2.528
+        },
+        {
+          "prim": "Cone182",
+          "row": "shared divider",
+          "expected_optical_depth_m": 2.996
+        }
+      ]
+    }
+  ],
+  "concurrent_good_track": {
+    "track_id": 61,
+    "frame": 407,
+    "hits": 58,
+    "nearest": "Cone182",
+    "error_m": 0.011171517997600309
+  },
+  "nearest_omissions_to_Cone182": [
+    {
+      "distance_m": 2.004535594841153,
+      "prim": "Cone121",
+      "row": "right outer"
+    },
+    {
+      "distance_m": 2.0676048679788708,
+      "prim": "Cone046",
+      "row": "left outer"
+    },
+    {
+      "distance_m": 2.7942505156435336,
+      "prim": "Cone177",
+      "row": "shared divider"
+    }
+  ],
+  "baseline_extra_track": {
+    "track_id": 70,
+    "first_sequence": 396,
+    "last_sequence": 409,
+    "maximum_hits": 1,
+    "observation": {
+      "sequence": 396,
+      "hits": 1,
+      "score": 0.7490874528884888,
+      "box_xywh_pixels": [
+        357.16815185546875,
+        200.3371353149414,
+        12.775360107421875,
+        25.0821475982666
+      ],
+      "median_depth_m": 3.0285,
+      "flat_floor": false,
+      "body_xyz_m": [
+        3.0297626421838544,
+        1.3499293698490507,
+        0.04644413317589091
+      ],
+      "inferred_xy_world": [
+        29.574999258579734,
+        -9.742932739717306
+      ],
+      "raw_nearest_cones_and_errors_m": [
+        [
+          "Cone181",
+          0.23755102934106107
+        ],
+        [
+          "Cone182",
+          0.29495024895935745
+        ]
+      ],
+      "posterior_error_to_Cone182_m": 0.29495024895935745,
+      "installed_cone_centers_in_box": [
+        {
+          "prim": "Cone181",
+          "row": "shared divider",
+          "expected_optical_depth_m": 2.833
+        },
+        {
+          "prim": "Cone182",
+          "row": "shared divider",
+          "expected_optical_depth_m": 3.287
+        }
+      ]
+    }
+  },
+  "fixed_association_motion_ablation": {
+    "method": "Initialize tracker 72 at its recorded first update on frame 400. Apply the same second depth observation at 408. Substitute true body-frame increments only in the prediction covariance and mean, leaving the two observed assignments and the 44 selected gates fixed. The delivered-motion replay recreates the logged track within 1e-9 m.",
+    "results": {
+      "delivered": {
+        "408": {
+          "n": 408,
+          "predict_m": 0.23528231800803331,
+          "posterior_m": 0.16572490119927075
+        },
+        "470": {
+          "n": 470,
+          "predict_m": 0.16937943101742817,
+          "posterior_m": 0.16937943101742817
+        },
+        "above_150mm_in_44_recorded_bad_gates": 44
+      },
+      "truth": {
+        "408": {
+          "n": 408,
+          "predict_m": 0.24656198137393068,
+          "posterior_m": 0.1712271834797453
+        },
+        "470": {
+          "n": 470,
+          "predict_m": 0.1712271834797468,
+          "posterior_m": 0.1712271834797468
+        },
+        "above_150mm_in_44_recorded_bad_gates": 44
+      }
+    }
+  },
+  "clean_pair_distinct_failure": {
+    "arms": {
+      "screened": {
+        "run": ".local/runs/autonomy-20261129T130713Z-j0lsklk0",
+        "hashes": {
+          "frames.jsonl": "5e16cfc24a086e1515c5a5b89b843f2539dbcc1fb6c940cf8ddd77e0614e8e4e",
+          "verification.json": "809b10bfd2a956581affd1e8871b6f246737795f9734f58cb536ccd19b4bcadc",
+          "setup.json": "825cb033076e7d880f48db88914f92e3369b8cfcef00336a93e8e6c41e46cc17"
+        },
+        "qualified": false,
+        "physical_branch": [
+          {
+            "station_m": 22.5026,
+            "value": "upper"
+          }
+        ],
+        "near_planned_branches": [
+          {
+            "station_m": 20.7257,
+            "value": "upper"
+          }
+        ],
+        "gate_or_path_violations": {
+          "outer_gate_crosses_physical_divider": 5,
+          "invalid_gate_in_divided_zone": 5
+        },
+        "finish_station_m": 51.77669763013372,
+        "minimum_flange_m": 0.18992011334323067,
+        "minimum_divider_m": 0.2839056444816742
+      },
+      "screened-legacy": {
+        "run": ".local/runs/autonomy-20261129T130713Z-w97yse6o",
+        "hashes": {
+          "frames.jsonl": "455dd28fc491b710e8890f224d3a985d19c4568f74a116f42770c090dfe500e3",
+          "verification.json": "3f8b35efa481e46808ab9a10eedb823236f903c846058337939e461e4ebd0e7f",
+          "setup.json": "7f18c20259748d211615d71b8acb8c6e3ced75083a2fa2c56e57e8692ffbc69f"
+        },
+        "qualified": false,
+        "physical_branch": [
+          {
+            "station_m": 22.5026,
+            "value": "upper"
+          }
+        ],
+        "near_planned_branches": [
+          {
+            "station_m": 20.7257,
+            "value": "upper"
+          }
+        ],
+        "gate_or_path_violations": {
+          "outer_gate_crosses_physical_divider": 5,
+          "invalid_gate_in_divided_zone": 5
+        },
+        "finish_station_m": 51.80905915246597,
+        "minimum_flange_m": 0.18971282786272636,
+        "minimum_divider_m": 0.28384695115209874
+      }
+    },
+    "sequences": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "gate_track_ids": [
+      9,
+      7
+    ],
+    "type": "Both outer rows span the physical divider at station 24.0408 m; reach 4.02 to 4.04 m. Both arms choose the same gate before native gravity is first reported."
+  },
+  "conclusion": "On the candidate recording a duplicate between two retained divider cones gained a second hit and became eligible as a gate endpoint. Existing track 61 was already tracking the tip. The duplicate remained eligible for 3.2 seconds although no subsequent detection updated it. The paired baseline produced a similar one-hit extra track, which expired. Switching motion screens on either fixed input stream preserves its own unmatched-gate result. Truth propagation alone still places the candidate endpoint beyond tolerance on every flagged capture."
+}

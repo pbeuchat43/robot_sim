@@ -1,0 +1,1413 @@
+{
+  "units": "metres, seconds and radians unless named differently",
+  "verification": "OpenUSD composition and physical cone transforms checked. The geometric tests sweep the 0.560 by 0.290 m body against 0.0425 m radius flanges along prescribed rear-axle routes. The planner diagnostic is a separate ideal-input experiment.",
+  "courses": {
+    "s": {
+      "clean": {
+        "scene": "variable_width_s_clean.usda",
+        "scene_sha256": "2ef58fc18ccda59982657f72736b89b7b8ddf1f955aaec5d4b0dd6097b85026e",
+        "cones": 208,
+        "knocked_cones": 0,
+        "minimum_cone_center_separation_m": 0.6514239495121825,
+        "overlapping_flange_pairs": 0,
+        "gap_comparison": {
+          "count_actual_chord_greater_than_nominal_width": 0,
+          "largest_chord_among_these": null,
+          "example_in_nominal_0_80m_section": null
+        },
+        "geometry_check": {
+          "source_sha256": "2b0c0e794b078d840df109f031f24c64ddf0ffcb52e4590be9e0aeeb299a27e9",
+          "route_reference": "rear axle; original points; cubic interpolation in chord-length parameter; reverse is also forward driving",
+          "body_length_m": 0.56,
+          "body_width_m": 0.29,
+          "body_midpoint_ahead_of_rear_axle_m": 0.16,
+          "flange_radius_m": 0.0425,
+          "wheelbase_m": 0.32,
+          "steering_limit_rad": 0.45,
+          "paths_modified": false,
+          "routes": {
+            "remembered": {
+              "length_m": 89.25000232404162,
+              "closed": false,
+              "number_route_points": 4058,
+              "number_checked_poses": 12172,
+              "max_input_step_m": 0.021999024374814543,
+              "max_check_step_m": 0.00733300812493809,
+              "peak_abs_curvature_per_m": 0.18431056733404855,
+              "peak_abs_steering_rad": 0.058911136009482,
+              "peak_abs_steering_deg": 3.375359459664485,
+              "peak_steering_station_m": 48.39782243848952,
+              "upper_bound_abs_steering_rad": 0.05899075351452169,
+              "upper_bound_abs_steering_deg": 3.379921206678621,
+              "max_between_sample_margin_allowance_m": 0.003982363073115577,
+              "nominal": {
+                "min_sampled_body_to_flange_m": 0.20190887772094845,
+                "min_swept_body_to_flange_lower_bound_m": 0.19805161131905188,
+                "worst_cone_index_zero_based": 94,
+                "worst_cone_row": "left continuous outer",
+                "worst_cone_xy": [
+                  40.68008939235212,
+                  8.15141163877862
+                ],
+                "worst_station_m": 65.62304682199031,
+                "worst_rear_xy": [
+                  40.60948761,
+                  7.55997478
+                ]
+              },
+              "actual": {
+                "min_sampled_body_to_flange_m": 0.20190887772094845,
+                "min_swept_body_to_flange_lower_bound_m": 0.19805161131905188,
+                "worst_cone_index_zero_based": 94,
+                "worst_cone_row": "left continuous outer",
+                "worst_cone_xy": [
+                  40.68008939235212,
+                  8.15141163877862
+                ],
+                "worst_station_m": 65.62304682199031,
+                "worst_rear_xy": [
+                  40.60948761,
+                  7.55997478
+                ]
+              },
+              "passes": true
+            },
+            "fixed": {
+              "length_m": 88.87127053270646,
+              "closed": false,
+              "number_route_points": 4058,
+              "number_checked_poses": 12172,
+              "max_input_step_m": 0.022545017198266154,
+              "max_check_step_m": 0.007515005732756208,
+              "peak_abs_curvature_per_m": 0.3903008844793642,
+              "peak_abs_steering_rad": 0.12425287192254086,
+              "peak_abs_steering_deg": 7.119165153541158,
+              "peak_steering_station_m": 56.04841095328506,
+              "upper_bound_abs_steering_rad": 0.12460705270742295,
+              "upper_bound_abs_steering_deg": 7.139458217699533,
+              "max_between_sample_margin_allowance_m": 0.004358553676574674,
+              "nominal": {
+                "min_sampled_body_to_flange_m": 0.20190887772094845,
+                "min_swept_body_to_flange_lower_bound_m": 0.19805161131905188,
+                "worst_cone_index_zero_based": 94,
+                "worst_cone_row": "left continuous outer",
+                "worst_cone_xy": [
+                  40.68008939235212,
+                  8.15141163877862
+                ],
+                "worst_station_m": 65.2443108647881,
+                "worst_rear_xy": [
+                  40.60948761,
+                  7.55997478
+                ]
+              },
+              "actual": {
+                "min_sampled_body_to_flange_m": 0.20190887772094845,
+                "min_swept_body_to_flange_lower_bound_m": 0.19805161131905188,
+                "worst_cone_index_zero_based": 94,
+                "worst_cone_row": "left continuous outer",
+                "worst_cone_xy": [
+                  40.68008939235212,
+                  8.15141163877862
+                ],
+                "worst_station_m": 65.2443108647881,
+                "worst_rear_xy": [
+                  40.60948761,
+                  7.55997478
+                ]
+              },
+              "passes": true
+            }
+          },
+          "respawn": {
+            "body_center_xy": [
+              17.81967206,
+              6.24164838
+            ],
+            "rear_xy": [
+              17.714405455026203,
+              6.362142951982686
+            ],
+            "yaw_rad": -0.85274781,
+            "nominal": {
+              "signed_body_to_flange_m": 0.6112254413231741,
+              "nearest_cone_index_zero_based": 42,
+              "nearest_cone_xy": [
+                18.55083656372163,
+                6.618735839947224
+              ],
+              "nearest_cone_row": "left continuous outer"
+            },
+            "actual": {
+              "signed_body_to_flange_m": 0.6112254413231741,
+              "nearest_cone_index_zero_based": 42,
+              "nearest_cone_xy": [
+                18.55083656372163,
+                6.618735839947224
+              ],
+              "nearest_cone_row": "left continuous outer"
+            },
+            "passes": true
+          },
+          "passed": true
+        }
+      },
+      "regular": {
+        "scene": "variable_width_s_regular.usda",
+        "scene_sha256": "cb8382af832b4e0a51a56dbe312feca04e0b00f14864b2e0f955319a7f9dd25f",
+        "cones": 204,
+        "knocked_cones": 3,
+        "minimum_cone_center_separation_m": 0.506868398550314,
+        "overlapping_flange_pairs": 0,
+        "gap_comparison": {
+          "count_actual_chord_greater_than_nominal_width": 29,
+          "largest_chord_among_these": {
+            "row": "left continuous outer",
+            "row_station_m": 65.4326,
+            "physical_chord_m": 1.6449,
+            "nominal_local_width_m": 0.8021
+          },
+          "example_in_nominal_0_80m_section": {
+            "row": "left continuous outer",
+            "row_station_m": 0.8938,
+            "physical_chord_m": 0.83,
+            "nominal_local_width_m": 0.8
+          }
+        },
+        "geometry_check": {
+          "source_sha256": "d5569d9f8adf669bfdf2b62a68b2822267ad1f8252d9436dde63cd0751ef2c20",
+          "route_reference": "rear axle; original points; cubic interpolation in chord-length parameter; reverse is also forward driving",
+          "body_length_m": 0.56,
+          "body_width_m": 0.29,
+          "body_midpoint_ahead_of_rear_axle_m": 0.16,
+          "flange_radius_m": 0.0425,
+          "wheelbase_m": 0.32,
+          "steering_limit_rad": 0.45,
+          "paths_modified": false,
+          "routes": {
+            "remembered": {
+              "length_m": 89.25000232404162,
+              "closed": false,
+              "number_route_points": 4058,
+              "number_checked_poses": 12172,
+              "max_input_step_m": 0.021999024374814543,
+              "max_check_step_m": 0.00733300812493809,
+              "peak_abs_curvature_per_m": 0.18431056733404855,
+              "peak_abs_steering_rad": 0.058911136009482,
+              "peak_abs_steering_deg": 3.375359459664485,
+              "peak_steering_station_m": 48.39782243848952,
+              "upper_bound_abs_steering_rad": 0.05899075351452169,
+              "upper_bound_abs_steering_deg": 3.379921206678621,
+              "max_between_sample_margin_allowance_m": 0.003982363073115577,
+              "nominal": {
+                "min_sampled_body_to_flange_m": 0.2017087567178719,
+                "min_swept_body_to_flange_lower_bound_m": 0.1978437962271072,
+                "worst_cone_index_zero_based": 105,
+                "worst_cone_row": "right entry outer",
+                "worst_cone_xy": [
+                  0.5580223990623315,
+                  0.226923289004771
+                ],
+                "worst_station_m": 0.007333003490909363,
+                "worst_rear_xy": [
+                  0.0034072963454333544,
+                  0.006493327199617743
+                ]
+              },
+              "actual": {
+                "min_sampled_body_to_flange_m": 0.1568344649384067,
+                "min_swept_body_to_flange_lower_bound_m": 0.15299056914786235,
+                "worst_cone_index_zero_based": 10,
+                "worst_cone_row": "left continuous outer",
+                "worst_cone_xy": [
+                  2.0827779461482345,
+                  8.695744246500672
+                ],
+                "worst_station_m": 8.484285739673545,
+                "worst_rear_xy": [
+                  2.238745296195921,
+                  8.154434732491907
+                ]
+              },
+              "passes": true
+            },
+            "fixed": {
+              "length_m": 88.87127053270646,
+              "closed": false,
+              "number_route_points": 4058,
+              "number_checked_poses": 12172,
+              "max_input_step_m": 0.022545017198266154,
+              "max_check_step_m": 0.007515005732756208,
+              "peak_abs_curvature_per_m": 0.3903008844793642,
+              "peak_abs_steering_rad": 0.12425287192254086,
+              "peak_abs_steering_deg": 7.119165153541158,
+              "peak_steering_station_m": 56.04841095328506,
+              "upper_bound_abs_steering_rad": 0.12460705270742295,
+              "upper_bound_abs_steering_deg": 7.139458217699533,
+              "max_between_sample_margin_allowance_m": 0.004358553676574674,
+              "nominal": {
+                "min_sampled_body_to_flange_m": 0.2017087567178719,
+                "min_swept_body_to_flange_lower_bound_m": 0.1978437962271072,
+                "worst_cone_index_zero_based": 105,
+                "worst_cone_row": "right entry outer",
+                "worst_cone_xy": [
+                  0.5580223990623315,
+                  0.226923289004771
+                ],
+                "worst_station_m": 0.007333003490909363,
+                "worst_rear_xy": [
+                  0.0034072963454333544,
+                  0.006493327199617743
+                ]
+              },
+              "actual": {
+                "min_sampled_body_to_flange_m": 0.1568344649384067,
+                "min_swept_body_to_flange_lower_bound_m": 0.15299056914786235,
+                "worst_cone_index_zero_based": 10,
+                "worst_cone_row": "left continuous outer",
+                "worst_cone_xy": [
+                  2.0827779461482345,
+                  8.695744246500672
+                ],
+                "worst_station_m": 8.484285739673545,
+                "worst_rear_xy": [
+                  2.238745296195921,
+                  8.154434732491907
+                ]
+              },
+              "passes": true
+            }
+          },
+          "respawn": {
+            "body_center_xy": [
+              17.81967206,
+              6.24164838
+            ],
+            "rear_xy": [
+              17.714405455026203,
+              6.362142951982686
+            ],
+            "yaw_rad": -0.85274781,
+            "nominal": {
+              "signed_body_to_flange_m": 0.6124886179708697,
+              "nearest_cone_index_zero_based": 34,
+              "nearest_cone_xy": [
+                18.338143792625438,
+                6.864116914858004
+              ],
+              "nearest_cone_row": "left continuous outer"
+            },
+            "actual": {
+              "signed_body_to_flange_m": 0.6470020997066339,
+              "nearest_cone_index_zero_based": 34,
+              "nearest_cone_xy": [
+                18.364149996538593,
+                6.886807403155852
+              ],
+              "nearest_cone_row": "left continuous outer"
+            },
+            "passes": true
+          },
+          "passed": true
+        }
+      },
+      "stress": {
+        "scene": "variable_width_s_stress.usda",
+        "scene_sha256": "47bf4b7d0b08a2ef623c0a5e8d40c61c68d07119bd82a65f1a5393598e8bb237",
+        "cones": 197,
+        "knocked_cones": 3,
+        "minimum_cone_center_separation_m": 0.40314649054153384,
+        "overlapping_flange_pairs": 0,
+        "gap_comparison": {
+          "count_actual_chord_greater_than_nominal_width": 29,
+          "largest_chord_among_these": {
+            "row": "left continuous outer",
+            "row_station_m": 65.4326,
+            "physical_chord_m": 2.5074,
+            "nominal_local_width_m": 0.8021
+          },
+          "example_in_nominal_0_80m_section": {
+            "row": "left continuous outer",
+            "row_station_m": 1.1869,
+            "physical_chord_m": 1.0852,
+            "nominal_local_width_m": 0.8
+          }
+        },
+        "geometry_check": {
+          "source_sha256": "e54cc6de9f30d8094936fb13b29347f5efb6a47487df5987363da550ae2f5e9d",
+          "route_reference": "rear axle; original points; cubic interpolation in chord-length parameter; reverse is also forward driving",
+          "body_length_m": 0.56,
+          "body_width_m": 0.29,
+          "body_midpoint_ahead_of_rear_axle_m": 0.16,
+          "flange_radius_m": 0.0425,
+          "wheelbase_m": 0.32,
+          "steering_limit_rad": 0.45,
+          "paths_modified": false,
+          "routes": {
+            "remembered": {
+              "length_m": 89.25000232404162,
+              "closed": false,
+              "number_route_points": 4058,
+              "number_checked_poses": 12172,
+              "max_input_step_m": 0.021999024374814543,
+              "max_check_step_m": 0.00733300812493809,
+              "peak_abs_curvature_per_m": 0.18431056733404855,
+              "peak_abs_steering_rad": 0.058911136009482,
+              "peak_abs_steering_deg": 3.375359459664485,
+              "peak_steering_station_m": 48.39782243848952,
+              "upper_bound_abs_steering_rad": 0.05899075351452169,
+              "upper_bound_abs_steering_deg": 3.379921206678621,
+              "max_between_sample_margin_allowance_m": 0.003982363073115577,
+              "nominal": {
+                "min_sampled_body_to_flange_m": 0.20204340963642914,
+                "min_swept_body_to_flange_lower_bound_m": 0.19818800044135215,
+                "worst_cone_index_zero_based": 56,
+                "worst_cone_row": "left continuous outer",
+                "worst_cone_xy": [
+                  41.246554226283294,
+                  8.585897135048029
+                ],
+                "worst_station_m": 66.3050161114219,
+                "worst_rear_xy": [
+                  41.13003867,
+                  8.00030114
+                ]
+              },
+              "actual": {
+                "min_sampled_body_to_flange_m": 0.05890599917359383,
+                "min_swept_body_to_flange_lower_bound_m": 0.05509809676692867,
+                "worst_cone_index_zero_based": 81,
+                "worst_cone_row": "right entry outer",
+                "worst_cone_xy": [
+                  1.0282706129880623,
+                  1.9353233570679569
+                ],
+                "worst_station_m": 1.7232557917963591,
+                "worst_rear_xy": [
+                  0.6584571329887655,
+                  1.5901710394282478
+                ]
+              },
+              "passes": true
+            },
+            "fixed": {
+              "length_m": 88.87127053270646,
+              "closed": false,
+              "number_route_points": 4058,
+              "number_checked_poses": 12172,
+              "max_input_step_m": 0.022545017198266154,
+              "max_check_step_m": 0.007515005732756208,
+              "peak_abs_curvature_per_m": 0.3903008844793642,
+              "peak_abs_steering_rad": 0.12425287192254086,
+              "peak_abs_steering_deg": 7.119165153541158,
+              "peak_steering_station_m": 56.04841095328506,
+              "upper_bound_abs_steering_rad": 0.12460705270742295,
+              "upper_bound_abs_steering_deg": 7.139458217699533,
+              "max_between_sample_margin_allowance_m": 0.004358553676574674,
+              "nominal": {
+                "min_sampled_body_to_flange_m": 0.20204340963642914,
+                "min_swept_body_to_flange_lower_bound_m": 0.19818800044135215,
+                "worst_cone_index_zero_based": 56,
+                "worst_cone_row": "left continuous outer",
+                "worst_cone_xy": [
+                  41.246554226283294,
+                  8.585897135048029
+                ],
+                "worst_station_m": 65.9262801542197,
+                "worst_rear_xy": [
+                  41.13003867,
+                  8.00030114
+                ]
+              },
+              "actual": {
+                "min_sampled_body_to_flange_m": 0.05890599917359383,
+                "min_swept_body_to_flange_lower_bound_m": 0.05509809676692867,
+                "worst_cone_index_zero_based": 81,
+                "worst_cone_row": "right entry outer",
+                "worst_cone_xy": [
+                  1.0282706129880623,
+                  1.9353233570679569
+                ],
+                "worst_station_m": 1.7232557917963591,
+                "worst_rear_xy": [
+                  0.6584571329887655,
+                  1.5901710394282478
+                ]
+              },
+              "passes": true
+            }
+          },
+          "respawn": {
+            "body_center_xy": [
+              17.81967206,
+              6.24164838
+            ],
+            "rear_xy": [
+              17.714405455026203,
+              6.362142951982686
+            ],
+            "yaw_rad": -0.85274781,
+            "nominal": {
+              "signed_body_to_flange_m": 0.6549751723595122,
+              "nearest_cone_index_zero_based": 25,
+              "nearest_cone_xy": [
+                18.076853466530736,
+                7.161193843152595
+              ],
+              "nearest_cone_row": "left continuous outer"
+            },
+            "actual": {
+              "signed_body_to_flange_m": 0.5872208761745563,
+              "nearest_cone_index_zero_based": 25,
+              "nearest_cone_xy": [
+                18.022516969915003,
+                7.113013846747622
+              ],
+              "nearest_cone_row": "left continuous outer"
+            },
+            "passes": true
+          },
+          "passed": true
+        }
+      }
+    },
+    "split": {
+      "clean": {
+        "scene": "split_rejoin_clean.usda",
+        "scene_sha256": "5ee6a114fe981c2ed53e9eb33e5ac3acc954bb3468af78d504e3d846f43ed196",
+        "cones": 173,
+        "knocked_cones": 0,
+        "minimum_cone_center_separation_m": 0.6509360271161994,
+        "overlapping_flange_pairs": 0,
+        "gap_comparison": {
+          "count_actual_chord_greater_than_nominal_width": 0,
+          "largest_chord_among_these": null,
+          "example_in_nominal_0_80m_section": null
+        },
+        "geometry_check": {
+          "source_sha256": "725ed25517380c817507b982c45f16d38d82e404a93de5909fb95d6a80da2feb",
+          "route_reference": "rear axle; original points; cubic interpolation in chord-length parameter; reverse is also forward driving",
+          "body_length_m": 0.56,
+          "body_width_m": 0.29,
+          "body_midpoint_ahead_of_rear_axle_m": 0.16,
+          "flange_radius_m": 0.0425,
+          "wheelbase_m": 0.32,
+          "steering_limit_rad": 0.45,
+          "paths_modified": false,
+          "routes": {
+            "upper": {
+              "length_m": 53.6694360270429,
+              "closed": false,
+              "number_route_points": 2397,
+              "number_checked_poses": 7189,
+              "max_input_step_m": 0.02371107195903328,
+              "max_check_step_m": 0.007903690653016326,
+              "peak_abs_curvature_per_m": 0.19852092668667723,
+              "peak_abs_steering_rad": 0.06344144588530473,
+              "peak_abs_steering_deg": 3.6349270954355637,
+              "peak_steering_station_m": 48.03870390029904,
+              "upper_bound_abs_steering_rad": 0.06353373671761949,
+              "upper_bound_abs_steering_deg": 3.6402149706149487,
+              "max_between_sample_margin_allowance_m": 0.004219442765330639,
+              "nominal": {
+                "min_sampled_body_to_flange_m": 0.19385241010830143,
+                "min_swept_body_to_flange_lower_bound_m": 0.18984655893425412,
+                "worst_cone_index_zero_based": 143,
+                "worst_cone_row": "right outer",
+                "worst_cone_xy": [
+                  36.02855334229575,
+                  0.30150023847322804
+                ],
+                "worst_station_m": 47.95805565822439,
+                "worst_rear_xy": [
+                  35.682147963249655,
+                  0.7878247836376683
+                ]
+              },
+              "actual": {
+                "min_sampled_body_to_flange_m": 0.19385241010830143,
+                "min_swept_body_to_flange_lower_bound_m": 0.18984655893425412,
+                "worst_cone_index_zero_based": 143,
+                "worst_cone_row": "right outer",
+                "worst_cone_xy": [
+                  36.02855334229575,
+                  0.30150023847322804
+                ],
+                "worst_station_m": 47.95805565822439,
+                "worst_rear_xy": [
+                  35.682147963249655,
+                  0.7878247836376683
+                ]
+              },
+              "passes": true
+            },
+            "lower": {
+              "length_m": 51.85976696993838,
+              "closed": false,
+              "number_route_points": 2397,
+              "number_checked_poses": 7189,
+              "max_input_step_m": 0.022284325988183456,
+              "max_check_step_m": 0.007428108662729471,
+              "peak_abs_curvature_per_m": 0.19852092668667723,
+              "peak_abs_steering_rad": 0.06344144588530473,
+              "peak_abs_steering_deg": 3.6349270954355637,
+              "peak_steering_station_m": 46.229036776903556,
+              "upper_bound_abs_steering_rad": 0.06353373671761949,
+              "upper_bound_abs_steering_deg": 3.6402149706149487,
+              "max_between_sample_margin_allowance_m": 0.004005992155948625,
+              "nominal": {
+                "min_sampled_body_to_flange_m": 0.19385241010830143,
+                "min_swept_body_to_flange_lower_bound_m": 0.18984655893425412,
+                "worst_cone_index_zero_based": 143,
+                "worst_cone_row": "right outer",
+                "worst_cone_xy": [
+                  36.02855334229575,
+                  0.30150023847322804
+                ],
+                "worst_station_m": 46.148388534828904,
+                "worst_rear_xy": [
+                  35.682147963249655,
+                  0.7878247836376683
+                ]
+              },
+              "actual": {
+                "min_sampled_body_to_flange_m": 0.19385241010830143,
+                "min_swept_body_to_flange_lower_bound_m": 0.18984655893425412,
+                "worst_cone_index_zero_based": 143,
+                "worst_cone_row": "right outer",
+                "worst_cone_xy": [
+                  36.02855334229575,
+                  0.30150023847322804
+                ],
+                "worst_station_m": 46.148388534828904,
+                "worst_rear_xy": [
+                  35.682147963249655,
+                  0.7878247836376683
+                ]
+              },
+              "passes": true
+            }
+          },
+          "respawn": {
+            "body_center_xy": [
+              2.58061544,
+              -0.50865409
+            ],
+            "rear_xy": [
+              2.4207167541044123,
+              -0.5143470899880728
+            ],
+            "yaw_rad": 0.035588762,
+            "nominal": {
+              "signed_body_to_flange_m": 0.20025148084538702,
+              "nearest_cone_index_zero_based": 81,
+              "nearest_cone_xy": [
+                2.8064207885601613,
+                -0.8886117284778697
+              ],
+              "nearest_cone_row": "right outer"
+            },
+            "actual": {
+              "signed_body_to_flange_m": 0.20025148084538702,
+              "nearest_cone_index_zero_based": 81,
+              "nearest_cone_xy": [
+                2.8064207885601613,
+                -0.8886117284778697
+              ],
+              "nearest_cone_row": "right outer"
+            },
+            "passes": true
+          },
+          "passed": true
+        }
+      },
+      "regular": {
+        "scene": "split_rejoin_regular.usda",
+        "scene_sha256": "296590e2cb0f6f23882c655f9c89616570edf6740e32247cad6c9f1393bdeb3b",
+        "cones": 182,
+        "knocked_cones": 6,
+        "minimum_cone_center_separation_m": 0.5040758035691901,
+        "overlapping_flange_pairs": 0,
+        "gap_comparison": {
+          "count_actual_chord_greater_than_nominal_width": 21,
+          "largest_chord_among_these": {
+            "row": "right outer",
+            "row_station_m": 13.4558,
+            "physical_chord_m": 1.4552,
+            "nominal_local_width_m": 1.24
+          },
+          "example_in_nominal_0_80m_section": {
+            "row": "left outer",
+            "row_station_m": 0.562,
+            "physical_chord_m": 0.867,
+            "nominal_local_width_m": 0.8
+          }
+        },
+        "geometry_check": {
+          "source_sha256": "76542dc88fdf14d3fb4cedc24baf12a603d97d160cde7c3dbe0b6d2840576bb3",
+          "route_reference": "rear axle; original points; cubic interpolation in chord-length parameter; reverse is also forward driving",
+          "body_length_m": 0.56,
+          "body_width_m": 0.29,
+          "body_midpoint_ahead_of_rear_axle_m": 0.16,
+          "flange_radius_m": 0.0425,
+          "wheelbase_m": 0.32,
+          "steering_limit_rad": 0.45,
+          "paths_modified": false,
+          "routes": {
+            "upper": {
+              "length_m": 53.6694360270429,
+              "closed": false,
+              "number_route_points": 2397,
+              "number_checked_poses": 7189,
+              "max_input_step_m": 0.02371107195903328,
+              "max_check_step_m": 0.007903690653016326,
+              "peak_abs_curvature_per_m": 0.19852092668667723,
+              "peak_abs_steering_rad": 0.06344144588530473,
+              "peak_abs_steering_deg": 3.6349270954355637,
+              "peak_steering_station_m": 48.03870390029904,
+              "upper_bound_abs_steering_rad": 0.06353373671761949,
+              "upper_bound_abs_steering_deg": 3.6402149706149487,
+              "max_between_sample_margin_allowance_m": 0.004219442765330639,
+              "nominal": {
+                "min_sampled_body_to_flange_m": 0.1938677169861098,
+                "min_swept_body_to_flange_lower_bound_m": 0.18986181931098486,
+                "worst_cone_index_zero_based": 145,
+                "worst_cone_row": "right outer",
+                "worst_cone_xy": [
+                  36.2067669143307,
+                  0.2727945164760423
+                ],
+                "worst_station_m": 48.12668381039366,
+                "worst_rear_xy": [
+                  35.84576526,
+                  0.74705439
+                ]
+              },
+              "actual": {
+                "min_sampled_body_to_flange_m": 0.1386715759959769,
+                "min_swept_body_to_flange_lower_bound_m": 0.13476706330306482,
+                "worst_cone_index_zero_based": 23,
+                "worst_cone_row": "left outer",
+                "worst_cone_xy": [
+                  15.58642960351555,
+                  11.019876750372521
+                ],
+                "worst_station_m": 19.91525801134852,
+                "worst_rear_xy": [
+                  15.465998701289893,
+                  10.477650486264157
+                ]
+              },
+              "passes": true
+            },
+            "lower": {
+              "length_m": 51.85976696993838,
+              "closed": false,
+              "number_route_points": 2397,
+              "number_checked_poses": 7189,
+              "max_input_step_m": 0.022284325988183456,
+              "max_check_step_m": 0.007428108662729471,
+              "peak_abs_curvature_per_m": 0.19852092668667723,
+              "peak_abs_steering_rad": 0.06344144588530473,
+              "peak_abs_steering_deg": 3.6349270954355637,
+              "peak_steering_station_m": 46.229036776903556,
+              "upper_bound_abs_steering_rad": 0.06353373671761949,
+              "upper_bound_abs_steering_deg": 3.6402149706149487,
+              "max_between_sample_margin_allowance_m": 0.004005992155948625,
+              "nominal": {
+                "min_sampled_body_to_flange_m": 0.1938677169861098,
+                "min_swept_body_to_flange_lower_bound_m": 0.18986181931098486,
+                "worst_cone_index_zero_based": 145,
+                "worst_cone_row": "right outer",
+                "worst_cone_xy": [
+                  36.2067669143307,
+                  0.2727945164760423
+                ],
+                "worst_station_m": 46.31701668699817,
+                "worst_rear_xy": [
+                  35.84576526,
+                  0.74705439
+                ]
+              },
+              "actual": {
+                "min_sampled_body_to_flange_m": 0.15674254454115327,
+                "min_swept_body_to_flange_lower_bound_m": 0.15284052719957159,
+                "worst_cone_index_zero_based": 73,
+                "worst_cone_row": "right outer",
+                "worst_cone_xy": [
+                  5.733094235032463,
+                  0.24059836745737798
+                ],
+                "worst_station_m": 5.403433150589599,
+                "worst_rear_xy": [
+                  5.173017364280815,
+                  0.3147030360295886
+                ]
+              },
+              "passes": true
+            }
+          },
+          "respawn": {
+            "body_center_xy": [
+              2.58061544,
+              -0.50865409
+            ],
+            "rear_xy": [
+              2.4207167541044123,
+              -0.5143470899880728
+            ],
+            "yaw_rad": 0.035588762,
+            "nominal": {
+              "signed_body_to_flange_m": 0.20814477087975544,
+              "nearest_cone_index_zero_based": 67,
+              "nearest_cone_xy": [
+                2.656421876807329,
+                -0.9018505502759491
+              ],
+              "nearest_cone_row": "right outer"
+            },
+            "actual": {
+              "signed_body_to_flange_m": 0.1851841802702925,
+              "nearest_cone_index_zero_based": 67,
+              "nearest_cone_xy": [
+                2.6547066725999287,
+                -0.8789364792849322
+              ],
+              "nearest_cone_row": "right outer"
+            },
+            "passes": true
+          },
+          "passed": true
+        }
+      },
+      "stress": {
+        "scene": "split_rejoin_stress.usda",
+        "scene_sha256": "edc1e32794952a7cb8d69b19f368a8e41509fcd6cd72f7c949629552e25663ce",
+        "cones": 190,
+        "knocked_cones": 6,
+        "minimum_cone_center_separation_m": 0.3946632946164768,
+        "overlapping_flange_pairs": 0,
+        "gap_comparison": {
+          "count_actual_chord_greater_than_nominal_width": 33,
+          "largest_chord_among_these": {
+            "row": "right outer",
+            "row_station_m": 13.4558,
+            "physical_chord_m": 2.1904,
+            "nominal_local_width_m": 1.24
+          },
+          "example_in_nominal_0_80m_section": {
+            "row": "left outer",
+            "row_station_m": 0.767,
+            "physical_chord_m": 1.1911,
+            "nominal_local_width_m": 0.8
+          }
+        },
+        "geometry_check": {
+          "source_sha256": "8a36b9a56dc12490aaa6fa5142d88d79ddf2943568f4b06431456fecbfb53bc7",
+          "route_reference": "rear axle; original points; cubic interpolation in chord-length parameter; reverse is also forward driving",
+          "body_length_m": 0.56,
+          "body_width_m": 0.29,
+          "body_midpoint_ahead_of_rear_axle_m": 0.16,
+          "flange_radius_m": 0.0425,
+          "wheelbase_m": 0.32,
+          "steering_limit_rad": 0.45,
+          "paths_modified": false,
+          "routes": {
+            "upper": {
+              "length_m": 53.6694360270429,
+              "closed": false,
+              "number_route_points": 2397,
+              "number_checked_poses": 7189,
+              "max_input_step_m": 0.02371107195903328,
+              "max_check_step_m": 0.007903690653016326,
+              "peak_abs_curvature_per_m": 0.19852092668667723,
+              "peak_abs_steering_rad": 0.06344144588530473,
+              "peak_abs_steering_deg": 3.6349270954355637,
+              "peak_steering_station_m": 48.03870390029904,
+              "upper_bound_abs_steering_rad": 0.06353373671761949,
+              "upper_bound_abs_steering_deg": 3.6402149706149487,
+              "max_between_sample_margin_allowance_m": 0.004219442765330639,
+              "nominal": {
+                "min_sampled_body_to_flange_m": 0.1938611910213747,
+                "min_swept_body_to_flange_lower_bound_m": 0.18985533531312818,
+                "worst_cone_index_zero_based": 49,
+                "worst_cone_row": "right outer",
+                "worst_cone_xy": [
+                  1.263316906698914,
+                  -0.8314240622659799
+                ],
+                "worst_station_m": 0.9824422939359452,
+                "worst_rear_xy": [
+                  0.9183109671819405,
+                  -0.3448101472853469
+                ]
+              },
+              "actual": {
+                "min_sampled_body_to_flange_m": -0.1788368045416305,
+                "min_swept_body_to_flange_lower_bound_m": -0.18264892613844563,
+                "worst_cone_index_zero_based": 16,
+                "worst_cone_row": "left outer",
+                "worst_cone_xy": [
+                  15.003474751764173,
+                  10.03717593752907
+                ],
+                "worst_station_m": 19.25458065386819,
+                "worst_rear_xy": [
+                  14.981725810523622,
+                  10.028300585308248
+                ]
+              },
+              "passes": false
+            },
+            "lower": {
+              "length_m": 51.85976696993838,
+              "closed": false,
+              "number_route_points": 2397,
+              "number_checked_poses": 7189,
+              "max_input_step_m": 0.022284325988183456,
+              "max_check_step_m": 0.007428108662729471,
+              "peak_abs_curvature_per_m": 0.19852092668667723,
+              "peak_abs_steering_rad": 0.06344144588530473,
+              "peak_abs_steering_deg": 3.6349270954355637,
+              "peak_steering_station_m": 46.229036776903556,
+              "upper_bound_abs_steering_rad": 0.06353373671761949,
+              "upper_bound_abs_steering_deg": 3.6402149706149487,
+              "max_between_sample_margin_allowance_m": 0.004005992155948625,
+              "nominal": {
+                "min_sampled_body_to_flange_m": 0.1938611910213747,
+                "min_swept_body_to_flange_lower_bound_m": 0.18985533531312818,
+                "worst_cone_index_zero_based": 49,
+                "worst_cone_row": "right outer",
+                "worst_cone_xy": [
+                  1.263316906698914,
+                  -0.8314240622659799
+                ],
+                "worst_station_m": 0.9824422939359452,
+                "worst_rear_xy": [
+                  0.9183109671819405,
+                  -0.3448101472853469
+                ]
+              },
+              "actual": {
+                "min_sampled_body_to_flange_m": -0.1255327200450854,
+                "min_swept_body_to_flange_lower_bound_m": -0.12920832243548577,
+                "worst_cone_index_zero_based": 86,
+                "worst_cone_row": "right outer",
+                "worst_cone_xy": [
+                  15.865277739013612,
+                  9.823816891144011
+                ],
+                "worst_station_m": 19.67340647154131,
+                "worst_rear_xy": [
+                  15.65572458,
+                  9.79827473
+                ]
+              },
+              "passes": false
+            }
+          },
+          "respawn": {
+            "body_center_xy": [
+              2.58061544,
+              -0.50865409
+            ],
+            "rear_xy": [
+              2.4207167541044123,
+              -0.5143470899880728
+            ],
+            "yaw_rad": 0.035588762,
+            "nominal": {
+              "signed_body_to_flange_m": 0.2093730790535888,
+              "nearest_cone_index_zero_based": 52,
+              "nearest_cone_xy": [
+                2.6222640674345894,
+                -0.9042957843563608
+              ],
+              "nearest_cone_row": "right outer"
+            },
+            "actual": {
+              "signed_body_to_flange_m": 0.14967961225255016,
+              "nearest_cone_index_zero_based": 52,
+              "nearest_cone_xy": [
+                2.6181570147941393,
+                -0.8447107215763295
+              ],
+              "nearest_cone_row": "right outer"
+            },
+            "passes": true
+          },
+          "passed": false
+        }
+      }
+    },
+    "shuttle": {
+      "clean": {
+        "scene": "double_turnaround_clean.usda",
+        "scene_sha256": "15132365a099ebfbfb7bd023a8245f20721cacc16fe24249bc3904e3ca89f76b",
+        "cones": 195,
+        "knocked_cones": 0,
+        "minimum_cone_center_separation_m": 0.6188481899524089,
+        "overlapping_flange_pairs": 0,
+        "gap_comparison": {
+          "count_actual_chord_greater_than_nominal_width": 0,
+          "largest_chord_among_these": null,
+          "example_in_nominal_0_80m_section": null
+        },
+        "geometry_check": {
+          "source_sha256": "5f9c9dee4031514b32ea660e4fdc9e9c0e4e41257a95cdb3f5efe4e7cb9f1dc5",
+          "route_reference": "rear axle; original points; cubic interpolation in chord-length parameter; reverse is also forward driving",
+          "body_length_m": 0.56,
+          "body_width_m": 0.29,
+          "body_midpoint_ahead_of_rear_axle_m": 0.16,
+          "flange_radius_m": 0.0425,
+          "wheelbase_m": 0.32,
+          "steering_limit_rad": 0.45,
+          "paths_modified": false,
+          "routes": {
+            "shuttle": {
+              "length_m": 121.13800441134498,
+              "closed": true,
+              "number_route_points": 5488,
+              "number_checked_poses": 16462,
+              "max_input_step_m": 0.023612424533564973,
+              "max_check_step_m": 0.007870808177855793,
+              "peak_abs_curvature_per_m": 1.3500698875565826,
+              "peak_abs_steering_rad": 0.40780358528425265,
+              "peak_abs_steering_deg": 23.365424307091004,
+              "peak_steering_station_m": 92.15077459976678,
+              "upper_bound_abs_steering_rad": 0.4114283590278759,
+              "upper_bound_abs_steering_deg": 23.57310854429045,
+              "max_between_sample_margin_allowance_m": 0.005987181280530409,
+              "nominal": {
+                "min_sampled_body_to_flange_m": 0.13614652781023115,
+                "min_swept_body_to_flange_lower_bound_m": 0.13043481905840693,
+                "worst_cone_index_zero_based": 87,
+                "worst_cone_row": "left outer",
+                "worst_cone_xy": [
+                  36.30553923896739,
+                  1.1651109963561044
+                ],
+                "worst_station_m": 29.690699771755657,
+                "worst_rear_xy": [
+                  35.70775315,
+                  1.15577932
+                ]
+              },
+              "actual": {
+                "min_sampled_body_to_flange_m": 0.13614652781023115,
+                "min_swept_body_to_flange_lower_bound_m": 0.13043481905840693,
+                "worst_cone_index_zero_based": 87,
+                "worst_cone_row": "left outer",
+                "worst_cone_xy": [
+                  36.30553923896739,
+                  1.1651109963561044
+                ],
+                "worst_station_m": 29.690699771755657,
+                "worst_rear_xy": [
+                  35.70775315,
+                  1.15577932
+                ]
+              },
+              "passes": true
+            },
+            "shuttle_reverse": {
+              "length_m": 121.13800441134498,
+              "closed": true,
+              "number_route_points": 5488,
+              "number_checked_poses": 16462,
+              "max_input_step_m": 0.023612424533564973,
+              "max_check_step_m": 0.007870808177855793,
+              "peak_abs_curvature_per_m": 1.35006988755658,
+              "peak_abs_steering_rad": 0.4078035852842519,
+              "peak_abs_steering_deg": 23.36542430709096,
+              "peak_steering_station_m": 28.987005544539645,
+              "upper_bound_abs_steering_rad": 0.41142835902789704,
+              "upper_bound_abs_steering_deg": 23.57310854429166,
+              "max_between_sample_margin_allowance_m": 0.0059871812805231935,
+              "nominal": {
+                "min_sampled_body_to_flange_m": 0.1361462197435581,
+                "min_swept_body_to_flange_lower_bound_m": 0.13043453618351464,
+                "worst_cone_index_zero_based": 86,
+                "worst_cone_row": "left outer",
+                "worst_cone_xy": [
+                  35.7786622662363,
+                  1.5863035169260336
+                ],
+                "worst_station_m": 91.19785447270267,
+                "worst_rear_xy": [
+                  35.901652575792276,
+                  1.0006479535155977
+                ]
+              },
+              "actual": {
+                "min_sampled_body_to_flange_m": 0.1361462197435581,
+                "min_swept_body_to_flange_lower_bound_m": 0.13043453618351464,
+                "worst_cone_index_zero_based": 86,
+                "worst_cone_row": "left outer",
+                "worst_cone_xy": [
+                  35.7786622662363,
+                  1.5863035169260336
+                ],
+                "worst_station_m": 91.19785447270267,
+                "worst_rear_xy": [
+                  35.901652575792276,
+                  1.0006479535155977
+                ]
+              },
+              "passes": true
+            }
+          },
+          "respawn": {
+            "body_center_xy": [
+              14.4957797,
+              10.31088224
+            ],
+            "rear_xy": [
+              14.34313204355458,
+              10.358826926689147
+            ],
+            "yaw_rad": -0.304330274,
+            "nominal": {
+              "signed_body_to_flange_m": 0.463554348814849,
+              "nearest_cone_index_zero_based": 45,
+              "nearest_cone_xy": [
+                14.952533611698275,
+                10.849834324399502
+              ],
+              "nearest_cone_row": "left outer"
+            },
+            "actual": {
+              "signed_body_to_flange_m": 0.463554348814849,
+              "nearest_cone_index_zero_based": 45,
+              "nearest_cone_xy": [
+                14.952533611698275,
+                10.849834324399502
+              ],
+              "nearest_cone_row": "left outer"
+            },
+            "passes": true
+          },
+          "passed": true
+        }
+      },
+      "regular": {
+        "scene": "double_turnaround_regular.usda",
+        "scene_sha256": "009ba510e42367ccdb4ecb2c33632f18cfbf678521dc881744d86ecbb8022f12",
+        "cones": 206,
+        "knocked_cones": 4,
+        "minimum_cone_center_separation_m": 0.4723288710717599,
+        "overlapping_flange_pairs": 0,
+        "gap_comparison": {
+          "count_actual_chord_greater_than_nominal_width": 25,
+          "largest_chord_among_these": {
+            "row": "right outer",
+            "row_station_m": 29.7163,
+            "physical_chord_m": 1.6884,
+            "nominal_local_width_m": 1.465
+          },
+          "example_in_nominal_0_80m_section": {
+            "row": "left outer",
+            "row_station_m": 13.4634,
+            "physical_chord_m": 0.8787,
+            "nominal_local_width_m": 0.8
+          }
+        },
+        "geometry_check": {
+          "source_sha256": "33d83a87c135190094a205f5fa8fee20924d2fbcc028727b082df4297c2c798f",
+          "route_reference": "rear axle; original points; cubic interpolation in chord-length parameter; reverse is also forward driving",
+          "body_length_m": 0.56,
+          "body_width_m": 0.29,
+          "body_midpoint_ahead_of_rear_axle_m": 0.16,
+          "flange_radius_m": 0.0425,
+          "wheelbase_m": 0.32,
+          "steering_limit_rad": 0.45,
+          "paths_modified": false,
+          "routes": {
+            "shuttle": {
+              "length_m": 121.13800441134498,
+              "closed": true,
+              "number_route_points": 5488,
+              "number_checked_poses": 16462,
+              "max_input_step_m": 0.023612424533564973,
+              "max_check_step_m": 0.007870808177855793,
+              "peak_abs_curvature_per_m": 1.3500698875565826,
+              "peak_abs_steering_rad": 0.40780358528425265,
+              "peak_abs_steering_deg": 23.365424307091004,
+              "peak_steering_station_m": 92.15077459976678,
+              "upper_bound_abs_steering_rad": 0.4114283590278759,
+              "upper_bound_abs_steering_deg": 23.57310854429045,
+              "max_between_sample_margin_allowance_m": 0.005987181280530409,
+              "nominal": {
+                "min_sampled_body_to_flange_m": 0.13614842091905643,
+                "min_swept_body_to_flange_lower_bound_m": 0.13043667397633593,
+                "worst_cone_index_zero_based": 181,
+                "worst_cone_row": "right outer",
+                "worst_cone_xy": [
+                  36.53666275954144,
+                  0.5570815216645161
+                ],
+                "worst_station_m": 30.130510188257173,
+                "worst_rear_xy": [
+                  36.01434427,
+                  0.84745021
+                ]
+              },
+              "actual": {
+                "min_sampled_body_to_flange_m": 0.10590315111511883,
+                "min_swept_body_to_flange_lower_bound_m": 0.10018329024625267,
+                "worst_cone_index_zero_based": 70,
+                "worst_cone_row": "left outer",
+                "worst_cone_xy": [
+                  35.50898371888273,
+                  1.6361421889677399
+                ],
+                "worst_station_m": 29.052974672411143,
+                "worst_rear_xy": [
+                  35.09191398,
+                  1.24684966
+                ]
+              },
+              "passes": true
+            },
+            "shuttle_reverse": {
+              "length_m": 121.13800441134498,
+              "closed": true,
+              "number_route_points": 5488,
+              "number_checked_poses": 16462,
+              "max_input_step_m": 0.023612424533564973,
+              "max_check_step_m": 0.007870808177855793,
+              "peak_abs_curvature_per_m": 1.35006988755658,
+              "peak_abs_steering_rad": 0.4078035852842519,
+              "peak_abs_steering_deg": 23.36542430709096,
+              "peak_steering_station_m": 28.987005544539645,
+              "upper_bound_abs_steering_rad": 0.41142835902789704,
+              "upper_bound_abs_steering_deg": 23.57310854429166,
+              "max_between_sample_margin_allowance_m": 0.0059871812805231935,
+              "nominal": {
+                "min_sampled_body_to_flange_m": 0.13584690506353028,
+                "min_swept_body_to_flange_lower_bound_m": 0.1298598835952573,
+                "worst_cone_index_zero_based": 179,
+                "worst_cone_row": "right outer",
+                "worst_cone_xy": [
+                  36.17598652749753,
+                  -0.4585235913575787
+                ],
+                "worst_station_m": 89.55589560328409,
+                "worst_rear_xy": [
+                  35.58451018,
+                  -0.35554728
+                ]
+              },
+              "actual": {
+                "min_sampled_body_to_flange_m": 0.10582802477503733,
+                "min_swept_body_to_flange_lower_bound_m": 0.10011636274192098,
+                "worst_cone_index_zero_based": 70,
+                "worst_cone_row": "left outer",
+                "worst_cone_xy": [
+                  35.50898371888273,
+                  1.6361421889677399
+                ],
+                "worst_station_m": 91.38110881094748,
+                "worst_rear_xy": [
+                  35.76343469,
+                  1.12042646
+                ]
+              },
+              "passes": true
+            }
+          },
+          "respawn": {
+            "body_center_xy": [
+              14.4957797,
+              10.31088224
+            ],
+            "rear_xy": [
+              14.34313204355458,
+              10.358826926689147
+            ],
+            "yaw_rad": -0.304330274,
+            "nominal": {
+              "signed_body_to_flange_m": 0.46904085232893633,
+              "nearest_cone_index_zero_based": 37,
+              "nearest_cone_xy": [
+                14.91527352972535,
+                10.867288005513895
+              ],
+              "nearest_cone_row": "left outer"
+            },
+            "actual": {
+              "signed_body_to_flange_m": 0.44875618005798135,
+              "nearest_cone_index_zero_based": 125,
+              "nearest_cone_xy": [
+                14.368308733465927,
+                9.684017501391638
+              ],
+              "nearest_cone_row": "right outer"
+            },
+            "passes": true
+          },
+          "passed": true
+        }
+      },
+      "stress": {
+        "scene": "double_turnaround_stress.usda",
+        "scene_sha256": "307776b638373e0e30fdddadd4d7db09194cf6d23383963fea50998243202748",
+        "cones": 214,
+        "knocked_cones": 4,
+        "minimum_cone_center_separation_m": 0.3171748133711265,
+        "overlapping_flange_pairs": 0,
+        "gap_comparison": {
+          "count_actual_chord_greater_than_nominal_width": 37,
+          "largest_chord_among_these": {
+            "row": "right outer",
+            "row_station_m": 29.7163,
+            "physical_chord_m": 2.5484,
+            "nominal_local_width_m": 1.465
+          },
+          "example_in_nominal_0_80m_section": {
+            "row": "left outer",
+            "row_station_m": 13.6225,
+            "physical_chord_m": 1.0636,
+            "nominal_local_width_m": 0.8
+          }
+        },
+        "geometry_check": {
+          "source_sha256": "7d4821f9313be03499edc0c0708a2a3a1065b91d26ebb8763bbd81521bb8b9c1",
+          "route_reference": "rear axle; original points; cubic interpolation in chord-length parameter; reverse is also forward driving",
+          "body_length_m": 0.56,
+          "body_width_m": 0.29,
+          "body_midpoint_ahead_of_rear_axle_m": 0.16,
+          "flange_radius_m": 0.0425,
+          "wheelbase_m": 0.32,
+          "steering_limit_rad": 0.45,
+          "paths_modified": false,
+          "routes": {
+            "shuttle": {
+              "length_m": 121.13800441134498,
+              "closed": true,
+              "number_route_points": 5488,
+              "number_checked_poses": 16462,
+              "max_input_step_m": 0.023612424533564973,
+              "max_check_step_m": 0.007870808177855793,
+              "peak_abs_curvature_per_m": 1.3500698875565826,
+              "peak_abs_steering_rad": 0.40780358528425265,
+              "peak_abs_steering_deg": 23.365424307091004,
+              "peak_steering_station_m": 92.15077459976678,
+              "upper_bound_abs_steering_rad": 0.4114283590278759,
+              "upper_bound_abs_steering_deg": 23.57310854429045,
+              "max_between_sample_margin_allowance_m": 0.005987181280530409,
+              "nominal": {
+                "min_sampled_body_to_flange_m": 0.13614567297473018,
+                "min_swept_body_to_flange_lower_bound_m": 0.1304340586247852,
+                "worst_cone_index_zero_based": 53,
+                "worst_cone_row": "right outer",
+                "worst_cone_xy": [
+                  -4.875702502207711,
+                  -7.105202844412775
+                ],
+                "worst_station_m": 90.06900532098554,
+                "worst_rear_xy": [
+                  -4.4598749550135235,
+                  -6.675318903510211
+                ]
+              },
+              "actual": {
+                "min_sampled_body_to_flange_m": -0.16005013636951004,
+                "min_swept_body_to_flange_lower_bound_m": -0.16392922045616393,
+                "worst_cone_index_zero_based": 140,
+                "worst_cone_row": "right outer",
+                "worst_cone_xy": [
+                  20.48691484720728,
+                  1.0198341688926351
+                ],
+                "worst_station_m": 48.64178225322294,
+                "worst_rear_xy": [
+                  20.46155274126132,
+                  1.0092676088940866
+                ]
+              },
+              "passes": false
+            },
+            "shuttle_reverse": {
+              "length_m": 121.13800441134498,
+              "closed": true,
+              "number_route_points": 5488,
+              "number_checked_poses": 16462,
+              "max_input_step_m": 0.023612424533564973,
+              "max_check_step_m": 0.007870808177855793,
+              "peak_abs_curvature_per_m": 1.35006988755658,
+              "peak_abs_steering_rad": 0.4078035852842519,
+              "peak_abs_steering_deg": 23.36542430709096,
+              "peak_steering_station_m": 28.987005544539645,
+              "upper_bound_abs_steering_rad": 0.41142835902789704,
+              "upper_bound_abs_steering_deg": 23.57310854429166,
+              "max_between_sample_margin_allowance_m": 0.0059871812805231935,
+              "nominal": {
+                "min_sampled_body_to_flange_m": 0.13614720990456314,
+                "min_swept_body_to_flange_lower_bound_m": 0.13043547104499265,
+                "worst_cone_index_zero_based": 50,
+                "worst_cone_row": "left outer",
+                "worst_cone_xy": [
+                  35.068806535760565,
+                  1.668115190963401
+                ],
+                "worst_station_m": 91.68164592277354,
+                "worst_rear_xy": [
+                  35.4912159643709,
+                  1.2439787584489632
+                ]
+              },
+              "actual": {
+                "min_sampled_body_to_flange_m": -0.16005013636951013,
+                "min_swept_body_to_flange_lower_bound_m": -0.16392922045616423,
+                "worst_cone_index_zero_based": 140,
+                "worst_cone_row": "right outer",
+                "worst_cone_xy": [
+                  20.48691484720728,
+                  1.0198341688926351
+                ],
+                "worst_station_m": 72.4959978910831,
+                "worst_rear_xy": [
+                  20.46155274126132,
+                  1.0092676088940868
+                ]
+              },
+              "passes": false
+            }
+          },
+          "respawn": {
+            "body_center_xy": [
+              14.4957797,
+              10.31088224
+            ],
+            "rear_xy": [
+              14.34313204355458,
+              10.358826926689147
+            ],
+            "yaw_rad": -0.304330274,
+            "nominal": {
+              "signed_body_to_flange_m": 0.46823293253882103,
+              "nearest_cone_index_zero_based": 27,
+              "nearest_cone_xy": [
+                14.920863152448774,
+                10.864685542522624
+              ],
+              "nearest_cone_row": "left outer"
+            },
+            "actual": {
+              "signed_body_to_flange_m": 0.34145135203275834,
+              "nearest_cone_index_zero_based": 27,
+              "nearest_cone_xy": [
+                14.866818939458554,
+                10.748772069405408
+              ],
+              "nearest_cone_row": "left outer"
+            },
+            "passes": true
+          },
+          "passed": false
+        }
+      }
+    }
+  }
+}

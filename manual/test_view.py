@@ -1,16 +1,83 @@
 # Copyright (c) 2026 Paul N. Beuchat. SPDX-License-Identifier: MIT
 """Exercise the workstation gamepad mapping using SDL's virtual GameController device."""
 import ctypes as C
+import contextlib
+import io
+import json
+import math
 from pathlib import Path
 import tempfile
+from types import SimpleNamespace
 import unittest
 
 from gamepad import Gamepad
-from manual_ipc import write_camera
-from view import keyboard_command, read_snapshot
+from manual_ipc import MAX_STEERING_RAD, write_camera
+import run
+from view import Driver, Gtk, keyboard_command, read_snapshot
 
 
 class LocalInputs(unittest.TestCase):
+    def test_launcher_speed_and_grip(self):
+        settings = run.parse_args([])
+        self.assertEqual((settings.max_speed, settings.grip), (5., .8))
+        for speed,grip in ((1.,0.), (5.,1.), (2.5,.3)):
+            settings = run.parse_args(['--max-speed',str(speed),'--grip',str(grip)])
+            self.assertEqual((settings.max_speed, settings.grip), (speed,grip))
+        for option,value in (('--max-speed','0'),('--max-speed','5.01'),('--max-speed','nan'),
+                             ('--grip','-.001'),('--grip','1.01'),('--grip','nan')):
+            with self.subTest(option=option,value=value), contextlib.redirect_stderr(io.StringIO()):
+                with self.assertRaises(SystemExit):
+                    run.parse_args([option,value])
+
+    def test_full_throttle_grip_changes_and_focus_release_share_command_snapshot(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ipc = Path(tmp)
+            driver = Driver.__new__(Driver)
+            driver.args = SimpleNamespace(ipc=ipc, demo=False, max_speed=5.)
+            driver.pad = None
+            driver.pace_enabled = False
+            driver.reset_car_id = driver.reset_pace_id = 0
+            driver.win = SimpleNamespace(is_active=lambda:True)
+            driver.keys = {'w','d'}
+            driver.grip = Gtk.Adjustment(value=.5,lower=0,upper=1,step_increment=.01)
+            driver.max_speed = Gtk.Adjustment(value=5.,lower=0,upper=5,step_increment=.1)
+            driver.pace_speed, driver.pace_corner = driver.max_speed, driver.grip
+            for i,(grip,limit) in enumerate(((0.,5.),(.68,1.5),(.8,0.),(1.,3.5)),start=1):
+                driver.grip.set_value(grip)
+                driver.max_speed.set_value(limit)
+                driver.commands(i)
+                command = json.loads((ipc/'command.json').read_text())
+                self.assertEqual((command['speed_m_s'],command['steering_rad'],command['grip']), (limit,-.45,grip))
+                self.assertTrue(command['throttle_pressed'])
+            driver.keys.add('space')
+            driver.commands(i+1)
+            command = json.loads((ipc/'command.json').read_text())
+            self.assertEqual((command['speed_m_s'],command['throttle_pressed']), (0.,True))
+            driver.on_blur()
+            command = json.loads((ipc/'command.json').read_text())
+            self.assertEqual((command['speed_m_s'],command['steering_rad'],command['grip']), (0.,0.,1.))
+            self.assertFalse(driver.keys)
+            self.assertFalse(command['throttle_pressed'])
+
+    def test_trigger_stays_proportional_as_limit_changes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ipc = Path(tmp)
+            driver = Driver.__new__(Driver)
+            driver.args = SimpleNamespace(ipc=ipc, demo=False, max_speed=2.)
+            driver.pad = SimpleNamespace(sample=lambda active:(.4,0.,False), cycle_pressed=False)
+            driver.pace_enabled = False
+            driver.reset_car_id = driver.reset_pace_id = 0
+            driver.win = SimpleNamespace(is_active=lambda:True)
+            driver.keys = set()
+            driver.grip = Gtk.Adjustment(value=.8, lower=0., upper=1.)
+            driver.max_speed = Gtk.Adjustment(value=2., lower=0., upper=5., step_increment=.1)
+            driver.pace_speed, driver.pace_corner = driver.max_speed, driver.grip
+            for stamp,(limit,target) in enumerate(((2.,.8),(1.,.4),(3.5,1.4)),start=1):
+                driver.max_speed.set_value(limit)
+                driver.commands(stamp)
+                command = json.loads((ipc/'command.json').read_text())
+                self.assertAlmostEqual(command['speed_m_s'],target)
+
     def test_keyboard_steers_and_brakes(self):
         self.assertEqual(keyboard_command({'Up','a'},0,0,False), (1,1))
         self.assertEqual(keyboard_command({'Right'},.45,0,False), (.45,-1))
@@ -41,6 +108,21 @@ class LocalInputs(unittest.TestCase):
         set_axis(0, -32768)
         set_axis(5, 32767)
         self.assertEqual(pad.sample(True), (1.,1.,False))
+        # Small deflections must give a measurable, sub-degree wheel adjustment in either direction.
+        for direction in (-1, 1):
+            previous = 0.
+            for stick, low_deg, high_deg in ((.01, 0., 0.), (.021, 0., .02),
+                                             (.05, .10, .35), (.10, .35, .8),
+                                             (.25, 1., 2.2), (.50, 4., 7.), (1., 25.7, 25.8)):
+                set_axis(0, round(-32767*direction*stick))
+                angle = math.degrees(MAX_STEERING_RAD * pad.sample(True)[1]) * direction
+                with self.subTest(direction=direction, stick=stick):
+                    self.assertLessEqual(low_deg, angle)
+                    self.assertLessEqual(angle, high_deg)
+                    if stick > .01:
+                        self.assertGreater(angle, previous)
+                previous = angle
+        set_axis(0, -32768)
         sdl.SDL_JoystickSetVirtualButton(joy,3,1)
         self.assertEqual(pad.sample(True), (1.,1.,False))
         self.assertTrue(pad.cycle_pressed)

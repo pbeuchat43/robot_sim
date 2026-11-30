@@ -1,0 +1,2849 @@
+{
+  "method": "Poses use the axle midpoint. Delta vectors are forward m, left m, yaw rad in the prior vehicle frame. Raw cone correspondences use no identities or survey: prior issued speed \u00d7 measured exposure interval plus gyro yaw proposes mutual nearest pairs; a free planar rotation and translation fit uses only their two raw point sets. Truth and survey enter scoring after association. All fourteen correspondences at the latch are exactly the stored filter pairs. The two comparisons use the same authored split-clean full-course starting configuration, centered on the nearest rear station.",
+  "interpretation": "The apparent visual motion is near zero at 544 and approximately two true frame intervals at 548; inter-frame visual motion, gyro and stored exposure labels disagree. These data are consistent with a visual timing mismatch. They do not establish which renderer or sensor component was responsible. The interlock enforced its documented support bound; the stationary fresh-instance diagnostic establishes gate availability and does not measure behavior after movement.",
+  "primary": {
+    "run": ".local/runs/autonomy-20261128T162319Z-ubb78vsu",
+    "policy_sha256": "25366060b7d3b63611d11fb69eee00fd17c697af1b39583ec5636aa48f779fb9",
+    "frames_sha256": "30a7d24d69a663447dfbd2382551fb7b2e0b0cc017bb4b03916f72587ba20ffb",
+    "strict_pass": false,
+    "reference_sequence": 548,
+    "first_native_gravity_sequence": 174,
+    "latch": {
+      "sequence": 548,
+      "motion_used": {
+        "valid": false,
+        "delta": null,
+        "source": "stop",
+        "reason": "insufficient_recovery_support",
+        "prior_command": [
+          1.0,
+          -0.20007571504678173
+        ],
+        "stamp_ns": 20233333333,
+        "prior_delta": [
+          0.032440629866870845,
+          -0.003708748692992505,
+          -0.021045313691750042
+        ],
+        "cone_pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            9,
+            6
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            11,
+            7
+          ],
+          [
+            12,
+            11
+          ],
+          [
+            13,
+            14
+          ],
+          [
+            14,
+            10
+          ]
+        ],
+        "cone_delta": [
+          0.0655552516785669,
+          -0.0640303190596463,
+          -0.021045313691750042
+        ],
+        "cone_residual_m": 0.026032857437448112,
+        "command_turn_rad": -0.020582092661735808,
+        "latched": true,
+        "bridge_steps": 0,
+        "bridge_s": 0.0,
+        "bridge_m": 0.0,
+        "native_confirmations": 0,
+        "fresh_cones": true,
+        "screening_start_ns": 315803219584637,
+        "max_frame_age_ns": 500000000
+      },
+      "truth_delta": [
+        0.03329516288458213,
+        -0.0037313846510711648,
+        -0.02112263888495508
+      ],
+      "bridge_translation_disagreement_m": 0.06881329834581991,
+      "bridge_translation_threshold_m": 0.05987176876062118,
+      "individual_matches": [
+        {
+          "prev_index": 0,
+          "current_index": 3,
+          "prev_xy_m": [
+            3.3028030779216273,
+            -1.0669623331559464
+          ],
+          "current_xy_m": [
+            3.278037882937395,
+            -0.9193140538355684
+          ],
+          "gyro_constrained_translation_m": [
+            0.04483692275931217,
+            -0.07886961312955743
+          ],
+          "survey_id_previous": 111,
+          "survey_id_current": 111
+        },
+        {
+          "prev_index": 1,
+          "current_index": 4,
+          "prev_xy_m": [
+            1.3880555033128972,
+            0.026429321488923643
+          ],
+          "current_xy_m": [
+            1.3187781266837542,
+            0.08997550498529598
+          ],
+          "gyro_constrained_translation_m": [
+            0.06767598976195943,
+            -0.03577420824902683
+          ],
+          "survey_id_previous": 152,
+          "survey_id_current": 152
+        },
+        {
+          "prev_index": 2,
+          "current_index": 2,
+          "prev_xy_m": [
+            2.1847414161776584,
+            0.9966662332668329
+          ],
+          "current_xy_m": [
+            2.0734684101737906,
+            1.0927899584104903
+          ],
+          "gyro_constrained_translation_m": [
+            0.0887357542085474,
+            -0.05224816084970196
+          ],
+          "survey_id_previous": 32,
+          "survey_id_current": 32
+        },
+        {
+          "prev_index": 4,
+          "current_index": 1,
+          "prev_xy_m": [
+            1.923451118786658,
+            -0.9696064109778695
+          ],
+          "current_xy_m": [
+            1.8958691432307346,
+            -0.8837625981706765
+          ],
+          "gyro_constrained_translation_m": [
+            0.04659949343915826,
+            -0.04614330147631851
+          ],
+          "survey_id_previous": 109,
+          "survey_id_current": 109
+        },
+        {
+          "prev_index": 5,
+          "current_index": 8,
+          "prev_xy_m": [
+            1.2406446002666478,
+            -0.9542775083697499
+          ],
+          "current_xy_m": [
+            1.2128606419788244,
+            -0.8961389010219416
+          ],
+          "gyro_constrained_translation_m": [
+            0.04691067168498231,
+            -0.032813903804120526
+          ],
+          "survey_id_previous": 108,
+          "survey_id_current": 108
+        },
+        {
+          "prev_index": 6,
+          "current_index": 9,
+          "prev_xy_m": [
+            1.5097875255409337,
+            1.010138605722078
+          ],
+          "current_xy_m": [
+            1.3999819870639512,
+            1.0778562190076637
+          ],
+          "gyro_constrained_translation_m": [
+            0.0874334088884059,
+            -0.03801804277977339
+          ],
+          "survey_id_previous": 31,
+          "survey_id_current": 31
+        },
+        {
+          "prev_index": 7,
+          "current_index": 5,
+          "prev_xy_m": [
+            4.28302806593934,
+            0.8101821665182181
+          ],
+          "current_xy_m": [
+            4.181166354978536,
+            0.9951587188719891
+          ],
+          "gyro_constrained_translation_m": [
+            0.08184572555231995,
+            -0.0967687178033464
+          ],
+          "survey_id_previous": 35,
+          "survey_id_current": 35
+        },
+        {
+          "prev_index": 8,
+          "current_index": 12,
+          "prev_xy_m": [
+            2.6537936689743855,
+            -1.0093302584471733
+          ],
+          "current_xy_m": [
+            2.6270730270486724,
+            -0.8925066922872487
+          ],
+          "gyro_constrained_translation_m": [
+            0.0460840894639567,
+            -0.06173771196227007
+          ],
+          "survey_id_previous": 110,
+          "survey_id_current": 110
+        },
+        {
+          "prev_index": 9,
+          "current_index": 6,
+          "prev_xy_m": [
+            2.1223640085223976,
+            0.008638446223469085
+          ],
+          "current_xy_m": [
+            2.0526458712337416,
+            0.10330321221799363
+          ],
+          "gyro_constrained_translation_m": [
+            0.06799879627857042,
+            -0.05144650255620651
+          ],
+          "survey_id_previous": 153,
+          "survey_id_current": 153
+        },
+        {
+          "prev_index": 10,
+          "current_index": 13,
+          "prev_xy_m": [
+            3.9519860422522095,
+            -1.146886238348115
+          ],
+          "current_xy_m": [
+            3.931018348855021,
+            -0.9747702559119054
+          ],
+          "gyro_constrained_translation_m": [
+            0.042351027085189674,
+            -0.08960843236456162
+          ],
+          "survey_id_previous": 112,
+          "survey_id_current": 112
+        },
+        {
+          "prev_index": 11,
+          "current_index": 7,
+          "prev_xy_m": [
+            2.899555046060628,
+            0.9586752231085299
+          ],
+          "current_xy_m": [
+            2.788766549460161,
+            1.0844845803018108
+          ],
+          "gyro_constrained_translation_m": [
+            0.08858441998698074,
+            -0.06688306955525436
+          ],
+          "survey_id_previous": 33,
+          "survey_id_current": 33
+        },
+        {
+          "prev_index": 12,
+          "current_index": 11,
+          "prev_xy_m": [
+            3.567631862274249,
+            -0.09989485410456597
+          ],
+          "current_xy_m": [
+            3.5021584978224034,
+            0.0532220223363617
+          ],
+          "gyro_constrained_translation_m": [
+            0.06512890650578873,
+            -0.0794065070641816
+          ],
+          "survey_id_previous": 155,
+          "survey_id_current": 155
+        },
+        {
+          "prev_index": 13,
+          "current_index": 14,
+          "prev_xy_m": [
+            2.8597630699907417,
+            -0.033584755256779605
+          ],
+          "current_xy_m": [
+            2.7924738715452113,
+            0.0915225886223068
+          ],
+          "gyro_constrained_translation_m": [
+            0.06598159685134508,
+            -0.06632292615702254
+          ],
+          "survey_id_previous": 154,
+          "survey_id_current": 154
+        },
+        {
+          "prev_index": 14,
+          "current_index": 10,
+          "prev_xy_m": [
+            4.281464180683725,
+            -0.19355594289494146
+          ],
+          "current_xy_m": [
+            4.220317588633833,
+            -0.01166067759398778
+          ],
+          "gyro_constrained_translation_m": [
+            0.062326542421383024,
+            -0.09308649613565345
+          ],
+          "survey_id_previous": 156,
+          "survey_id_current": 156
+        }
+      ]
+    },
+    "comparison_window": {
+      "sequences": [
+        540,
+        564
+      ],
+      "frames_with_fit": 25,
+      "peak_native_xy_error_m": 0.06552574814947339,
+      "peak_cone_fit_xy_error_m": 0.033495396397902576,
+      "peak_gyro_cone_xy_error_m": 0.06838621805455708
+    },
+    "captures": [
+      {
+        "sequence": 540,
+        "rear_station_m": 20.233046719306024,
+        "truth_delta": [
+          0.03333045856666954,
+          0.0010353262592175585,
+          0.00569936934817683
+        ],
+        "native_delta": [
+          -0.002759914230858854,
+          -0.005317208872770292,
+          0.0023433157159553526
+        ],
+        "gyro_yaw_rad": 0.005759076519993272,
+        "unlabeled_cone_se2_delta": [
+          -3.5799636335376306e-05,
+          0.0001779312871217631,
+          6.211813580171692e-06
+        ],
+        "matched_pairs": 14,
+        "same_nearest_survey_cone": 14,
+        "free_fit_median_residual_m": 0.00024974105744937056,
+        "free_fit_p95_residual_m": 0.0006352382706113903,
+        "cone_translation_if_yaw_fixed_m": [
+          -0.0015212865398361863,
+          -0.014783905755420684
+        ],
+        "native_xy_error_m": 0.03664518674079472,
+        "free_fit_xy_error_m": 0.033377272396164545,
+        "gyro_cone_xy_error_m": 0.038273910676880164,
+        "all_raw_points_median_survey_error_m": 0.02304415419348875
+      },
+      {
+        "sequence": 541,
+        "rear_station_m": 20.266333881579147,
+        "truth_delta": [
+          0.03333146802083903,
+          -0.0008080528061532293,
+          -0.004734749843650077
+        ],
+        "native_delta": [
+          0.06699981218035012,
+          0.005573086923332027,
+          -0.001428893431604815
+        ],
+        "gyro_yaw_rad": -0.004676543561724602,
+        "unlabeled_cone_se2_delta": [
+          0.06632091282921104,
+          -0.0007232424584980579,
+          0.0013096430744535751
+        ],
+        "matched_pairs": 14,
+        "same_nearest_survey_cone": 14,
+        "free_fit_median_residual_m": 0.001348226831593643,
+        "free_fit_p95_residual_m": 0.0022596295963259318,
+        "cone_translation_if_yaw_fixed_m": [
+          0.0683845138808371,
+          0.014512379096576877
+        ],
+        "native_xy_error_m": 0.034267715749528735,
+        "free_fit_xy_error_m": 0.03298955382480479,
+        "gyro_cone_xy_error_m": 0.038254825287136245,
+        "all_raw_points_median_survey_error_m": 0.019972123292344848
+      },
+      {
+        "sequence": 542,
+        "rear_station_m": 20.29963651811686,
+        "truth_delta": [
+          0.03331364859904372,
+          -0.0026647972912575233,
+          -0.015246841500465735
+        ],
+        "native_delta": [
+          0.034548828820153483,
+          -0.0050904766143000935,
+          -0.014140121373426445
+        ],
+        "gyro_yaw_rad": -0.015044609598316737,
+        "unlabeled_cone_se2_delta": [
+          0.03344320094621267,
+          -0.00237620704755262,
+          -0.015184072819396004
+        ],
+        "matched_pairs": 11,
+        "same_nearest_survey_cone": 11,
+        "free_fit_median_residual_m": 0.0008887049948084212,
+        "free_fit_p95_residual_m": 0.002358006236151111,
+        "cone_translation_if_yaw_fixed_m": [
+          0.03305679008445672,
+          -0.002763275356156225
+        ],
+        "native_xy_error_m": 0.002722056273638925,
+        "free_fit_xy_error_m": 0.00031633548555076794,
+        "gyro_cone_xy_error_m": 0.00027508948686205974,
+        "all_raw_points_median_survey_error_m": 0.019870285449955425
+      },
+      {
+        "sequence": 543,
+        "rear_station_m": 20.332949772551515,
+        "truth_delta": [
+          0.033295991446226206,
+          -0.003690326412900874,
+          -0.020893371173051123
+        ],
+        "native_delta": [
+          0.03209481161885245,
+          -0.002875682440049212,
+          -0.021230769017589603
+        ],
+        "gyro_yaw_rad": -0.020912404640935325,
+        "unlabeled_cone_se2_delta": [
+          0.03325187415328923,
+          -0.0030940111513907305,
+          -0.020968191219332865
+        ],
+        "matched_pairs": 12,
+        "same_nearest_survey_cone": 12,
+        "free_fit_median_residual_m": 0.0011798857310614057,
+        "free_fit_p95_residual_m": 0.002264827594530162,
+        "cone_translation_if_yaw_fixed_m": [
+          0.03375443573122017,
+          -0.0034031496742151224
+        ],
+        "native_xy_error_m": 0.0014513710001902293,
+        "free_fit_xy_error_m": 0.0005979450030278685,
+        "gyro_cone_xy_error_m": 0.0005409636232555834,
+        "all_raw_points_median_survey_error_m": 0.019479809772602198
+      },
+      {
+        "sequence": 544,
+        "rear_station_m": 20.366276131994912,
+        "truth_delta": [
+          0.03329534483176935,
+          -0.003722399729415021,
+          -0.021072535099023515
+        ],
+        "native_delta": [
+          0.007633270419774184,
+          0.014244234765283192,
+          -0.006267994257586492
+        ],
+        "gyro_yaw_rad": -0.0209915337154074,
+        "unlabeled_cone_se2_delta": [
+          -1.3797795374248523e-05,
+          -0.00019499313288692116,
+          9.704032799524519e-05
+        ],
+        "matched_pairs": 13,
+        "same_nearest_survey_cone": 13,
+        "free_fit_median_residual_m": 0.00030379064883139526,
+        "free_fit_p95_residual_m": 0.0010776077803343071,
+        "cone_translation_if_yaw_fixed_m": [
+          0.0018900246399060627,
+          0.04854234759088116
+        ],
+        "native_xy_error_m": 0.03132637895117878,
+        "free_fit_xy_error_m": 0.033495396397902576,
+        "gyro_cone_xy_error_m": 0.060974568049375004,
+        "all_raw_points_median_survey_error_m": 0.06714687021389501
+      },
+      {
+        "sequence": 545,
+        "rear_station_m": 20.399590548155057,
+        "truth_delta": [
+          0.03329282754173026,
+          -0.0038433825549281393,
+          -0.02176085005553552
+        ],
+        "native_delta": [
+          0.02541848787819956,
+          -0.01443045661087704,
+          -0.016336626254789852
+        ],
+        "gyro_yaw_rad": -0.021704022784816358,
+        "unlabeled_cone_se2_delta": [
+          0.03303748264362172,
+          -0.003882281921691974,
+          -0.020892048522457657
+        ],
+        "matched_pairs": 13,
+        "same_nearest_survey_cone": 13,
+        "free_fit_median_residual_m": 0.0013835016070118018,
+        "free_fit_p95_residual_m": 0.0020007251253875407,
+        "cone_translation_if_yaw_fixed_m": [
+          0.033221019452989164,
+          -0.0023157873765526915
+        ],
+        "native_xy_error_m": 0.01319436857916282,
+        "free_fit_xy_error_m": 0.00025829087812907715,
+        "gyro_cone_xy_error_m": 0.0015292819983915868,
+        "all_raw_points_median_survey_error_m": 0.06815449916665939
+      },
+      {
+        "sequence": 546,
+        "rear_station_m": 20.432891946039618,
+        "truth_delta": [
+          0.03329446065987856,
+          -0.003765890057566095,
+          -0.02131479944712311
+        ],
+        "native_delta": [
+          0.03078179882659821,
+          -0.006932427518922671,
+          -0.020419119793928072
+        ],
+        "gyro_yaw_rad": -0.021214410678895207,
+        "unlabeled_cone_se2_delta": [
+          0.03194937970578415,
+          -0.0037475693946165643,
+          -0.021581384096956976
+        ],
+        "matched_pairs": 14,
+        "same_nearest_survey_cone": 14,
+        "free_fit_median_residual_m": 0.0015363464806538417,
+        "free_fit_p95_residual_m": 0.008739065681108273,
+        "cone_translation_if_yaw_fixed_m": [
+          0.03300081358770701,
+          -0.004963846522906323
+        ],
+        "native_xy_error_m": 0.0040423296479379705,
+        "free_fit_xy_error_m": 0.001345205716520127,
+        "gyro_cone_xy_error_m": 0.0012334213780559244,
+        "all_raw_points_median_survey_error_m": 0.07149006095300067
+      },
+      {
+        "sequence": 547,
+        "rear_station_m": 20.466157462777282,
+        "truth_delta": [
+          0.03329517403842592,
+          -0.0037309547704268455,
+          -0.02111912909583641
+        ],
+        "native_delta": [
+          0.03346685837460392,
+          -0.0038589380531792233,
+          -0.021230743578989044
+        ],
+        "gyro_yaw_rad": -0.02114419821881055,
+        "unlabeled_cone_se2_delta": [
+          0.03265493574156153,
+          -0.004074622205288508,
+          -0.021130322362421333
+        ],
+        "matched_pairs": 14,
+        "same_nearest_survey_cone": 14,
+        "free_fit_median_residual_m": 0.0009756538108828953,
+        "free_fit_p95_residual_m": 0.0020617883991094956,
+        "cone_translation_if_yaw_fixed_m": [
+          0.0327077030736731,
+          -0.004266318675118674
+        ],
+        "native_xy_error_m": 0.00021413834769362484,
+        "free_fit_xy_error_m": 0.0007266446053995091,
+        "gyro_cone_xy_error_m": 0.0007948186238850279,
+        "all_raw_points_median_survey_error_m": 0.06749871074316392
+      },
+      {
+        "sequence": 548,
+        "rear_station_m": 20.499381360479095,
+        "truth_delta": [
+          0.03329516288458213,
+          -0.0037313846510711648,
+          -0.02112263888495508
+        ],
+        "native_delta": [
+          0.022259597273525167,
+          -0.060588097776563925,
+          -0.028767353127566262
+        ],
+        "gyro_yaw_rad": -0.021045313691750042,
+        "unlabeled_cone_se2_delta": [
+          0.0661894932253575,
+          -0.008165656351192402,
+          -0.04184227943810999
+        ],
+        "matched_pairs": 14,
+        "same_nearest_survey_cone": 14,
+        "free_fit_median_residual_m": 0.0011074693847348237,
+        "free_fit_p95_residual_m": 0.0030107979622116896,
+        "cone_translation_if_yaw_fixed_m": [
+          0.0655552516785669,
+          -0.0640303190596463
+        ],
+        "native_xy_error_m": 0.057917782552429645,
+        "free_fit_xy_error_m": 0.03319186246775783,
+        "gyro_cone_xy_error_m": 0.06838621805455708,
+        "all_raw_points_median_survey_error_m": 0.019599447523653012
+      },
+      {
+        "sequence": 549,
+        "rear_station_m": 20.5308992367267,
+        "truth_delta": [
+          0.03164710653966894,
+          -0.0026746989026908956,
+          -0.015063282720960747
+        ],
+        "native_delta": [
+          0.022997098651913586,
+          -0.024021608132809923,
+          -0.017668329975968594
+        ],
+        "gyro_yaw_rad": -0.015114156908454761,
+        "unlabeled_cone_se2_delta": [
+          0.031198622997207437,
+          -0.0012451271891078758,
+          -0.015577023475838406
+        ],
+        "matched_pairs": 11,
+        "same_nearest_survey_cone": 11,
+        "free_fit_median_residual_m": 0.0008718883230901395,
+        "free_fit_p95_residual_m": 0.0046207219315647745,
+        "cone_translation_if_yaw_fixed_m": [
+          0.031193226117428807,
+          -0.0020323031442064377
+        ],
+        "native_xy_error_m": 0.023032871513060865,
+        "free_fit_xy_error_m": 0.0014982699263268661,
+        "gyro_cone_xy_error_m": 0.0007865619798920526,
+        "all_raw_points_median_survey_error_m": 0.019313295108828073
+      },
+      {
+        "sequence": 550,
+        "rear_station_m": 20.559076452207936,
+        "truth_delta": [
+          0.028331541875616744,
+          -0.0008088758417999203,
+          -0.004526420559661126
+        ],
+        "native_delta": [
+          0.027679173973285644,
+          -0.0030521103428830395,
+          -0.005009190844585936
+        ],
+        "gyro_yaw_rad": -0.004520776607250681,
+        "unlabeled_cone_se2_delta": [
+          0.028385818775182425,
+          -0.0004882955482243406,
+          -0.004818739737563933
+        ],
+        "matched_pairs": 12,
+        "same_nearest_survey_cone": 12,
+        "free_fit_median_residual_m": 0.0009591140535832848,
+        "free_fit_p95_residual_m": 0.0034367407210237066,
+        "cone_translation_if_yaw_fixed_m": [
+          0.028220544004342263,
+          -0.0011329115254220534
+        ],
+        "native_xy_error_m": 0.002336168852382359,
+        "free_fit_xy_error_m": 0.00032514259403447574,
+        "gyro_cone_xy_error_m": 0.00034251956394916987,
+        "all_raw_points_median_survey_error_m": 0.019672079765608814
+      },
+      {
+        "sequence": 551,
+        "rear_station_m": 20.58393913517734,
+        "truth_delta": [
+          0.024999999999982207,
+          -8.178906705895439e-08,
+          -4.466608310438325e-07
+        ],
+        "native_delta": [
+          0.06628595028334032,
+          0.050883058638271896,
+          -0.004362780415462368
+        ],
+        "gyro_yaw_rad": 0.00017137709980091708,
+        "unlabeled_cone_se2_delta": [
+          0.024789330340414306,
+          0.00018974825973150367,
+          -0.00010345431163913418
+        ],
+        "matched_pairs": 15,
+        "same_nearest_survey_cone": 15,
+        "free_fit_median_residual_m": 0.0008783437680932047,
+        "free_fit_p95_residual_m": 0.0020027087297713898,
+        "cone_translation_if_yaw_fixed_m": [
+          0.025123961918322557,
+          -0.0005262860614823062
+        ],
+        "native_xy_error_m": 0.06552574814947339,
+        "free_fit_xy_error_m": 0.00028357918275028534,
+        "gyro_cone_xy_error_m": 0.0005406084474984455,
+        "all_raw_points_median_survey_error_m": 0.01936601066916213
+      },
+      {
+        "sequence": 552,
+        "rear_station_m": 20.60549106487812,
+        "truth_delta": [
+          0.021666666666664093,
+          -4.891920202254596e-16,
+          0.0
+        ],
+        "native_delta": [
+          0.024823620761299726,
+          0.012981657069344345,
+          -0.004108106773042806
+        ],
+        "gyro_yaw_rad": 2.0347996908131353e-05,
+        "unlabeled_cone_se2_delta": [
+          0.021571104199547442,
+          -0.00024144300338641012,
+          7.637513659526064e-05
+        ],
+        "matched_pairs": 15,
+        "same_nearest_survey_cone": 15,
+        "free_fit_median_residual_m": 0.0010490464502472014,
+        "free_fit_p95_residual_m": 0.0025787993093408126,
+        "cone_translation_if_yaw_fixed_m": [
+          0.021433681132190685,
+          0.00046980098268913084
+        ],
+        "native_xy_error_m": 0.013360006714882572,
+        "free_fit_xy_error_m": 0.0002596669193513777,
+        "gyro_cone_xy_error_m": 0.0005243998690026459,
+        "all_raw_points_median_survey_error_m": 0.019342286761393327
+      },
+      {
+        "sequence": 553,
+        "rear_station_m": 20.623731399437016,
+        "truth_delta": [
+          0.018333333333332626,
+          2.669739429528306e-15,
+          0.0
+        ],
+        "native_delta": [
+          0.0017309071297073931,
+          0.003053131691227241,
+          -0.000757836740845124
+        ],
+        "gyro_yaw_rad": 8.262703163085171e-05,
+        "unlabeled_cone_se2_delta": [
+          1.4378423891514558e-06,
+          0.00011067290921890072,
+          -5.619071252103172e-06
+        ],
+        "matched_pairs": 15,
+        "same_nearest_survey_cone": 15,
+        "free_fit_median_residual_m": 0.00018655278017133627,
+        "free_fit_p95_residual_m": 0.00038642316148023744,
+        "cone_translation_if_yaw_fixed_m": [
+          8.779548299919782e-06,
+          -0.00015871562931846217
+        ],
+        "native_xy_error_m": 0.016880822520564023,
+        "free_fit_xy_error_m": 0.01833222956390488,
+        "gyro_cone_xy_error_m": 0.018325241119056177,
+        "all_raw_points_median_survey_error_m": 0.00928459268395416
+      },
+      {
+        "sequence": 554,
+        "rear_station_m": 20.638659322896867,
+        "truth_delta": [
+          0.014999999999998102,
+          -5.854691731421724e-16,
+          0.0
+        ],
+        "native_delta": [
+          0.025177576944457436,
+          0.0012948943082612874,
+          -0.00033893006396891516
+        ],
+        "gyro_yaw_rad": 4.421414123910313e-05,
+        "unlabeled_cone_se2_delta": [
+          0.033396323287814056,
+          -0.00023671479547615615,
+          0.00014471158327589346
+        ],
+        "matched_pairs": 13,
+        "same_nearest_survey_cone": 13,
+        "free_fit_median_residual_m": 0.0008351259137367733,
+        "free_fit_p95_residual_m": 0.001656932068075101,
+        "cone_translation_if_yaw_fixed_m": [
+          0.03317492003945732,
+          -0.00037529938653999007
+        ],
+        "native_xy_error_m": 0.010259621032472846,
+        "free_fit_xy_error_m": 0.018397846189275435,
+        "gyro_cone_xy_error_m": 0.018178794461412264,
+        "all_raw_points_median_survey_error_m": 0.019146822862470197
+      },
+      {
+        "sequence": 555,
+        "rear_station_m": 20.650263173591384,
+        "truth_delta": [
+          0.011666666666665867,
+          9.697104230710352e-16,
+          0.0
+        ],
+        "native_delta": [
+          0.012539470402704377,
+          7.824790646207203e-05,
+          -8.971532452267633e-06
+        ],
+        "gyro_yaw_rad": -4.1412263208636794e-05,
+        "unlabeled_cone_se2_delta": [
+          0.011464596262265925,
+          0.00024271190170227497,
+          -0.00016167479718561718
+        ],
+        "matched_pairs": 14,
+        "same_nearest_survey_cone": 14,
+        "free_fit_median_residual_m": 0.0007256312838673967,
+        "free_fit_p95_residual_m": 0.0015077191794028151,
+        "cone_translation_if_yaw_fixed_m": [
+          0.011616140667303876,
+          0.00019050366463350954
+        ],
+        "native_xy_error_m": 0.0008763042260016359,
+        "free_fit_xy_error_m": 0.0003158188017864365,
+        "gyro_cone_xy_error_m": 0.00019709013889577325,
+        "all_raw_points_median_survey_error_m": 0.019262450659276696
+      },
+      {
+        "sequence": 556,
+        "rear_station_m": 20.658563136993433,
+        "truth_delta": [
+          0.008333333333332872,
+          9.224392083506672e-16,
+          0.0
+        ],
+        "native_delta": [
+          0.0006170094720165489,
+          9.341371406224108e-05,
+          -6.676087808894733e-06
+        ],
+        "gyro_yaw_rad": -6.95634636840546e-07,
+        "unlabeled_cone_se2_delta": [
+          7.966143127191572e-05,
+          -0.00011796681257131292,
+          4.340762509757657e-05
+        ],
+        "matched_pairs": 14,
+        "same_nearest_survey_cone": 14,
+        "free_fit_median_residual_m": 0.0002904444476338313,
+        "free_fit_p95_residual_m": 0.0008600976095152776,
+        "cone_translation_if_yaw_fixed_m": [
+          1.0465053785768674e-06,
+          -9.719778513050947e-05
+        ],
+        "native_xy_error_m": 0.007716889273191262,
+        "free_fit_xy_error_m": 0.008254514887971248,
+        "gyro_cone_xy_error_m": 0.00833285372442929,
+        "all_raw_points_median_survey_error_m": 0.013091136598905515
+      },
+      {
+        "sequence": 557,
+        "rear_station_m": 20.66353661583168,
+        "truth_delta": [
+          0.004999999999999113,
+          -7.296680620827445e-16,
+          0.0
+        ],
+        "native_delta": [
+          0.009890391367651276,
+          0.003493245267222753,
+          -0.00020195744615255463
+        ],
+        "gyro_yaw_rad": 1.8406288610582833e-05,
+        "unlabeled_cone_se2_delta": [
+          0.013518127842116812,
+          0.0005331344033133734,
+          -0.0003017812708554221
+        ],
+        "matched_pairs": 14,
+        "same_nearest_survey_cone": 14,
+        "free_fit_median_residual_m": 0.0008913864881122614,
+        "free_fit_p95_residual_m": 0.0015389874283140725,
+        "cone_translation_if_yaw_fixed_m": [
+          0.013728160581970794,
+          -0.00022353373410713417
+        ],
+        "native_xy_error_m": 0.006009882713147242,
+        "free_fit_xy_error_m": 0.008534795499990484,
+        "gyro_cone_xy_error_m": 0.00873102253318406,
+        "all_raw_points_median_survey_error_m": 0.019603620073491253
+      },
+      {
+        "sequence": 558,
+        "rear_station_m": 20.665194442111098,
+        "truth_delta": [
+          0.00166666666666688,
+          8.260536352167058e-16,
+          0.0
+        ],
+        "native_delta": [
+          0.0018522263618358254,
+          0.00025365052328274316,
+          -0.00015024753136488487
+        ],
+        "gyro_yaw_rad": -2.544982263681558e-05,
+        "unlabeled_cone_se2_delta": [
+          0.0015204551783400966,
+          -0.00016841096482922424,
+          1.984519484728556e-05
+        ],
+        "matched_pairs": 15,
+        "same_nearest_survey_cone": 15,
+        "free_fit_median_residual_m": 0.000555281379100856,
+        "free_fit_p95_residual_m": 0.000986592184849137,
+        "cone_translation_if_yaw_fixed_m": [
+          0.0011932912631897885,
+          -3.276933612572641e-05
+        ],
+        "native_xy_error_m": 0.0003142785204756799,
+        "free_fit_xy_error_m": 0.0002230247797750769,
+        "gyro_cone_xy_error_m": 0.0004745082739081312,
+        "all_raw_points_median_survey_error_m": 0.01941735319980418
+      },
+      {
+        "sequence": 559,
+        "rear_station_m": 20.665194442111098,
+        "truth_delta": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "native_delta": [
+          1.2515582740740245e-05,
+          5.7187617151256944e-05,
+          -2.681561917963397e-05
+        ],
+        "gyro_yaw_rad": -3.0627703909250695e-05,
+        "unlabeled_cone_se2_delta": [
+          5.940835227846719e-05,
+          0.0003344610499416423,
+          -0.0001083438206838204
+        ],
+        "matched_pairs": 15,
+        "same_nearest_survey_cone": 15,
+        "free_fit_median_residual_m": 0.00021635730667836074,
+        "free_fit_p95_residual_m": 0.0010336845747310533,
+        "cone_translation_if_yaw_fixed_m": [
+          2.1115827933293474e-05,
+          0.0001179814142230895
+        ],
+        "native_xy_error_m": 5.85411254314354e-05,
+        "free_fit_xy_error_m": 0.0003396962558647183,
+        "gyro_cone_xy_error_m": 0.00011985613163868038,
+        "all_raw_points_median_survey_error_m": 0.019560705201207434
+      },
+      {
+        "sequence": 560,
+        "rear_station_m": 20.665194442111098,
+        "truth_delta": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "native_delta": [
+          -6.578403358827472e-05,
+          1.1375266537824942e-05,
+          -5.475203825680686e-06
+        ],
+        "gyro_yaw_rad": -7.5710071033840185e-06,
+        "unlabeled_cone_se2_delta": [
+          2.3723146470366885e-05,
+          6.621879177090562e-05,
+          -4.8147026372154154e-05
+        ],
+        "matched_pairs": 15,
+        "same_nearest_survey_cone": 15,
+        "free_fit_median_residual_m": 0.0002011439695905846,
+        "free_fit_p95_residual_m": 0.000551695909413588,
+        "cone_translation_if_yaw_fixed_m": [
+          1.4443610538261709e-05,
+          8.727878801462197e-06
+        ],
+        "native_xy_error_m": 6.676028582885049e-05,
+        "free_fit_xy_error_m": 7.034000328442584e-05,
+        "gyro_cone_xy_error_m": 1.6875833423982293e-05,
+        "all_raw_points_median_survey_error_m": 0.01960768091338177
+      },
+      {
+        "sequence": 561,
+        "rear_station_m": 20.665194442111098,
+        "truth_delta": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "native_delta": [
+          -5.787546176558607e-06,
+          -2.2369447719741966e-05,
+          2.027323898096725e-05
+        ],
+        "gyro_yaw_rad": -2.993416215728815e-06,
+        "unlabeled_cone_se2_delta": [
+          3.790915053869526e-05,
+          -0.00012594963362810851,
+          3.320591387016833e-05
+        ],
+        "matched_pairs": 14,
+        "same_nearest_survey_cone": 14,
+        "free_fit_median_residual_m": 0.00021857864332299222,
+        "free_fit_p95_residual_m": 0.0006047539704986419,
+        "cone_translation_if_yaw_fixed_m": [
+          -1.7323819871628565e-05,
+          -3.887987338183074e-05
+        ],
+        "native_xy_error_m": 2.3106013979742747e-05,
+        "free_fit_xy_error_m": 0.00013153103780332695,
+        "gyro_cone_xy_error_m": 4.2564765817890074e-05,
+        "all_raw_points_median_survey_error_m": 0.01972463160909107
+      },
+      {
+        "sequence": 562,
+        "rear_station_m": 20.665194442111098,
+        "truth_delta": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "native_delta": [
+          8.824315554403261e-06,
+          -1.0698727825662865e-05,
+          -1.1764006428262108e-06
+        ],
+        "gyro_yaw_rad": -7.511020391884419e-06,
+        "unlabeled_cone_se2_delta": [
+          -2.56462700720661e-06,
+          4.39996185585545e-05,
+          1.205187066921052e-05
+        ],
+        "matched_pairs": 14,
+        "same_nearest_survey_cone": 14,
+        "free_fit_median_residual_m": 0.0001780495387339097,
+        "free_fit_p95_residual_m": 0.0005665383166111966,
+        "cone_translation_if_yaw_fixed_m": [
+          -6.540749387884404e-06,
+          0.0001163138809783526
+        ],
+        "native_xy_error_m": 1.3868356863424599e-05,
+        "free_fit_xy_error_m": 4.4074298008980095e-05,
+        "gyro_cone_xy_error_m": 0.00011649764079500273,
+        "all_raw_points_median_survey_error_m": 0.019770641777854574
+      },
+      {
+        "sequence": 563,
+        "rear_station_m": 20.665194442111098,
+        "truth_delta": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "native_delta": [
+          -9.568055946060814e-05,
+          -2.4870827505316332e-05,
+          2.532700345464953e-06
+        ],
+        "gyro_yaw_rad": -2.218057329042195e-05,
+        "unlabeled_cone_se2_delta": [
+          -4.04247405989544e-05,
+          -0.00011847673507386913,
+          1.7973641771792107e-05
+        ],
+        "matched_pairs": 14,
+        "same_nearest_survey_cone": 14,
+        "free_fit_median_residual_m": 0.00019823832078159155,
+        "free_fit_p95_residual_m": 0.0008816758454494257,
+        "cone_translation_if_yaw_fixed_m": [
+          7.096163861741722e-06,
+          2.6964407868701468e-05
+        ],
+        "native_xy_error_m": 9.886014120713245e-05,
+        "free_fit_xy_error_m": 0.00012518345100793685,
+        "gyro_cone_xy_error_m": 2.7882518416785433e-05,
+        "all_raw_points_median_survey_error_m": 0.019623853075530023
+      },
+      {
+        "sequence": 564,
+        "rear_station_m": 20.665194442111098,
+        "truth_delta": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "native_delta": [
+          -8.811503436624602e-05,
+          -6.656248333027663e-05,
+          2.9262104269394966e-05
+        ],
+        "gyro_yaw_rad": 5.785090411281911e-05,
+        "unlabeled_cone_se2_delta": [
+          -0.0001278476547703633,
+          -5.056047281454257e-05,
+          -2.275509422027894e-05
+        ],
+        "matched_pairs": 14,
+        "same_nearest_survey_cone": 14,
+        "free_fit_median_residual_m": 0.0002198605949344216,
+        "free_fit_p95_residual_m": 0.0009271617735006134,
+        "cone_translation_if_yaw_fixed_m": [
+          -2.227819668798592e-05,
+          -0.00021184887337601793
+        ],
+        "native_xy_error_m": 0.00011043017462839616,
+        "free_fit_xy_error_m": 0.00013748230519420343,
+        "gyro_cone_xy_error_m": 0.0002130170490790741,
+        "all_raw_points_median_survey_error_m": 0.019520041132257335
+      }
+    ],
+    "stationary_window": {
+      "sequences": [
+        559,
+        588
+      ],
+      "rear_station_m": 20.665194442111098,
+      "max_plant_speed_m_s": 0.0,
+      "native_xy_max_m": 0.00011043017462839616,
+      "native_abs_yaw_max_rad": 5.012364515032579e-05,
+      "fresh_points_min": 14,
+      "fresh_points_max": 15
+    },
+    "fresh_instance_fixed_input_diagnostic": [
+      {
+        "seq": 589,
+        "motion_source": "stop",
+        "policy_reason": "missing_or_discontinuous_vo",
+        "gates": 0,
+        "speed_m_s": 0.0,
+        "steering_rad": 0.0
+      },
+      {
+        "seq": 590,
+        "motion_source": "native",
+        "policy_reason": "supported_gate_path",
+        "gates": 6,
+        "speed_m_s": 1.0,
+        "steering_rad": -0.13985994250195438
+      }
+    ]
+  },
+  "passing_comparisons": [
+    {
+      "run": ".local/runs/autonomy-20261128T155002Z-p5xzzhb1",
+      "policy_sha256": "15d04ff70e1e939a7548ef84279f0109d80bda88dfd2147d6548f9bb18d59c18",
+      "frames_sha256": "0468919a4fc53d892f7f34679bf92d81d49910baa11884c50263b342ccf9a4e3",
+      "strict_pass": true,
+      "reference_sequence": 548,
+      "first_native_gravity_sequence": 274,
+      "comparison_window": {
+        "sequences": [
+          540,
+          564
+        ],
+        "frames_with_fit": 25,
+        "peak_native_xy_error_m": 0.002403791098850288,
+        "peak_cone_fit_xy_error_m": 0.0016805915109091517,
+        "peak_gyro_cone_xy_error_m": 0.0009355789912239941
+      },
+      "captures": [
+        {
+          "sequence": 540,
+          "rear_station_m": 20.232915223998827,
+          "truth_delta": [
+            0.03332170674516534,
+            -0.0020590177012446177,
+            -0.011659024436746046
+          ],
+          "native_delta": [
+            0.03362656788637988,
+            -0.0015581388984398797,
+            -0.012024114532466388
+          ],
+          "gyro_yaw_rad": -0.011641323116644753,
+          "unlabeled_cone_se2_delta": [
+            0.033254631431348436,
+            -0.002317853982973933,
+            -0.01159436119427892
+          ],
+          "matched_pairs": 12,
+          "same_nearest_survey_cone": 12,
+          "free_fit_median_residual_m": 0.0011064945446094695,
+          "free_fit_p95_residual_m": 0.003420531731436083,
+          "cone_translation_if_yaw_fixed_m": [
+            0.03332648158763207,
+            -0.002038870792822778
+          ],
+          "native_xy_error_m": 0.000586361569785863,
+          "free_fit_xy_error_m": 0.00026738608502144143,
+          "gyro_cone_xy_error_m": 2.0705000351126113e-05,
+          "all_raw_points_median_survey_error_m": 0.019372024341960108
+        },
+        {
+          "sequence": 541,
+          "rear_station_m": 20.266177780581483,
+          "truth_delta": [
+            0.03332038080899811,
+            -0.002173302290551092,
+            -0.012305726694919028
+          ],
+          "native_delta": [
+            0.032880474284505135,
+            -0.0020933084472373616,
+            -0.012285310104022154
+          ],
+          "gyro_yaw_rad": -0.012286399505738184,
+          "unlabeled_cone_se2_delta": [
+            0.03247189099902048,
+            -0.0007428984025437679,
+            -0.01242862806396932
+          ],
+          "matched_pairs": 12,
+          "same_nearest_survey_cone": 12,
+          "free_fit_median_residual_m": 0.0022607865659474537,
+          "free_fit_p95_residual_m": 0.009206138627858344,
+          "cone_translation_if_yaw_fixed_m": [
+            0.03341426428974548,
+            -0.0012424457275606038
+          ],
+          "native_xy_error_m": 0.0004471205265469132,
+          "free_fit_xy_error_m": 0.0016631266459480288,
+          "gyro_cone_xy_error_m": 0.0009355789912239941,
+          "all_raw_points_median_survey_error_m": 0.020017861797812817
+        },
+        {
+          "sequence": 542,
+          "rear_station_m": 20.299405598015866,
+          "truth_delta": [
+            0.03331921748096032,
+            -0.0022688845047812572,
+            -0.012846155531121228
+          ],
+          "native_delta": [
+            0.033289390518698,
+            -0.002768652386182714,
+            -0.01241439908824036
+          ],
+          "gyro_yaw_rad": -0.012744885152763556,
+          "unlabeled_cone_se2_delta": [
+            0.03309748300321047,
+            -0.003934784155995852,
+            -0.01233700259372577
+          ],
+          "matched_pairs": 13,
+          "same_nearest_survey_cone": 13,
+          "free_fit_median_residual_m": 0.001273291822828353,
+          "free_fit_p95_residual_m": 0.00196667693147353,
+          "cone_translation_if_yaw_fixed_m": [
+            0.033432582161391666,
+            -0.0025879649686135764
+          ],
+          "native_xy_error_m": 0.000500657151110716,
+          "free_fit_xy_error_m": 0.0016805915109091517,
+          "gyro_cone_xy_error_m": 0.00033862057404822517,
+          "all_raw_points_median_survey_error_m": 0.01938479208149675
+        },
+        {
+          "sequence": 543,
+          "rear_station_m": 20.332611942074415,
+          "truth_delta": [
+            0.03331816667556419,
+            -0.00235186924307171,
+            -0.013315526009349987
+          ],
+          "native_delta": [
+            0.03298560325939885,
+            -0.0018889198596739464,
+            -0.013709231438131676
+          ],
+          "gyro_yaw_rad": -0.013357846901817341,
+          "unlabeled_cone_se2_delta": [
+            0.032931639904898,
+            -0.0012364267409373103,
+            -0.013494126022542482
+          ],
+          "matched_pairs": 14,
+          "same_nearest_survey_cone": 14,
+          "free_fit_median_residual_m": 0.0015208570934739244,
+          "free_fit_p95_residual_m": 0.0029743438366730554,
+          "cone_translation_if_yaw_fixed_m": [
+            0.03287388364805477,
+            -0.0016631988132960393
+          ],
+          "native_xy_error_m": 0.0005700180324866312,
+          "free_fit_xy_error_m": 0.0011805146843684251,
+          "gyro_cone_xy_error_m": 0.0008195452210710185,
+          "all_raw_points_median_survey_error_m": 0.019138707152310162
+        },
+        {
+          "sequence": 544,
+          "rear_station_m": 20.36576771635577,
+          "truth_delta": [
+            0.03331723014312778,
+            -0.0024234404629609255,
+            -0.013720309647190565
+          ],
+          "native_delta": [
+            0.03273639490261273,
+            -0.001928113076110497,
+            -0.013965235523224397
+          ],
+          "gyro_yaw_rad": -0.013635126891274635,
+          "unlabeled_cone_se2_delta": [
+            0.03322978364941376,
+            -0.001998988866439011,
+            -0.014137601530387232
+          ],
+          "matched_pairs": 14,
+          "same_nearest_survey_cone": 14,
+          "free_fit_median_residual_m": 0.0013483559370901527,
+          "free_fit_p95_residual_m": 0.004368153441302134,
+          "cone_translation_if_yaw_fixed_m": [
+            0.03364902873777398,
+            -0.002482012216331375
+          ],
+          "native_xy_error_m": 0.0007633602012079531,
+          "free_fit_xy_error_m": 0.0004333659505001265,
+          "gyro_cone_xy_error_m": 0.00033692871308643784,
+          "all_raw_points_median_survey_error_m": 0.018881739579891706
+        },
+        {
+          "sequence": 545,
+          "rear_station_m": 20.39889531593963,
+          "truth_delta": [
+            0.03331641169600567,
+            -0.0024843039139675165,
+            -0.014064502952020164
+          ],
+          "native_delta": [
+            0.03359304645522982,
+            -0.003048383324655303,
+            -0.013651602761165848
+          ],
+          "gyro_yaw_rad": -0.014007675681300893,
+          "unlabeled_cone_se2_delta": [
+            0.033716839386378705,
+            -0.001867369611378511,
+            -0.014175960015388237
+          ],
+          "matched_pairs": 12,
+          "same_nearest_survey_cone": 12,
+          "free_fit_median_residual_m": 0.00121733024741954,
+          "free_fit_p95_residual_m": 0.004171443745454987,
+          "cone_translation_if_yaw_fixed_m": [
+            0.03376484182743478,
+            -0.0023666420318560755
+          ],
+          "native_xy_error_m": 0.0006282613879372869,
+          "free_fit_xy_error_m": 0.0007354932147399243,
+          "gyro_cone_xy_error_m": 0.00046360964320809353,
+          "all_raw_points_median_survey_error_m": 0.019498447271736667
+        },
+        {
+          "sequence": 546,
+          "rear_station_m": 20.431954182313596,
+          "truth_delta": [
+            0.0333157037979777,
+            -0.0025357700923203316,
+            -0.014355545016293936
+          ],
+          "native_delta": [
+            0.03333901668017201,
+            -0.002153185381540253,
+            -0.014655874598866072
+          ],
+          "gyro_yaw_rad": -0.014241422499459243,
+          "unlabeled_cone_se2_delta": [
+            0.03293889140035988,
+            -0.002957573454934248,
+            -0.014046503388344631
+          ],
+          "matched_pairs": 12,
+          "same_nearest_survey_cone": 12,
+          "free_fit_median_residual_m": 0.0011581162595995405,
+          "free_fit_p95_residual_m": 0.002699295381290836,
+          "cone_translation_if_yaw_fixed_m": [
+            0.0327162904758852,
+            -0.0025822336723514416
+          ],
+          "native_xy_error_m": 0.00038329434042114684,
+          "free_fit_xy_error_m": 0.0005656020329798113,
+          "gyro_cone_xy_error_m": 0.000601211439488033,
+          "all_raw_points_median_survey_error_m": 0.019223997416036632
+        },
+        {
+          "sequence": 547,
+          "rear_station_m": 20.464978666967838,
+          "truth_delta": [
+            0.033315099575501016,
+            -0.002578888514693619,
+            -0.014599365466111625
+          ],
+          "native_delta": [
+            0.03321765393365118,
+            -0.0023677276673419595,
+            -0.01469343965425519
+          ],
+          "gyro_yaw_rad": -0.014617602342551751,
+          "unlabeled_cone_se2_delta": [
+            0.033191235212002734,
+            -0.002631639015808318,
+            -0.014703981615266239
+          ],
+          "matched_pairs": 14,
+          "same_nearest_survey_cone": 14,
+          "free_fit_median_residual_m": 0.0016027373520320046,
+          "free_fit_p95_residual_m": 0.0030294591795655807,
+          "cone_translation_if_yaw_fixed_m": [
+            0.033526471712619355,
+            -0.002968950111356894
+          ],
+          "native_xy_error_m": 0.00023256086637652064,
+          "free_fit_xy_error_m": 0.00013462910499845957,
+          "gyro_cone_xy_error_m": 0.0004436510222477541,
+          "all_raw_points_median_survey_error_m": 0.018729618332013705
+        },
+        {
+          "sequence": 548,
+          "rear_station_m": 20.497914369391555,
+          "truth_delta": [
+            0.03331460700267056,
+            -0.002613519932079908,
+            -0.014795134338977611
+          ],
+          "native_delta": [
+            0.03258208501084866,
+            -0.003174341896593128,
+            -0.014359940905224718
+          ],
+          "gyro_yaw_rad": -0.014717809145772557,
+          "unlabeled_cone_se2_delta": [
+            0.033513730730742264,
+            -0.003019593129058862,
+            -0.014570725751984506
+          ],
+          "matched_pairs": 14,
+          "same_nearest_survey_cone": 14,
+          "free_fit_median_residual_m": 0.0009300873051435278,
+          "free_fit_p95_residual_m": 0.0022404909636333783,
+          "cone_translation_if_yaw_fixed_m": [
+            0.033321492770575833,
+            -0.0025422390906708614
+          ],
+          "native_xy_error_m": 0.0009225560928112689,
+          "free_fit_xy_error_m": 0.000452267288653382,
+          "gyro_cone_xy_error_m": 7.161265357202542e-05,
+          "all_raw_points_median_survey_error_m": 0.0196313465558296
+        },
+        {
+          "sequence": 549,
+          "rear_station_m": 20.53081066222311,
+          "truth_delta": [
+            0.03331432866870193,
+            -0.002632926225995454,
+            -0.014904476481365558
+          ],
+          "native_delta": [
+            0.03393821719700356,
+            -0.0022622467643266145,
+            -0.015299936062535095
+          ],
+          "gyro_yaw_rad": -0.014893491492795537,
+          "unlabeled_cone_se2_delta": [
+            0.03313911940084413,
+            -0.0014457935870967331,
+            -0.015131241540628315
+          ],
+          "matched_pairs": 12,
+          "same_nearest_survey_cone": 12,
+          "free_fit_median_residual_m": 0.0009322419301734199,
+          "free_fit_p95_residual_m": 0.0015414146696561555,
+          "cone_translation_if_yaw_fixed_m": [
+            0.03320579082596353,
+            -0.0017892352596169947
+          ],
+          "native_xy_error_m": 0.0007256997719783791,
+          "free_fit_xy_error_m": 0.0011999925790945156,
+          "gyro_cone_xy_error_m": 0.0008506438209115046,
+          "all_raw_points_median_survey_error_m": 0.019700676419761518
+        },
+        {
+          "sequence": 550,
+          "rear_station_m": 20.56359690909482,
+          "truth_delta": [
+            0.03331402277591373,
+            -0.002654019341218892,
+            -0.015023987203472366
+          ],
+          "native_delta": [
+            0.03565767043068218,
+            -0.0031883669034012325,
+            -0.015750656049347094
+          ],
+          "gyro_yaw_rad": -0.014966255610765932,
+          "unlabeled_cone_se2_delta": [
+            0.032680683109426845,
+            -0.0030614381210098407,
+            -0.014936462282582877
+          ],
+          "matched_pairs": 14,
+          "same_nearest_survey_cone": 14,
+          "free_fit_median_residual_m": 0.0017756106887854399,
+          "free_fit_p95_residual_m": 0.005038417778877407,
+          "cone_translation_if_yaw_fixed_m": [
+            0.03315264813084462,
+            -0.0030908497392054257
+          ],
+          "native_xy_error_m": 0.002403791098850288,
+          "free_fit_xy_error_m": 0.0007530665277862653,
+          "gyro_cone_xy_error_m": 0.00046568505738992086,
+          "all_raw_points_median_survey_error_m": 0.019822521226269586
+        },
+        {
+          "sequence": 551,
+          "rear_station_m": 20.596340439451453,
+          "truth_delta": [
+            0.03331386264101258,
+            -0.0026650399114833082,
+            -0.01508600893297568
+          ],
+          "native_delta": [
+            0.033318873436643644,
+            -0.003200482463357174,
+            -0.014691100886408423
+          ],
+          "gyro_yaw_rad": -0.014914185172343683,
+          "unlabeled_cone_se2_delta": [
+            0.033509003083101785,
+            -0.0021641584098522904,
+            -0.015282406049589253
+          ],
+          "matched_pairs": 15,
+          "same_nearest_survey_cone": 15,
+          "free_fit_median_residual_m": 0.0009608965577845242,
+          "free_fit_p95_residual_m": 0.004215118120611182,
+          "cone_translation_if_yaw_fixed_m": [
+            0.033720552119285596,
+            -0.0030437438053797505
+          ],
+          "native_xy_error_m": 0.0005354659974546037,
+          "free_fit_xy_error_m": 0.0005375519238314682,
+          "gyro_cone_xy_error_m": 0.0005557094303593412,
+          "all_raw_points_median_survey_error_m": 0.01956474324242051
+        },
+        {
+          "sequence": 552,
+          "rear_station_m": 20.62895154130791,
+          "truth_delta": [
+            0.03331383566635861,
+            -0.002666916721163941,
+            -0.015096340092330296
+          ],
+          "native_delta": [
+            0.03333587220577561,
+            -0.002009805144171748,
+            -0.015612165134252199
+          ],
+          "gyro_yaw_rad": -0.015075880401954062,
+          "unlabeled_cone_se2_delta": [
+            0.03323020678555633,
+            -0.0037744709321221315,
+            -0.014725118542033722
+          ],
+          "matched_pairs": 13,
+          "same_nearest_survey_cone": 13,
+          "free_fit_median_residual_m": 0.0010350109272816506,
+          "free_fit_p95_residual_m": 0.0023004984393075693,
+          "cone_translation_if_yaw_fixed_m": [
+            0.03320406767349726,
+            -0.0025213797189694853
+          ],
+          "native_xy_error_m": 0.000657480975912341,
+          "free_fit_xy_error_m": 0.001110707036043016,
+          "gyro_cone_xy_error_m": 0.0001822910619436878,
+          "all_raw_points_median_survey_error_m": 0.019213879689224278
+        },
+        {
+          "sequence": 553,
+          "rear_station_m": 20.66151893176486,
+          "truth_delta": [
+            0.033313843119622294,
+            -0.0026664133741700416,
+            -0.015093430856618906
+          ],
+          "native_delta": [
+            0.032986207198433766,
+            -0.002542405322284675,
+            -0.015098285187562897
+          ],
+          "gyro_yaw_rad": -0.015010864620132477,
+          "unlabeled_cone_se2_delta": [
+            0.032734126885022086,
+            -0.001899300608822041,
+            -0.01537950803517318
+          ],
+          "matched_pairs": 14,
+          "same_nearest_survey_cone": 14,
+          "free_fit_median_residual_m": 0.0012897412237590708,
+          "free_fit_p95_residual_m": 0.0031239911896856027,
+          "cone_translation_if_yaw_fixed_m": [
+            0.03274807597230578,
+            -0.0028898512048790848
+          ],
+          "native_xy_error_m": 0.00035031884588965397,
+          "free_fit_xy_error_m": 0.0009615263425506866,
+          "gyro_cone_xy_error_m": 0.0006082901685664746,
+          "all_raw_points_median_survey_error_m": 0.019083603001503174
+        },
+        {
+          "sequence": 554,
+          "rear_station_m": 20.69393506805701,
+          "truth_delta": [
+            0.03331655328509188,
+            -0.002474823541926195,
+            -0.01400209012390502
+          ],
+          "native_delta": [
+            0.03339175362739711,
+            -0.0029271938522484058,
+            -0.013595620081226249
+          ],
+          "gyro_yaw_rad": -0.013957875982665909,
+          "unlabeled_cone_se2_delta": [
+            0.03376764440194879,
+            -0.00253114140468097,
+            -0.013842976167175973
+          ],
+          "matched_pairs": 15,
+          "same_nearest_survey_cone": 15,
+          "free_fit_median_residual_m": 0.0009444560731497374,
+          "free_fit_p95_residual_m": 0.005721449317376534,
+          "cone_translation_if_yaw_fixed_m": [
+            0.0337323861786607,
+            -0.0023378422304822233
+          ],
+          "native_xy_error_m": 0.0004585782257628867,
+          "free_fit_xy_error_m": 0.00045459311188411497,
+          "gyro_cone_xy_error_m": 0.0004378137447119823,
+          "all_raw_points_median_survey_error_m": 0.019458793470272344
+        },
+        {
+          "sequence": 555,
+          "rear_station_m": 20.726332558839598,
+          "truth_delta": [
+            0.03332588180844594,
+            -0.001658663861597914,
+            -0.009269959444985432
+          ],
+          "native_delta": [
+            0.033300391845584934,
+            -0.001158809296358564,
+            -0.009731043286481793
+          ],
+          "gyro_yaw_rad": -0.00933659245190777,
+          "unlabeled_cone_se2_delta": [
+            0.03307851047468713,
+            -0.0008936723054098206,
+            -0.009768459157264039
+          ],
+          "matched_pairs": 12,
+          "same_nearest_survey_cone": 12,
+          "free_fit_median_residual_m": 0.0013274635975895467,
+          "free_fit_p95_residual_m": 0.0030699906820786573,
+          "cone_translation_if_yaw_fixed_m": [
+            0.03319194028003092,
+            -0.0014306708257610379
+          ],
+          "native_xy_error_m": 0.0005005040705101957,
+          "free_fit_xy_error_m": 0.0008039929463650118,
+          "gyro_cone_xy_error_m": 0.00026442609066479485,
+          "all_raw_points_median_survey_error_m": 0.018835037774080986
+        },
+        {
+          "sequence": 556,
+          "rear_station_m": 20.75861957411913,
+          "truth_delta": [
+            0.033329681432427684,
+            -0.0011544838824652133,
+            -0.0065323715521267145
+          ],
+          "native_delta": [
+            0.033372764863480724,
+            -0.0012563105076985187,
+            -0.0065382466779472185
+          ],
+          "gyro_yaw_rad": -0.006540245906876976,
+          "unlabeled_cone_se2_delta": [
+            0.033598362238145274,
+            -0.0011343176648557218,
+            -0.006359625026333953
+          ],
+          "matched_pairs": 12,
+          "same_nearest_survey_cone": 12,
+          "free_fit_median_residual_m": 0.0011074881433216542,
+          "free_fit_p95_residual_m": 0.0021959443679256097,
+          "cone_translation_if_yaw_fixed_m": [
+            0.03347286283159834,
+            -0.0007389930986482773
+          ],
+          "native_xy_error_m": 0.00011056601484048371,
+          "free_fit_xy_error_m": 0.00026943654483704843,
+          "gyro_cone_xy_error_m": 0.00043946957176268527,
+          "all_raw_points_median_survey_error_m": 0.019494730549339964
+        },
+        {
+          "sequence": 557,
+          "rear_station_m": 20.79094717085454,
+          "truth_delta": [
+            0.033329980170741354,
+            -0.001106162666731407,
+            -0.006259833274949889
+          ],
+          "native_delta": [
+            0.03321401900688759,
+            -0.0013050103725496583,
+            -0.006014451250511444
+          ],
+          "gyro_yaw_rad": -0.006241426986339296,
+          "unlabeled_cone_se2_delta": [
+            0.03284851544448131,
+            -0.001733801137894564,
+            -0.006043729313600503
+          ],
+          "matched_pairs": 13,
+          "same_nearest_survey_cone": 13,
+          "free_fit_median_residual_m": 0.0010392404804318825,
+          "free_fit_p95_residual_m": 0.0029811045954885643,
+          "cone_translation_if_yaw_fixed_m": [
+            0.033103640994392336,
+            -0.001539734007818594
+          ],
+          "native_xy_error_m": 0.00023018992513031665,
+          "free_fit_xy_error_m": 0.0007910362400779664,
+          "gyro_cone_xy_error_m": 0.0004890946028760628,
+          "all_raw_points_median_survey_error_m": 0.019709424729883504
+        },
+        {
+          "sequence": 558,
+          "rear_station_m": 20.82315909346963,
+          "truth_delta": [
+            0.03333023549683073,
+            -0.001063209695442129,
+            -0.006016806790035412
+          ],
+          "native_delta": [
+            0.03357212462420974,
+            -0.0007622504966737474,
+            -0.006273341651744156
+          ],
+          "gyro_yaw_rad": -0.006046285093835229,
+          "unlabeled_cone_se2_delta": [
+            0.03293813195251882,
+            -0.0007373994417783081,
+            -0.006216472568496232
+          ],
+          "matched_pairs": 14,
+          "same_nearest_survey_cone": 14,
+          "free_fit_median_residual_m": 0.001357439874889287,
+          "free_fit_p95_residual_m": 0.003074224351379042,
+          "cone_translation_if_yaw_fixed_m": [
+            0.03308157824911495,
+            -0.0009736931884264388
+          ],
+          "native_xy_error_m": 0.00038611758476853427,
+          "free_fit_xy_error_m": 0.0005098014425778355,
+          "gyro_cone_xy_error_m": 0.0002642794579037043,
+          "all_raw_points_median_survey_error_m": 0.019518370217671603
+        },
+        {
+          "sequence": 559,
+          "rear_station_m": 20.855428669982526,
+          "truth_delta": [
+            0.03333046104809593,
+            -0.001023766041849927,
+            -0.005793652406307692
+          ],
+          "native_delta": [
+            0.03324817381730507,
+            -0.0009256524037898261,
+            -0.005874041478862434
+          ],
+          "gyro_yaw_rad": -0.00582797580373762,
+          "unlabeled_cone_se2_delta": [
+            0.03202603546531435,
+            -0.001410662953379882,
+            -0.005261422298412051
+          ],
+          "matched_pairs": 12,
+          "same_nearest_survey_cone": 12,
+          "free_fit_median_residual_m": 0.0017626132530648593,
+          "free_fit_p95_residual_m": 0.008152552637697406,
+          "cone_translation_if_yaw_fixed_m": [
+            0.033081702646143796,
+            -0.00043967061291619314
+          ],
+          "native_xy_error_m": 0.00012805262326331525,
+          "free_fit_xy_error_m": 0.0013605937384709944,
+          "gyro_cone_xy_error_m": 0.0006348607820956193,
+          "all_raw_points_median_survey_error_m": 0.019352667840299133
+        },
+        {
+          "sequence": 560,
+          "rear_station_m": 20.887571446416292,
+          "truth_delta": [
+            0.0333306674563806,
+            -0.0009862942081262727,
+            -0.005581604624822045
+          ],
+          "native_delta": [
+            0.03340970603601658,
+            -0.0011638819860845097,
+            -0.005333454363799275
+          ],
+          "gyro_yaw_rad": -0.005589175631925371,
+          "unlabeled_cone_se2_delta": [
+            0.0339218763763065,
+            -0.0001158438111710236,
+            -0.005878790132134964
+          ],
+          "matched_pairs": 14,
+          "same_nearest_survey_cone": 14,
+          "free_fit_median_residual_m": 0.0009355645146879199,
+          "free_fit_p95_residual_m": 0.0026743791828679453,
+          "cone_translation_if_yaw_fixed_m": [
+            0.03370592223956903,
+            -0.001112154039961788
+          ],
+          "native_xy_error_m": 0.00019438239619630552,
+          "free_fit_xy_error_m": 0.0010522413604109576,
+          "gyro_cone_xy_error_m": 0.00039579900148365614,
+          "all_raw_points_median_survey_error_m": 0.019661765767824697
+        },
+        {
+          "sequence": 561,
+          "rear_station_m": 20.919789432609562,
+          "truth_delta": [
+            0.03333085341753556,
+            -0.0009512685603463231,
+            -0.005383425022302768
+          ],
+          "native_delta": [
+            0.03343965942709653,
+            -0.0008220824755531952,
+            -0.0055865817395671525
+          ],
+          "gyro_yaw_rad": -0.005389704777763432,
+          "unlabeled_cone_se2_delta": [
+            0.032559283814534545,
+            -0.0019837515327071342,
+            -0.004894328248387601
+          ],
+          "matched_pairs": 15,
+          "same_nearest_survey_cone": 15,
+          "free_fit_median_residual_m": 0.0016807312888630173,
+          "free_fit_p95_residual_m": 0.0033172323737845474,
+          "cone_translation_if_yaw_fixed_m": [
+            0.03292544537106523,
+            -0.0009203287006356309
+          ],
+          "native_xy_error_m": 0.00016890172355768984,
+          "free_fit_xy_error_m": 0.0012889300758730717,
+          "gyro_cone_xy_error_m": 0.0004065869637135541,
+          "all_raw_points_median_survey_error_m": 0.019045368449802355
+        },
+        {
+          "sequence": 562,
+          "rear_station_m": 20.95186864541061,
+          "truth_delta": [
+            0.033331024273128666,
+            -0.0009179135446924034,
+            -0.005194672885551699
+          ],
+          "native_delta": [
+            0.033661686922149874,
+            -0.0010844445449541466,
+            -0.005154835364639976
+          ],
+          "gyro_yaw_rad": -0.005205319121940115,
+          "unlabeled_cone_se2_delta": [
+            0.0337136848209294,
+            -0.0007100532114285851,
+            -0.005089096372579041
+          ],
+          "matched_pairs": 14,
+          "same_nearest_survey_cone": 14,
+          "free_fit_median_residual_m": 0.0012801601052309175,
+          "free_fit_p95_residual_m": 0.0038097322366500287,
+          "cone_translation_if_yaw_fixed_m": [
+            0.03315835628713937,
+            -0.0006076915690499396
+          ],
+          "native_xy_error_m": 0.0003702301466735236,
+          "free_fit_xy_error_m": 0.00043547102428026643,
+          "gyro_cone_xy_error_m": 0.0003550378959450864,
+          "all_raw_points_median_survey_error_m": 0.01933209580551075
+        },
+        {
+          "sequence": 563,
+          "rear_station_m": 20.984041237394056,
+          "truth_delta": [
+            0.03333118345324114,
+            -0.000885709808003397,
+            -0.00501242172631175
+          ],
+          "native_delta": [
+            0.03290405935567158,
+            -0.0011507511636446395,
+            -0.004656827533998473
+          ],
+          "gyro_yaw_rad": -0.005034602299602167,
+          "unlabeled_cone_se2_delta": [
+            0.03308268408834314,
+            -0.0009888463171124906,
+            -0.004918811208839138
+          ],
+          "matched_pairs": 13,
+          "same_nearest_survey_cone": 13,
+          "free_fit_median_residual_m": 0.001236324279525381,
+          "free_fit_p95_residual_m": 0.0016865593008952447,
+          "cone_translation_if_yaw_fixed_m": [
+            0.03287531153120038,
+            -0.0006273304209715169
+          ],
+          "native_xy_error_m": 0.000502674760580593,
+          "free_fit_xy_error_m": 0.0002690521768466471,
+          "gyro_cone_xy_error_m": 0.0005240029741786841,
+          "all_raw_points_median_survey_error_m": 0.01925434674426018
+        },
+        {
+          "sequence": 564,
+          "rear_station_m": 21.01606493536737,
+          "truth_delta": [
+            0.03333174026685514,
+            -0.0007627907360724029,
+            -0.004313429791736989
+          ],
+          "native_delta": [
+            0.03350552982956451,
+            -0.0005587076941713879,
+            -0.00452385003684117
+          ],
+          "gyro_yaw_rad": -0.004267893622339901,
+          "unlabeled_cone_se2_delta": [
+            0.03361460220775436,
+            -0.0007070324431445174,
+            -0.004215914783380547
+          ],
+          "matched_pairs": 13,
+          "same_nearest_survey_cone": 13,
+          "free_fit_median_residual_m": 0.001201985206348931,
+          "free_fit_p95_residual_m": 0.0037586540224934357,
+          "cone_translation_if_yaw_fixed_m": [
+            0.03335716477237538,
+            -0.0010501871020203168
+          ],
+          "native_xy_error_m": 0.000268053539611556,
+          "free_fit_xy_error_m": 0.00028830515923151083,
+          "gyro_cone_xy_error_m": 0.0002885187630657944,
+          "all_raw_points_median_survey_error_m": 0.019527247803890858
+        }
+      ]
+    },
+    {
+      "run": ".local/runs/autonomy-20261128T143901Z-0yuiq1hv",
+      "policy_sha256": "5314ddd0425bb9496bf924760a0812e0d262e7e3a45951e8625955bdfaaf4f75",
+      "frames_sha256": "fe370788500332492325344174b814451e2d85f56b4e48dc957dc76413fc68d4",
+      "strict_pass": true,
+      "reference_sequence": 549,
+      "first_native_gravity_sequence": 175,
+      "comparison_window": {
+        "sequences": [
+          541,
+          565
+        ],
+        "frames_with_fit": 25,
+        "peak_native_xy_error_m": 0.033313009158703125,
+        "peak_cone_fit_xy_error_m": 0.03352212995005455,
+        "peak_gyro_cone_xy_error_m": 0.034415406788861264
+      },
+      "captures": [
+        {
+          "sequence": 541,
+          "rear_station_m": 20.25364262456264,
+          "truth_delta": [
+            0.03333321051004289,
+            0.00021177274035519972,
+            0.0011978034562707407
+          ],
+          "native_delta": [
+            0.039690401573517754,
+            -0.0004497447395690154,
+            0.0009108301877762021
+          ],
+          "gyro_yaw_rad": 0.0012090318358534376,
+          "unlabeled_cone_se2_delta": [
+            0.033486956155085235,
+            0.00019480311631869807,
+            0.0011130450900778898
+          ],
+          "matched_pairs": 12,
+          "same_nearest_survey_cone": 12,
+          "free_fit_median_residual_m": 0.0008366468961100966,
+          "free_fit_p95_residual_m": 0.0017272967528776178,
+          "cone_translation_if_yaw_fixed_m": [
+            0.03337411615201935,
+            0.0002567482970080026
+          ],
+          "native_xy_error_m": 0.006391516533168786,
+          "free_fit_xy_error_m": 0.00015467931829894472,
+          "gyro_cone_xy_error_m": 6.07953307560352e-05,
+          "all_raw_points_median_survey_error_m": 0.020083040111046273
+        },
+        {
+          "sequence": 542,
+          "rear_station_m": 20.286130740292045,
+          "truth_delta": [
+            0.03333321351727174,
+            0.0002090702890717687,
+            0.0011833974194042085
+          ],
+          "native_delta": [
+            0.00020457698927148012,
+            -0.00046287622200820276,
+            0.00014857356819853105
+          ],
+          "gyro_yaw_rad": 0.0012846677977619953,
+          "unlabeled_cone_se2_delta": [
+            2.936546140386298e-05,
+            0.00036527356870674765,
+            -7.884859448725877e-05
+          ],
+          "matched_pairs": 15,
+          "same_nearest_survey_cone": 15,
+          "free_fit_median_residual_m": 0.00024398848514115603,
+          "free_fit_p95_residual_m": 0.0013792266050546601,
+          "cone_translation_if_yaw_fixed_m": [
+            -0.0009297627539384123,
+            -0.003026463898861964
+          ],
+          "native_xy_error_m": 0.03313545035634955,
+          "free_fit_xy_error_m": 0.0333042143698497,
+          "gyro_cone_xy_error_m": 0.034415406788861264,
+          "all_raw_points_median_survey_error_m": 0.019113958414501718
+        },
+        {
+          "sequence": 543,
+          "rear_station_m": 20.31871254002663,
+          "truth_delta": [
+            0.0333332118882992,
+            0.0002104790658865978,
+            0.0011914427568520125
+          ],
+          "native_delta": [
+            0.06523798090428731,
+            0.0013385683009402866,
+            0.001966902069989841
+          ],
+          "gyro_yaw_rad": 0.0011412333727859997,
+          "unlabeled_cone_se2_delta": [
+            0.06658695028317707,
+            0.0001435787940848865,
+            0.002535490486472613
+          ],
+          "matched_pairs": 12,
+          "same_nearest_survey_cone": 12,
+          "free_fit_median_residual_m": 0.0008561454976794291,
+          "free_fit_p95_residual_m": 0.001806124099230573,
+          "cone_translation_if_yaw_fixed_m": [
+            0.06711524415750847,
+            0.0032777079313128926
+          ],
+          "native_xy_error_m": 0.03192470628346954,
+          "free_fit_xy_error_m": 0.03325380569019645,
+          "gyro_cone_xy_error_m": 0.033920990509576816,
+          "all_raw_points_median_survey_error_m": 0.02019767684163744
+        },
+        {
+          "sequence": 544,
+          "rear_station_m": 20.35115064997567,
+          "truth_delta": [
+            0.033333234083893534,
+            0.0001903571526310592,
+            0.001076776307131433
+          ],
+          "native_delta": [
+            0.03565198680118962,
+            0.0002097691935206957,
+            0.0010434262840378268
+          ],
+          "gyro_yaw_rad": 0.0011573604786846291,
+          "unlabeled_cone_se2_delta": [
+            0.03317993366948846,
+            0.0005234767974464649,
+            0.0008071682387351523
+          ],
+          "matched_pairs": 11,
+          "same_nearest_survey_cone": 11,
+          "free_fit_median_residual_m": 0.0011113484079320007,
+          "free_fit_p95_residual_m": 0.0018418159957604855,
+          "cone_translation_if_yaw_fixed_m": [
+            0.03317875089454736,
+            -0.00016326381723205663
+          ],
+          "native_xy_error_m": 0.002318833972344608,
+          "free_fit_xy_error_m": 0.0003667011246488204,
+          "gyro_cone_xy_error_m": 0.0003858922726843551,
+          "all_raw_points_median_survey_error_m": 0.021041771789530452
+        },
+        {
+          "sequence": 545,
+          "rear_station_m": 20.38369294718726,
+          "truth_delta": [
+            0.03333324357469441,
+            0.00018098328786894657,
+            0.0010241617734360053
+          ],
+          "native_delta": [
+            3.0100457262121427e-05,
+            -0.0006297186966239259,
+            0.0002458774444298767
+          ],
+          "gyro_yaw_rad": 0.001080989044155165,
+          "unlabeled_cone_se2_delta": [
+            -2.275431020892782e-05,
+            -0.00013015339513866575,
+            -1.9452330632879835e-05
+          ],
+          "matched_pairs": 13,
+          "same_nearest_survey_cone": 13,
+          "free_fit_median_residual_m": 0.00023062124036971673,
+          "free_fit_p95_residual_m": 0.0008311571414232456,
+          "cone_translation_if_yaw_fixed_m": [
+            -0.0007828517763392995,
+            -0.002961587627443557
+          ],
+          "native_xy_error_m": 0.033313009158703125,
+          "free_fit_xy_error_m": 0.03335744895721477,
+          "gyro_cone_xy_error_m": 0.034260527053134954,
+          "all_raw_points_median_survey_error_m": 0.018840455295340473
+        },
+        {
+          "sequence": 546,
+          "rear_station_m": 20.416081475272637,
+          "truth_delta": [
+            0.03333324224410879,
+            0.00018228308963798984,
+            0.0010318600637364561
+          ],
+          "native_delta": [
+            0.03190501849645365,
+            0.0002778180195115785,
+            0.0010245689566253076
+          ],
+          "gyro_yaw_rad": 0.0011409968513502442,
+          "unlabeled_cone_se2_delta": [
+            0.0333314658763757,
+            0.0005752233052517264,
+            0.000710282826244058
+          ],
+          "matched_pairs": 12,
+          "same_nearest_survey_cone": 12,
+          "free_fit_median_residual_m": 0.0007224664729017971,
+          "free_fit_p95_residual_m": 0.0011246531467084902,
+          "cone_translation_if_yaw_fixed_m": [
+            0.032989845793011674,
+            -0.000530587737164967
+          ],
+          "native_xy_error_m": 0.0014314153821277876,
+          "free_fit_xy_error_m": 0.00039294423081258356,
+          "gyro_cone_xy_error_m": 0.0007912685627097944,
+          "all_raw_points_median_survey_error_m": 0.02019936054232934
+        },
+        {
+          "sequence": 547,
+          "rear_station_m": 20.44858432819406,
+          "truth_delta": [
+            0.03333324988198329,
+            0.00017451067999676648,
+            0.0009875153291046823
+          ],
+          "native_delta": [
+            0.033624662738737,
+            0.0005547441472073559,
+            0.000873833552464061
+          ],
+          "gyro_yaw_rad": 0.0009660823432727718,
+          "unlabeled_cone_se2_delta": [
+            0.032750425279591155,
+            0.0010355377913708885,
+            0.0005646486682752277
+          ],
+          "matched_pairs": 12,
+          "same_nearest_survey_cone": 12,
+          "free_fit_median_residual_m": 0.000990762425814808,
+          "free_fit_p95_residual_m": 0.006245812385403541,
+          "cone_translation_if_yaw_fixed_m": [
+            0.03319268031508149,
+            0.0002957747430615276
+          ],
+          "native_xy_error_m": 0.00047906047913426054,
+          "free_fit_xy_error_m": 0.00103973660302733,
+          "gyro_cone_xy_error_m": 0.00018564691252464447,
+          "all_raw_points_median_survey_error_m": 0.019853767345305615
+        },
+        {
+          "sequence": 548,
+          "rear_station_m": 20.480922748800005,
+          "truth_delta": [
+            0.03333325884941804,
+            0.0001648736672570303,
+            0.0009329293928502791
+          ],
+          "native_delta": [
+            0.03333163552318159,
+            0.0004136918528309392,
+            0.0008891796444041099
+          ],
+          "gyro_yaw_rad": 0.0010102545860554302,
+          "unlabeled_cone_se2_delta": [
+            0.03298468850612801,
+            -1.9605400771727233e-05,
+            0.001116985125260898
+          ],
+          "matched_pairs": 12,
+          "same_nearest_survey_cone": 12,
+          "free_fit_median_residual_m": 0.0012224125759889427,
+          "free_fit_p95_residual_m": 0.0025467966113851014,
+          "cone_translation_if_yaw_fixed_m": [
+            0.03315899618256046,
+            0.00027863875328043575
+          ],
+          "native_xy_error_m": 0.0002488234809264635,
+          "free_fit_xy_error_m": 0.0003943777513527947,
+          "gyro_cone_xy_error_m": 0.00020811047993368303,
+          "all_raw_points_median_survey_error_m": 0.019834257806239215
+        },
+        {
+          "sequence": 549,
+          "rear_station_m": 20.51338642231636,
+          "truth_delta": [
+            0.033333267207316,
+            0.000155349405974968,
+            0.0008790255308921413
+          ],
+          "native_delta": [
+            0.06621378759536849,
+            0.0008422890487641234,
+            0.0015824178443028059
+          ],
+          "gyro_yaw_rad": 0.0008891916423418196,
+          "unlabeled_cone_se2_delta": [
+            0.0667781289179965,
+            -0.00014848032539149791,
+            0.0018800088667060787
+          ],
+          "matched_pairs": 13,
+          "same_nearest_survey_cone": 13,
+          "free_fit_median_residual_m": 0.0012716994114308235,
+          "free_fit_p95_residual_m": 0.0032668369024446892,
+          "cone_translation_if_yaw_fixed_m": [
+            0.06738551980956498,
+            0.0024486904757310413
+          ],
+          "native_xy_error_m": 0.032887695374744196,
+          "free_fit_xy_error_m": 0.033446241752283695,
+          "gyro_cone_xy_error_m": 0.034129390861098036,
+          "all_raw_points_median_survey_error_m": 0.020988670739906762
+        },
+        {
+          "sequence": 550,
+          "rear_station_m": 20.54567521834174,
+          "truth_delta": [
+            0.03333327973655436,
+            0.0001398855489192323,
+            0.0007912832107563883
+          ],
+          "native_delta": [
+            0.03613796635075694,
+            0.0002353969720325355,
+            0.0007139193493464616
+          ],
+          "gyro_yaw_rad": 0.0008485077523529962,
+          "unlabeled_cone_se2_delta": [
+            0.03276551696180263,
+            -0.0006291063084082893,
+            0.0014598772804419982
+          ],
+          "matched_pairs": 13,
+          "same_nearest_survey_cone": 13,
+          "free_fit_median_residual_m": 0.001345455550771399,
+          "free_fit_p95_residual_m": 0.002605737871220502,
+          "cone_translation_if_yaw_fixed_m": [
+            0.032898917033072905,
+            0.0008310363513043262
+          ],
+          "native_xy_error_m": 0.0028063124266254195,
+          "free_fit_xy_error_m": 0.0009558781538615746,
+          "gyro_cone_xy_error_m": 0.0008163090038786028,
+          "all_raw_points_median_survey_error_m": 0.02019858968003609
+        },
+        {
+          "sequence": 551,
+          "rear_station_m": 20.57810050738418,
+          "truth_delta": [
+            0.03333328366763658,
+            0.00013461953905829702,
+            0.0007618545524612497
+          ],
+          "native_delta": [
+            0.0008774274658154008,
+            -0.00039994092251385496,
+            0.00010046780834099477
+          ],
+          "gyro_yaw_rad": 0.0009336783130932951,
+          "unlabeled_cone_se2_delta": [
+            -6.783462952419939e-05,
+            0.00030270852671665516,
+            -0.00010542318619596706
+          ],
+          "matched_pairs": 14,
+          "same_nearest_survey_cone": 14,
+          "free_fit_median_residual_m": 0.0004909717290050188,
+          "free_fit_p95_residual_m": 0.0013295566567513583,
+          "cone_translation_if_yaw_fixed_m": [
+            -0.0006214665710133627,
+            -0.002853520892336297
+          ],
+          "native_xy_error_m": 0.032460258111733656,
+          "free_fit_xy_error_m": 0.03340154124301303,
+          "gyro_cone_xy_error_m": 0.034085980211911664,
+          "all_raw_points_median_survey_error_m": 0.01938058943742951
+        },
+        {
+          "sequence": 552,
+          "rear_station_m": 20.610340099300014,
+          "truth_delta": [
+            0.033333281641450954,
+            0.0001373109677021249,
+            0.0007773392783071431
+          ],
+          "native_delta": [
+            0.02947396094186089,
+            0.00011705071868009741,
+            0.000870317052330288
+          ],
+          "gyro_yaw_rad": 0.0007973776243305834,
+          "unlabeled_cone_se2_delta": [
+            0.03366813741432528,
+            0.0004355810810349192,
+            0.00030806399478148925
+          ],
+          "matched_pairs": 11,
+          "same_nearest_survey_cone": 11,
+          "free_fit_median_residual_m": 0.000992468707850177,
+          "free_fit_p95_residual_m": 0.002134321369856314,
+          "cone_translation_if_yaw_fixed_m": [
+            0.033371548301492915,
+            -0.00025873156022998556
+          ],
+          "native_xy_error_m": 0.0038593738792678262,
+          "free_fit_xy_error_m": 0.0004484344424047089,
+          "gyro_cone_xy_error_m": 0.000397886945251567,
+          "all_raw_points_median_survey_error_m": 0.019974278389740863
+        },
+        {
+          "sequence": 553,
+          "rear_station_m": 20.64272675823405,
+          "truth_delta": [
+            0.03333328581497025,
+            0.0001316845182304273,
+            0.0007451758137506648
+          ],
+          "native_delta": [
+            0.04021040512102535,
+            0.0010095581440795471,
+            0.0006005047807455479
+          ],
+          "gyro_yaw_rad": 0.0008284039577107077,
+          "unlabeled_cone_se2_delta": [
+            0.03291490683453269,
+            0.0013664234728484326,
+            0.00018279123314033217
+          ],
+          "matched_pairs": 12,
+          "same_nearest_survey_cone": 12,
+          "free_fit_median_residual_m": 0.0007851960414314292,
+          "free_fit_p95_residual_m": 0.0027398492524320687,
+          "cone_translation_if_yaw_fixed_m": [
+            0.03277527974255623,
+            -0.0005701559069092588
+          ],
+          "native_xy_error_m": 0.006932923773753556,
+          "free_fit_xy_error_m": 0.0013036952317635967,
+          "gyro_cone_xy_error_m": 0.0008966330125593049,
+          "all_raw_points_median_survey_error_m": 0.01952519274383511
+        },
+        {
+          "sequence": 554,
+          "rear_station_m": 20.675097161416915,
+          "truth_delta": [
+            0.03333329311259192,
+            0.00012116899920919244,
+            0.0006855071855117467
+          ],
+          "native_delta": [
+            0.033711307410337225,
+            0.0004313146755964736,
+            0.0005912619502575808
+          ],
+          "gyro_yaw_rad": 0.0007297213267508396,
+          "unlabeled_cone_se2_delta": [
+            0.033564705086271296,
+            -0.0003549656031904824,
+            0.0010501991318084985
+          ],
+          "matched_pairs": 12,
+          "same_nearest_survey_cone": 12,
+          "free_fit_median_residual_m": 0.0008201265918389039,
+          "free_fit_p95_residual_m": 0.0029135297866011048,
+          "cone_translation_if_yaw_fixed_m": [
+            0.03357546856266108,
+            0.0006425603370630029
+          ],
+          "native_xy_error_m": 0.0004889633420631849,
+          "free_fit_xy_error_m": 0.0005293917841867966,
+          "gyro_cone_xy_error_m": 0.0005748894465940268,
+          "all_raw_points_median_survey_error_m": 0.019408873384693114
+        },
+        {
+          "sequence": 555,
+          "rear_station_m": 20.707264720686137,
+          "truth_delta": [
+            0.03333329752129572,
+            0.00011432244084032608,
+            0.0006468953430890378
+          ],
+          "native_delta": [
+            0.06625994749147808,
+            0.000324455282484334,
+            0.0012059941763212154
+          ],
+          "gyro_yaw_rad": 0.0006060972886404668,
+          "unlabeled_cone_se2_delta": [
+            0.06650796436932005,
+            -0.00024709070115935816,
+            0.0014153166225161528
+          ],
+          "matched_pairs": 12,
+          "same_nearest_survey_cone": 12,
+          "free_fit_median_residual_m": 0.0006672007634191009,
+          "free_fit_p95_residual_m": 0.001811062850828066,
+          "cone_translation_if_yaw_fixed_m": [
+            0.06673505714809458,
+            0.0013208481847011844
+          ],
+          "native_xy_error_m": 0.032927320481175616,
+          "free_fit_xy_error_m": 0.033176635452327206,
+          "gyro_cone_xy_error_m": 0.03342354335699686,
+          "all_raw_points_median_survey_error_m": 0.020307271383003166
+        },
+        {
+          "sequence": 556,
+          "rear_station_m": 20.739597159816135,
+          "truth_delta": [
+            0.03333330212989628,
+            0.00010671886233091718,
+            0.0006038174882347924
+          ],
+          "native_delta": [
+            0.036008257882446035,
+            0.00019201606603362083,
+            0.0005962591638135994
+          ],
+          "gyro_yaw_rad": 0.0006038477994721836,
+          "unlabeled_cone_se2_delta": [
+            0.0336044789340213,
+            0.0007299948514033483,
+            0.00016791394440372387
+          ],
+          "matched_pairs": 13,
+          "same_nearest_survey_cone": 13,
+          "free_fit_median_residual_m": 0.0009407975399794877,
+          "free_fit_p95_residual_m": 0.0030217695924540976,
+          "cone_translation_if_yaw_fixed_m": [
+            0.03326472195199448,
+            0.000222167170834231
+          ],
+          "native_xy_error_m": 0.0026763153571764497,
+          "free_fit_xy_error_m": 0.0006797130406647159,
+          "gyro_cone_xy_error_m": 0.00013428161727250412,
+          "all_raw_points_median_survey_error_m": 0.021166264561441713
+        },
+        {
+          "sequence": 557,
+          "rear_station_m": 20.771715940529898,
+          "truth_delta": [
+            0.03333332268473346,
+            6.248849978429671e-05,
+            0.000352162515125487
+          ],
+          "native_delta": [
+            0.00011625719300786045,
+            -0.00013585940449944154,
+            8.198631573900535e-05
+          ],
+          "gyro_yaw_rad": 0.0003705688037361521,
+          "unlabeled_cone_se2_delta": [
+            -7.406377798080399e-05,
+            0.0001427298509840691,
+            -3.472800848242334e-05
+          ],
+          "matched_pairs": 15,
+          "same_nearest_survey_cone": 15,
+          "free_fit_median_residual_m": 0.0004270285954328847,
+          "free_fit_p95_residual_m": 0.0013422994521865006,
+          "cone_translation_if_yaw_fixed_m": [
+            -0.0003199555910553542,
+            -0.0009814801086629465
+          ],
+          "native_xy_error_m": 0.03321765768040729,
+          "free_fit_xy_error_m": 0.033407482828605735,
+          "gyro_cone_xy_error_m": 0.03366946701632063,
+          "all_raw_points_median_survey_error_m": 0.019479389449340242
+        },
+        {
+          "sequence": 558,
+          "rear_station_m": 20.804013171778802,
+          "truth_delta": [
+            0.03333332305453271,
+            6.12261857084774e-05,
+            0.00034664794187799775
+          ],
+          "native_delta": [
+            0.030426775080578672,
+            -0.00012661835731530332,
+            0.00044570609902176033
+          ],
+          "gyro_yaw_rad": 0.0003209539441589977,
+          "unlabeled_cone_se2_delta": [
+            0.03279654180130498,
+            -0.0007778692131128473,
+            0.0007300162978745687
+          ],
+          "matched_pairs": 13,
+          "same_nearest_survey_cone": 13,
+          "free_fit_median_residual_m": 0.0007986284247527483,
+          "free_fit_p95_residual_m": 0.0031562287648216865,
+          "cone_translation_if_yaw_fixed_m": [
+            0.03311441735616638,
+            -7.88333314457601e-05
+          ],
+          "native_xy_error_m": 0.002912611662621733,
+          "free_fit_xy_error_m": 0.0009960999960545382,
+          "gyro_cone_xy_error_m": 0.00025987761181511603,
+          "all_raw_points_median_survey_error_m": 0.020918875045073122
+        },
+        {
+          "sequence": 559,
+          "rear_station_m": 20.836086864668275,
+          "truth_delta": [
+            0.03333333184275421,
+            -2.2955729728858787e-05,
+            -0.00013292764917616218
+          ],
+          "native_delta": [
+            0.065836144401479,
+            0.0002622531039189578,
+            0.00017272144534192252
+          ],
+          "gyro_yaw_rad": -0.00015492878585030416,
+          "unlabeled_cone_se2_delta": [
+            0.06645941607087247,
+            0.0019351182169732306,
+            -0.0010067403831765357
+          ],
+          "matched_pairs": 12,
+          "same_nearest_survey_cone": 12,
+          "free_fit_median_residual_m": 0.001386231983051374,
+          "free_fit_p95_residual_m": 0.005482270109636841,
+          "cone_translation_if_yaw_fixed_m": [
+            0.06670145744258238,
+            0.0006510562543624587
+          ],
+          "native_xy_error_m": 0.03250406387371261,
+          "free_fit_xy_error_m": 0.033183904379520186,
+          "gyro_cone_xy_error_m": 0.033374932182711724,
+          "all_raw_points_median_survey_error_m": 0.020626706204795217
+        },
+        {
+          "sequence": 560,
+          "rear_station_m": 20.86835849496938,
+          "truth_delta": [
+            0.033333206806387655,
+            -0.00021412215410067034,
+            -0.0012185354743577959
+          ],
+          "native_delta": [
+            0.03633461138098377,
+            -0.0006059644716940862,
+            -0.0012634124762010521
+          ],
+          "gyro_yaw_rad": -0.0012261064814612372,
+          "unlabeled_cone_se2_delta": [
+            0.03346378440593423,
+            -7.773179633630001e-05,
+            -0.0013533573068598287
+          ],
+          "matched_pairs": 14,
+          "same_nearest_survey_cone": 14,
+          "free_fit_median_residual_m": 0.0007873597811579718,
+          "free_fit_p95_residual_m": 0.002225578059006094,
+          "cone_translation_if_yaw_fixed_m": [
+            0.033320803111359765,
+            -0.00023256129864052122
+          ],
+          "native_xy_error_m": 0.003026874596388733,
+          "free_fit_xy_error_m": 0.0001888195943074707,
+          "gyro_cone_xy_error_m": 2.2222819391481998e-05,
+          "all_raw_points_median_survey_error_m": 0.021011099936505843
+        },
+        {
+          "sequence": 561,
+          "rear_station_m": 20.90040615404922,
+          "truth_delta": [
+            0.03333307073832459,
+            -0.00030920377228711715,
+            -0.0017530339077753698
+          ],
+          "native_delta": [
+            0.003569054636061323,
+            0.0013418330827969704,
+            -0.0007267439946660922
+          ],
+          "gyro_yaw_rad": -0.0017478819062012462,
+          "unlabeled_cone_se2_delta": [
+            5.860466388352137e-05,
+            -0.00017013212997984972,
+            4.4106540245525407e-05
+          ],
+          "matched_pairs": 14,
+          "same_nearest_survey_cone": 14,
+          "free_fit_median_residual_m": 0.0004136673969294205,
+          "free_fit_p95_residual_m": 0.0011200897341926365,
+          "cone_translation_if_yaw_fixed_m": [
+            0.0016120506934312884,
+            0.004077904334714555
+          ],
+          "native_xy_error_m": 0.029809773183179924,
+          "free_fit_xy_error_m": 0.03327475670024987,
+          "gyro_cone_xy_error_m": 0.03202295786199398,
+          "all_raw_points_median_survey_error_m": 0.017016646428554043
+        },
+        {
+          "sequence": 562,
+          "rear_station_m": 20.932672552104357,
+          "truth_delta": [
+            0.03333303430033611,
+            -0.00033023116528966764,
+            -0.0018697428498947177
+          ],
+          "native_delta": [
+            0.029301235971152362,
+            -0.0006936370222375723,
+            -0.0013718392733300055
+          ],
+          "gyro_yaw_rad": -0.0018757857167318091,
+          "unlabeled_cone_se2_delta": [
+            0.03247486400007116,
+            0.0012236468179984694,
+            -0.0021287960305714964
+          ],
+          "matched_pairs": 13,
+          "same_nearest_survey_cone": 13,
+          "free_fit_median_residual_m": 0.0015257731558163097,
+          "free_fit_p95_residual_m": 0.006123440229736162,
+          "cone_translation_if_yaw_fixed_m": [
+            0.032938905042695144,
+            0.00010759112772196211
+          ],
+          "native_xy_error_m": 0.0040481429796973434,
+          "free_fit_xy_error_m": 0.001775103673367965,
+          "gyro_cone_xy_error_m": 0.0005890893242850178,
+          "all_raw_points_median_survey_error_m": 0.017597612020163245
+        },
+        {
+          "sequence": 563,
+          "rear_station_m": 20.964706475762103,
+          "truth_delta": [
+            0.03333291829488154,
+            -0.0003888924339532883,
+            -0.002203315446763554
+          ],
+          "native_delta": [
+            0.06159608733145378,
+            -0.0026129259745525826,
+            -0.003063776254646529
+          ],
+          "gyro_yaw_rad": -0.0022254960200540105,
+          "unlabeled_cone_se2_delta": [
+            0.06618351816755252,
+            -0.0014757279433916803,
+            -0.003625731546272366
+          ],
+          "matched_pairs": 13,
+          "same_nearest_survey_cone": 13,
+          "free_fit_median_residual_m": 0.00127541365658208,
+          "free_fit_p95_residual_m": 0.009221970630695318,
+          "cone_translation_if_yaw_fixed_m": [
+            0.0659291071218675,
+            -0.004838538181981166
+          ],
+          "native_xy_error_m": 0.028350538781116076,
+          "free_fit_xy_error_m": 0.03286857349230275,
+          "gyro_cone_xy_error_m": 0.032898493481122615,
+          "all_raw_points_median_survey_error_m": 0.020106395108253454
+        },
+        {
+          "sequence": 564,
+          "rear_station_m": 20.996976629933755,
+          "truth_delta": [
+            0.033332636613621236,
+            -0.0005037280581084991,
+            -0.0028551931276614706
+          ],
+          "native_delta": [
+            0.037150290683136585,
+            0.0002653238644878006,
+            -0.0033339154161823236
+          ],
+          "gyro_yaw_rad": -0.0027860945670089665,
+          "unlabeled_cone_se2_delta": [
+            0.032713079236989184,
+            -0.00017664914055937064,
+            -0.0030163186269433736
+          ],
+          "matched_pairs": 14,
+          "same_nearest_survey_cone": 14,
+          "free_fit_median_residual_m": 0.0010246031278871724,
+          "free_fit_p95_residual_m": 0.0051421666593376315,
+          "cone_translation_if_yaw_fixed_m": [
+            0.03293929266867113,
+            -0.0010369270693100785
+          ],
+          "native_xy_error_m": 0.0038943450610001377,
+          "free_fit_xy_error_m": 0.000700594006000836,
+          "gyro_cone_xy_error_m": 0.000662586329903701,
+          "all_raw_points_median_survey_error_m": 0.020775439376117952
+        },
+        {
+          "sequence": 565,
+          "rear_station_m": 21.02900953337707,
+          "truth_delta": [
+            0.033332402375279964,
+            -0.0005825017238200655,
+            -0.0032996501556037394
+          ],
+          "native_delta": [
+            0.005547301346052636,
+            0.0031788685795919695,
+            -0.0014917866061931104
+          ],
+          "gyro_yaw_rad": -0.0033348054012149885,
+          "unlabeled_cone_se2_delta": [
+            -0.00018849526473196931,
+            -0.0002950686077978215,
+            6.71453593736786e-05
+          ],
+          "matched_pairs": 15,
+          "same_nearest_survey_cone": 15,
+          "free_fit_median_residual_m": 0.0003620927435879344,
+          "free_fit_p95_residual_m": 0.0009306930977745659,
+          "cone_translation_if_yaw_fixed_m": [
+            0.0023410953436000526,
+            0.008062441544504858
+          ],
+          "native_xy_error_m": 0.028038540364358475,
+          "free_fit_xy_error_m": 0.03352212995005455,
+          "gyro_cone_xy_error_m": 0.03217446434121956,
+          "all_raw_points_median_survey_error_m": 0.017140050793091242
+        }
+      ]
+    }
+  ]
+}

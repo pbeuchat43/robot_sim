@@ -10,6 +10,9 @@ import struct
 
 
 CAMERA_HEADER = struct.Struct("!QQ")
+MAX_SPEED_M_S = 5.0
+MAX_STEERING_RAD = 0.45
+DEFAULT_GRIP = 0.8
 
 
 def write_json(path, value):

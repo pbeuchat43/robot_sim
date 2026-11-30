@@ -1,0 +1,42 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+    subLayers = [@../stress_series/double-turnaround-gap4.usda@]
+)
+
+over "World"
+{
+    over "Cones"
+    {
+        over "Cone005" (active = false) {}
+        over "Cone014" (active = false) {}
+        over "Cone021" (active = false) {}
+        over "Cone027" (active = false) {}
+        over "Cone032" (active = false) {}
+        over "Cone038" (active = false) {}
+        over "Cone046" (active = false) {}
+        over "Cone058" (active = false) {}
+        over "Cone068" (active = false) {}
+        over "Cone077" (active = false) {}
+        over "Cone084" (active = false) {}
+        over "Cone091" (active = false) {}
+        over "Cone101" (active = false) {}
+        over "Cone108" (active = false) {}
+        over "Cone113" (active = false) {}
+        over "Cone124" (active = false) {}
+        over "Cone131" (active = false) {}
+        over "Cone137" (active = false) {}
+        over "Cone147" (active = false) {}
+        over "Cone152" (active = false) {}
+        over "Cone160" (active = false) {}
+        over "Cone167" (active = false) {}
+        over "Cone177" (active = false) {}
+        over "Cone182" (active = false) {}
+        over "Cone190" (active = false) {}
+        over "Cone197" (active = false) {}
+        over "Cone205" (active = false) {}
+        over "Cone212" (active = false) {}
+    }
+}

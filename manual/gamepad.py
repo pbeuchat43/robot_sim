@@ -2,7 +2,19 @@
 """Local SDL2 GameController input, using the workstation's existing SDL mapping database."""
 import ctypes as C
 from ctypes.util import find_library
+import math
 from pathlib import Path
+
+
+def steering_from_axis(raw):
+    """Return signed steering, with fine control near center and full lock at the endpoints."""
+    center_trim = .02
+    travel = min(1., abs(raw) / 32767.)
+    if travel <= center_trim:
+        return 0.
+    # Rescale the active range so crossing the center trim never steps the wheel angle.
+    active = (travel - center_trim) / (1. - center_trim)
+    return math.copysign(.25 * active + .75 * active**3, -raw)
 
 
 class Gamepad:
@@ -68,6 +80,4 @@ class Gamepad:
         self.y_down = y_down
         if not self.armed:
             return 0., 0., False
-        steering = max(-1., min(1., -stick / 32767.))
-        steering = 0. if abs(steering) < .09 else steering
-        return max(0., (rt/32767. - .045)/.955), steering, lt > 1600
+        return max(0., (rt/32767. - .045)/.955), steering_from_axis(stick), lt > 1600

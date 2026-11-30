@@ -5,6 +5,7 @@ import argparse
 from collections import OrderedDict
 from dataclasses import dataclass
 import json
+import math
 import os
 from pathlib import Path
 import socket
@@ -21,14 +22,15 @@ sys.path.append(str(isaac / "exts/omni.pip.compute/pip_prebundle"))
 from adapter import key, make_frame, read_capture, read_exact, require, Verification
 from camera_setup import FRAMES, GRID, stereo_pair
 from odometry import StereoVO, base_from_left_camera
-from policy import Policy
-from manual_ipc import write_json
+from policy import Policy, WHEELBASE
+from manual_ipc import MAX_SPEED_M_S, MAX_STEERING_RAD, write_json
 
 
 @dataclass
 class Pending:
     frame: object
     dt: float
+    display_context: dict
     raw: dict | None = None
     motion: dict | None = None
     vio_ready_ns: int | None = None
@@ -39,22 +41,39 @@ class LiveViews:
     def __init__(self, ipc, log, filtered, verification, project):
         self.ipc, self.log = ipc, log
         self.verification, self.project = verification, project
-        self.tracker = Policy() if filtered else None
+        # Wall-clock captures can be delayed while the car continues at full
+        # throttle. Allow the full-lock bicycle rates plus margin for slip and
+        # odometry noise. Both the native tracker and the map use this gate.
+        max_speed = 1.25 * MAX_SPEED_M_S
+        rates = (max_speed, max_speed * math.tan(MAX_STEERING_RAD) / WHEELBASE)
+        self.tracker = Policy(max_motion_rates=rates) if filtered else None
         self.pending = OrderedDict()
         self.last_raw = self.last_filtered = 0
+        self.reset_epoch = 0
         self.lock = Lock()
 
     def record(self, event, **fields):
         self.log.write(json.dumps(dict(event=event, **fields), separators=(",", ":"), allow_nan=False) + "\n")
 
-    def register(self, frame, dt):
+    def register(self, frame, dt, *, manual_reset_epoch=0, pace_reset_epoch=0, pace_reference=None):
         with self.lock:
-            self.pending[key(frame.capture)] = Pending(frame, dt)
+            require(manual_reset_epoch >= self.reset_epoch, "regressed manual reset counter")
+            reset = manual_reset_epoch != self.reset_epoch
+            if reset:
+                self.pending.clear()
+                if self.tracker is not None:
+                    self.tracker.step(None, [], tracking_only=True)
+                self.reset_epoch = manual_reset_epoch
+            # UI metadata stays with this capture through the detector and VIO joins.
+            context = dict(manual_reset_epoch=manual_reset_epoch, pace_reset_epoch=pace_reset_epoch,
+                           pace_reference=pace_reference)
+            self.pending[key(frame.capture)] = Pending(frame, dt, context)
             # More than the detector freshness interval at 30 Hz. An absent
             # result cannot accumulate image buffers during an interactive session.
             if len(self.pending) > 20:
                 _, old = self.pending.popitem(last=False)
                 self.record("expired", sequence=old.frame.capture.sequence, acquisition_ns=old.frame.capture.acquisition_ns)
+            return reset
 
     def publish(self, name, packet):
         packet["ready_ns"] = time.monotonic_ns()
@@ -81,7 +100,7 @@ class LiveViews:
             item.raw = dict(sequence=seq, acquisition_ns=result.capture.acquisition_ns,
                             status="ok" if fresh else "stale", exact=True, point_count=len(points),
                             detector_completed_ns=result.completed_ns, max_age_ns=result.max_frame_age_ns,
-                            points=points)
+                            points=points, **item.display_context)
             self.publish("raw", item.raw)
             self.last_raw = seq
             self.finish(identity, item)
@@ -124,8 +143,12 @@ class LiveViews:
                 point_count=len(tracks), track_ids=[t["id"] for t in tracks],
                 predicted=[t["unseen_s"] > 0 for t in tracks], unseen_s=[t["unseen_s"] for t in tracks],
                 vio_valid=m["valid"], vio_reason=m["reason"], vio_backend=m["backend"],
+                vio_delta=m["delta"] if m["valid"] else None, rejected_delta=m.get("rejected_delta"),
+                native_tracker_restarted=m.get("native_tracker_restarted", False), dt_s=item.dt,
+                observations_left=m.get("observations_left"), observations_right=m.get("observations_right"),
                 imu_count=m["imu"]["registered_count"], vio_ready_ns=item.vio_ready_ns,
-                stereo_timestamp_ns=m["image_timestamp_ns"], raw_ready_ns=raw["ready_ns"] if raw else None))
+                stereo_timestamp_ns=m["image_timestamp_ns"], raw_ready_ns=raw["ready_ns"] if raw else None,
+                **item.display_context))
             self.last_filtered = seq
         if raw is not None:
             del self.pending[identity]
@@ -189,16 +212,27 @@ def main(args):
                         base_from_camera = base_from_left_camera(**rig)
                     require(current == calibration, "sensor identity or calibration changed")
                     frame = make_frame(capture, boot, offset, "manual")
-                    views.register(frame, meta["dt_s"])
+                    reset = views.register(frame, meta["dt_s"], manual_reset_epoch=meta.get("manual_reset_epoch", 0),
+                                           pace_reset_epoch=meta.get("pace_reset_epoch", 0),
+                                           pace_reference=meta.get("pace_reference"))
                     pub.publish(frame)
                     with views.lock:
                         views.record("published", sequence=seq, acquisition_ns=meta["acquisition_ns"],
                                      ready_ns=time.monotonic_ns())
                     if filtered:
-                        if vo is None:
-                            vo = StereoVO(**{k: meta[k] for k in ("fx", "fy", "cx", "cy")}, **rig,
-                                          inertial=True, imu_calibration=meta["imu_calibration"])
-                        motion = vo.update(left, right, meta["stereo_timestamp_ns"], imu_samples=meta["imu_samples"])
+                        if reset:
+                            vo = None
+                        if reset and not meta["imu_samples"]:
+                            # Exposure can precede the first 240 Hz sample at the starting pose.
+                            motion = dict(valid=False, reason="awaiting_imu_after_reset", delta=None,
+                                          backend="nvidia_cuvslam_stereo_inertial", imu={"registered_count": 0},
+                                          image_timestamp_ns=meta["stereo_timestamp_ns"])
+                        else:
+                            if vo is None:
+                                vo = StereoVO(**{k: meta[k] for k in ("fx", "fy", "cx", "cy")}, **rig,
+                                              inertial=True, imu_calibration=meta["imu_calibration"],
+                                              accepts_delta=views.tracker.accepts_delta)
+                            motion = vo.update(left, right, meta["stereo_timestamp_ns"], imu_samples=meta["imu_samples"])
                         views.motion(key(frame.capture), motion)
                     previous = meta
 

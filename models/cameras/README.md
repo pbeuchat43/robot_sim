@@ -64,7 +64,17 @@ The manufacturer files are cached on the workstation under `.local/camera-cad/`.
 
 The [converted housings](housings/README.md) include materials, optical-datum assumptions, source references and rebuild instructions. The two OAKs share the outer case and retain their own calibration.
 
-The owner placed the stereo midpoint 80 mm ahead of the rear axle and 340 mm above ground, with the camera pitched 20° down. The existing model assumes that the midpoint lies on the vehicle centerline and that the camera faces straight ahead without roll. The rig anchors the left and right optical frames about that midpoint. A different adapter plate can change the midpoint or pitch when swapping cameras. For a close match to the physical mount, record which camera is fitted, its lateral offset and any change in height, fore-aft position or tilt. A head-on photo showing the camera and both wheels locates the midpoint laterally. A side-on photo showing the camera, bracket and rear axle documents the adapter and pitch. Place a ruler in the bracket plane for scale.
+The photographed OAK-D Pro mounts forward of a vertical pan shaft between the two mast cheeks. The stationary ServoBlock supports an 8 mm round shaft. A Sonic Hub clamps around the shaft and carries the horizontal foot of the L-bracket. Its upright leg holds the 6 mm MDF plate. Two black spacers tilt the camera toward the ground. The shaft, hub, bracket, plate, spacers and camera turn together. [Fitted vehicle USD](../slash_campus_oak.usda) · [Rendered close-up](../../docs/slash-campus-camera-mount.png)
+
+| goBILDA part | Geometry used for the mount |
+|---|---|
+| ServoBlock 3202-0001-2503 | Standard-size servo, 25-tooth spline, 8 mm shaft and an upper bearing on a 32 mm square mounting pattern. [Manufacturer drawing](https://www.gobilda.com/content/spec_sheets/3202-0001-2503_spec-sheet.pdf) |
+| Sonic Hub 1309-0016-0008 | Split aluminium clamp, 8 mm bore and 16 mm mounting pattern. [Manufacturer drawing](https://www.gobilda.com/content/spec_sheets/1309-0016-0008_spec_sheet.pdf) |
+| Steel L-bracket 1141-0001-0001 | Two perpendicular round-ended legs in 2.5 mm steel, with a 14 mm center bore and surrounding mounting holes. [Manufacturer drawing](https://www.gobilda.com/content/spec_sheets/1141-0001-0001_spec_sheet.pdf) |
+
+At neutral, the owner places the stereo midpoint 80 mm ahead of the rear axle and 340 mm above ground, looking forward and 20° down. The model assumes zero lateral offset and roll. The photos put the shaft axis approximately 55 mm behind the midpoint, or 25 mm ahead of the rear axle. At +60° of pan the midpoint moves about 48 mm left and 28 mm aft of its neutral position.
+
+The MDF plate is modeled as 88 × 32 × 6 mm. Its thickness comes from the owner. The outline, spacer shapes and pan radius are estimates from the photos. The two end mounts align with the 75 mm spacing of the rear bosses in the Luxonis enclosure CAD. A direct horizontal measurement from shaft center to stereo midpoint at neutral would refine the pan radius. The fitted USD selects the A00565 calibration for display. Both OAK variants use the same enclosure and mounting geometry. The other cameras use illustrative adapters. The deeper ZED housing uses a rear-facing L-bracket to clear its fins.
 
 ## Sensor behavior and regeneration
 

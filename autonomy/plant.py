@@ -3,12 +3,14 @@
 from dataclasses import dataclass
 import math
 
-WHEELBASE_M = .320
-ACCEL_M_S2 = 2.5
-BRAKE_M_S2 = 3.0
-STEER_RATE_RAD_S = 3.0
-LATERAL_ACCEL_M_S2 = 3.2
-SUBSTEPS_PER_S = 200
+from policy_parameters import PARAMS
+
+WHEELBASE_M = PARAMS.vehicle.wheelbase_m
+ACCEL_M_S2 = PARAMS.vehicle.accel_m_s2
+BRAKE_M_S2 = PARAMS.vehicle.brake_m_s2
+STEER_RATE_RAD_S = PARAMS.vehicle.steer_rate_rad_s
+LATERAL_ACCEL_M_S2 = PARAMS.vehicle.lateral_accel_m_s2
+SUBSTEPS_PER_S = PARAMS.vehicle.integration_rate_hz
 
 
 @dataclass(frozen=True)

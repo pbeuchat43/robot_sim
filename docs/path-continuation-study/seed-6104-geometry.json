@@ -1,0 +1,60 @@
+{
+  "seed": 6104,
+  "physical_cones": 195,
+  "parameters": {
+    "profile": {
+      "dense": [
+        0.5,
+        0.6
+      ],
+      "sparse": [
+        0.8,
+        0.9
+      ],
+      "jitter": 0.05,
+      "knock": [
+        0.05,
+        0.2
+      ],
+      "long": [
+        1.2,
+        1.7
+      ]
+    },
+    "new_arc_cones": 28,
+    "isolated_omissions": 26,
+    "knocked_cone_count": 4
+  },
+  "scene_sha256": "478f5faa6ba2e5cba26d39c1186bfa2924467b580f0fa36e283de9076ee85272",
+  "surveyed_route": {
+    "length_m": 121.13800441134498,
+    "closed": true,
+    "number_route_points": 5488,
+    "number_checked_poses": 16462,
+    "max_input_step_m": 0.023612424533564973,
+    "max_check_step_m": 0.007870808177855793,
+    "peak_abs_curvature_per_m": 1.3500698875565826,
+    "peak_abs_steering_rad": 0.40780358528425265,
+    "peak_abs_steering_deg": 23.365424307091004,
+    "peak_steering_station_m": 92.15077459976678,
+    "upper_bound_abs_steering_rad": 0.4114283590278759,
+    "upper_bound_abs_steering_deg": 23.57310854429045,
+    "max_between_sample_margin_allowance_m": 0.005987181280530409,
+    "actual": {
+      "min_sampled_body_to_flange_m": 0.09764307624752988,
+      "min_swept_body_to_flange_lower_bound_m": 0.09395670131285862,
+      "worst_cone_index_zero_based": 46,
+      "worst_cone_row": "left outer",
+      "worst_cone_xy": [
+        20.173193979654805,
+        3.2733588612381554
+      ],
+      "worst_station_m": 9.20549022258575,
+      "worst_rear_xy": [
+        19.808023279111023,
+        3.6481198596444258
+      ]
+    },
+    "passes": true
+  }
+}

@@ -10,23 +10,24 @@ import subprocess
 import sys
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps
-from courses import get_course
+from courses import get_course, legacy_missing_cones
 
 
-def course_map(name):
+def course_map(name, cone_layout="authored"):
     if name != "bend":
-        course = get_course(name)
+        course = get_course(name, cone_layout)
         return course.cones, course.centerline
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "perception"))
     from cone_track import CONES, RADIUS_M, arc_point
     angles = [math.atan2(p.x, RADIUS_M-p.y) for p in CONES]
     start, end = min(angles), max(angles)
-    return CONES, [arc_point(start+(end-start)*i/160) for i in range(161)]
+    omitted = set(legacy_missing_cones(name)) if cone_layout == "missing" else set()
+    return [c for c in CONES if c.id not in omitted], [arc_point(start+(end-start)*i/160) for i in range(161)]
 
 
 def render(run, output, speedup, first_event=False):
     setup = json.loads((run / "setup.json").read_text())["settings"]
-    cones, centerline = course_map(setup["course"])
+    cones, centerline = course_map(setup["course"], setup.get("cone_layout","authored"))
     samples = sorted((run / "camera").glob("*.jpg"))
     if first_event:
         report = json.loads((run / "verification.json").read_text())

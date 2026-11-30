@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pan and chassis yaw at 200 Hz</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f5;color:#153040;font:16px/1.45 "Inter",system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:20px}h1{margin:0 0 4px;font-size:clamp(23px,3.2vw,34px)}p{margin:0 0 12px}video{display:block;width:100%;background:#142b3a;border:1px solid #afc3c4;border-radius:6px}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}button{font:inherit;border-radius:5px;border:1px solid #aebfc2;background:white;min-height:38px;padding:6px 12px;color:inherit;cursor:pointer}button:disabled{opacity:.5}input{flex:1;min-width:80px;accent-color:#036563}output{font-variant-numeric:tabular-nums}button:focus-visible,input:focus-visible{outline:3px solid #df8d00;outline-offset:2px}a{color:#036563}
+</style>
+</head>
+<body><main>
+<h1>Pan and chassis yaw at 200 Hz</h1>
+<p>One video frame represents one 5 ms gyro interval. Use the arrow keys or buttons to step through the samples.</p>
+<video id="film" controls playsinline preload="metadata" aria-label="Measured housing and corrected chassis gyro, with the estimated pan angle">
+<source src="motion-gyro-samples.mp4" type="video/mp4">
+<a href="motion-gyro-samples.mp4">Open the sample sequence</a>
+</video>
+<section id="stepper" hidden aria-label="Sample-by-sample playback">
+<div class="row"><label for="sample">IMU sample</label><input id="sample" type="range" min="1" max="114" value="1" step="1"><output id="readout" for="sample"></output></div>
+<div class="row"><button id="previous" type="button">← Previous sample</button><button id="next" type="button">Next sample →</button></div></section>
+</main>
+<script>
+const media = document.getElementById('film');
+const slider = document.getElementById('sample');
+const previous = document.getElementById('previous');
+const next = document.getElementById('next');
+const last = Number(slider.max);
+const fps = 15;
+function display(sample) {
+  slider.value = sample;
+  document.getElementById('readout').value = sample + ' / ' + last;
+  previous.disabled = sample === 1;
+  next.disabled = sample === last;
+}
+function seek(sample) {
+  sample = Math.max(1, Math.min(last, sample));
+  media.pause();
+  media.currentTime = (sample - 1 + .35) / fps;
+  display(sample);
+}
+function sync() {
+  if (media.readyState >= 1 && !media.seeking)
+    display(Math.min(last, 1 + Math.floor(media.currentTime * fps + 1e-7)));
+}
+function enable() {
+  document.getElementById('stepper').hidden = false;
+  sync();
+}
+slider.addEventListener('input', () => seek(Number(slider.value)));
+previous.addEventListener('click', () => seek(Number(slider.value) - 1));
+next.addEventListener('click', () => seek(Number(slider.value) + 1));
+document.addEventListener('keydown', event => {
+  if (!['ArrowLeft','ArrowRight'].includes(event.key) || media.readyState < 1) return;
+  event.preventDefault();
+  seek(Number(slider.value) + (event.key === 'ArrowLeft' ? -1 : 1));
+});
+media.addEventListener('loadedmetadata', enable);
+media.addEventListener('seeked', sync);
+media.addEventListener('timeupdate', sync);
+if (media.requestVideoFrameCallback) {
+  const frame = () => { sync(); media.requestVideoFrameCallback(frame); };
+  media.requestVideoFrameCallback(frame);
+}
+if (media.readyState >= 1) enable();
+</script>
+</body></html>

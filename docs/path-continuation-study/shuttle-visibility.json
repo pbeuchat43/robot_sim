@@ -1,0 +1,148 @@
+{
+  "method": "Projection of the surveyed cone mesh using the recorded vehicle pose, calibrated RGB intrinsics and exposure-time pan transform. Coordinates left of pixel zero fall outside the image.",
+  "runs": [
+    {
+      "run": "autonomy-20261130T155208Z-045kcu72",
+      "course": "double-turnaround-j08",
+      "layout": "smooth-outer",
+      "adaptive": false,
+      "image_width_px": 1280,
+      "episodes": [
+        {
+          "track_id": 185,
+          "row": "right outer",
+          "cone_index": 65,
+          "survey_match_distance_m": 0.023405592879909162,
+          "captures": [
+            {
+              "sequence": 1775,
+              "seen": true,
+              "u_min_px": -94.28710687098976,
+              "u_max_px": 55.90620684011128
+            },
+            {
+              "sequence": 1776,
+              "seen": true,
+              "u_min_px": -124.0219659418367,
+              "u_max_px": 35.2469145681124
+            },
+            {
+              "sequence": 1777,
+              "seen": true,
+              "u_min_px": -154.3463565930822,
+              "u_max_px": 14.162680685977875
+            },
+            {
+              "sequence": 1778,
+              "seen": false,
+              "u_min_px": -184.20425936660138,
+              "u_max_px": -6.513394713062098
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": "autonomy-20261130T155208Z-zlvtotr4",
+      "course": "double-turnaround-j08",
+      "layout": "smooth-outer",
+      "adaptive": true,
+      "image_width_px": 1280,
+      "episodes": [
+        {
+          "track_id": 185,
+          "row": "right outer",
+          "cone_index": 65,
+          "survey_match_distance_m": 0.025438834728847375,
+          "captures": [
+            {
+              "sequence": 1789,
+              "seen": true,
+              "u_min_px": -92.98084082248067,
+              "u_max_px": 55.54018239452239
+            },
+            {
+              "sequence": 1790,
+              "seen": true,
+              "u_min_px": -113.71283758717072,
+              "u_max_px": 41.63546751775607
+            },
+            {
+              "sequence": 1791,
+              "seen": true,
+              "u_min_px": -135.3887419713668,
+              "u_max_px": 26.904273417383365
+            },
+            {
+              "sequence": 1792,
+              "seen": true,
+              "u_min_px": -156.37083696784782,
+              "u_max_px": 12.560136670405313
+            },
+            {
+              "sequence": 1793,
+              "seen": false,
+              "u_min_px": -175.53705971956276,
+              "u_max_px": -0.5381053088451608
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": "autonomy-20261130T161701Z-ud0xq4wx",
+      "course": "double-turnaround-regular",
+      "layout": "seeded-regular",
+      "adaptive": false,
+      "image_width_px": 1280,
+      "episodes": [
+        {
+          "track_id": 266,
+          "row": "west inner bulb divider",
+          "cone_index": 1,
+          "survey_match_distance_m": 0.021618235823770014,
+          "captures": [
+            {
+              "sequence": 2674,
+              "seen": true,
+              "u_min_px": 27.12749195915137,
+              "u_max_px": 126.35434551373169
+            },
+            {
+              "sequence": 2675,
+              "seen": true,
+              "u_min_px": -11.270224566512525,
+              "u_max_px": 95.40105682238357
+            },
+            {
+              "sequence": 2676,
+              "seen": true,
+              "u_min_px": -49.48243070025683,
+              "u_max_px": 64.86007116930944
+            },
+            {
+              "sequence": 2677,
+              "seen": true,
+              "u_min_px": -87.47503404640679,
+              "u_max_px": 34.698851939277574
+            },
+            {
+              "sequence": 2678,
+              "seen": false,
+              "u_min_px": -124.8109635523615,
+              "u_max_px": 5.348793711769417
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": "autonomy-20261130T162432Z-rqnk_64_",
+      "course": "double-turnaround-regular",
+      "layout": "seeded-regular",
+      "adaptive": true,
+      "image_width_px": 1280,
+      "episodes": []
+    }
+  ]
+}

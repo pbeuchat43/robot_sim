@@ -4,6 +4,9 @@ from math import atan2, cos, isfinite, radians, sin
 from time import monotonic_ns, perf_counter_ns
 
 import numpy as np
+from policy_parameters import PARAMS
+
+ODOMETRY = PARAMS.odometry
 
 
 def base_from_left_camera(midpoint_xyz, pitch_rad, baseline_m):
@@ -20,7 +23,7 @@ def pose_matrix(pose):
     q = np.asarray(pose.rotation, dtype=float)
     norm = np.linalg.norm(q)
     xyz = np.asarray(pose.translation, dtype=float)
-    if not np.isfinite(xyz).all() or not isfinite(norm) or norm < 1e-8:
+    if q.shape != (4,) or xyz.shape != (3,) or not np.isfinite(xyz).all() or not isfinite(norm) or norm < 1e-8:
         raise ValueError("Non-finite or degenerate cuVSLAM pose")
     x, y, z, w = q / norm
     transform = np.eye(4)
@@ -78,13 +81,13 @@ class StereoVO:
     """Report the new base in the preceding base using stereo, optionally fused with a calibrated IMU.
 
     cuVSLAM's rig origin is the left optical camera. The world frame it chooses
-    on initialization cancels when taking relative poses. The fixed extrinsic
-    accounts for the camera pitch and the camera lever arm during steering.
+    on initialization cancels when taking relative poses. Each exposure's
+    extrinsic accounts for the camera pitch, pan and rotating lever arm.
     """
 
     def __init__(self, fx=580., fy=580., cx=320., cy=240., baseline_m=.065,
                  midpoint_xyz=(-.080, 0., .340), pitch_rad=radians(20), inertial=False, imu_calibration=None,
-                 base_from_left=None, left_from_right=None, right_intrinsics=None):
+                 base_from_left=None, left_from_right=None, right_intrinsics=None, accepts_delta=None):
         import cuvslam
 
         if not all(map(isfinite, (fx, fy, cx, cy, baseline_m, pitch_rad, *midpoint_xyz))) or min(fx, fy, baseline_m) <= 0:
@@ -133,11 +136,12 @@ class StereoVO:
         self.shape = None
         self.previous_base = None
         self.last_timestamp = None
+        self.accepts_delta = accepts_delta
 
     def _start(self, height, width):
-        # The hood and lidar are fixed to the camera. The cutoff is at row 340
-        # at native 640x480 resolution. cuVSLAM applies this native image mask.
-        bottom = round(height * 140 / 480)
+        # Exclude the lower image band containing the vehicle in the neutral
+        # view. The same conservative crop is used throughout camera panning.
+        bottom = round(height * ODOMETRY.bottom_crop_px_at_480 / 480)
         cameras = [self.vslam.Camera(
             size=[width, height], focal=focal, principal=principal,
             rig_from_camera=self.vslam.Pose(*pose),
@@ -158,7 +162,7 @@ class StereoVO:
         self.previous_base = None
         self.shape = (height, width)
 
-    def update(self, left_gray, right_gray, timestamp_ns=None, imu_samples=None):
+    def update(self, left_gray, right_gray, timestamp_ns=None, imu_samples=None, *, base_from_left=None):
         """Track a synchronized image pair, returning a JSON-safe base SE(2) delta."""
         start = perf_counter_ns()
         if self.inertial and (type(timestamp_ns) is not int or timestamp_ns<=0):
@@ -173,11 +177,13 @@ class StereoVO:
             raise ValueError("Expected matching rectified uint8 grayscale images")
         if self.shape and left_gray.shape != self.shape:
             raise ValueError("Stereo image dimensions changed during tracking")
-        gap = self.last_timestamp is not None and stamp - self.last_timestamp > 1_000_000_000
+        interval_ns = stamp - self.last_timestamp if self.last_timestamp is not None else None
+        gap = interval_ns is not None and interval_ns > ODOMETRY.tracker_reset_gap_ns
         measurements = []
         if self.inertial:
             measurements = imu_measurements(self.vslam,imu_samples,stamp,self.last_timestamp,
                                             None if gap else self.last_imu_timestamp,self.imu_rate_hz)
+        restarting = self.shape is not None and (self.tracker is None or gap)
         if self.tracker is None or gap:
             self._start(*left_gray.shape)
         for sample in measurements:
@@ -191,38 +197,65 @@ class StereoVO:
         left_count = len(self.tracker.get_last_observations(0))
         right_count = len(self.tracker.get_last_observations(1))
         valid, reason, delta = False, "tracking_lost", [0., 0., 0.]
+        reset_reason = None
+        rejected_delta = None
         measured = estimate.world_from_rig
-        if measured is None or left_count < 8:
+        world_from_rig = None
+        if measured is not None:
+            try:
+                world_from_rig = pose_matrix(measured.pose)
+            except ValueError:
+                # A poisoned tracker can report bad poses even while waiting
+                # for a keyframe. Drop it independently of the features gate.
+                reset_reason = "invalid_native_pose"
+        if world_from_rig is None or left_count < ODOMETRY.min_left_observations:
             self.previous_base = None
         elif estimate.timestamp_ns != stamp:
             raise ValueError("cuVSLAM returned a pose for a different capture")
-        elif self.previous_base is None and right_count < 8:
+        elif self.previous_base is None and right_count < ODOMETRY.min_right_observations:
             reason = "awaiting_stereo_keyframe"
         else:
-            current_base = pose_matrix(measured.pose) @ self.left_from_base
+            left_from_base = self.left_from_base if base_from_left is None else np.linalg.inv(base_from_left)
+            current_base = world_from_rig @ left_from_base
             if self.previous_base is None:
                 reason = "initializing_after_gap" if gap else "initializing"
             else:
                 relative = np.linalg.solve(self.previous_base, current_base)
                 delta = [float(relative[0, 3]), float(relative[1, 3]),
                          atan2(relative[1, 0], relative[0, 0])]
-                valid, reason = True, "tracked"
+                if not all(map(isfinite, delta)):
+                    reset_reason = "invalid_native_pose"
+                elif self.accepts_delta is not None and not self.accepts_delta(delta, interval_ns / 1e9):
+                    reset_reason = "implausible_native_delta"
+                    rejected_delta = delta
+                else:
+                    valid, reason = True, "tracked"
             self.previous_base = current_base
         row = dict(valid=valid, reason=reason, delta=delta, backend="nvidia_cuvslam_stereo",
                    version=self.version, timestamp_ns=stamp, observations_left=left_count,
                    observations_right=right_count)
+        if restarting:
+            row["native_tracker_restarted"] = True
         if self.inertial:
-            gravity = self.tracker.get_last_gravity()
+            gravity = None if reset_reason else self.tracker.get_last_gravity()
             if gravity is not None:
                 gravity = np.asarray(gravity,dtype=float)
                 if gravity.shape != (3,) or not np.isfinite(gravity).all():
-                    raise ValueError("Invalid native VIO gravity estimate")
-                gravity = gravity.tolist()
+                    reset_reason, gravity = "invalid_native_gravity", None
+                else:
+                    gravity = gravity.tolist()
             row.update(backend="nvidia_cuvslam_stereo_inertial",native_mode="Multisensor",
                        image_timestamp_ns=stamp,gravity_rig_m_s2=gravity,
                        native_warming_up=bool(self.tracker.odom.get_state().warming_up),
                        imu=dict(registered_count=len(measurements),registered_total=self.registered_total,
                                 first_timestamp_ns=measurements[0].timestamp_ns,
                                 last_timestamp_ns=self.last_imu_timestamp))
+        if reset_reason:
+            # Preserve input clock/IMU continuity, but never compute a delta
+            # between independent native world frames after reconstruction.
+            self.tracker = self.previous_base = None
+            row.update(valid=False, reason=reset_reason, delta=[0.,0.,0.])
+            if rejected_delta is not None:
+                row["rejected_delta"] = rejected_delta
         row["elapsed_ms"] = (perf_counter_ns()-start)/1e6
         return row

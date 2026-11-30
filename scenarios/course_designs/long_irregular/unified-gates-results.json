@@ -1,0 +1,621 @@
+{
+  "scope": "Unified local Delaunay gate search, prior-policy comparison, and input-limited failures.",
+  "controller": {
+    "graph": "One Delaunay triangulation of anonymous local tracked positions per planning capture. No maximum raw edge length or lane width. Local visibility and forward candidate reach remain bounded.",
+    "admission": "A gate must project at least 0.62 m across travel and at least half its raw length on the incoming heading. Beyond the first transition its projection on the preceding heading must also exceed 45% of raw length. The 0.62 m threshold is a geometric evidence criterion; a centered 0.29 m body plus two 0.0425 m cone flanges spans 0.375 m.",
+    "provisional": "With any repeated local track, only endpoints with at least two hits can support a gate. Every local track remains a clearance obstacle. On an entirely new map the initial bilateral search can still use a single simultaneous capture.",
+    "consistency": "Two distinct fresh tracks per side and at least one fresh complete pair. Each selected track has one consistent side within that path. Width changes have a continuous log-ratio cost with respect to successive gates and remembered width. Changes beyond 0.25 m require corroboration either near pursuit or from two repeated fresh endpoints on each side within 1.20 m of an aligned first gate. Recent reversed side assignments and lateral target jumps incur score penalties.",
+    "divider": "Delaunay edges are rejected when any observed local cone lies along their central 22\u201378% and less than min(0.45 m, one quarter of edge length) from the edge. The centerline follows selected gate midpoints. Beyond pursuit plus 0.75 m, each side also accumulates distinct successive endpoints. A third point is incompatible when its displacement across the preceding row tangent exceeds 0.65 m AND its change in row direction exceeds 0.85 rad. Gaps can still hide an interior boundary.",
+    "clearance": "Every selected polyline segment stays at least 0.20 m from a logged local cone center. The commanded constant-steering arc must also clear each 0.0425 m flange with the full 0.56 by 0.29 m rectangular body. Rear axle to front and rear bumpers is 0.44 and 0.12 m. Arc horizon is max(0.30 m, v*(capture interval+0.10 s)+v\u00b2/6), using the larger of measured and fastest next requested speed. Curved motion is adaptively sampled with a continuous clearance lower bound. This is a local command model; plant lag, unseen markings and observation error are independently scored.",
+    "fallback": "If no bilateral candidate qualifies, the independently supported one-row fit can supply the previous fixed or remembered offset. With neither available, the policy commands a stop."
+  },
+  "measurements": {
+    "S": {
+      "control_hz": 10.0,
+      "plant": "limited",
+      "plant_substeps_per_second": 200,
+      "speed_m_s": 1.0,
+      "adaptive": false,
+      "forward_fan_half_angle_deg": 45.0,
+      "observation_x_min_m": 0.25,
+      "observation_x_max_m": 4.0,
+      "control_delay_s": 0.0,
+      "cone_flange_radius_m": 0.0425,
+      "body_length_m": 0.56,
+      "body_width_m": 0.29,
+      "rear_to_body_midpoint_m": 0.16,
+      "minimum_stationary_stop_duration_s": 3.0,
+      "offset_scoring_station_range_m": [
+        28.0,
+        50.0
+      ],
+      "one_row_station_range_m": [
+        24.0,
+        55.0
+      ],
+      "observations": "Exact anonymous cone centers sorted by measured range and exact relative body motion. No images, occlusion or detector.",
+      "right_hand_variant": "Reflection of the entire S course and spawn through the world X axis.",
+      "minimum_clearance": "Full body against physical cone disks at plant endpoints with a swept bound. Inconclusive intervals use up to 64 times finer spacing on the exact same subarcs.",
+      "verified_rejoin": "All selected gate track positions match physical cone centers within 0.1 mm, with opposite true rows for every gate, continuously for at least 3 m after station 55.",
+      "offset_measurement": "Signed perpendicular rear-axle distance to the realized piecewise-linear marked row.",
+      "progress": "Rear axle projected onto the nominal centerline. Finish gate is four metres before the open survey end by default."
+    },
+    "split": {
+      "control_hz": 10.0,
+      "speed_m_s": 1.0,
+      "adaptive_speed": false,
+      "plant": "limited",
+      "cone_flange_radius_m": 0.0425,
+      "physical_body_m": [
+        0.56,
+        0.29
+      ],
+      "gate_scoring": "Unlabeled, range-ordered exact centers to policy. Offline matching of gate endpoints to surveyed cones at 0.1 mm tolerance.",
+      "branches": "Authored upper lies left of the original spine. Driver-relative left/right reverse in reflected geometry. No preferred branch is supplied.",
+      "gate_window_m": [
+        22.2,
+        35.8
+      ],
+      "physical_commitment_window_m": [
+        22.5,
+        35.5
+      ],
+      "width_scoring_window_m": [
+        24.0,
+        34.0
+      ],
+      "expected_passage_width_m": 1.0,
+      "fork_merge_steering_windows_m": [
+        [
+          17.0,
+          25.0
+        ],
+        [
+          34.0,
+          42.0
+        ]
+      ],
+      "finish_station_m": 48.7,
+      "full_survey_length_m": 52.7,
+      "merge_confirmation_m": "At least 2 m of contiguous independently matched two-outer-row decisions after station 41.5.",
+      "threshold": "Pass requires reaching finish, positive swept flange and boundary margins, one occupied passage with matching near gate evidence, no mixed/blocked selected gates or paths, grounded merge and median measured width within 0.20 m of 1 m with no retained outside-span width >=1.5 m in the core.",
+      "sensing": "Ideal motion increment; exact cone centers from x=0.25..4m and \u00b145 degrees in the body frame. No imagery, rendering, noise, detector or occlusion."
+    },
+    "historical_circuit": "Closed-loop exact relative body motion, range-ordered exact cones over the same 0.25\u20134 m forward, \u00b145\u00b0 fan and limited plant. Fixed 1 m/s at 10 Hz and adaptive ceiling 2.5 m/s at 30 Hz; the stop criterion is 3 s stationary, or one full unwrapped circuit. Flange values include the integration-gap lower bound. This comparison covers six historical configurations."
+  },
+  "provenance": {
+    "common_checksums": {
+      "runner_sha256": "f8ebce3dd0a564f0b9db0ed009d5276f12f489302dfad7c4f2ab474418e50338",
+      "scorer_sha256": "5ddf20640f6d929afb72ca3bd7229f2abde3ea1161afbac24aee14e667e69ff2",
+      "common_runner_sha256": "8a6c704448ff882ad7664d41c8e7575450303d285555c035d30b5ececbd2b89e",
+      "plant_sha256": "fb28a2b79dec264f737401d213ece09272540532a0369b57872f662bf0fde850",
+      "survey_sha256": "a581eb3a9caf013fd027d3ea8defaeadaae5b01ddf60c0ccbd0815fd15de282e"
+    },
+    "baseline_source": "policy-before-unified.py.gz (SHA-256 below refers to decompressed bytes)",
+    "candidate_source": "../../../autonomy/policy.py",
+    "cwd": "robot_sim/scenarios/course_designs/long_irregular",
+    "rerun_commands": [
+      "gzip -cd policy-before-unified.py.gz > /tmp/policy-before-unified.py",
+      "python closed_loop.py --levels clean regular --jobs 4 --policy-file /tmp/policy-before-unified.py --output /tmp/prior-s.json",
+      "python closed_loop.py --levels clean regular --jobs 4 --output /tmp/current-s.json",
+      "python split_loop.py --jobs 4 --policy-file policy-before-unified.py.gz --output /tmp/prior-split.json",
+      "python split_loop.py --jobs 4 --output /tmp/current-split.json"
+    ],
+    "fixture_series": "stress_series/baseline-results.json and stress_series/current-results.json contain all 384 records per revision.",
+    "legacy_comparator_script_sha256": "f612c7b578790d267b96fb134c7d4c2d48000f3d67d8071ae81834e12d7b6892"
+  },
+  "prior": {
+    "policy_sha256": "5314ddd0425bb9496bf924760a0812e0d262e7e3a45951e8625955bdfaaf4f75",
+    "original_s": {
+      "clean": {
+        "tested": 16,
+        "strict_pass": 16,
+        "outcomes": {
+          "completed": 16
+        },
+        "lowest_swept_flange_clearance_m": 0.15643947432659988,
+        "unverified_bilateral_frames_inside_one_row": 0,
+        "all_achieved_verified_bilateral_return": true
+      },
+      "regular": {
+        "tested": 16,
+        "strict_pass": 16,
+        "outcomes": {
+          "completed": 16
+        },
+        "lowest_swept_flange_clearance_m": 0.12172669114464059,
+        "unverified_bilateral_frames_inside_one_row": 0,
+        "all_achieved_verified_bilateral_return": true
+      }
+    },
+    "original_split": {
+      "clean": {
+        "tested": 24,
+        "strict_pass": 24,
+        "outcomes": {
+          "completed": 24
+        },
+        "admitted_gate_or_path_violations": 0,
+        "completed_but_near_plan_switched": 0,
+        "worst_fork_steering_step_deg": 18.421135196905087,
+        "worst_merge_steering_step_deg": 8.951000487355884,
+        "lowest_swept_flange_clearance_passing_m": 0.04985390788974922,
+        "range_of_measured_median_lane_widths_on_passing_runs_m": [
+          1.0002437318570987,
+          1.000502926388391
+        ],
+        "max_frames_storing_whole_outer_span_width_in_core": 0
+      },
+      "regular": {
+        "tested": 24,
+        "strict_pass": 24,
+        "outcomes": {
+          "completed": 24
+        },
+        "admitted_gate_or_path_violations": 0,
+        "completed_but_near_plan_switched": 0,
+        "worst_fork_steering_step_deg": 11.875123700300442,
+        "worst_merge_steering_step_deg": 4.954440571854026,
+        "lowest_swept_flange_clearance_passing_m": 0.03483862808669224,
+        "range_of_measured_median_lane_widths_on_passing_runs_m": [
+          0.9849580572703247,
+          0.9938298946513614
+        ],
+        "max_frames_storing_whole_outer_span_width_in_core": 0
+      },
+      "stress": {
+        "tested": 24,
+        "strict_pass": 20,
+        "outcomes": {
+          "cone_contact": 4,
+          "completed": 20
+        },
+        "admitted_gate_or_path_violations": 0,
+        "completed_but_near_plan_switched": 0,
+        "worst_fork_steering_step_deg": 11.30368507139977,
+        "worst_merge_steering_step_deg": 12.643376029536432,
+        "lowest_swept_flange_clearance_passing_m": 0.026277496125383104,
+        "range_of_measured_median_lane_widths_on_passing_runs_m": [
+          0.9139939433551414,
+          0.9202427160087774
+        ],
+        "max_frames_storing_whole_outer_span_width_in_core": 0
+      }
+    },
+    "legacy_courses": [
+      {
+        "course": "circuit",
+        "revision": "old",
+        "adaptive": false,
+        "outcome": "lap",
+        "station_m": 31.044862552672726,
+        "progress_m": 31.204751364521798,
+        "time_s": 31.200000000000173,
+        "min_swept_flange_m": 0.3308578128987994,
+        "conservative_lane_margin_m": 0.3533492734323717,
+        "modes": {
+          "bilateral_delaunay": 284,
+          "single_boundary": 28
+        }
+      },
+      {
+        "course": "circuit",
+        "revision": "old",
+        "adaptive": true,
+        "outcome": "lap",
+        "station_m": 31.097987336867785,
+        "progress_m": 31.257876148716857,
+        "time_s": 21.100000000000207,
+        "min_swept_flange_m": 0.3000174782061912,
+        "conservative_lane_margin_m": 0.323279152295619,
+        "modes": {
+          "bilateral_delaunay": 588,
+          "single_boundary": 45
+        }
+      },
+      {
+        "course": "technical",
+        "revision": "old",
+        "adaptive": false,
+        "outcome": "stopped",
+        "station_m": 44.16581344037329,
+        "progress_m": 44.32581344037329,
+        "time_s": 47.3000000000004,
+        "min_swept_flange_m": 0.30531229809117366,
+        "conservative_lane_margin_m": 0.3223749045853785,
+        "modes": {
+          "bilateral_delaunay": 373,
+          "single_boundary": 67,
+          "stopped": 33
+        }
+      },
+      {
+        "course": "technical",
+        "revision": "old",
+        "adaptive": true,
+        "outcome": "stopped",
+        "station_m": 40.99557545145628,
+        "progress_m": 41.15557545145627,
+        "time_s": 29.833333333333975,
+        "min_swept_flange_m": 0.0922337679563884,
+        "conservative_lane_margin_m": 0.10325888946645889,
+        "modes": {
+          "bilateral_delaunay": 663,
+          "single_boundary": 134,
+          "stopped": 98
+        }
+      },
+      {
+        "course": "technical-scaled",
+        "revision": "old",
+        "adaptive": false,
+        "outcome": "lap",
+        "station_m": 145.523979713667,
+        "progress_m": 145.68397971366701,
+        "time_s": 145.19999999999604,
+        "min_swept_flange_m": 0.3075617486701515,
+        "conservative_lane_margin_m": 0.3248353331659473,
+        "modes": {
+          "bilateral_delaunay": 1190,
+          "single_boundary": 262
+        }
+      },
+      {
+        "course": "technical-scaled",
+        "revision": "old",
+        "adaptive": true,
+        "outcome": "lap",
+        "station_m": 145.48504335751414,
+        "progress_m": 145.64504335751414,
+        "time_s": 83.66666666666448,
+        "min_swept_flange_m": 0.2579508665548654,
+        "conservative_lane_margin_m": 0.27335495767111506,
+        "modes": {
+          "bilateral_delaunay": 1919,
+          "single_boundary": 591
+        }
+      }
+    ]
+  },
+  "unified": {
+    "policy_sha256": "498f3590266f1867681a257644858feb37cc237f17925efc168649b250db63b7",
+    "original_s": {
+      "clean": {
+        "tested": 16,
+        "strict_pass": 16,
+        "outcomes": {
+          "completed": 16
+        },
+        "lowest_swept_flange_clearance_m": 0.2004131359173511,
+        "unverified_bilateral_frames_inside_one_row": 0,
+        "all_achieved_verified_bilateral_return": true
+      },
+      "regular": {
+        "tested": 16,
+        "strict_pass": 16,
+        "outcomes": {
+          "completed": 16
+        },
+        "lowest_swept_flange_clearance_m": 0.15717939579317508,
+        "unverified_bilateral_frames_inside_one_row": 0,
+        "all_achieved_verified_bilateral_return": true
+      }
+    },
+    "original_split": {
+      "clean": {
+        "tested": 24,
+        "strict_pass": 24,
+        "outcomes": {
+          "completed": 24
+        },
+        "admitted_gate_or_path_violations": 0,
+        "completed_but_near_plan_switched": 0,
+        "worst_fork_steering_step_deg": 8.977610395948128,
+        "worst_merge_steering_step_deg": 8.95119490465797,
+        "lowest_swept_flange_clearance_passing_m": 0.04985390788974922,
+        "range_of_measured_median_lane_widths_on_passing_runs_m": [
+          1.0002437318570987,
+          1.000502926388391
+        ],
+        "max_frames_storing_whole_outer_span_width_in_core": 0
+      },
+      "regular": {
+        "tested": 24,
+        "strict_pass": 24,
+        "outcomes": {
+          "completed": 24
+        },
+        "admitted_gate_or_path_violations": 0,
+        "completed_but_near_plan_switched": 0,
+        "worst_fork_steering_step_deg": 10.02871547597727,
+        "worst_merge_steering_step_deg": 8.870619223107422,
+        "lowest_swept_flange_clearance_passing_m": 0.03483862808669224,
+        "range_of_measured_median_lane_widths_on_passing_runs_m": [
+          0.9891394006955301,
+          0.9938298946513613
+        ],
+        "max_frames_storing_whole_outer_span_width_in_core": 0
+      },
+      "stress": {
+        "tested": 24,
+        "strict_pass": 20,
+        "outcomes": {
+          "cone_contact": 4,
+          "completed": 20
+        },
+        "admitted_gate_or_path_violations": 0,
+        "completed_but_near_plan_switched": 0,
+        "worst_fork_steering_step_deg": 20.03184548395641,
+        "worst_merge_steering_step_deg": 8.748486043417996,
+        "lowest_swept_flange_clearance_passing_m": 0.03400701641180469,
+        "range_of_measured_median_lane_widths_on_passing_runs_m": [
+          0.9173996805242148,
+          0.9448531091714774
+        ],
+        "max_frames_storing_whole_outer_span_width_in_core": 0
+      }
+    },
+    "legacy_courses": [
+      {
+        "course": "circuit",
+        "revision": "new",
+        "adaptive": false,
+        "outcome": "lap",
+        "station_m": 31.045895786011243,
+        "progress_m": 31.205784597860312,
+        "time_s": 31.200000000000173,
+        "min_swept_flange_m": 0.33085814463553986,
+        "conservative_lane_margin_m": 0.3533529331978518,
+        "modes": {
+          "bilateral_delaunay": 281,
+          "single_boundary": 31
+        }
+      },
+      {
+        "course": "circuit",
+        "revision": "new",
+        "adaptive": true,
+        "outcome": "lap",
+        "station_m": 31.093623255436416,
+        "progress_m": 31.253512067285484,
+        "time_s": 21.100000000000207,
+        "min_swept_flange_m": 0.30001441105963883,
+        "conservative_lane_margin_m": 0.32327916195101497,
+        "modes": {
+          "bilateral_delaunay": 586,
+          "single_boundary": 47
+        }
+      },
+      {
+        "course": "technical",
+        "revision": "new",
+        "adaptive": false,
+        "outcome": "stopped",
+        "station_m": 45.076396740001144,
+        "progress_m": 45.23639674000115,
+        "time_s": 48.00000000000041,
+        "min_swept_flange_m": 0.26679524680083605,
+        "conservative_lane_margin_m": 0.2684359668783004,
+        "modes": {
+          "bilateral_delaunay": 374,
+          "single_boundary": 73,
+          "stopped": 33
+        }
+      },
+      {
+        "course": "technical",
+        "revision": "new",
+        "adaptive": true,
+        "outcome": "stopped",
+        "station_m": 29.514106487241598,
+        "progress_m": 29.67410648724159,
+        "time_s": 20.833333333333528,
+        "min_swept_flange_m": 0.2942121441930288,
+        "conservative_lane_margin_m": 0.31577263647477327,
+        "modes": {
+          "bilateral_delaunay": 512,
+          "single_boundary": 15,
+          "stopped": 98
+        }
+      },
+      {
+        "course": "technical-scaled",
+        "revision": "new",
+        "adaptive": false,
+        "outcome": "lap",
+        "station_m": 145.47103486813805,
+        "progress_m": 145.63103486813802,
+        "time_s": 145.09999999999604,
+        "min_swept_flange_m": 0.30185095963626507,
+        "conservative_lane_margin_m": 0.32508409632010404,
+        "modes": {
+          "bilateral_delaunay": 1181,
+          "single_boundary": 270
+        }
+      },
+      {
+        "course": "technical-scaled",
+        "revision": "new",
+        "adaptive": true,
+        "outcome": "lap",
+        "station_m": 145.4691511452632,
+        "progress_m": 145.62915114526314,
+        "time_s": 83.73333333333115,
+        "min_swept_flange_m": 0.2554624759535419,
+        "conservative_lane_margin_m": 0.2693054244364228,
+        "modes": {
+          "bilateral_delaunay": 1914,
+          "single_boundary": 598
+        }
+      }
+    ]
+  },
+  "widening_capture": {
+    "run": "autonomy-20261128T141328Z-fxfda7db",
+    "sequence": 495,
+    "observed_prior_width_m": 1.643418528123544,
+    "recorded_state": "stopped",
+    "replay": "Local logged KF states, old strict/common searches and current unified search. Previous path empty, logged width, 0.30 m command sweep. The original actual log predates the exceptional wide fallback. The frozen three-pass policy includes that separate fallback.",
+    "old_strict": {
+      "raw_edge_max_m": 1.776,
+      "transverse_width_max_m": 1.572,
+      "triangles": 25,
+      "eligible_edges": 19,
+      "candidate_paths": 0
+    },
+    "old_relaxed": {
+      "transverse_width_max_m": 1.78,
+      "selected_gates": [
+        [
+          51,
+          47
+        ],
+        [
+          47,
+          52
+        ],
+        [
+          52,
+          50
+        ]
+      ],
+      "ending_condition": "The fourth true gate exceeded the relaxed transverse limit. The remaining three-gate prefix lacked two distinct fresh endpoints on both sides."
+    },
+    "unified": {
+      "triangles": 25,
+      "eligible_edges": 37,
+      "selected_gates": [
+        [
+          51,
+          47
+        ],
+        [
+          47,
+          52
+        ],
+        [
+          52,
+          50
+        ],
+        [
+          50,
+          54
+        ],
+        [
+          53,
+          54
+        ],
+        [
+          55,
+          53
+        ],
+        [
+          58,
+          55
+        ],
+        [
+          57,
+          58
+        ],
+        [
+          58,
+          60
+        ],
+        [
+          61,
+          60
+        ]
+      ],
+      "example_gates": [
+        {
+          "ids": [
+            50,
+            54
+          ],
+          "raw_m": 1.8825,
+          "incoming_transverse_m": 1.8133
+        },
+        {
+          "ids": [
+            53,
+            54
+          ],
+          "raw_m": 1.9253,
+          "incoming_transverse_m": 1.8711
+        },
+        {
+          "ids": [
+            55,
+            53
+          ],
+          "raw_m": 1.9787,
+          "incoming_transverse_m": 1.9169
+        }
+      ],
+      "next_segment": "Four gates join the first divider IDs with a single outer row; the three final projections are 0.9904, 0.9921 and 0.9870 m."
+    }
+  },
+  "calibrated_limits": {
+    "variants": [
+      "j05",
+      "j08",
+      "j12",
+      "gap3",
+      "gap4",
+      "gap6"
+    ],
+    "prior_pass_fraction_S": [
+      12,
+      8,
+      8,
+      8,
+      16,
+      0
+    ],
+    "unified_pass_fraction_S": [
+      12,
+      8,
+      8,
+      8,
+      16,
+      0
+    ],
+    "S_denominator_per_variant": 16,
+    "split_each_variant": "24/24 on both revisions",
+    "prior_isolated_gap_completions": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      0
+    ],
+    "unified_isolated_gap_completions": [
+      4,
+      4,
+      4,
+      4,
+      3,
+      0
+    ],
+    "gap_denominator_per_variant": 4,
+    "remaining_limits": "The 4.29 m gap added a contact-free westbound fixed-offset stop. Both revisions crossed the implicit curved road boundary on all four 6.16 m gap traversals. All 120 turnaround and round-trip attempts per revision stopped before a full turn. Survey-scored cone-strike and road-edge results are separate."
+  },
+  "captured_false_gate_regression": {
+    "interim_policy_sha256": "25366060b7d3b63611d11fb69eee00fd17c697af1b39583ec5636aa48f779fb9",
+    "run": "autonomy-20261128T163131Z-tztcqoa4",
+    "sequences": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "gate_midpoint_reach_m": [
+      3.45,
+      3.47
+    ],
+    "observations": "The interim policy\u2019s selected far gate joined both outer rows across the surveyed divider. At capture 2 the preceding right row ran through tracks 6 then 3; the next endpoint, 12, was on the other outer row. The vehicle pursued its proper near passage. This failed the strict gate check. The final row-continuity test rejects all six spurious appends on identical logged inputs while preserving the local pursuit command on those captures. See autonomy/test_unified_gates.py for the independent reconstruction and mirrored regression."
+  }
+}

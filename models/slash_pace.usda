@@ -1,0 +1,77 @@
+#usda 1.0
+(
+    defaultPrim = "PaceCar"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "PaceCar" (
+    prepend references = @./slash.usda@</Robot>
+    doc = "Visual-only pace car. The axle midpoint is at the origin on the ground, +X forward."
+)
+{
+    over "front_camera_mount" (active = false) {}
+    over "lidar_link" (active = false) {}
+    over "JetsonOrin" (active = false) {}
+    over "Wheels"
+    {
+        over "FrontLeft"
+        {
+            over "ChevronTread" (active = false) {}
+        }
+        over "FrontRight"
+        {
+            over "ChevronTread" (active = false) {}
+        }
+        over "RearLeft"
+        {
+            over "ChevronTread" (active = false) {}
+        }
+        over "RearRight"
+        {
+            over "ChevronTread" (active = false) {}
+        }
+    }
+    over "Looks"
+    {
+        over "PacificBlue"
+        {
+            over "Surface"
+            {
+                color3f inputs:diffuseColor = (0.95, 0.13, 0.012)
+            }
+        }
+        over "SafetyOrange"
+        {
+            over "Surface"
+            {
+                color3f inputs:diffuseColor = (0.97, 0.56, 0.04)
+            }
+        }
+    }
+    over "Body"
+    {
+        def Cube "Tailgate" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </PaceCar/Looks/PacificBlue>
+            color3f[] primvars:displayColor = [(0.95, 0.13, 0.012)]
+            double size = 1
+            float3 xformOp:scale = (0.014, 0.225, 0.038)
+            double3 xformOp:translate = (-0.230, 0, 0.089)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+        def Cube "TailgateStripe" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </PaceCar/Looks/Ivory>
+            color3f[] primvars:displayColor = [(0.86, 0.85, 0.71)]
+            double size = 1
+            float3 xformOp:scale = (0.001, 0.215, 0.007)
+            double3 xformOp:translate = (-0.2376, 0, 0.101)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+}

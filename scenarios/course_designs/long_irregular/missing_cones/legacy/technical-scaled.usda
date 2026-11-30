@@ -1,0 +1,68 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+    subLayers = [@../../../../blue_cone_technical_scaled.usda@]
+)
+
+over "World"
+{
+    over "Cones"
+    {
+        over "L03" (active = false) {}
+        over "L08" (active = false) {}
+        over "L16" (active = false) {}
+        over "L23" (active = false) {}
+        over "L29" (active = false) {}
+        over "L34" (active = false) {}
+        over "L42" (active = false) {}
+        over "L48" (active = false) {}
+        over "L56" (active = false) {}
+        over "L61" (active = false) {}
+        over "L69" (active = false) {}
+        over "L78" (active = false) {}
+        over "L85" (active = false) {}
+        over "L94" (active = false) {}
+        over "L100" (active = false) {}
+        over "L108" (active = false) {}
+        over "L113" (active = false) {}
+        over "L120" (active = false) {}
+        over "L129" (active = false) {}
+        over "L136" (active = false) {}
+        over "L145" (active = false) {}
+        over "L150" (active = false) {}
+        over "L155" (active = false) {}
+        over "L160" (active = false) {}
+        over "L167" (active = false) {}
+        over "L174" (active = false) {}
+        over "L184" (active = false) {}
+        over "R01" (active = false) {}
+        over "R06" (active = false) {}
+        over "R16" (active = false) {}
+        over "R24" (active = false) {}
+        over "R31" (active = false) {}
+        over "R41" (active = false) {}
+        over "R51" (active = false) {}
+        over "R59" (active = false) {}
+        over "R67" (active = false) {}
+        over "R73" (active = false) {}
+        over "R79" (active = false) {}
+        over "R86" (active = false) {}
+        over "R93" (active = false) {}
+        over "R103" (active = false) {}
+        over "R108" (active = false) {}
+        over "R118" (active = false) {}
+        over "R126" (active = false) {}
+        over "R133" (active = false) {}
+        over "R139" (active = false) {}
+        over "R147" (active = false) {}
+        over "R152" (active = false) {}
+        over "R158" (active = false) {}
+        over "R166" (active = false) {}
+        over "R173" (active = false) {}
+        over "R178" (active = false) {}
+        over "R183" (active = false) {}
+        over "R191" (active = false) {}
+    }
+}

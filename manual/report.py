@@ -42,7 +42,9 @@ def summarize(folder, fps):
         a, b = renders[0], renders[-1]
         span = (b["acquisition_ns"] - a["acquisition_ns"]) / 1e9
         sim_span = b["simulation_time_s"] - a["simulation_time_s"]
-        distance = sum(math.hypot(q["x_m"]-p["x_m"], q["y_m"]-p["y_m"]) for p, q in zip(renders, renders[1:]))
+        distance = sum(math.hypot(q["x_m"]-p["x_m"], q["y_m"]-p["y_m"])
+                       for p, q in zip(renders, renders[1:])
+                       if q.get("manual_reset_epoch", 0) == p.get("manual_reset_epoch", 0))
         steering = max(abs(r["steering_rad"]) for r in renders)
         result.update(real_time_factor=sim_span / span if span else None, distance_m=distance,
                       peak_abs_steering_rad=steering, moving_demo_observed=distance > .25 and steering > .01)
@@ -65,14 +67,18 @@ def summarize(folder, fps):
             stage[name]["vio_backends"] = dict(Counter(p.get("vio_backend") for p in valid))
             stage[name]["nonempty"] = sum(p["point_count"] > 0 for p in valid)
     for name in ("camera", "raw", "filtered"):
-        data = [d for d in draws if d["view"] == name and d.get("status", "ok") == "ok"]
+        painted = [d for d in draws if d["view"] == name]
+        data = [d for d in painted if d.get("status", "ok") == "ok"]
         groups = defaultdict(list)
         for d in data:
             groups[d["view_epoch"]].append(d)
-        if data:
+        if painted:
             result["display"][name] = dict(frames=len(data), cadence=cadence(groups.values(), "drawn_ns"),
+                status=dict(Counter(d.get("status", "ok") for d in painted)),
                 acquisition_to_draw_ms=milliseconds(d["drawn_ns"] - d["acquisition_ns"] for d in data),
                 source_mismatches=sum(inputs.get(d["sequence"]) != d["acquisition_ns"] for d in data))
+            if name in ("raw", "filtered"):
+                result["display"][name]["nonempty"] = sum(d.get("points", 0) > 0 for d in data)
     return result
 
 

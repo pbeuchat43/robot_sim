@@ -71,7 +71,7 @@ def command_evidence(row,course,projection):
 def inspect(run, window=100):
     run = Path(run)
     settings = json.loads((run/"setup.json").read_text())["settings"]
-    course = get_course(settings["course"])
+    course = get_course(settings["course"], settings.get("cone_layout", "authored"))
     projection = SurveyProjection(course)
     verdict = json.loads((run/"verification.json").read_text())
     departure = verdict.get("first_departure")

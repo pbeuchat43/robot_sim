@@ -1,0 +1,42 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+    subLayers = [@../../../../blue_cone_technical.usda@]
+)
+
+over "World"
+{
+    over "Cones"
+    {
+        over "L04" (active = false) {}
+        over "L14" (active = false) {}
+        over "L21" (active = false) {}
+        over "L29" (active = false) {}
+        over "L38" (active = false) {}
+        over "L45" (active = false) {}
+        over "L54" (active = false) {}
+        over "L59" (active = false) {}
+        over "L67" (active = false) {}
+        over "L76" (active = false) {}
+        over "L84" (active = false) {}
+        over "L93" (active = false) {}
+        over "L103" (active = false) {}
+        over "R08" (active = false) {}
+        over "R13" (active = false) {}
+        over "R20" (active = false) {}
+        over "R30" (active = false) {}
+        over "R39" (active = false) {}
+        over "R49" (active = false) {}
+        over "R58" (active = false) {}
+        over "R63" (active = false) {}
+        over "R71" (active = false) {}
+        over "R78" (active = false) {}
+        over "R84" (active = false) {}
+        over "R93" (active = false) {}
+        over "R100" (active = false) {}
+        over "R106" (active = false) {}
+        over "R116" (active = false) {}
+    }
+}

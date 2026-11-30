@@ -1,0 +1,25 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+    subLayers = [@../../../../blue_cone_circuit.usda@]
+)
+
+over "World"
+{
+    over "Cones"
+    {
+        over "L03" (active = false) {}
+        over "L11" (active = false) {}
+        over "L18" (active = false) {}
+        over "L25" (active = false) {}
+        over "L32" (active = false) {}
+        over "R05" (active = false) {}
+        over "R10" (active = false) {}
+        over "R16" (active = false) {}
+        over "R25" (active = false) {}
+        over "R35" (active = false) {}
+        over "R43" (active = false) {}
+    }
+}

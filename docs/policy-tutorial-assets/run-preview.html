@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Camera-to-command replay · Variable-width S course</title>
+<style>
+:root{color-scheme:light;--ink:#153040;--blue:#036563;--line:#bccdce;--pale:#eaf2f1}*{box-sizing:border-box}
+body{margin:0;background:#f2f6f5;color:var(--ink);font:16px/1.45 "Inter",system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:22px 24px 40px}h1{font-size:clamp(24px,3vw,34px);line-height:1.1;margin:0 0 8px;letter-spacing:-.015em}p{margin:0 0 14px}video{background:#142b3a;width:100%;height:auto;border:1px solid var(--line);display:block;border-radius:7px}
+.controls{background:#fff;border:1px solid var(--line);border-radius:8px;margin-top:10px;padding:12px 14px}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}button,select{font:inherit;color:var(--ink);border:1px solid #aebfc2;border-radius:6px;background:white;min-height:38px;padding:4px 10px;cursor:pointer}button.primary{background:var(--blue);color:white;border-color:var(--blue);min-width:76px}button:disabled{opacity:.45}select{max-width:100%}input,button,select{accent-color:var(--blue)}:focus-visible{outline:3px solid #df8d00;outline-offset:2px}.scrub{display:flex;align-items:center;gap:10px;margin-bottom:10px}.scrub input{flex:1;min-width:48px;cursor:pointer}output{font-variant-numeric:tabular-nums}.numbers{margin-left:auto;color:#385661}.chapters{border-top:1px solid #dbe5e4;margin-top:12px;padding-top:12px}.note{color:#435a62;font-size:.93rem;margin-top:12px}a{color:var(--blue)}
+@media(max-width:590px){main{padding:14px 8px}.controls{padding:9px}.numbers{width:100%;margin:0}.scrub label{display:none}.chapters{display:grid}}
+</style></head>
+<body><main><h1>Camera-to-command replay</h1>
+<p>Variable-width S course · 1,920 captures at 30 Hz · preview pan</p>
+<video id="film" controls playsinline preload="metadata" poster="run-preview-poster.jpg" aria-label="Annotated driving and planning replay">
+<source src="run-preview.mp4" type="video/mp4">Your browser can open the <a href="run-preview.mp4">annotated MP4</a> separately.</video>
+<section id="controls" class="controls" hidden aria-label="Frame-by-frame playback">
+<div class="scrub"><label for="scrub">Capture</label><input id="scrub" type="range" min="1" max="1920" value="1" step="1" aria-label="Recorded capture"><output id="exposure">1 / 1920</output></div>
+<div class="row"><button type="button" id="toggle" class="primary">Play</button><button type="button" id="previous">← Previous frame</button><button type="button" id="next">Next frame →</button>
+<label>Speed <select id="speed"><option value=".5">0.5×</option><option selected>1×</option><option>2×</option><option>4×</option></select></label>
+<label><input type="checkbox" id="holds" checked> Include annotation holds</label></div>
+<div class="row chapters"><label for="jumps">Jump to event</label><select id="jumps"><option value="">Choose an annotation</option></select><output class="numbers" id="clock"></output></div>
+</section>
+<p class="note">Use ← and → to step by one recorded capture. Space plays or pauses. Each chapter lands on its source exposure. The simulation clock stays fixed during annotation holds. The native MP4 player also supports time scrubbing. <a href="run-preview.mp4">Open the MP4</a>.</p>
+<p class="note">Gold boxes mark recorded observations that passed the controller’s filters. RGB comes from the original recording on captures 1, 960 and 1920, and a pose-matched Isaac re-render elsewhere. The planner panel uses the original decisions. The map uses survey and vehicle ground truth for explanation.</p>
+</main>
+<script>
+"use strict";
+const events=[[1,56,"Wait for the first motion anchor"],[3,88,"Build a path beside one row"],[58,88,"Keep a cone after it leaves view"],[262,100,"Bridge the first gravity transition"],[640,82,"Turn the camera into the bend"],[718,88,"Reacquire real cross-row gates"],[960,75,"Measure width while following gates"],[1715,70,"Cross the surveyed finish"],[1796,87,"Stop when the corridor runs out"]];
+const film=document.getElementById('film'),scrub=document.getElementById('scrub'), label=document.getElementById('exposure'), clock=document.getElementById('clock'), jump=document.getElementById('jumps'), holds=document.getElementById('holds'), toggle=document.getElementById('toggle');
+const count=1920, fps=30, begins=[0], bySeq=new Map(events.map(e=>[e[0],e]));
+for(let seq=1;seq<=count;seq++) begins[seq]=begins[seq-1]+1+(bySeq.get(seq)?.[1]||0);
+for (const [seq,hold,name] of events){const op=document.createElement('option');op.value=seq;op.textContent=seq+' · '+name;jump.append(op);}
+function captureAt(time){
+  const index=Math.min(begins[count]-1,Math.max(0,Math.floor(time*fps+1e-7)));
+  let a=1,b=count;
+  while(a<b){const m=(a+b)>>1;if(begins[m]<=index)a=m+1;else b=m;}
+  return a;
+}
+function display(seq){
+  scrub.value=seq;label.value=seq+' / '+count;
+  clock.value='Simulation '+((seq-1)/fps).toFixed(3)+' s';
+  document.getElementById('previous').disabled=seq===1;document.getElementById('next').disabled=seq===count;
+  jump.value=bySeq.has(seq)?String(seq):'';
+}
+function show(seq){
+ if(film.readyState<1)return;film.pause();seq=Math.min(count,Math.max(1,seq));film.currentTime=(begins[seq-1]+.4)/fps;display(seq);
+}
+function sync(){
+ if(film.readyState<1)return;const seq=captureAt(film.currentTime);
+ if(!holds.checked&&!film.paused&&!film.seeking&&bySeq.has(seq)&&film.currentTime>=(begins[seq-1]+1)/fps&&seq<count){
+   film.currentTime=(begins[seq]+.4)/fps;display(seq+1);return;
+ }
+ if(!film.seeking)display(seq);
+}
+function playPause(){
+ if(!film.paused){film.pause();return;}
+ if(film.ended || (captureAt(film.currentTime)===count && film.duration-film.currentTime<.06)){film.currentTime=0;}
+ film.play().catch(()=>{toggle.textContent='Play';});
+}
+scrub.addEventListener('input',()=>show(Number(scrub.value)));
+jump.addEventListener('change',()=>{if(jump.value)show(Number(jump.value));});
+document.getElementById('next').addEventListener('click',()=>show(Number(scrub.value)+1));
+document.getElementById('previous').addEventListener('click',()=>show(Number(scrub.value)-1));
+document.getElementById('speed').addEventListener('change',e=>film.playbackRate=parseFloat(e.target.value));
+toggle.addEventListener('click',playPause);film.addEventListener('play',()=>toggle.textContent='Pause');film.addEventListener('pause',()=>toggle.textContent='Play');
+film.addEventListener('timeupdate',sync);film.addEventListener('seeked',sync);
+function onFrame(){sync();film.requestVideoFrameCallback(onFrame);}
+if(film.requestVideoFrameCallback)film.requestVideoFrameCallback(onFrame);
+document.addEventListener('keydown',e=>{
+ if(['SELECT','INPUT'].includes(e.target.tagName)||(e.key===' '&&['BUTTON','A'].includes(e.target.tagName)))return;
+ const key=e.key;if(!['ArrowLeft','ArrowRight',' ','Home','End'].includes(key))return;
+ e.preventDefault();if(key===' ')playPause();else if(key==='Home')show(1);else if(key==='End')show(count);else show(Number(scrub.value)+(key==='ArrowLeft'?-1:1));
+});
+film.addEventListener('loadedmetadata',()=>{document.getElementById('controls').hidden=false;film.controls=false;display(captureAt(film.currentTime));});
+if(film.readyState>=1){document.getElementById('controls').hidden=false;film.controls=false;display(captureAt(film.currentTime));}
+</script></body></html>

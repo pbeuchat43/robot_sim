@@ -6,8 +6,7 @@ import json
 from pathlib import Path
 
 from matplotlib.lines import Line2D
-from courses import get_course
-from plot_speed_trial import ADAPTIVE, CONE_BLUE, INK, MUTED, plt, read_trial, track_map
+from plot_speed_trial import ADAPTIVE, CONE_BLUE, INK, MUTED, plt, read_trial, shared_course, track_map
 
 CAMERA_TITLES = {
     "d455": "RealSense D455",
@@ -21,7 +20,7 @@ def plot(index, name, output):
     entries = [row for row in json.loads(index.read_text()) if row["course"] == name]
     if len(entries) != 4 or {r["camera"] for r in entries} != set(CAMERA_TITLES):
         raise ValueError("The index must contain one completed recording per physical camera on this course")
-    course = get_course(name)
+    course = shared_course((index.parent / entry["run"] for entry in entries), name)
     if not course.closed:
         raise ValueError("Choose a closed course")
     fig, axes = plt.subplots(2, 2, figsize=(10.6, 9.3), sharex=True, sharey=True)

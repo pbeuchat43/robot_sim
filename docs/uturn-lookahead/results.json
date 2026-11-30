@@ -1,0 +1,1251 @@
+{
+  "course": "double-turnaround-j08",
+  "pan": "pursuit-preview",
+  "settings": {
+    "camera_model": "d455",
+    "pan_rule": "pursuit-preview",
+    "odometry": "vio",
+    "vio_motion": "screened",
+    "offset_mode": "remembered",
+    "plant": "limited",
+    "adaptive": false,
+    "speed_m_s": 1.0,
+    "fps": 30,
+    "command_delay_ms": 0.0
+  },
+  "isaac_version": "6.2.0-rc.14+release.52805.02189a84.gl",
+  "detector_engine_sha256": "b7658ced65d5dcbe74177e466da8a17567e8fb8e46c9ebffbbe3f938a477d52d",
+  "target": "first opposite-arm return at the specified end, with positive swept row and cone clearance from spawn until the whole chassis clears the exit mouth",
+  "angular_progress": "maximum polar angle of the rear axle around the surveyed semicircle center, measured from the entry arm",
+  "clearance": {
+    "method": "conservative swept clearance over actuator subarcs to surveyed row lines and physical cone flanges",
+    "vehicle_length_m": 0.56,
+    "vehicle_width_m": 0.29,
+    "cone_flange_radius_m": 0.0425
+  },
+  "comparison": "24 drives, one per end, layout and fixed pure-pursuit lookahead",
+  "runs": [
+    {
+      "layout": "original",
+      "end": "east",
+      "lookahead_m": 0.5,
+      "run": ".local/runs/autonomy-20261130T120909Z-gzita3mx",
+      "outcome": "stopped",
+      "visit": {
+        "end": "east",
+        "entry_arm": "right",
+        "exit_arm": null,
+        "apex_reached": true,
+        "legal_return": false
+      },
+      "rear_mouth_exit_s": null,
+      "whole_body_exited": false,
+      "start_station_m": 18.0,
+      "frames": 820,
+      "fps": 30,
+      "fresh": 820,
+      "scene_sha256": "b401cfb4303947141823cce911be4273f673b7919aa93bd74aa1524234a83ac6",
+      "policy_parameters_sha256": "f60a5299e32cf50ba19153ef12572f9ccb24619f41056274447d46cc015ff00a",
+      "whole_run_interlocked_positive_plans": 0,
+      "target_section_frames": 820,
+      "target_section_fresh": 820,
+      "target_section_interlocked_positive_plans": 0,
+      "semicircle_capture_count": 484,
+      "semicircle_positive_command_path_modes": {
+        "bilateral_delaunay": 10,
+        "single_boundary": 6
+      },
+      "traveled_to_exit_or_end_m": 11.666665407168749,
+      "angle_around_bulb_deg": 49.63169097529936,
+      "furthest_stage": "entry half of semicircle",
+      "final_rear_xy_from_mouth_m": [
+        8.133258976168882,
+        -0.5383419535063405
+      ],
+      "time_to_exit_or_end_s": 27.3,
+      "final_zero_command_s": 15.6,
+      "final_planner_reason": "insufficient_forward_corridor",
+      "final_search_phase": "parked",
+      "final_search_extrema_completed": 4,
+      "row_clearance_m": 0.08289707941512305,
+      "flange_clearance_m": 0.1483096859501711,
+      "sampled_row_intersection": false,
+      "full_recording_row_clearance_m": 0.08289707941512305,
+      "full_recording_flange_clearance_m": 0.1483096859501711,
+      "full_recording_failed_checks": [
+        "completed_round_trip"
+      ]
+    },
+    {
+      "layout": "original",
+      "end": "east",
+      "lookahead_m": 0.6,
+      "run": ".local/runs/autonomy-20261130T121035Z-dv9rf3yk",
+      "outcome": "stopped",
+      "visit": {
+        "end": "east",
+        "entry_arm": "right",
+        "exit_arm": null,
+        "apex_reached": true,
+        "legal_return": false
+      },
+      "rear_mouth_exit_s": null,
+      "whole_body_exited": false,
+      "start_station_m": 18.0,
+      "frames": 820,
+      "fps": 30,
+      "fresh": 820,
+      "scene_sha256": "b401cfb4303947141823cce911be4273f673b7919aa93bd74aa1524234a83ac6",
+      "policy_parameters_sha256": "a3f88d3b0aa43c70effdbb2e085f3bc68c3b13781adf803d36f14c2d1fb23c50",
+      "whole_run_interlocked_positive_plans": 0,
+      "target_section_frames": 820,
+      "target_section_fresh": 820,
+      "target_section_interlocked_positive_plans": 0,
+      "semicircle_capture_count": 484,
+      "semicircle_positive_command_path_modes": {
+        "bilateral_delaunay": 10,
+        "single_boundary": 11
+      },
+      "traveled_to_exit_or_end_m": 11.833331701023177,
+      "angle_around_bulb_deg": 63.64818672694484,
+      "furthest_stage": "entry half of semicircle",
+      "final_rear_xy_from_mouth_m": [
+        8.21029125828331,
+        -0.35184738483035893
+      ],
+      "time_to_exit_or_end_s": 27.3,
+      "final_zero_command_s": 15.433333333333334,
+      "final_planner_reason": "insufficient_forward_corridor",
+      "final_search_phase": "parked",
+      "final_search_extrema_completed": 4,
+      "row_clearance_m": 0.09573647596382615,
+      "flange_clearance_m": 0.14750653304755612,
+      "sampled_row_intersection": false,
+      "full_recording_row_clearance_m": 0.09573647596382615,
+      "full_recording_flange_clearance_m": 0.14750653304755612,
+      "full_recording_failed_checks": [
+        "completed_round_trip"
+      ]
+    },
+    {
+      "layout": "original",
+      "end": "east",
+      "lookahead_m": 0.7,
+      "run": ".local/runs/autonomy-20261130T121615Z-ti96zft_",
+      "outcome": "searching",
+      "visit": {
+        "end": "east",
+        "entry_arm": "right",
+        "exit_arm": null,
+        "apex_reached": true,
+        "legal_return": false
+      },
+      "rear_mouth_exit_s": null,
+      "whole_body_exited": false,
+      "start_station_m": 18.0,
+      "frames": 820,
+      "fps": 30,
+      "fresh": 820,
+      "scene_sha256": "b401cfb4303947141823cce911be4273f673b7919aa93bd74aa1524234a83ac6",
+      "policy_parameters_sha256": "c28dd929b32e2c24fd119cb8857ace48371d70e3534d9ed301d0b82fffb6ee05",
+      "whole_run_interlocked_positive_plans": 0,
+      "target_section_frames": 820,
+      "target_section_fresh": 820,
+      "target_section_interlocked_positive_plans": 0,
+      "semicircle_capture_count": 484,
+      "semicircle_positive_command_path_modes": {
+        "bilateral_delaunay": 16,
+        "single_boundary": 23
+      },
+      "traveled_to_exit_or_end_m": 12.346176821559412,
+      "angle_around_bulb_deg": 104.27559485582923,
+      "furthest_stage": "return half of semicircle",
+      "final_rear_xy_from_mouth_m": [
+        8.248767855915892,
+        0.1905189102861149
+      ],
+      "time_to_exit_or_end_s": 27.3,
+      "final_zero_command_s": 8.2,
+      "final_planner_reason": "insufficient_forward_corridor",
+      "final_search_phase": "move",
+      "final_search_extrema_completed": 3,
+      "row_clearance_m": 0.06939614113324707,
+      "flange_clearance_m": 0.11948682185657963,
+      "sampled_row_intersection": false,
+      "full_recording_row_clearance_m": 0.06939614113324707,
+      "full_recording_flange_clearance_m": 0.11948682185657963,
+      "full_recording_failed_checks": [
+        "completed_round_trip"
+      ]
+    },
+    {
+      "layout": "original",
+      "end": "east",
+      "lookahead_m": 0.8,
+      "run": ".local/runs/autonomy-20261130T121741Z-y6lq64c8",
+      "outcome": "stopped",
+      "visit": {
+        "end": "east",
+        "entry_arm": "right",
+        "exit_arm": null,
+        "apex_reached": true,
+        "legal_return": false
+      },
+      "rear_mouth_exit_s": null,
+      "whole_body_exited": false,
+      "start_station_m": 18.0,
+      "frames": 820,
+      "fps": 30,
+      "fresh": 820,
+      "scene_sha256": "b401cfb4303947141823cce911be4273f673b7919aa93bd74aa1524234a83ac6",
+      "policy_parameters_sha256": "4317927f85be7b3d9fa5ebe663d645b7ec7452320e538e6f0e6d690ec536c6f1",
+      "whole_run_interlocked_positive_plans": 0,
+      "target_section_frames": 820,
+      "target_section_fresh": 820,
+      "target_section_interlocked_positive_plans": 0,
+      "semicircle_capture_count": 485,
+      "semicircle_positive_command_path_modes": {
+        "bilateral_delaunay": 7,
+        "single_boundary": 8
+      },
+      "traveled_to_exit_or_end_m": 11.599999275713456,
+      "angle_around_bulb_deg": 49.543149561039954,
+      "furthest_stage": "entry half of semicircle",
+      "final_rear_xy_from_mouth_m": [
+        8.112562397063508,
+        -0.5223803900943986
+      ],
+      "time_to_exit_or_end_s": 27.3,
+      "final_zero_command_s": 15.666666666666666,
+      "final_planner_reason": "insufficient_forward_corridor",
+      "final_search_phase": "parked",
+      "final_search_extrema_completed": 4,
+      "row_clearance_m": 0.08826504660085646,
+      "flange_clearance_m": 0.16003785686131575,
+      "sampled_row_intersection": false,
+      "full_recording_row_clearance_m": 0.08826504660085646,
+      "full_recording_flange_clearance_m": 0.16003785686131575,
+      "full_recording_failed_checks": [
+        "completed_round_trip"
+      ]
+    },
+    {
+      "layout": "original",
+      "end": "east",
+      "lookahead_m": 0.9,
+      "run": ".local/runs/autonomy-20261130T122213Z-0w59e_8u",
+      "outcome": "stopped",
+      "visit": {
+        "end": "east",
+        "entry_arm": "right",
+        "exit_arm": null,
+        "apex_reached": true,
+        "legal_return": false
+      },
+      "rear_mouth_exit_s": null,
+      "whole_body_exited": false,
+      "start_station_m": 18.0,
+      "frames": 820,
+      "fps": 30,
+      "fresh": 820,
+      "scene_sha256": "b401cfb4303947141823cce911be4273f673b7919aa93bd74aa1524234a83ac6",
+      "policy_parameters_sha256": "09ebae162f2ea3d8c37b4af2fb10b1721481a722d800aef529e2d9d27958ef57",
+      "whole_run_interlocked_positive_plans": 0,
+      "target_section_frames": 820,
+      "target_section_fresh": 820,
+      "target_section_interlocked_positive_plans": 0,
+      "semicircle_capture_count": 485,
+      "semicircle_positive_command_path_modes": {
+        "bilateral_delaunay": 3,
+        "single_boundary": 12
+      },
+      "traveled_to_exit_or_end_m": 11.599999382852072,
+      "angle_around_bulb_deg": 51.09308083435693,
+      "furthest_stage": "entry half of semicircle",
+      "final_rear_xy_from_mouth_m": [
+        8.121862373939948,
+        -0.5019036844204106
+      ],
+      "time_to_exit_or_end_s": 27.3,
+      "final_zero_command_s": 15.666666666666666,
+      "final_planner_reason": "insufficient_forward_corridor",
+      "final_search_phase": "parked",
+      "final_search_extrema_completed": 4,
+      "row_clearance_m": 0.07965502913657485,
+      "flange_clearance_m": 0.13735551742474597,
+      "sampled_row_intersection": false,
+      "full_recording_row_clearance_m": 0.07965502913657485,
+      "full_recording_flange_clearance_m": 0.13735551742474597,
+      "full_recording_failed_checks": [
+        "completed_round_trip"
+      ]
+    },
+    {
+      "layout": "original",
+      "end": "east",
+      "lookahead_m": 1.0,
+      "run": ".local/runs/autonomy-20261130T122338Z-1mzaznju",
+      "outcome": "stopped",
+      "visit": {
+        "end": "east",
+        "entry_arm": "right",
+        "exit_arm": null,
+        "apex_reached": true,
+        "legal_return": false
+      },
+      "rear_mouth_exit_s": null,
+      "whole_body_exited": false,
+      "start_station_m": 18.0,
+      "frames": 820,
+      "fps": 30,
+      "fresh": 820,
+      "scene_sha256": "b401cfb4303947141823cce911be4273f673b7919aa93bd74aa1524234a83ac6",
+      "policy_parameters_sha256": "cf0cdd906fc8da6d974a5d22a81108a7132ff0a5755943c36516d404d526426f",
+      "whole_run_interlocked_positive_plans": 0,
+      "target_section_frames": 820,
+      "target_section_fresh": 820,
+      "target_section_interlocked_positive_plans": 0,
+      "semicircle_capture_count": 485,
+      "semicircle_positive_command_path_modes": {
+        "single_boundary": 14
+      },
+      "traveled_to_exit_or_end_m": 11.56666614435458,
+      "angle_around_bulb_deg": 50.402441893725204,
+      "furthest_stage": "entry half of semicircle",
+      "final_rear_xy_from_mouth_m": [
+        8.10196899319091,
+        -0.4979488489326864
+      ],
+      "time_to_exit_or_end_s": 27.3,
+      "final_zero_command_s": 15.7,
+      "final_planner_reason": "missing_or_discontinuous_vo",
+      "final_search_phase": "parked",
+      "final_search_extrema_completed": 4,
+      "row_clearance_m": 0.0939647856417756,
+      "flange_clearance_m": 0.1139742045349393,
+      "sampled_row_intersection": false,
+      "full_recording_row_clearance_m": 0.0939647856417756,
+      "full_recording_flange_clearance_m": 0.1139742045349393,
+      "full_recording_failed_checks": [
+        "completed_round_trip"
+      ]
+    },
+    {
+      "layout": "marked",
+      "end": "east",
+      "lookahead_m": 0.5,
+      "run": ".local/runs/autonomy-20261130T121315Z-78djk7yn",
+      "outcome": "returned",
+      "visit": {
+        "end": "east",
+        "entry_arm": "right",
+        "exit_arm": "left",
+        "apex_reached": true,
+        "legal_return": true
+      },
+      "rear_mouth_exit_s": 21.323809523809523,
+      "whole_body_exited": true,
+      "start_station_m": 18.0,
+      "frames": 820,
+      "fps": 30,
+      "fresh": 820,
+      "scene_sha256": "65cbbd2898e1ba3a920cb19475636ce8aad8ae005db6a43afc831ed16590095b",
+      "policy_parameters_sha256": "f60a5299e32cf50ba19153ef12572f9ccb24619f41056274447d46cc015ff00a",
+      "whole_run_interlocked_positive_plans": 0,
+      "target_section_frames": 644,
+      "target_section_fresh": 644,
+      "target_section_interlocked_positive_plans": 0,
+      "semicircle_capture_count": 76,
+      "semicircle_positive_command_path_modes": {
+        "bilateral_delaunay": 49,
+        "single_boundary": 27
+      },
+      "traveled_to_exit_or_end_m": 21.219042932493117,
+      "angle_around_bulb_deg": 180.0,
+      "furthest_stage": "at exit mouth",
+      "final_rear_xy_from_mouth_m": [
+        -0.1318964377944956,
+        0.0308512428339187
+      ],
+      "time_to_exit_or_end_s": 21.452380952380953,
+      "final_zero_command_s": 0.0,
+      "final_planner_reason": "supported_gate_path",
+      "final_search_phase": "idle",
+      "final_search_extrema_completed": 0,
+      "row_clearance_m": 0.13467877961813407,
+      "flange_clearance_m": 0.1298521551388478,
+      "sampled_row_intersection": false,
+      "full_recording_row_clearance_m": 0.13467877961813407,
+      "full_recording_flange_clearance_m": 0.1298521551388478,
+      "full_recording_failed_checks": [
+        "completed_round_trip"
+      ]
+    },
+    {
+      "layout": "marked",
+      "end": "east",
+      "lookahead_m": 0.6,
+      "run": ".local/runs/autonomy-20261130T121444Z-6jf_hla3",
+      "outcome": "returned",
+      "visit": {
+        "end": "east",
+        "entry_arm": "right",
+        "exit_arm": "left",
+        "apex_reached": true,
+        "legal_return": true
+      },
+      "rear_mouth_exit_s": 21.29047619047619,
+      "whole_body_exited": true,
+      "start_station_m": 18.0,
+      "frames": 820,
+      "fps": 30,
+      "fresh": 820,
+      "scene_sha256": "65cbbd2898e1ba3a920cb19475636ce8aad8ae005db6a43afc831ed16590095b",
+      "policy_parameters_sha256": "a3f88d3b0aa43c70effdbb2e085f3bc68c3b13781adf803d36f14c2d1fb23c50",
+      "whole_run_interlocked_positive_plans": 0,
+      "target_section_frames": 643,
+      "target_section_fresh": 643,
+      "target_section_interlocked_positive_plans": 0,
+      "semicircle_capture_count": 75,
+      "semicircle_positive_command_path_modes": {
+        "bilateral_delaunay": 47,
+        "single_boundary": 28
+      },
+      "traveled_to_exit_or_end_m": 21.185709904455855,
+      "angle_around_bulb_deg": 180.0,
+      "furthest_stage": "at exit mouth",
+      "final_rear_xy_from_mouth_m": [
+        -0.13034047373700977,
+        0.02983119398006073
+      ],
+      "time_to_exit_or_end_s": 21.419047619047618,
+      "final_zero_command_s": 0.0,
+      "final_planner_reason": "supported_gate_path",
+      "final_search_phase": "idle",
+      "final_search_extrema_completed": 0,
+      "row_clearance_m": 0.1279018018236167,
+      "flange_clearance_m": 0.13607230867340075,
+      "sampled_row_intersection": false,
+      "full_recording_row_clearance_m": 0.1279018018236167,
+      "full_recording_flange_clearance_m": 0.13607230867340075,
+      "full_recording_failed_checks": [
+        "completed_round_trip"
+      ]
+    },
+    {
+      "layout": "marked",
+      "end": "east",
+      "lookahead_m": 0.7,
+      "run": ".local/runs/autonomy-20261130T121909Z-h4eok0i8",
+      "outcome": "returned",
+      "visit": {
+        "end": "east",
+        "entry_arm": "right",
+        "exit_arm": "left",
+        "apex_reached": true,
+        "legal_return": true
+      },
+      "rear_mouth_exit_s": 21.271428571428572,
+      "whole_body_exited": true,
+      "start_station_m": 18.0,
+      "frames": 820,
+      "fps": 30,
+      "fresh": 820,
+      "scene_sha256": "65cbbd2898e1ba3a920cb19475636ce8aad8ae005db6a43afc831ed16590095b",
+      "policy_parameters_sha256": "c28dd929b32e2c24fd119cb8857ace48371d70e3534d9ed301d0b82fffb6ee05",
+      "whole_run_interlocked_positive_plans": 0,
+      "target_section_frames": 643,
+      "target_section_fresh": 643,
+      "target_section_interlocked_positive_plans": 0,
+      "semicircle_capture_count": 75,
+      "semicircle_positive_command_path_modes": {
+        "bilateral_delaunay": 48,
+        "single_boundary": 27
+      },
+      "traveled_to_exit_or_end_m": 21.166662502153624,
+      "angle_around_bulb_deg": 180.0,
+      "furthest_stage": "at exit mouth",
+      "final_rear_xy_from_mouth_m": [
+        -0.12874683478529772,
+        0.028964012557105318
+      ],
+      "time_to_exit_or_end_s": 21.4,
+      "final_zero_command_s": 0.0,
+      "final_planner_reason": "supported_gate_path",
+      "final_search_phase": "idle",
+      "final_search_extrema_completed": 0,
+      "row_clearance_m": 0.11354123191519802,
+      "flange_clearance_m": 0.14145059999555432,
+      "sampled_row_intersection": false,
+      "full_recording_row_clearance_m": 0.11354123191519802,
+      "full_recording_flange_clearance_m": 0.14145059999555432,
+      "full_recording_failed_checks": [
+        "completed_round_trip"
+      ]
+    },
+    {
+      "layout": "marked",
+      "end": "east",
+      "lookahead_m": 0.8,
+      "run": ".local/runs/autonomy-20261130T122038Z-tvg41ri5",
+      "outcome": "returned",
+      "visit": {
+        "end": "east",
+        "entry_arm": "right",
+        "exit_arm": "left",
+        "apex_reached": true,
+        "legal_return": true
+      },
+      "rear_mouth_exit_s": 21.21904761904762,
+      "whole_body_exited": true,
+      "start_station_m": 18.0,
+      "frames": 820,
+      "fps": 30,
+      "fresh": 820,
+      "scene_sha256": "65cbbd2898e1ba3a920cb19475636ce8aad8ae005db6a43afc831ed16590095b",
+      "policy_parameters_sha256": "4317927f85be7b3d9fa5ebe663d645b7ec7452320e538e6f0e6d690ec536c6f1",
+      "whole_run_interlocked_positive_plans": 0,
+      "target_section_frames": 641,
+      "target_section_fresh": 641,
+      "target_section_interlocked_positive_plans": 0,
+      "semicircle_capture_count": 74,
+      "semicircle_positive_command_path_modes": {
+        "bilateral_delaunay": 49,
+        "single_boundary": 25
+      },
+      "traveled_to_exit_or_end_m": 21.109519781929524,
+      "angle_around_bulb_deg": 180.0,
+      "furthest_stage": "at exit mouth",
+      "final_rear_xy_from_mouth_m": [
+        -0.1264979597723463,
+        0.030228652417609615
+      ],
+      "time_to_exit_or_end_s": 21.34285714285714,
+      "final_zero_command_s": 0.0,
+      "final_planner_reason": "supported_gate_path",
+      "final_search_phase": "idle",
+      "final_search_extrema_completed": 0,
+      "row_clearance_m": 0.09459779530522085,
+      "flange_clearance_m": 0.1289874667759847,
+      "sampled_row_intersection": false,
+      "full_recording_row_clearance_m": 0.09459779530522085,
+      "full_recording_flange_clearance_m": 0.1289874667759847,
+      "full_recording_failed_checks": [
+        "completed_round_trip"
+      ]
+    },
+    {
+      "layout": "marked",
+      "end": "east",
+      "lookahead_m": 0.9,
+      "run": ".local/runs/autonomy-20261130T122505Z-4tu27yyf",
+      "outcome": "stopped",
+      "visit": {
+        "end": "east",
+        "entry_arm": "right",
+        "exit_arm": null,
+        "apex_reached": true,
+        "legal_return": false
+      },
+      "rear_mouth_exit_s": null,
+      "whole_body_exited": false,
+      "start_station_m": 18.0,
+      "frames": 820,
+      "fps": 30,
+      "fresh": 820,
+      "scene_sha256": "65cbbd2898e1ba3a920cb19475636ce8aad8ae005db6a43afc831ed16590095b",
+      "policy_parameters_sha256": "09ebae162f2ea3d8c37b4af2fb10b1721481a722d800aef529e2d9d27958ef57",
+      "whole_run_interlocked_positive_plans": 0,
+      "target_section_frames": 820,
+      "target_section_fresh": 820,
+      "target_section_interlocked_positive_plans": 0,
+      "semicircle_capture_count": 485,
+      "semicircle_positive_command_path_modes": {
+        "bilateral_delaunay": 9,
+        "single_boundary": 7
+      },
+      "traveled_to_exit_or_end_m": 11.63333238286944,
+      "angle_around_bulb_deg": 55.03375174154447,
+      "furthest_stage": "entry half of semicircle",
+      "final_rear_xy_from_mouth_m": [
+        8.111951718702274,
+        -0.42795619644611893
+      ],
+      "time_to_exit_or_end_s": 27.3,
+      "final_zero_command_s": 15.633333333333333,
+      "final_planner_reason": "insufficient_forward_corridor",
+      "final_search_phase": "parked",
+      "final_search_extrema_completed": 4,
+      "row_clearance_m": 0.1803722202745825,
+      "flange_clearance_m": 0.13787222027458249,
+      "sampled_row_intersection": false,
+      "full_recording_row_clearance_m": 0.1803722202745825,
+      "full_recording_flange_clearance_m": 0.13787222027458249,
+      "full_recording_failed_checks": [
+        "completed_round_trip"
+      ]
+    },
+    {
+      "layout": "marked",
+      "end": "east",
+      "lookahead_m": 1.0,
+      "run": ".local/runs/autonomy-20261130T122632Z-1p0xu3e4",
+      "outcome": "stopped",
+      "visit": {
+        "end": "east",
+        "entry_arm": "right",
+        "exit_arm": null,
+        "apex_reached": true,
+        "legal_return": false
+      },
+      "rear_mouth_exit_s": null,
+      "whole_body_exited": false,
+      "start_station_m": 18.0,
+      "frames": 820,
+      "fps": 30,
+      "fresh": 820,
+      "scene_sha256": "65cbbd2898e1ba3a920cb19475636ce8aad8ae005db6a43afc831ed16590095b",
+      "policy_parameters_sha256": "cf0cdd906fc8da6d974a5d22a81108a7132ff0a5755943c36516d404d526426f",
+      "whole_run_interlocked_positive_plans": 0,
+      "target_section_frames": 820,
+      "target_section_fresh": 820,
+      "target_section_interlocked_positive_plans": 0,
+      "semicircle_capture_count": 485,
+      "semicircle_positive_command_path_modes": {
+        "bilateral_delaunay": 3,
+        "single_boundary": 5
+      },
+      "traveled_to_exit_or_end_m": 11.366666027810211,
+      "angle_around_bulb_deg": 36.065884211229275,
+      "furthest_stage": "entry half of semicircle",
+      "final_rear_xy_from_mouth_m": [
+        7.913311803169799,
+        -0.567501445004188
+      ],
+      "time_to_exit_or_end_s": 27.3,
+      "final_zero_command_s": 15.9,
+      "final_planner_reason": "insufficient_forward_corridor",
+      "final_search_phase": "parked",
+      "final_search_extrema_completed": 4,
+      "row_clearance_m": 0.15221403526236887,
+      "flange_clearance_m": 0.10971403526236885,
+      "sampled_row_intersection": false,
+      "full_recording_row_clearance_m": 0.15221403526236887,
+      "full_recording_flange_clearance_m": 0.10971403526236885,
+      "full_recording_failed_checks": [
+        "completed_round_trip"
+      ]
+    },
+    {
+      "layout": "original",
+      "end": "west",
+      "lookahead_m": 0.5,
+      "run": ".local/runs/autonomy-20261130T120909Z-9iusg_b8",
+      "outcome": "stopped",
+      "visit": {
+        "end": "west",
+        "entry_arm": "left",
+        "exit_arm": null,
+        "apex_reached": true,
+        "legal_return": false
+      },
+      "rear_mouth_exit_s": null,
+      "whole_body_exited": false,
+      "start_station_m": 78.568890064,
+      "frames": 820,
+      "fps": 30,
+      "fresh": 820,
+      "scene_sha256": "b401cfb4303947141823cce911be4273f673b7919aa93bd74aa1524234a83ac6",
+      "policy_parameters_sha256": "f60a5299e32cf50ba19153ef12572f9ccb24619f41056274447d46cc015ff00a",
+      "whole_run_interlocked_positive_plans": 0,
+      "target_section_frames": 820,
+      "target_section_fresh": 820,
+      "target_section_interlocked_positive_plans": 0,
+      "semicircle_capture_count": 484,
+      "semicircle_positive_command_path_modes": {
+        "bilateral_delaunay": 5,
+        "single_boundary": 13
+      },
+      "traveled_to_exit_or_end_m": 11.733331640221827,
+      "angle_around_bulb_deg": 57.65954780387646,
+      "furthest_stage": "entry half of semicircle",
+      "final_rear_xy_from_mouth_m": [
+        8.143639656595951,
+        0.40752841444009924
+      ],
+      "time_to_exit_or_end_s": 27.3,
+      "final_zero_command_s": 15.533333333333333,
+      "final_planner_reason": "insufficient_forward_corridor",
+      "final_search_phase": "parked",
+      "final_search_extrema_completed": 4,
+      "row_clearance_m": 0.1694758284850807,
+      "flange_clearance_m": 0.1356261993959905,
+      "sampled_row_intersection": false,
+      "full_recording_row_clearance_m": 0.1694758284850807,
+      "full_recording_flange_clearance_m": 0.1356261993959905,
+      "full_recording_failed_checks": [
+        "completed_round_trip"
+      ]
+    },
+    {
+      "layout": "original",
+      "end": "west",
+      "lookahead_m": 0.6,
+      "run": ".local/runs/autonomy-20261130T121035Z-kljef0_3",
+      "outcome": "stopped",
+      "visit": {
+        "end": "west",
+        "entry_arm": "left",
+        "exit_arm": null,
+        "apex_reached": true,
+        "legal_return": false
+      },
+      "rear_mouth_exit_s": null,
+      "whole_body_exited": false,
+      "start_station_m": 78.568890064,
+      "frames": 820,
+      "fps": 30,
+      "fresh": 820,
+      "scene_sha256": "b401cfb4303947141823cce911be4273f673b7919aa93bd74aa1524234a83ac6",
+      "policy_parameters_sha256": "a3f88d3b0aa43c70effdbb2e085f3bc68c3b13781adf803d36f14c2d1fb23c50",
+      "whole_run_interlocked_positive_plans": 0,
+      "target_section_frames": 820,
+      "target_section_fresh": 820,
+      "target_section_interlocked_positive_plans": 0,
+      "semicircle_capture_count": 484,
+      "semicircle_positive_command_path_modes": {
+        "bilateral_delaunay": 6,
+        "single_boundary": 13
+      },
+      "traveled_to_exit_or_end_m": 11.766665165053597,
+      "angle_around_bulb_deg": 62.24516320375364,
+      "furthest_stage": "entry half of semicircle",
+      "final_rear_xy_from_mouth_m": [
+        8.170155673364278,
+        0.35265818993075815
+      ],
+      "time_to_exit_or_end_s": 27.3,
+      "final_zero_command_s": 15.5,
+      "final_planner_reason": "insufficient_forward_corridor",
+      "final_search_phase": "parked",
+      "final_search_extrema_completed": 4,
+      "row_clearance_m": 0.15814991157737052,
+      "flange_clearance_m": 0.15936819920418646,
+      "sampled_row_intersection": false,
+      "full_recording_row_clearance_m": 0.15814991157737052,
+      "full_recording_flange_clearance_m": 0.15936819920418646,
+      "full_recording_failed_checks": [
+        "completed_round_trip"
+      ]
+    },
+    {
+      "layout": "original",
+      "end": "west",
+      "lookahead_m": 0.7,
+      "run": ".local/runs/autonomy-20261130T121615Z-8h858wti",
+      "outcome": "stopped",
+      "visit": {
+        "end": "west",
+        "entry_arm": "left",
+        "exit_arm": null,
+        "apex_reached": true,
+        "legal_return": false
+      },
+      "rear_mouth_exit_s": null,
+      "whole_body_exited": false,
+      "start_station_m": 78.568890064,
+      "frames": 820,
+      "fps": 30,
+      "fresh": 820,
+      "scene_sha256": "b401cfb4303947141823cce911be4273f673b7919aa93bd74aa1524234a83ac6",
+      "policy_parameters_sha256": "c28dd929b32e2c24fd119cb8857ace48371d70e3534d9ed301d0b82fffb6ee05",
+      "whole_run_interlocked_positive_plans": 0,
+      "target_section_frames": 820,
+      "target_section_fresh": 820,
+      "target_section_interlocked_positive_plans": 0,
+      "semicircle_capture_count": 484,
+      "semicircle_positive_command_path_modes": {
+        "bilateral_delaunay": 7,
+        "single_boundary": 12
+      },
+      "traveled_to_exit_or_end_m": 11.76666533356147,
+      "angle_around_bulb_deg": 64.54567311274468,
+      "furthest_stage": "entry half of semicircle",
+      "final_rear_xy_from_mouth_m": [
+        8.175055875771957,
+        0.32132484131977224
+      ],
+      "time_to_exit_or_end_s": 27.3,
+      "final_zero_command_s": 15.5,
+      "final_planner_reason": "insufficient_forward_corridor",
+      "final_search_phase": "parked",
+      "final_search_extrema_completed": 4,
+      "row_clearance_m": 0.1564128165557876,
+      "flange_clearance_m": 0.15938666013684133,
+      "sampled_row_intersection": false,
+      "full_recording_row_clearance_m": 0.1564128165557876,
+      "full_recording_flange_clearance_m": 0.15938666013684133,
+      "full_recording_failed_checks": [
+        "completed_round_trip"
+      ]
+    },
+    {
+      "layout": "original",
+      "end": "west",
+      "lookahead_m": 0.8,
+      "run": ".local/runs/autonomy-20261130T121741Z-msbzxyw2",
+      "outcome": "stopped",
+      "visit": {
+        "end": "west",
+        "entry_arm": "left",
+        "exit_arm": null,
+        "apex_reached": true,
+        "legal_return": false
+      },
+      "rear_mouth_exit_s": null,
+      "whole_body_exited": false,
+      "start_station_m": 78.568890064,
+      "frames": 820,
+      "fps": 30,
+      "fresh": 820,
+      "scene_sha256": "b401cfb4303947141823cce911be4273f673b7919aa93bd74aa1524234a83ac6",
+      "policy_parameters_sha256": "4317927f85be7b3d9fa5ebe663d645b7ec7452320e538e6f0e6d690ec536c6f1",
+      "whole_run_interlocked_positive_plans": 0,
+      "target_section_frames": 820,
+      "target_section_fresh": 820,
+      "target_section_interlocked_positive_plans": 0,
+      "semicircle_capture_count": 485,
+      "semicircle_positive_command_path_modes": {
+        "bilateral_delaunay": 8,
+        "single_boundary": 12
+      },
+      "traveled_to_exit_or_end_m": 11.766665417933368,
+      "angle_around_bulb_deg": 67.30916754962158,
+      "furthest_stage": "entry half of semicircle",
+      "final_rear_xy_from_mouth_m": [
+        8.1729061370584,
+        0.281356233422962
+      ],
+      "time_to_exit_or_end_s": 27.3,
+      "final_zero_command_s": 15.5,
+      "final_planner_reason": "insufficient_forward_corridor",
+      "final_search_phase": "parked",
+      "final_search_extrema_completed": 4,
+      "row_clearance_m": 0.16923645184084316,
+      "flange_clearance_m": 0.15940441618062196,
+      "sampled_row_intersection": false,
+      "full_recording_row_clearance_m": 0.16923645184084316,
+      "full_recording_flange_clearance_m": 0.15940441618062196,
+      "full_recording_failed_checks": [
+        "completed_round_trip"
+      ]
+    },
+    {
+      "layout": "original",
+      "end": "west",
+      "lookahead_m": 0.9,
+      "run": ".local/runs/autonomy-20261130T122213Z-t9rtqh55",
+      "outcome": "stopped",
+      "visit": {
+        "end": "west",
+        "entry_arm": "left",
+        "exit_arm": null,
+        "apex_reached": true,
+        "legal_return": false
+      },
+      "rear_mouth_exit_s": null,
+      "whole_body_exited": false,
+      "start_station_m": 78.568890064,
+      "frames": 820,
+      "fps": 30,
+      "fresh": 820,
+      "scene_sha256": "b401cfb4303947141823cce911be4273f673b7919aa93bd74aa1524234a83ac6",
+      "policy_parameters_sha256": "09ebae162f2ea3d8c37b4af2fb10b1721481a722d800aef529e2d9d27958ef57",
+      "whole_run_interlocked_positive_plans": 0,
+      "target_section_frames": 820,
+      "target_section_fresh": 820,
+      "target_section_interlocked_positive_plans": 0,
+      "semicircle_capture_count": 485,
+      "semicircle_positive_command_path_modes": {
+        "bilateral_delaunay": 8,
+        "single_boundary": 11
+      },
+      "traveled_to_exit_or_end_m": 11.733332213577999,
+      "angle_around_bulb_deg": 67.8484109503628,
+      "furthest_stage": "entry half of semicircle",
+      "final_rear_xy_from_mouth_m": [
+        8.152594941109909,
+        0.26567605513517556
+      ],
+      "time_to_exit_or_end_s": 27.3,
+      "final_zero_command_s": 15.533333333333333,
+      "final_planner_reason": "insufficient_forward_corridor",
+      "final_search_phase": "parked",
+      "final_search_extrema_completed": 4,
+      "row_clearance_m": 0.18155658726397883,
+      "flange_clearance_m": 0.13905658726397882,
+      "sampled_row_intersection": false,
+      "full_recording_row_clearance_m": 0.18155658726397883,
+      "full_recording_flange_clearance_m": 0.13905658726397882,
+      "full_recording_failed_checks": [
+        "completed_round_trip"
+      ]
+    },
+    {
+      "layout": "original",
+      "end": "west",
+      "lookahead_m": 1.0,
+      "run": ".local/runs/autonomy-20261130T122339Z-5fy9f7qe",
+      "outcome": "stopped",
+      "visit": {
+        "end": "west",
+        "entry_arm": "left",
+        "exit_arm": null,
+        "apex_reached": true,
+        "legal_return": false
+      },
+      "rear_mouth_exit_s": null,
+      "whole_body_exited": false,
+      "start_station_m": 78.568890064,
+      "frames": 820,
+      "fps": 30,
+      "fresh": 820,
+      "scene_sha256": "b401cfb4303947141823cce911be4273f673b7919aa93bd74aa1524234a83ac6",
+      "policy_parameters_sha256": "cf0cdd906fc8da6d974a5d22a81108a7132ff0a5755943c36516d404d526426f",
+      "whole_run_interlocked_positive_plans": 0,
+      "target_section_frames": 820,
+      "target_section_fresh": 820,
+      "target_section_interlocked_positive_plans": 0,
+      "semicircle_capture_count": 485,
+      "semicircle_positive_command_path_modes": {
+        "bilateral_delaunay": 6,
+        "single_boundary": 8
+      },
+      "traveled_to_exit_or_end_m": 11.566665810987775,
+      "angle_around_bulb_deg": 57.07983499439972,
+      "furthest_stage": "entry half of semicircle",
+      "final_rear_xy_from_mouth_m": [
+        8.052634458213028,
+        0.35779122182510115
+      ],
+      "time_to_exit_or_end_s": 27.3,
+      "final_zero_command_s": 15.7,
+      "final_planner_reason": "insufficient_forward_corridor",
+      "final_search_phase": "parked",
+      "final_search_extrema_completed": 4,
+      "row_clearance_m": 0.15940943459591256,
+      "flange_clearance_m": 0.11690943459591253,
+      "sampled_row_intersection": false,
+      "full_recording_row_clearance_m": 0.15940943459591256,
+      "full_recording_flange_clearance_m": 0.11690943459591253,
+      "full_recording_failed_checks": [
+        "completed_round_trip"
+      ]
+    },
+    {
+      "layout": "marked",
+      "end": "west",
+      "lookahead_m": 0.5,
+      "run": ".local/runs/autonomy-20261130T121315Z-jwmsuyrs",
+      "outcome": "returned",
+      "visit": {
+        "end": "west",
+        "entry_arm": "left",
+        "exit_arm": "right",
+        "apex_reached": true,
+        "legal_return": true
+      },
+      "rear_mouth_exit_s": 21.257142857142856,
+      "whole_body_exited": true,
+      "start_station_m": 78.568890064,
+      "frames": 820,
+      "fps": 30,
+      "fresh": 820,
+      "scene_sha256": "65cbbd2898e1ba3a920cb19475636ce8aad8ae005db6a43afc831ed16590095b",
+      "policy_parameters_sha256": "f60a5299e32cf50ba19153ef12572f9ccb24619f41056274447d46cc015ff00a",
+      "whole_run_interlocked_positive_plans": 0,
+      "target_section_frames": 642,
+      "target_section_fresh": 642,
+      "target_section_interlocked_positive_plans": 0,
+      "semicircle_capture_count": 74,
+      "semicircle_positive_command_path_modes": {
+        "bilateral_delaunay": 39,
+        "single_boundary": 35
+      },
+      "traveled_to_exit_or_end_m": 21.15237612391012,
+      "angle_around_bulb_deg": 180.0,
+      "furthest_stage": "at exit mouth",
+      "final_rear_xy_from_mouth_m": [
+        -0.13140728186134357,
+        -0.043216504117688966
+      ],
+      "time_to_exit_or_end_s": 21.385714285714286,
+      "final_zero_command_s": 0.0,
+      "final_planner_reason": "supported_gate_path",
+      "final_search_phase": "idle",
+      "final_search_extrema_completed": 0,
+      "row_clearance_m": 0.13804695258585536,
+      "flange_clearance_m": 0.13177646269204008,
+      "sampled_row_intersection": false,
+      "full_recording_row_clearance_m": 0.13804695258585536,
+      "full_recording_flange_clearance_m": 0.13177646269204008,
+      "full_recording_failed_checks": [
+        "completed_round_trip"
+      ]
+    },
+    {
+      "layout": "marked",
+      "end": "west",
+      "lookahead_m": 0.6,
+      "run": ".local/runs/autonomy-20261130T121444Z-r7zsc9w1",
+      "outcome": "returned",
+      "visit": {
+        "end": "west",
+        "entry_arm": "left",
+        "exit_arm": "right",
+        "apex_reached": true,
+        "legal_return": true
+      },
+      "rear_mouth_exit_s": 21.223809523809525,
+      "whole_body_exited": true,
+      "start_station_m": 78.568890064,
+      "frames": 820,
+      "fps": 30,
+      "fresh": 820,
+      "scene_sha256": "65cbbd2898e1ba3a920cb19475636ce8aad8ae005db6a43afc831ed16590095b",
+      "policy_parameters_sha256": "a3f88d3b0aa43c70effdbb2e085f3bc68c3b13781adf803d36f14c2d1fb23c50",
+      "whole_run_interlocked_positive_plans": 0,
+      "target_section_frames": 641,
+      "target_section_fresh": 641,
+      "target_section_interlocked_positive_plans": 0,
+      "semicircle_capture_count": 73,
+      "semicircle_positive_command_path_modes": {
+        "bilateral_delaunay": 39,
+        "single_boundary": 34
+      },
+      "traveled_to_exit_or_end_m": 21.119043152182385,
+      "angle_around_bulb_deg": 180.0,
+      "furthest_stage": "at exit mouth",
+      "final_rear_xy_from_mouth_m": [
+        -0.1314539410526936,
+        -0.04268300718256454
+      ],
+      "time_to_exit_or_end_s": 21.35238095238095,
+      "final_zero_command_s": 0.0,
+      "final_planner_reason": "supported_gate_path",
+      "final_search_phase": "idle",
+      "final_search_extrema_completed": 0,
+      "row_clearance_m": 0.13448169029961327,
+      "flange_clearance_m": 0.13628277418600232,
+      "sampled_row_intersection": false,
+      "full_recording_row_clearance_m": 0.13448169029961327,
+      "full_recording_flange_clearance_m": 0.13628277418600232,
+      "full_recording_failed_checks": [
+        "completed_round_trip"
+      ]
+    },
+    {
+      "layout": "marked",
+      "end": "west",
+      "lookahead_m": 0.7,
+      "run": ".local/runs/autonomy-20261130T121909Z-qn5nrjdu",
+      "outcome": "returned",
+      "visit": {
+        "end": "west",
+        "entry_arm": "left",
+        "exit_arm": "right",
+        "apex_reached": true,
+        "legal_return": true
+      },
+      "rear_mouth_exit_s": 21.18095238095238,
+      "whole_body_exited": true,
+      "start_station_m": 78.568890064,
+      "frames": 820,
+      "fps": 30,
+      "fresh": 820,
+      "scene_sha256": "65cbbd2898e1ba3a920cb19475636ce8aad8ae005db6a43afc831ed16590095b",
+      "policy_parameters_sha256": "c28dd929b32e2c24fd119cb8857ace48371d70e3534d9ed301d0b82fffb6ee05",
+      "whole_run_interlocked_positive_plans": 0,
+      "target_section_frames": 640,
+      "target_section_fresh": 640,
+      "target_section_interlocked_positive_plans": 0,
+      "semicircle_capture_count": 72,
+      "semicircle_positive_command_path_modes": {
+        "bilateral_delaunay": 38,
+        "single_boundary": 34
+      },
+      "traveled_to_exit_or_end_m": 21.06151504824152,
+      "angle_around_bulb_deg": 180.0,
+      "furthest_stage": "at exit mouth",
+      "final_rear_xy_from_mouth_m": [
+        -0.1294547346396254,
+        -0.040067846381971764
+      ],
+      "time_to_exit_or_end_s": 21.30952380952381,
+      "final_zero_command_s": 0.0,
+      "final_planner_reason": "supported_gate_path",
+      "final_search_phase": "idle",
+      "final_search_extrema_completed": 0,
+      "row_clearance_m": 0.13348344628403666,
+      "flange_clearance_m": 0.14475544483360867,
+      "sampled_row_intersection": false,
+      "full_recording_row_clearance_m": 0.13348344628403666,
+      "full_recording_flange_clearance_m": 0.14475544483360867,
+      "full_recording_failed_checks": [
+        "completed_round_trip"
+      ]
+    },
+    {
+      "layout": "marked",
+      "end": "west",
+      "lookahead_m": 0.8,
+      "run": ".local/runs/autonomy-20261130T122037Z-8wennz_i",
+      "outcome": "stopped",
+      "visit": {
+        "end": "west",
+        "entry_arm": "left",
+        "exit_arm": null,
+        "apex_reached": true,
+        "legal_return": false
+      },
+      "rear_mouth_exit_s": null,
+      "whole_body_exited": false,
+      "start_station_m": 78.568890064,
+      "frames": 820,
+      "fps": 30,
+      "fresh": 820,
+      "scene_sha256": "65cbbd2898e1ba3a920cb19475636ce8aad8ae005db6a43afc831ed16590095b",
+      "policy_parameters_sha256": "4317927f85be7b3d9fa5ebe663d645b7ec7452320e538e6f0e6d690ec536c6f1",
+      "whole_run_interlocked_positive_plans": 0,
+      "target_section_frames": 820,
+      "target_section_fresh": 820,
+      "target_section_interlocked_positive_plans": 0,
+      "semicircle_capture_count": 485,
+      "semicircle_positive_command_path_modes": {
+        "bilateral_delaunay": 13,
+        "single_boundary": 20
+      },
+      "traveled_to_exit_or_end_m": 12.199997930389875,
+      "angle_around_bulb_deg": 100.81924504849844,
+      "furthest_stage": "return half of semicircle",
+      "final_rear_xy_from_mouth_m": [
+        8.237236051317925,
+        -0.14089195466620863
+      ],
+      "time_to_exit_or_end_s": 27.3,
+      "final_zero_command_s": 15.066666666666666,
+      "final_planner_reason": "insufficient_forward_corridor",
+      "final_search_phase": "parked",
+      "final_search_extrema_completed": 4,
+      "row_clearance_m": 0.19657632121622506,
+      "flange_clearance_m": 0.15877792427435114,
+      "sampled_row_intersection": false,
+      "full_recording_row_clearance_m": 0.19657632121622506,
+      "full_recording_flange_clearance_m": 0.15877792427435114,
+      "full_recording_failed_checks": [
+        "completed_round_trip"
+      ]
+    },
+    {
+      "layout": "marked",
+      "end": "west",
+      "lookahead_m": 0.9,
+      "run": ".local/runs/autonomy-20261130T122505Z-iiqad2r8",
+      "outcome": "stopped",
+      "visit": {
+        "end": "west",
+        "entry_arm": "left",
+        "exit_arm": null,
+        "apex_reached": true,
+        "legal_return": false
+      },
+      "rear_mouth_exit_s": null,
+      "whole_body_exited": false,
+      "start_station_m": 78.568890064,
+      "frames": 820,
+      "fps": 30,
+      "fresh": 820,
+      "scene_sha256": "65cbbd2898e1ba3a920cb19475636ce8aad8ae005db6a43afc831ed16590095b",
+      "policy_parameters_sha256": "09ebae162f2ea3d8c37b4af2fb10b1721481a722d800aef529e2d9d27958ef57",
+      "whole_run_interlocked_positive_plans": 0,
+      "target_section_frames": 820,
+      "target_section_fresh": 820,
+      "target_section_interlocked_positive_plans": 0,
+      "semicircle_capture_count": 485,
+      "semicircle_positive_command_path_modes": {
+        "bilateral_delaunay": 4,
+        "single_boundary": 9
+      },
+      "traveled_to_exit_or_end_m": 11.533332444093478,
+      "angle_around_bulb_deg": 50.874511971789076,
+      "furthest_stage": "entry half of semicircle",
+      "final_rear_xy_from_mouth_m": [
+        8.036406584392022,
+        0.4363221618340609
+      ],
+      "time_to_exit_or_end_s": 27.3,
+      "final_zero_command_s": 15.733333333333333,
+      "final_planner_reason": "insufficient_forward_corridor",
+      "final_search_phase": "parked",
+      "final_search_extrema_completed": 4,
+      "row_clearance_m": 0.1904365686512813,
+      "flange_clearance_m": 0.1479365686512813,
+      "sampled_row_intersection": false,
+      "full_recording_row_clearance_m": 0.1904365686512813,
+      "full_recording_flange_clearance_m": 0.1479365686512813,
+      "full_recording_failed_checks": [
+        "completed_round_trip"
+      ]
+    },
+    {
+      "layout": "marked",
+      "end": "west",
+      "lookahead_m": 1.0,
+      "run": ".local/runs/autonomy-20261130T122632Z-rc64t1tl",
+      "outcome": "stopped",
+      "visit": {
+        "end": "west",
+        "entry_arm": "left",
+        "exit_arm": null,
+        "apex_reached": true,
+        "legal_return": false
+      },
+      "rear_mouth_exit_s": null,
+      "whole_body_exited": false,
+      "start_station_m": 78.568890064,
+      "frames": 820,
+      "fps": 30,
+      "fresh": 820,
+      "scene_sha256": "65cbbd2898e1ba3a920cb19475636ce8aad8ae005db6a43afc831ed16590095b",
+      "policy_parameters_sha256": "cf0cdd906fc8da6d974a5d22a81108a7132ff0a5755943c36516d404d526426f",
+      "whole_run_interlocked_positive_plans": 0,
+      "target_section_frames": 820,
+      "target_section_fresh": 820,
+      "target_section_interlocked_positive_plans": 0,
+      "semicircle_capture_count": 485,
+      "semicircle_positive_command_path_modes": {
+        "single_boundary": 7
+      },
+      "traveled_to_exit_or_end_m": 11.333332695809482,
+      "angle_around_bulb_deg": 36.115194464881455,
+      "furthest_stage": "entry half of semicircle",
+      "final_rear_xy_from_mouth_m": [
+        7.883111355849266,
+        0.5250842419433845
+      ],
+      "time_to_exit_or_end_s": 27.3,
+      "final_zero_command_s": 15.933333333333334,
+      "final_planner_reason": "insufficient_forward_corridor",
+      "final_search_phase": "parked",
+      "final_search_extrema_completed": 4,
+      "row_clearance_m": 0.16407280882282696,
+      "flange_clearance_m": 0.12157280882282694,
+      "sampled_row_intersection": false,
+      "full_recording_row_clearance_m": 0.16407280882282696,
+      "full_recording_flange_clearance_m": 0.12157280882282694,
+      "full_recording_failed_checks": [
+        "completed_round_trip"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1283 @@
+{
+  "opencv_version": "4.10.0",
+  "analysis_sha256": "45232d721d75d784944523bd32eece8722e37c21184a542c047919e8c649796f",
+  "stereo_fitter_sha256": "559702400fce82359032be7b27ab67feb7fa3cb0bd500f2145900ceba2e3dd5b",
+  "coordinates": "SE(2) meters and yaw radians in the preceding vehicle base. Native reprojection uses only its logged planar components.",
+  "method": "Previous left/right disparity and left-to-left corner flow with RANSAC PnP. Camera-to-base conversion includes the fixed translational lever arm. Fits use only raw images and calibration. Inlier reprojection residual does not bound metric error.",
+  "comparisons": [
+    {
+      "run": "autonomy-20261129T133306Z-bbdlgiqq",
+      "settings": {
+        "cone_layout": "missing",
+        "course": "variable-s-regular",
+        "offset_mode": "fixed",
+        "policy_version": "current",
+        "start_station_m": 28.0,
+        "mirror_course": false,
+        "fps": 30,
+        "command_delay_ms": 0.0,
+        "speed_m_s": 1.0,
+        "adaptive": false,
+        "camera_model": "d455",
+        "odometry": "vio",
+        "vio_motion": "screened-legacy",
+        "imu_profile": null,
+        "plant": "limited",
+        "frames": 1920,
+        "initial_y_m": 0.0,
+        "initial_yaw_deg": 0.0,
+        "timeout": 720,
+        "record_camera": false,
+        "record_stereo": true
+      },
+      "first_gravity_sequence": 320,
+      "calibration": {
+        "model": "d455",
+        "rgb": {
+          "width": 1280,
+          "height": 720,
+          "fx": 647.1416015625,
+          "fy": 646.3919067382812,
+          "cx": 646.1024169921875,
+          "cy": 367.3412780761719
+        },
+        "left": {
+          "width": 640,
+          "height": 480,
+          "fx": 391.8973388671875,
+          "fy": 391.8973388671875,
+          "cx": 320.7451171875,
+          "cy": 234.37997436523438
+        },
+        "right": {
+          "width": 640,
+          "height": 480,
+          "fx": 391.8973388671875,
+          "fy": 391.8973388671875,
+          "cx": 320.7451171875,
+          "cy": 234.37997436523438
+        },
+        "baseline_m": 0.09505131840705872,
+        "optical_frame": "front_camera_optical",
+        "base_from_rgb": [
+          [
+            0.0033420693054718063,
+            -0.3385260530151509,
+            0.9409510837459834,
+            -0.08026983424920577
+          ],
+          [
+            -0.9999880944611713,
+            -0.004476956173308743,
+            0.0019410820020448142,
+            -0.011593692004680634
+          ],
+          [
+            0.003555489934427163,
+            -0.9409463684468982,
+            -0.33853698497789037,
+            0.34026356005732955
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "base_from_left": [
+          [
+            0.0,
+            -0.3420201433256687,
+            0.9396926207859084,
+            -0.08
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            0.04752565920352936
+          ],
+          [
+            0.0,
+            -0.9396926207859084,
+            -0.3420201433256687,
+            0.34
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "left_from_right": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.09505131840705872
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "usd_rgb_origin_world_m": [
+          17.758140067499884,
+          6.294474011859541,
+          0.34026356005732955
+        ],
+        "usd_rgb_axes_world": [
+          [
+            -0.7507990313342545,
+            -0.6605211374656167,
+            0.003555489934427163
+          ],
+          [
+            -0.22612551014533896,
+            0.2519666354264088,
+            -0.9409463684468982
+          ],
+          [
+            0.6206191007446159,
+            -0.7072656089426541,
+            -0.33853698497789053
+          ]
+        ]
+      },
+      "hood_rows_excluded": 140,
+      "frames": {
+        "316": {
+          "stereo_sha256": "e948ee7147a1a12725298b3211b5ef49acfc0b202f8f93104b483d4114e8a4f2",
+          "row_sha256": "5e0ad8fabb6cfb31ca5f1aa76c7b3f8ebb76f435aaedc5a69d7134e19ac19168"
+        },
+        "317": {
+          "stereo_sha256": "4e1f6c07880dfbe116d5b8536c6b2acc037ee6f97abc4cce16c89699fc112181",
+          "row_sha256": "c02e9289d5d623dc952fe7f9dac6f3cfe6d630864db75a24a2b34688d144fb99"
+        },
+        "318": {
+          "stereo_sha256": "6415780b15e18c953d75e64bd51681cffc62e4d8f411b96c85ae2bfddc4d4277",
+          "row_sha256": "c92e54face8f22d41ebf8e4470f0d09671be12ece53a15f951a7d493a74a2183"
+        },
+        "319": {
+          "stereo_sha256": "6827dfe30afa3619ac4d7edc34bb46243fb2459053b0ed63ba3dcdf4ff16fe7d",
+          "row_sha256": "12797f9eb3000a5c6f8db89d495831cffce6965da4e874352d2af6ea69028fac"
+        },
+        "320": {
+          "stereo_sha256": "3e565f03eb66272e43a8c535c983d49976636c19b853b419e7b7fcf085f42749",
+          "row_sha256": "cf2032bb7922f29a4215eaf85d9d3e96fe6d2197b1f23d1db6390b65fe09070a"
+        },
+        "321": {
+          "stereo_sha256": "05fb71755f3abbd347b0d7d9084b2b1190a0ffdcbc3297e2ffdb33b512e91daf",
+          "row_sha256": "7ae8fef748048bb3661340f65743c1878f5fff9e7be59f6a36c2cf9ada7fae74"
+        },
+        "322": {
+          "stereo_sha256": "bbfa75b02c2b07010ce8c2201d6740e043895eef59456f092f4d7cc3f34589d8",
+          "row_sha256": "29b81f68b4585d106221bd5d0ea403a675f1bdc2f071a1ad6a225cd5031afb78"
+        },
+        "323": {
+          "stereo_sha256": "3b569380f9f121f6f8a2477cf813cbd24b5f8f666217581af8d1b66e5a61eae6",
+          "row_sha256": "6c82fec0904305f8765cb4628035c08555991321baac78da4c0ffb8f11371804"
+        },
+        "324": {
+          "stereo_sha256": "e5b706c793ab00595adc8d8d1947eb74f2027c62f38f82451baf856fe0d4fcbe",
+          "row_sha256": "5806f598c108c1541fd93d6df8386f93afba693e6ecf54c96b3e5d1d805740fc"
+        }
+      },
+      "intervals": [
+        {
+          "sequence": 317,
+          "relative_to_g": -3,
+          "truth_xy_yaw": [
+            0.03333332152182018,
+            6.562273055720981e-05,
+            0.00037163073279787063
+          ],
+          "native_xy_yaw": [
+            0.033427939925264334,
+            0.0001386516571331943,
+            0.0003052730434232085
+          ],
+          "stereo_pnp_xy_yaw": [
+            0.033716242680241065,
+            -1.6528527117573577e-05,
+            0.00042668846018445347
+          ],
+          "motion_used_xy_yaw": [
+            0.033427939925264334,
+            0.0001386516571331943,
+            0.0003052730434232085
+          ],
+          "source": "native",
+          "reason": "consistent_native",
+          "rule": null,
+          "paired_cones": 0,
+          "stereo_fit": {
+            "translation_in_previous_left_optical_m": [
+              4.437893815179538e-05,
+              -0.01138885916195781,
+              0.03168587883644824
+            ],
+            "translation_norm_m": 0.03367050638376471,
+            "rotation_vector_in_previous_left_optical_rad": [
+              7.577793744985062e-05,
+              -0.0003946234421505014,
+              -0.00016333254768002538
+            ],
+            "rotation_angle_deg": 0.0248526001781958,
+            "flow_matches": 285,
+            "inliers": 283,
+            "median_inlier_reprojection_px": 0.11726115490441417,
+            "native_reprojection_px": {
+              "truth": {
+                "median_all_flow_matches": 0.12222507567556101,
+                "median_pnp_inliers": 0.12060866270410182
+              },
+              "native_planar": {
+                "median_all_flow_matches": 0.12434075479971582,
+                "median_pnp_inliers": 0.12191612229055807
+              }
+            }
+          }
+        },
+        {
+          "sequence": 318,
+          "relative_to_g": -2,
+          "truth_xy_yaw": [
+            0.0333333171443898,
+            7.680821084431111e-05,
+            0.00043514459314403806
+          ],
+          "native_xy_yaw": [
+            0.0330920413622394,
+            0.00037932585170922167,
+            0.0002498739397852735
+          ],
+          "stereo_pnp_xy_yaw": [
+            0.03383382229040079,
+            -3.5404078265313665e-05,
+            0.00047203625216983656
+          ],
+          "motion_used_xy_yaw": [
+            0.0330920413622394,
+            0.00037932585170922167,
+            0.0002498739397852735
+          ],
+          "source": "native",
+          "reason": "consistent_native",
+          "rule": null,
+          "paired_cones": 0,
+          "stereo_fit": {
+            "translation_in_previous_left_optical_m": [
+              6.274612701614676e-05,
+              -0.011481739463435931,
+              0.03179796826987357
+            ],
+            "translation_norm_m": 0.03380747053943202,
+            "rotation_vector_in_previous_left_optical_rad": [
+              1.2037106791737796e-05,
+              -0.0004330797221992681,
+              -0.00019026437404651847
+            ],
+            "rotation_angle_deg": 0.027111468648703608,
+            "flow_matches": 290,
+            "inliers": 288,
+            "median_inlier_reprojection_px": 0.1322244878781011,
+            "native_reprojection_px": {
+              "truth": {
+                "median_all_flow_matches": 0.12803963733506052,
+                "median_pnp_inliers": 0.12713606167478644
+              },
+              "native_planar": {
+                "median_all_flow_matches": 0.13941624977979467,
+                "median_pnp_inliers": 0.13861262161439694
+              }
+            }
+          }
+        },
+        {
+          "sequence": 319,
+          "relative_to_g": -1,
+          "truth_xy_yaw": [
+            0.03333330938619876,
+            9.340679870628476e-05,
+            0.0005292739391112498
+          ],
+          "native_xy_yaw": [
+            0.03372615732403545,
+            0.00033221660633113773,
+            0.0003090368260713304
+          ],
+          "stereo_pnp_xy_yaw": [
+            0.03346969133917516,
+            0.00013849928632135577,
+            0.0004366410845416653
+          ],
+          "motion_used_xy_yaw": [
+            0.03372615732403545,
+            0.00033221660633113773,
+            0.0003090368260713304
+          ],
+          "source": "native",
+          "reason": "consistent_native",
+          "rule": null,
+          "paired_cones": 0,
+          "stereo_fit": {
+            "translation_in_previous_left_optical_m": [
+              -7.77963200557428e-05,
+              -0.011585967307445629,
+              0.03139258088086985
+            ],
+            "translation_norm_m": 0.03346243901867538,
+            "rotation_vector_in_previous_left_optical_rad": [
+              -3.840490182384188e-05,
+              -0.00043623001703766237,
+              -7.811674799211895e-05
+            ],
+            "rotation_angle_deg": 0.0254868855721876,
+            "flow_matches": 289,
+            "inliers": 287,
+            "median_inlier_reprojection_px": 0.1281650588540666,
+            "native_reprojection_px": {
+              "truth": {
+                "median_all_flow_matches": 0.12693287164244102,
+                "median_pnp_inliers": 0.12655907086214838
+              },
+              "native_planar": {
+                "median_all_flow_matches": 0.1306787520644809,
+                "median_pnp_inliers": 0.12906144686107754
+              }
+            }
+          }
+        },
+        {
+          "sequence": 320,
+          "relative_to_g": 0,
+          "truth_xy_yaw": [
+            0.03333329893045221,
+            0.00011196249575198456,
+            0.0006343608960748077
+          ],
+          "native_xy_yaw": [
+            0.06344342465173278,
+            0.0002445523077731886,
+            0.000990972082444956
+          ],
+          "stereo_pnp_xy_yaw": [
+            0.06780536952141403,
+            -7.678727741270569e-05,
+            0.0014167940618223993
+          ],
+          "motion_used_xy_yaw": [
+            0.06344342465173278,
+            0.0002445523077731886,
+            0.000990972082444956
+          ],
+          "source": "native",
+          "reason": "consistent_native",
+          "rule": null,
+          "paired_cones": 0,
+          "stereo_fit": {
+            "translation_in_previous_left_optical_m": [
+              0.00019894027656825678,
+              -0.022792631256297588,
+              0.06372906032608286
+            ],
+            "translation_norm_m": 0.06768261776013619,
+            "rotation_vector_in_previous_left_optical_rad": [
+              0.00016722397290723178,
+              -0.0013401262728904028,
+              -0.00046046827083825445
+            ],
+            "rotation_angle_deg": 0.08175313332001469,
+            "flow_matches": 251,
+            "inliers": 249,
+            "median_inlier_reprojection_px": 0.20686084947828243,
+            "native_reprojection_px": {
+              "truth": {
+                "median_all_flow_matches": 2.244910623784748,
+                "median_pnp_inliers": 2.22934227923422
+              },
+              "native_planar": {
+                "median_all_flow_matches": 0.3306049767779324,
+                "median_pnp_inliers": 0.32674688896558396
+              }
+            }
+          }
+        },
+        {
+          "sequence": 321,
+          "relative_to_g": 1,
+          "truth_xy_yaw": [
+            0.03333327399446717,
+            0.00014700096579828677,
+            0.0008332713101524446
+          ],
+          "native_xy_yaw": [
+            -0.0011235519624224481,
+            0.0044570885054249386,
+            0.0022903078784921173
+          ],
+          "stereo_pnp_xy_yaw": [
+            0.03355003572838869,
+            5.717585345669379e-05,
+            0.0009118369724425606
+          ],
+          "motion_used_xy_yaw": [
+            -0.0011235519624224481,
+            0.0044570885054249386,
+            0.0022903078784921173
+          ],
+          "source": "native",
+          "reason": "consistent_native",
+          "rule": null,
+          "paired_cones": 0,
+          "stereo_fit": {
+            "translation_in_previous_left_optical_m": [
+              9.133031044923934e-06,
+              -0.011369315281109533,
+              0.03149979080427967
+            ],
+            "translation_norm_m": 0.033488777733546936,
+            "rotation_vector_in_previous_left_optical_rad": [
+              5.316072925616364e-05,
+              -0.0008501403055817489,
+              -0.0003302901332620676
+            ],
+            "rotation_angle_deg": 0.05234514867232666,
+            "flow_matches": 293,
+            "inliers": 293,
+            "median_inlier_reprojection_px": 0.12251758877423585,
+            "native_reprojection_px": {
+              "truth": {
+                "median_all_flow_matches": 0.1248557366655603,
+                "median_pnp_inliers": 0.1248557366655603
+              },
+              "native_planar": {
+                "median_all_flow_matches": 2.265278901591352,
+                "median_pnp_inliers": 2.265278901591352
+              }
+            }
+          }
+        },
+        {
+          "sequence": 322,
+          "relative_to_g": 2,
+          "truth_xy_yaw": [
+            0.03333331172598113,
+            8.900835310634137e-05,
+            0.0005016667078828965
+          ],
+          "native_xy_yaw": [
+            0.028582410504503226,
+            0.00019994385887284896,
+            0.0007507918487418486
+          ],
+          "stereo_pnp_xy_yaw": [
+            0.033656210109653986,
+            -8.293868301011836e-05,
+            0.0006529425660985977
+          ],
+          "motion_used_xy_yaw": [
+            0.028582410504503226,
+            0.00019994385887284896,
+            0.0007507918487418486
+          ],
+          "source": "native",
+          "reason": "consistent_native",
+          "rule": null,
+          "paired_cones": 0,
+          "stereo_fit": {
+            "translation_in_previous_left_optical_m": [
+              0.00015592166444864685,
+              -0.011456520996049794,
+              0.03160356425900899
+            ],
+            "translation_norm_m": 0.03361638675961003,
+            "rotation_vector_in_previous_left_optical_rad": [
+              2.7074359657136737e-05,
+              -0.0006344236391656614,
+              -0.00016601413928030037
+            ],
+            "rotation_angle_deg": 0.03760572465303463,
+            "flow_matches": 277,
+            "inliers": 276,
+            "median_inlier_reprojection_px": 0.13819034261777752,
+            "native_reprojection_px": {
+              "truth": {
+                "median_all_flow_matches": 0.14258884565387392,
+                "median_pnp_inliers": 0.14253460509557725
+              },
+              "native_planar": {
+                "median_all_flow_matches": 0.4011818501850466,
+                "median_pnp_inliers": 0.39819725547946294
+              }
+            }
+          }
+        },
+        {
+          "sequence": 323,
+          "relative_to_g": 3,
+          "truth_xy_yaw": [
+            0.03333330333985526,
+            0.00010452414111136515,
+            0.0005923760530833332
+          ],
+          "native_xy_yaw": [
+            0.007299214597018317,
+            0.0006096617861469939,
+            1.780850175964966e-05
+          ],
+          "stereo_pnp_xy_yaw": [
+            -2.2063157244484044e-05,
+            -1.3894543126030667e-05,
+            4.8134279867397456e-05
+          ],
+          "motion_used_xy_yaw": [
+            0.007299214597018317,
+            0.0006096617861469939,
+            1.780850175964966e-05
+          ],
+          "source": "native",
+          "reason": "consistent_native",
+          "rule": null,
+          "paired_cones": 0,
+          "stereo_fit": {
+            "translation_in_previous_left_optical_m": [
+              -4.58809819422462e-06,
+              2.5141367530607746e-06,
+              4.140197556537815e-06
+            ],
+            "translation_norm_m": 6.671788700198762e-06,
+            "rotation_vector_in_previous_left_optical_rad": [
+              -8.053480929836638e-05,
+              -2.2768337682252518e-05,
+              -7.818745876404305e-05
+            ],
+            "rotation_angle_deg": 0.006562188311371513,
+            "flow_matches": 266,
+            "inliers": 266,
+            "median_inlier_reprojection_px": 0.05810913153346754,
+            "native_reprojection_px": {
+              "truth": {
+                "median_all_flow_matches": 2.2397168392841493,
+                "median_pnp_inliers": 2.2397168392841493
+              },
+              "native_planar": {
+                "median_all_flow_matches": 0.5122462013179789,
+                "median_pnp_inliers": 0.5122462013179789
+              }
+            }
+          }
+        },
+        {
+          "sequence": 324,
+          "relative_to_g": 4,
+          "truth_xy_yaw": [
+            0.033333299086146205,
+            0.00011175361034723124,
+            0.0006327627099293648
+          ],
+          "native_xy_yaw": [
+            0.02927560424087595,
+            -8.336833410844175e-05,
+            0.00038707557212540805
+          ],
+          "stereo_pnp_xy_yaw": [
+            0.033792332905795995,
+            0.00021014548862090948,
+            0.0005900313598201237
+          ],
+          "motion_used_xy_yaw": [
+            0.02927560424087595,
+            -8.336833410844175e-05,
+            0.00038707557212540805
+          ],
+          "source": "native",
+          "reason": "consistent_native",
+          "rule": null,
+          "paired_cones": 0,
+          "stereo_fit": {
+            "translation_in_previous_left_optical_m": [
+              -0.0001703754920977697,
+              -0.011302113891009971,
+              0.03177510215836561
+            ],
+            "translation_norm_m": 0.033725716054492295,
+            "rotation_vector_in_previous_left_optical_rad": [
+              0.00011742366333955282,
+              -0.000546950050909255,
+              -0.0002223996011295838
+            ],
+            "rotation_angle_deg": 0.0344920715200001,
+            "flow_matches": 291,
+            "inliers": 283,
+            "median_inlier_reprojection_px": 0.1174177894516253,
+            "native_reprojection_px": {
+              "truth": {
+                "median_all_flow_matches": 0.12136182594559831,
+                "median_pnp_inliers": 0.11800154164778281
+              },
+              "native_planar": {
+                "median_all_flow_matches": 0.3668006788596674,
+                "median_pnp_inliers": 0.34806379355059147
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run": "autonomy-20261129T133306Z-4v9lfiv5",
+      "settings": {
+        "cone_layout": "missing",
+        "course": "variable-s-regular",
+        "offset_mode": "fixed",
+        "policy_version": "current",
+        "start_station_m": 28.0,
+        "mirror_course": false,
+        "fps": 30,
+        "command_delay_ms": 0.0,
+        "speed_m_s": 1.0,
+        "adaptive": false,
+        "camera_model": "d455",
+        "odometry": "vio",
+        "vio_motion": "screened",
+        "imu_profile": null,
+        "plant": "limited",
+        "frames": 1920,
+        "initial_y_m": 0.0,
+        "initial_yaw_deg": 0.0,
+        "timeout": 720,
+        "record_camera": false,
+        "record_stereo": true
+      },
+      "first_gravity_sequence": 290,
+      "calibration": {
+        "model": "d455",
+        "rgb": {
+          "width": 1280,
+          "height": 720,
+          "fx": 647.1416015625,
+          "fy": 646.3919067382812,
+          "cx": 646.1024169921875,
+          "cy": 367.3412780761719
+        },
+        "left": {
+          "width": 640,
+          "height": 480,
+          "fx": 391.8973388671875,
+          "fy": 391.8973388671875,
+          "cx": 320.7451171875,
+          "cy": 234.37997436523438
+        },
+        "right": {
+          "width": 640,
+          "height": 480,
+          "fx": 391.8973388671875,
+          "fy": 391.8973388671875,
+          "cx": 320.7451171875,
+          "cy": 234.37997436523438
+        },
+        "baseline_m": 0.09505131840705872,
+        "optical_frame": "front_camera_optical",
+        "base_from_rgb": [
+          [
+            0.0033420693054718063,
+            -0.3385260530151509,
+            0.9409510837459834,
+            -0.08026983424920577
+          ],
+          [
+            -0.9999880944611713,
+            -0.004476956173308743,
+            0.0019410820020448142,
+            -0.011593692004680634
+          ],
+          [
+            0.003555489934427163,
+            -0.9409463684468982,
+            -0.33853698497789037,
+            0.34026356005732955
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "base_from_left": [
+          [
+            0.0,
+            -0.3420201433256687,
+            0.9396926207859084,
+            -0.08
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            0.04752565920352936
+          ],
+          [
+            0.0,
+            -0.9396926207859084,
+            -0.3420201433256687,
+            0.34
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "left_from_right": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.09505131840705872
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "usd_rgb_origin_world_m": [
+          17.758140067499884,
+          6.294474011859541,
+          0.34026356005732955
+        ],
+        "usd_rgb_axes_world": [
+          [
+            -0.7507990313342545,
+            -0.6605211374656167,
+            0.003555489934427163
+          ],
+          [
+            -0.22612551014533896,
+            0.2519666354264088,
+            -0.9409463684468982
+          ],
+          [
+            0.6206191007446159,
+            -0.7072656089426541,
+            -0.33853698497789053
+          ]
+        ]
+      },
+      "hood_rows_excluded": 140,
+      "frames": {
+        "286": {
+          "stereo_sha256": "59052d54a73dd384afc9d1cc3bef7e366700ebad5f776f9620fa3bf874fda08d",
+          "row_sha256": "80af53503d2fc17c4c4fef6a06e7b3875146b53e2aea38e6c37f0c2eab61b698"
+        },
+        "287": {
+          "stereo_sha256": "5884606e3ca4f443fa486c8f69c93831b8aef0d783600c0c35648e545e45b6f0",
+          "row_sha256": "47ffcbec2384bf8eef30dcbb1762aa23484bf940817817d642ffe3554954ce3a"
+        },
+        "288": {
+          "stereo_sha256": "0ad95f3e1dc265d74f60ebc522f0dc2ec6c1242d5853dac6aadad7ca02f91409",
+          "row_sha256": "498de73e111d7ddb16243b9e4600f3d1665fc0b4e560a04ad6ce4cc7e6c78178"
+        },
+        "289": {
+          "stereo_sha256": "f03212e5c6932ec0cc68eb0c1bd76c187858aceb982505d4bf93b07515c49d5d",
+          "row_sha256": "4e86861aca1c8ec09db7dbcea3a9c95f981afb6583b0e4f06062b7a6ca117398"
+        },
+        "290": {
+          "stereo_sha256": "c4dd2ef319155c1c5c8c1fb4451113eea1df574b2208ed07350642699892957c",
+          "row_sha256": "a702faedbcd5660f3a9c8270edfb1b267f4b4b60024f74cb2bdbd3acd2a468d0"
+        },
+        "291": {
+          "stereo_sha256": "04d87c7edfde1f316d8c57ded4a3f9a5c2cdb4231604edbf8956b5e3375032d5",
+          "row_sha256": "b345b16027fe647540fd13d495ee11ad28a22a2238edd63c9fe0d06b9e33f3c2"
+        },
+        "292": {
+          "stereo_sha256": "402a4a8f4d89351ffed70c25cbac891e794753e1f817af4c8df1058b05bd6f63",
+          "row_sha256": "5b1d685808d45c16b47438e04ccf7eddece3ef85bdbe7cc0f7697d2c97d25724"
+        },
+        "293": {
+          "stereo_sha256": "c435ad998ef54bd7327bebe134fe2f35702a68a1aea4099f1ba1f3a7cbe455ac",
+          "row_sha256": "2369e07da2a3065d16b64adcac22215dc47fcb89d64c0fc74851ee9ed44e6a78"
+        },
+        "294": {
+          "stereo_sha256": "fbcff3ffc1745a96dd7f7dd3ad5f3414cc968dcfdb1ee297bbca63fa442d9d11",
+          "row_sha256": "50737fa705ba14555db67aa279e5ce7954c0e934bc89fe44bac8f8bece08f209"
+        }
+      },
+      "intervals": [
+        {
+          "sequence": 287,
+          "relative_to_g": -3,
+          "truth_xy_yaw": [
+            0.03333310803061749,
+            0.0002866694101348333,
+            0.0016228560941729938
+          ],
+          "native_xy_yaw": [
+            0.03346307275031445,
+            -0.00045626518843803744,
+            0.0019050604238822592
+          ],
+          "stereo_pnp_xy_yaw": [
+            0.033227282332391056,
+            0.00017990771223099639,
+            0.0016499718870045437
+          ],
+          "motion_used_xy_yaw": [
+            0.03346307275031445,
+            -0.00045626518843803744,
+            0.0019050604238822592
+          ],
+          "source": "native",
+          "reason": "consistent_native",
+          "rule": null,
+          "paired_cones": 0,
+          "stereo_fit": {
+            "translation_in_previous_left_optical_m": [
+              -2.6264357541497912e-05,
+              -0.011521595417175075,
+              0.03108944357407611
+            ],
+            "translation_norm_m": 0.03315571372356821,
+            "rotation_vector_in_previous_left_optical_rad": [
+              -1.8074386282859452e-05,
+              -0.0015721800789204896,
+              -0.0005046641223917955
+            ],
+            "rotation_angle_deg": 0.09461201881840149,
+            "flow_matches": 314,
+            "inliers": 309,
+            "median_inlier_reprojection_px": 0.12734009587672132,
+            "native_reprojection_px": {
+              "truth": {
+                "median_all_flow_matches": 0.12702053971056143,
+                "median_pnp_inliers": 0.12290267147334705
+              },
+              "native_planar": {
+                "median_all_flow_matches": 0.14308357502439567,
+                "median_pnp_inliers": 0.13973039168747728
+              }
+            }
+          }
+        },
+        {
+          "sequence": 288,
+          "relative_to_g": -2,
+          "truth_xy_yaw": [
+            0.03333309201686621,
+            0.00029666806912554463,
+            0.0016795916217069331
+          ],
+          "native_xy_yaw": [
+            0.032202517275222546,
+            2.4280986013124405e-05,
+            0.0016992852434430706
+          ],
+          "stereo_pnp_xy_yaw": [
+            0.03378412650086639,
+            0.00019523607556505562,
+            0.0017129740184306968
+          ],
+          "motion_used_xy_yaw": [
+            0.032202517275222546,
+            2.4280986013124405e-05,
+            0.0016992852434430706
+          ],
+          "source": "native",
+          "reason": "consistent_native",
+          "rule": null,
+          "paired_cones": 0,
+          "stereo_fit": {
+            "translation_in_previous_left_optical_m": [
+              -6.566226779181018e-05,
+              -0.011392403877102619,
+              0.03170049885479852
+            ],
+            "translation_norm_m": 0.03368549844184462,
+            "rotation_vector_in_previous_left_optical_rad": [
+              5.1973360268774406e-05,
+              -0.0016020747249894745,
+              -0.0006067351502082101
+            ],
+            "rotation_angle_deg": 0.09819955387733634,
+            "flow_matches": 311,
+            "inliers": 304,
+            "median_inlier_reprojection_px": 0.12527456987677615,
+            "native_reprojection_px": {
+              "truth": {
+                "median_all_flow_matches": 0.13678823008455923,
+                "median_pnp_inliers": 0.129553965309693
+              },
+              "native_planar": {
+                "median_all_flow_matches": 0.17932493580377898,
+                "median_pnp_inliers": 0.179202072790198
+              }
+            }
+          }
+        },
+        {
+          "sequence": 289,
+          "relative_to_g": -1,
+          "truth_xy_yaw": [
+            0.03333308356149751,
+            0.0003018409575662641,
+            0.0017086895364184708
+          ],
+          "native_xy_yaw": [
+            0.03233182844104312,
+            -5.370209327583315e-05,
+            0.001891232476951162
+          ],
+          "stereo_pnp_xy_yaw": [
+            0.03387708714185474,
+            0.00024022800149527124,
+            0.0017346601859222373
+          ],
+          "motion_used_xy_yaw": [
+            0.03233182844104312,
+            -5.370209327583315e-05,
+            0.001891232476951162
+          ],
+          "source": "native",
+          "reason": "consistent_native",
+          "rule": null,
+          "paired_cones": 0,
+          "stereo_fit": {
+            "translation_in_previous_left_optical_m": [
+              -0.00011092008560380175,
+              -0.011418088846603624,
+              0.03178622437935176
+            ],
+            "translation_norm_m": 0.033774977667924824,
+            "rotation_vector_in_previous_left_optical_rad": [
+              5.959337022242694e-05,
+              -0.0016204358925022812,
+              -0.0006196936066861748
+            ],
+            "rotation_angle_deg": 0.0994603246936757,
+            "flow_matches": 287,
+            "inliers": 286,
+            "median_inlier_reprojection_px": 0.11526157038483978,
+            "native_reprojection_px": {
+              "truth": {
+                "median_all_flow_matches": 0.12916773042904175,
+                "median_pnp_inliers": 0.12879403118706012
+              },
+              "native_planar": {
+                "median_all_flow_matches": 0.16939912824489817,
+                "median_pnp_inliers": 0.16939401227729411
+              }
+            }
+          }
+        },
+        {
+          "sequence": 290,
+          "relative_to_g": 0,
+          "truth_xy_yaw": [
+            0.03333307806006055,
+            0.0003051526205467696,
+            0.0017273841623105639
+          ],
+          "native_xy_yaw": [
+            0.032242949605407106,
+            0.00013039757252887493,
+            0.001714963119283856
+          ],
+          "stereo_pnp_xy_yaw": [
+            0.033763733197115,
+            0.00034388747601118985,
+            0.0017321355173638689
+          ],
+          "motion_used_xy_yaw": [
+            0.032242949605407106,
+            0.00013039757252887493,
+            0.001714963119283856
+          ],
+          "source": "native",
+          "reason": "consistent_native",
+          "rule": null,
+          "paired_cones": 0,
+          "stereo_fit": {
+            "translation_in_previous_left_optical_m": [
+              -0.00021399545967144148,
+              -0.011419140975630362,
+              0.03165169128310414
+            ],
+            "translation_norm_m": 0.033649251637428886,
+            "rotation_vector_in_previous_left_optical_rad": [
+              9.731856627672734e-05,
+              -0.001618842891258891,
+              -0.0006166874691628715
+            ],
+            "rotation_angle_deg": 0.09941150690415045,
+            "flow_matches": 306,
+            "inliers": 302,
+            "median_inlier_reprojection_px": 0.12262147871381487,
+            "native_reprojection_px": {
+              "truth": {
+                "median_all_flow_matches": 0.1363583656901971,
+                "median_pnp_inliers": 0.13351900177717307
+              },
+              "native_planar": {
+                "median_all_flow_matches": 0.18996727248714979,
+                "median_pnp_inliers": 0.18686005044776804
+              }
+            }
+          }
+        },
+        {
+          "sequence": 291,
+          "relative_to_g": 1,
+          "truth_xy_yaw": [
+            0.03333307481061291,
+            0.00030709348902362583,
+            0.0017383258984959536
+          ],
+          "native_xy_yaw": [
+            0.06509797899490616,
+            0.0009300051349462955,
+            0.0033093972934015756
+          ],
+          "stereo_pnp_xy_yaw": [
+            0.06755233765933313,
+            0.0005939080573541394,
+            0.0035835063216478813
+          ],
+          "motion_used_xy_yaw": [
+            0.0446961827203193,
+            0.0024373113713947467,
+            0.0017477660750924837
+          ],
+          "source": "cone_gyro",
+          "reason": "native_inconsistent",
+          "rule": "gravity_g_plus_1",
+          "paired_cones": 5,
+          "stereo_fit": {
+            "translation_in_previous_left_optical_m": [
+              -0.0003390870588946221,
+              -0.02291993540924596,
+              0.06332645318627954
+            ],
+            "translation_norm_m": 0.06734744310181026,
+            "rotation_vector_in_previous_left_optical_rad": [
+              0.00010590025530088457,
+              -0.0033349693940214046,
+              -0.0013147037481331982
+            ],
+            "rotation_angle_deg": 0.20548092430476672,
+            "flow_matches": 277,
+            "inliers": 264,
+            "median_inlier_reprojection_px": 0.1907701687317726,
+            "native_reprojection_px": {
+              "truth": {
+                "median_all_flow_matches": 2.637176984693332,
+                "median_pnp_inliers": 2.527322720723367
+              },
+              "native_planar": {
+                "median_all_flow_matches": 0.2970341919988037,
+                "median_pnp_inliers": 0.28167241117481473
+              }
+            }
+          }
+        },
+        {
+          "sequence": 292,
+          "relative_to_g": 2,
+          "truth_xy_yaw": [
+            0.033333098052538,
+            0.0002930241718417269,
+            0.0016581246302175728
+          ],
+          "native_xy_yaw": [
+            0.03641191046978188,
+            9.526984195688207e-05,
+            0.0018439203629487615
+          ],
+          "stereo_pnp_xy_yaw": [
+            0.033906426326683975,
+            0.0004540768769265083,
+            0.0016367263328516046
+          ],
+          "motion_used_xy_yaw": [
+            0.033089104211742715,
+            0.0004896444495786634,
+            0.001664430949045653
+          ],
+          "source": "cone_gyro",
+          "reason": "confirming_native",
+          "rule": null,
+          "paired_cones": 5,
+          "stereo_fit": {
+            "translation_in_previous_left_optical_m": [
+              -0.000345259304061303,
+              -0.01141317828316335,
+              0.03182440234092323
+            ],
+            "translation_norm_m": 0.03381083298097331,
+            "rotation_vector_in_previous_left_optical_rad": [
+              5.893019997307535e-05,
+              -0.0015156853006430765,
+              -0.0006211508879449653
+            ],
+            "rotation_angle_deg": 0.09391271371629996,
+            "flow_matches": 297,
+            "inliers": 292,
+            "median_inlier_reprojection_px": 0.11866572385102726,
+            "native_reprojection_px": {
+              "truth": {
+                "median_all_flow_matches": 0.12211373171201129,
+                "median_pnp_inliers": 0.12142261569609208
+              },
+              "native_planar": {
+                "median_all_flow_matches": 0.23944457054266122,
+                "median_pnp_inliers": 0.2329775079794066
+              }
+            }
+          }
+        },
+        {
+          "sequence": 293,
+          "relative_to_g": 3,
+          "truth_xy_yaw": [
+            0.03333309673356759,
+            0.000293782948254292,
+            0.0016629920848902765
+          ],
+          "native_xy_yaw": [
+            -0.00027195743397674183,
+            -0.0006131472533462087,
+            0.00030167585224012884
+          ],
+          "stereo_pnp_xy_yaw": [
+            -1.6198278972201496e-05,
+            1.3962978151899064e-05,
+            -5.179042281860483e-06
+          ],
+          "motion_used_xy_yaw": [
+            -0.00027195743397674183,
+            -0.0006131472533462087,
+            0.00030167585224012884
+          ],
+          "source": "native",
+          "reason": "consistent_native",
+          "rule": null,
+          "paired_cones": 5,
+          "stereo_fit": {
+            "translation_in_previous_left_optical_m": [
+              -1.8769085431955987e-05,
+              -3.525463323073202e-05,
+              -8.320880724057411e-08
+            ],
+            "translation_norm_m": 3.993963765347777e-05,
+            "rotation_vector_in_previous_left_optical_rad": [
+              -8.215151073203866e-05,
+              9.284164716702227e-06,
+              -1.0367077666573011e-05
+            ],
+            "rotation_angle_deg": 0.004773994486513615,
+            "flow_matches": 290,
+            "inliers": 290,
+            "median_inlier_reprojection_px": 0.05172876262718788,
+            "native_reprojection_px": {
+              "truth": {
+                "median_all_flow_matches": 2.6836374733117667,
+                "median_pnp_inliers": 2.6836374733117667
+              },
+              "native_planar": {
+                "median_all_flow_matches": 0.08763924491005648,
+                "median_pnp_inliers": 0.08763924491005648
+              }
+            }
+          }
+        },
+        {
+          "sequence": 294,
+          "relative_to_g": 4,
+          "truth_xy_yaw": [
+            0.0333330911597722,
+            0.0002972183117240824,
+            0.0016824844971538983
+          ],
+          "native_xy_yaw": [
+            0.030335115834056944,
+            0.0002506930728406141,
+            0.0015365727841753839
+          ],
+          "stereo_pnp_xy_yaw": [
+            0.033562322074919035,
+            0.00038711074476189405,
+            0.001688086868637677
+          ],
+          "motion_used_xy_yaw": [
+            0.030335115834056944,
+            0.0002506930728406141,
+            0.0015365727841753839
+          ],
+          "source": "native",
+          "reason": "consistent_native",
+          "rule": null,
+          "paired_cones": 0,
+          "stereo_fit": {
+            "translation_in_previous_left_optical_m": [
+              -0.00027515932175210865,
+              -0.011389724357936368,
+              0.031464232352055546
+            ],
+            "translation_norm_m": 0.033463404655029574,
+            "rotation_vector_in_previous_left_optical_rad": [
+              5.8727389978133155e-05,
+              -0.0015629630126463446,
+              -0.0006414243746101511
+            ],
+            "rotation_angle_deg": 0.09685745210451184,
+            "flow_matches": 299,
+            "inliers": 293,
+            "median_inlier_reprojection_px": 0.12382132120123188,
+            "native_reprojection_px": {
+              "truth": {
+                "median_all_flow_matches": 0.12766657498883832,
+                "median_pnp_inliers": 0.12299651220949233
+              },
+              "native_planar": {
+                "median_all_flow_matches": 0.33041241297200846,
+                "median_pnp_inliers": 0.3237498207389815
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

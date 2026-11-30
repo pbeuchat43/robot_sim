@@ -1,0 +1,38 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+    subLayers = [@../stress_series/split-rejoin-gap3.usda@]
+)
+
+over "World"
+{
+    over "Cones"
+    {
+        over "Cone003" (active = false) {}
+        over "Cone012" (active = false) {}
+        over "Cone021" (active = false) {}
+        over "Cone030" (active = false) {}
+        over "Cone040" (active = false) {}
+        over "Cone055" (active = false) {}
+        over "Cone062" (active = false) {}
+        over "Cone070" (active = false) {}
+        over "Cone080" (active = false) {}
+        over "Cone085" (active = false) {}
+        over "Cone094" (active = false) {}
+        over "Cone100" (active = false) {}
+        over "Cone107" (active = false) {}
+        over "Cone113" (active = false) {}
+        over "Cone121" (active = false) {}
+        over "Cone127" (active = false) {}
+        over "Cone134" (active = false) {}
+        over "Cone144" (active = false) {}
+        over "Cone149" (active = false) {}
+        over "Cone155" (active = false) {}
+        over "Cone165" (active = false) {}
+        over "Cone171" (active = false) {}
+        over "Cone179" (active = false) {}
+        over "Cone188" (active = false) {}
+    }
+}

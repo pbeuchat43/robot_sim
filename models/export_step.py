@@ -1,23 +1,29 @@
 """Convert a Slash USD model to a coloured STEP assembly (cadquery-ocp-novtk 8.0.1.1.0, usd-core 25.11).
 
-Analytic primitives become solids. Surface meshes retain their original thickness
-and use sewn planar faces; nonplanar USD polygons are triangulated for STEP.
+Analytic primitives and closed mounting plates become solids. Surface meshes
+retain their original thickness. Nonplanar USD polygons are triangulated for STEP.
 """
 # Copyright (c) 2026 Paul N. Beuchat. SPDX-License-Identifier: MIT
 import argparse
+import hashlib
 from pathlib import Path
 
-from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeFace, BRepBuilderAPI_MakePolygon, BRepBuilderAPI_Sewing
+from OCP.BRep import BRep_Builder
+from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeFace, BRepBuilderAPI_MakePolygon, BRepBuilderAPI_MakeSolid, BRepBuilderAPI_Sewing
 from OCP.BRepCheck import BRepCheck_Analyzer
+from OCP.BRepLib import BRepLib
 from OCP.BRepPrimAPI import BRepPrimAPI_MakeBox, BRepPrimAPI_MakeCylinder
 from OCP.IFSelect import IFSelect_RetDone
 from OCP.Quantity import Quantity_Color, Quantity_TOC_RGB
 from OCP.STEPCAFControl import STEPCAFControl_Writer
-from OCP.STEPControl import STEPControl_AsIs
+from OCP.STEPControl import STEPControl_AsIs, STEPControl_Reader
+from OCP.ShapeUpgrade import ShapeUpgrade_UnifySameDomain
 from OCP.TCollection import TCollection_ExtendedString
 from OCP.TDataStd import TDataStd_Name
 from OCP.TDocStd import TDocStd_Document
 from OCP.TopLoc import TopLoc_Location
+from OCP.TopAbs import TopAbs_SHELL, TopAbs_SOLID
+from OCP.TopoDS import TopoDS, TopoDS_Compound
 from OCP.XCAFDoc import XCAFDoc_ColorGen, XCAFDoc_DocumentTool
 from OCP.gp import gp_Ax2, gp_Dir, gp_Pnt, gp_Trsf
 from pxr import Gf, Usd, UsdGeom
@@ -65,7 +71,19 @@ def surface(mesh, scale, mm):
                     raise ValueError(f"Degenerate polygon in {mesh.GetPath()}")
                 sewing.Add(facet.Face())
     sewing.Perform()
-    return sewing.SewedShape()
+    shape = sewing.SewedShape()
+    if mesh.GetPrim().GetCustomDataByKey("cadClosedPlate"):
+        # Join coplanar strips either side of the cutouts into single plate faces.
+        unified = ShapeUpgrade_UnifySameDomain(shape, True, True, False)
+        unified.Build()
+        shell = unified.Shape()
+        if shell.ShapeType() != TopAbs_SHELL or not shell.Closed():
+            raise ValueError(f"Open plate in {mesh.GetPath()}")
+        solid = BRepBuilderAPI_MakeSolid(TopoDS.Shell(shell)).Solid()
+        if not BRepLib.OrientClosedSolid_s(solid):
+            raise ValueError(f"Could not orient {mesh.GetPath()} as a solid")
+        return solid
+    return shape
 
 
 def geometry(prim, scale, mm):
@@ -89,27 +107,61 @@ def geometry(prim, scale, mm):
     raise ValueError(f"Unhandled geometry {prim.GetPath()}")
 
 
-def export(source, output):
+def oak_shells(source, housing):
+    """Reuse the original Luxonis solids in place of their USD display meshes."""
+    from cameras.housings.build_housings import oak_solid_finish, rotate, subshapes, to_housing
+
+    if hashlib.sha256(source.read_bytes()).hexdigest() != housing.GetCustomDataByKey("sourceSHA256"):
+        raise ValueError(f"Enclosure STEP does not match the fitted USD housing: {source}")
+    reader = STEPControl_Reader()
+    if reader.ReadFile(str(source)) != IFSelect_RetDone:
+        raise ValueError(f"Could not read {source}")
+    reader.SetSystemLengthUnit(1.)  # mm, as in the housing generator
+    if not reader.TransferRoots():
+        raise ValueError(f"No enclosure shapes in {source}")
+    axes = [rotate("oak-d-pro", Gf.Vec3d.Axis(i)) for i in range(3)]
+    offset = to_housing("oak-d-pro", (0, 0, 0))
+    trsf = gp_Trsf()
+    trsf.SetValues(*(v for i in range(3) for v in (*[axis[i] for axis in axes], offset[i])))
+    location = TopLoc_Location(trsf)
+    builder = BRep_Builder()
+    shells = {}
+    for i, solid in enumerate(subshapes(reader.OneShape(), TopAbs_SOLID)):
+        path = housing.GetPath().AppendChild("Shell_" + oak_solid_finish(i))
+        if path not in shells:
+            shells[path] = TopoDS_Compound()
+            builder.MakeCompound(shells[path])
+        builder.Add(shells[path], solid.Moved(location))
+    return shells
+
+
+def export(source, output, oak_enclosure=None):
     scene = Usd.Stage.Open(str(source))
     mm = UsdGeom.GetStageMetersPerUnit(scene) * 1000
     document = TDocStd_Document(TCollection_ExtendedString("XmlXCAF"))
     shapes = XCAFDoc_DocumentTool.ShapeTool_s(document.Main())
     colors = XCAFDoc_DocumentTool.ColorTool_s(document.Main())
     definitions = {}
+    native_shells = {}
+    if oak_enclosure:
+        housing = scene.GetPrimAtPath("/Robot/front_camera_mount/Housing")
+        if not housing or housing.GetCustomDataByKey("sourceFile") != "DM9098Pro_enclosure.stp":
+            raise ValueError("Select an OAK-D Pro housing in the USD to use --oak-enclosure")
+        native_shells = oak_shells(oak_enclosure, housing)
 
     def part(prim):
         # The three USD wheel references share one definition in the CAD assembly.
         path = prim.GetPath()
         if prim.HasAuthoredReferences():
             refs = prim.GetMetadata("references").GetAppliedItems()
-            if len(refs) != 1 or refs[0].assetPath:
-                raise ValueError(f"Unsupported reference in {path}")
-            return part(scene.GetPrimAtPath(refs[0].primPath))
+            if len(refs) == 1 and not refs[0].assetPath:
+                return part(scene.GetPrimAtPath(refs[0].primPath))
+            # External camera references compose with the mount's local hardware.
         if path in definitions:
             return definitions[path]
         if prim.IsA(UsdGeom.Gprim):
             _, scale = placement(prim, mm)
-            body = geometry(prim, scale, mm)
+            body = native_shells[path] if path in native_shells else geometry(prim, scale, mm)
             if body.IsNull() or not BRepCheck_Analyzer(body).IsValid():
                 raise ValueError(f"Invalid CAD shape {path}")
             label = shapes.AddShape(body, False)
@@ -143,5 +195,8 @@ def export(source, output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("usd", type=Path, nargs="?", default=Path(__file__).with_name("slash.usda"))
-    usd = parser.parse_args().usd
-    export(usd, usd.with_suffix(".step"))
+    parser.add_argument("--oak-enclosure", type=Path,
+                        help="Use the original DM9098Pro_enclosure.stp solids for the fitted OAK housing.")
+    parser.add_argument("-o", "--output", type=Path, help="Output STEP path (default: beside the USD).")
+    args = parser.parse_args()
+    export(args.usd, args.output or args.usd.with_suffix(".step"), args.oak_enclosure)

@@ -9,6 +9,31 @@ def ns(stamp):
 
 
 class RosStereoImu(unittest.TestCase):
+    def test_pan_tf_uses_separate_rgb_and_native_exposure_clocks(self):
+        try:
+            from imu_publisher import PanRigPublisher
+        except ImportError:
+            self.skipTest("requires ROS Jazzy and scipy")
+        from pan_servo import PanServo, panned_transform
+
+        mount = dict(parent_frame="base", child_frame="mount", translation_m=[-.08,0.,.34],
+                     rotation_rpy_rad=[0.,.3,0.])
+        left = np.eye(4)
+        left[:3,3] = [-.02,.039,.33]
+        servo = PanServo()
+        servo.submit(2_000_000_000,.6)
+        with patch("imu_publisher.StaticTransformBroadcaster") as static, patch("imu_publisher.TransformBroadcaster") as moving:
+            rig = PanRigPublisher(Mock(), mount, left, left, .065, np.eye(4), 2_000_000_000, 10_000_000_000)
+            rig.publish(servo,10_350_000_000,2_050_000_000,[{"timestamp_ns":2_045_000_000}])
+        self.assertEqual([v.child_frame_id for v in static.return_value.sendTransform.call_args.args[0]],
+                         ["front_camera_optical","front_camera_right_optical","front_camera_imu"])
+        rgb, left_imu, left_exposure = moving.return_value.sendTransform.call_args.args[0]
+        self.assertEqual((rgb.child_frame_id,ns(rgb.header.stamp)), ("mount",10_350_000_000))
+        self.assertEqual((left_imu.child_frame_id,ns(left_imu.header.stamp)), ("front_camera_left_optical",10_045_000_000))
+        self.assertEqual(ns(left_exposure.header.stamp),10_050_000_000)
+        xyz = left_exposure.transform.translation
+        np.testing.assert_allclose([xyz.x,xyz.y,xyz.z],panned_transform(left,servo.angle_at(2_050_000_000))[:3,3])
+
     def test_sensor_times_optical_frames_projection_and_publication_order(self):
         try:
             from imu_publisher import CameraImuPublisher

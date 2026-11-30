@@ -30,12 +30,46 @@ class AdaptiveSpeed(unittest.TestCase):
             self.assertAlmostEqual(length,3.5,places=3)
             self.assertAlmostEqual(curvature,.4,places=3)
 
-    def test_fixed_speed_retains_one_metre_lookahead(self):
+    def test_fixed_cruise_on_full_length_straight(self):
         for speed in (.5,1.5,3.):
-            r=Policy(speed_m_s=speed).step((0,0,0),track(2.8))
+            r=Policy(speed_m_s=speed).step((0,0,0),track())
             self.assertEqual(r["speed_m_s"],speed)
             self.assertEqual(r["lookahead_m"],1.)
             self.assertFalse(r["adaptive"])
+
+    def test_both_modes_slow_for_supported_short_target_and_release_limit(self):
+        # Two staggered pairs form three gates, all inside both preferred circles.
+        short = [(0., .62), (.02, -.58), (.56, .67), (.60, -.53)]
+        for adaptive in (False, True):
+            with self.subTest(adaptive=adaptive):
+                p = Policy(speed_m_s=1., adaptive=adaptive)
+                r = p.step((.10, 0., 0.), short, dt=.10)
+                self.assertEqual(r["path_mode"], "bilateral_delaunay")
+                actual = math.dist((-.16, 0.), r["path"][-1])
+                preferred = 1.13 if adaptive else 1.
+                self.assertAlmostEqual(r["preferred_lookahead_m"], preferred)
+                self.assertAlmostEqual(r["lookahead_m"], actual)
+                self.assertEqual(r["target"], r["path"][-1])
+                k = 2*r["target"][1]/actual**2
+                self.assertAlmostEqual(r["steering_rad"], math.atan(.32*k))
+                self.assertAlmostEqual(r["pursuit_curvature_per_m"], k)
+                self.assertAlmostEqual(r["lookahead_speed_limit_m_s"], actual/preferred)
+                self.assertAlmostEqual(r["speed_m_s"], actual/preferred)
+                # Braking clearance still covers the speed we arrived at.
+                self.assertGreaterEqual(r["footprint_sweep_m"], .1 + .1 + 1/6)
+                for _ in range(3):
+                    r = p.step((.10, 0., 0.), track(), dt=.10)
+                self.assertAlmostEqual(r["lookahead_speed_limit_m_s"], 1.)
+                self.assertAlmostEqual(r["speed_m_s"], 1.)
+
+    def test_fixed_nominal_cruise_yields_to_lateral_acceleration_at_target(self):
+        for radius in (-2.8, 2.8):
+            r = Policy(speed_m_s=3.).step((0,0,0), track(radius))
+            self.assertEqual(r["state"], "driving")
+            k = abs(2*r["target"][1]/r["lookahead_m"]**2)
+            self.assertLess(r["speed_m_s"], 3.)
+            self.assertAlmostEqual(r["speed_m_s"]**2 * k, 1.)
+            self.assertAlmostEqual(r["target_speed_limit_m_s"], r["speed_m_s"])
 
     def test_adaptive_uses_motion_preview_and_brakes_for_both_turns(self):
         dt=.10

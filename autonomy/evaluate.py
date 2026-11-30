@@ -3,6 +3,8 @@
 import hashlib
 import json
 import math
+import os
+import subprocess
 from collections import Counter, defaultdict
 from pathlib import Path
 import statistics
@@ -10,6 +12,8 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "perception"))
 from cone_track import CONES, FLANGE_RADIUS_M, RADIUS_M, WIDTH_M
+from courses import SINGLE_ROW_COURSES
+from policy_parameters import PARAMETER_BYTES, PARAMS, PROFILE_ENV, recorded_parameter_file
 from verify_policy import validate_boundary_history, validate_decision
 
 
@@ -84,13 +88,16 @@ def course_progress(course, rows, stations, cruise_speed=.5):
         progress.append(progress[-1]+step)
 
     gates = [k*length/8 for k in range(1,8)] if course.closed else [course.completion_station_m]
+    single_row = course.name in SINGLE_ROW_COURSES
+    if single_row:
+        gates = [end for _,_,end,_ in curvature_legs(course)] + gates
     passages = []
     start_x, start_y, start_yaw = course.pose(0.)
     ux, uy = math.cos(start_yaw), math.sin(start_yaw)
     start_dx, start_dy = poses[0][0]-start_x, poses[0][1]-start_y
     start_gate = (abs(start_dx*ux+start_dy*uy) <= .12 and abs(ux*start_dy-uy*start_dx) < WIDTH_M/2
                   and math.cos(poses[0][2]-start_yaw) > .5)
-    lap = None
+    lap = open_finish = None
     travel = 0.
     for i, (s0, s1) in enumerate(zip(progress, progress[1:])):
         previous, current = poses[i], poses[i+1]
@@ -100,8 +107,21 @@ def course_progress(course, rows, stations, cruise_speed=.5):
             gate = gates[len(passages)]
             if s0 < gate <= s1:
                 f = (gate-s0)/(s1-s0)
-                passages.append(dict(station_m=gate, sequence=rows[i+1]["sequence"],
-                                     simulation_time_s=t0+f*(t1-t0)))
+                passage = dict(station_m=gate, sequence=rows[i+1]["sequence"], simulation_time_s=t0+f*(t1-t0))
+                if single_row and gate == course.completion_station_m:
+                    # The finish lies inside the final straight with real cones continuing beyond it.
+                    # Station interpolation therefore gives the directed crossing of its normal plane.
+                    fx, fy, angle = course.pose(gate)
+                    dx = previous[0] + f*(current[0]-previous[0]) - fx
+                    dy = previous[1] + f*(current[1]-previous[1]) - fy
+                    offset = dy*math.cos(angle)-dx*math.sin(angle)
+                    heading = previous[2]+f*math.remainder(current[2]-previous[2], math.tau)
+                    if abs(offset) < WIDTH_M/2 and math.cos(heading-angle) > .5:
+                        open_finish = dict(passage, left_offset_m=offset,
+                                           elapsed_s=passage["simulation_time_s"]-rows[0]["simulation_time_s"])
+                        passages.append(passage)
+                else:
+                    passages.append(passage)
         if course.closed and len(passages) == len(gates) and lap is None:
             a = (previous[0]-start_x)*ux+(previous[1]-start_y)*uy
             b = (current[0]-start_x)*ux+(current[1]-start_y)*uy
@@ -128,6 +148,9 @@ def course_progress(course, rows, stations, cruise_speed=.5):
         checks["forward_lap_crossing"] = lap is not None
         detail["lap_crossing"] = lap
     else:
+        if single_row:
+            checks["forward_finish_crossing"] = open_finish is not None
+            detail["open_finish_crossing"] = open_finish
         legs = []
         for sign, start, finish, expected_yaw in curvature_legs(course):
             yaw_change, steered_time, peak = 0., 0., 0.
@@ -159,16 +182,17 @@ def distance_to_body(cone, x, y, yaw):
 def arc_pose(pose, distance, curvature):
     """Integrate from the rear axle, then recover the center between the axles."""
     x,y,yaw = pose
+    half_wheelbase = PARAMS.vehicle.wheelbase_m / 2
     delta = distance*curvature
     chord = 2*math.sin(delta/2)/curvature if abs(delta) > 1e-9 else distance
     heading = yaw+delta
-    return (x-.16*math.cos(yaw)+chord*math.cos(yaw+delta/2)+.16*math.cos(heading),
-            y-.16*math.sin(yaw)+chord*math.sin(yaw+delta/2)+.16*math.sin(heading), heading)
+    return (x-half_wheelbase*math.cos(yaw)+chord*math.cos(yaw+delta/2)+half_wheelbase*math.cos(heading),
+            y-half_wheelbase*math.sin(yaw)+chord*math.sin(yaw+delta/2)+half_wheelbase*math.sin(heading), heading)
 
 
 def effective_curvature(speed, steer, mode):
-    k = math.tan(steer)/.320
-    return math.copysign(min(abs(k),3.2/speed**2),k) if speed > 0 and mode=="limited" else k
+    k = math.tan(steer)/PARAMS.vehicle.wheelbase_m
+    return math.copysign(min(abs(k),PARAMS.vehicle.lateral_accel_m_s2/speed**2),k) if speed > 0 and mode=="limited" else k
 
 
 def audit_command_timing(rows, fps, delay_ms):
@@ -229,7 +253,7 @@ def replay_steps(first, fps, mode):
     """Replay the original plant grid with extra boundaries for mid-step command changes."""
     pose = tuple(first["truth_xy_yaw"])
     dt = 1/fps
-    n = math.ceil(dt*200) if mode=="limited" else 1
+    n = math.ceil(dt*PARAMS.vehicle.integration_rate_hz) if mode=="limited" else 1
     h = dt/n
     state = first.get("plant", {})
     v,s = state.get("speed_m_s",0.),state.get("steering_rad",0.)
@@ -246,8 +270,8 @@ def replay_steps(first, fps, mode):
         for end in [*boundaries,finish]:
             interval = end-previous
             if mode == "limited":
-                v_next = v + min(2.5*interval,max(-3.*interval,target_v-v))
-                s_next = s + min(3.*interval,max(-3.*interval,target_s-s))
+                v_next = v + min(PARAMS.vehicle.accel_m_s2*interval,max(-PARAMS.vehicle.brake_m_s2*interval,target_v-v))
+                s_next = s + min(PARAMS.vehicle.steer_rate_rad_s*interval,max(-PARAMS.vehicle.steer_rate_rad_s*interval,target_s-s))
                 ds = (v+v_next)*interval/2
                 k = effective_curvature((v+v_next)/2,(s+s_next)/2,mode)
             else:
@@ -295,7 +319,7 @@ def score_track_ids(rows, cones=CONES):
         x, y, yaw = row["truth_xy_yaw"]
         c, s = math.cos(yaw), math.sin(yaw)
         for track in row["policy"]["tracks"]:
-            if track["hits"] < 2 or track["unseen_s"] != 0:
+            if track["hits"] < PARAMS.tracking.confirmed_hits or track["unseen_s"] != 0:
                 continue
             u, v = track["xy"]
             position = (x+c*u-s*v, y+s*u+c*v)
@@ -574,6 +598,11 @@ def check_imu_calibration(cal, saved_profile, fps, camera_model="generic"):
 def check_imu_batch(row, evidence, fps):
     """Match every native registration receipt to the complete calibrated sensor clock."""
     motion, samples, seq = row["vo"], row["imu_samples"], row["sequence"]
+    if "vo_before_test_dropout" in row:
+        native = row["vo_before_test_dropout"]
+        if motion != dict(native,valid=False,delta=None,reason="test_vio_dropout"):
+            raise ValueError("the test dropout altered other native VIO evidence")
+        motion = native
     stamp = row["stereo_timestamp_ns"]
     ns = 1_000_000_000
     if (type(stamp) is not int or stamp != 2*ns + round((seq-1)*ns/fps)
@@ -621,13 +650,14 @@ def check_imu_batch(row, evidence, fps):
             or receipt["last_timestamp_ns"]!=samples[-1]["timestamp_ns"]):
         raise ValueError("native IMU registration receipt does not match the logged sensor batch")
     if motion["reason"] in ("initializing","initializing_after_gap"):
-        if motion["valid"] or min(motion["observations_left"],motion["observations_right"])<8:
+        if (motion["valid"] or motion["observations_left"] < PARAMS.odometry.min_left_observations
+                or motion["observations_right"] < PARAMS.odometry.min_right_observations):
             raise ValueError("invalid stereo anchor")
         evidence["stereo_anchor_available"] = True
         evidence["stereo_anchors"] += 1
     elif motion["valid"]:
         if (motion["reason"]!="tracked" or not evidence["stereo_anchor_available"]
-                or motion["observations_left"]<8 or not finite_vector3(motion["delta"])):
+                or motion["observations_left"] < PARAMS.odometry.min_left_observations or not finite_vector3(motion["delta"])):
             raise ValueError("native VIO delta lacks continuous visual support")
         evidence["supported_visual_deltas"] += 1
     else:
@@ -648,7 +678,8 @@ def check_imu_batch(row, evidence, fps):
                     imu_registered_samples=total)
 
 
-def check_odometry_inputs(rows, mode, fps, explicit=True, imu_profile=None, camera_model="generic"):
+def check_odometry_inputs(rows, mode, fps, explicit=True, imu_profile=None, camera_model="generic", motion_filter_version=0,
+                          pan_config=None, pan_truth_path=None):
     """Audit the source mode throughout the recording, including captures after the first lap."""
     backends = {"vo":"nvidia_cuvslam_stereo","vio":"nvidia_cuvslam_stereo_inertial","off":"disabled"}
     evidence = dict(scope="entire_recording", recorded_frames=len(rows), expected_backend=backends[mode],
@@ -689,6 +720,16 @@ def check_odometry_inputs(rows, mode, fps, explicit=True, imu_profile=None, came
                 tracks = {tr["id"]:tr for tr in p["tracks"]}
             elif (explicit and p.get("ego_compensation") is not True):
                 raise ValueError("enabled estimator did not select ego compensation")
+        if motion_filter_version not in (0,1,2) or any(("motion_used" in row)!=bool(motion_filter_version) for row in rows):
+            raise ValueError("delivered motion history does not match selected filter version")
+        if pan_config is not None or any("pan" in row or "chassis_imu_samples" in row for row in rows):
+            from audit_pan import check_pan_inputs
+            evidence["pan"] = check_pan_inputs(rows, pan_config or {}, fps, truth_path=pan_truth_path)
+        if motion_filter_version:
+            from audit_motion import audit_screened_motion
+            if mode!="vio":
+                raise ValueError("motion screening requires stereo-inertial inputs")
+            evidence["motion_sources"]=audit_screened_motion(rows,fps,version=motion_filter_version)
         if mode=="vio" and not evidence["imu_registered_samples"]:
             raise ValueError("VIO did not register inertial observations")
     except (KeyError,IndexError,ValueError,TypeError,OverflowError) as error:
@@ -698,21 +739,79 @@ def check_odometry_inputs(rows, mode, fps, explicit=True, imu_profile=None, came
 
 
 def evaluate(run, expected, fps, course_name="bend"):
+    from variable_s import DESIGN_COURSES
     run = Path(run)
     config_path = run/"setup.json"
     setup = json.loads(config_path.read_text()) if config_path.is_file() else {}
+    source = recorded_parameter_file(run, setup)
+    if source.read_bytes() != PARAMETER_BYTES:
+        # Module-level defaults and independent verifiers bind once per process.
+        env = dict(os.environ, **{PROFILE_ENV: str(source)})
+        subprocess.run([sys.executable, __file__, run.resolve(), str(expected), str(fps), course_name],
+                       env=env, check=True)
+        return json.loads((run/"verification.json").read_text())
     config = setup.get("settings",{})
+    single_row = course_name in SINGLE_ROW_COURSES
+    if single_row:
+        import importlib.util
+        if not all(importlib.util.find_spec(package) for package in ("numpy", "scipy")):
+            # The shared exact row-segment/rectangle scorer lives in the numeric environment.
+            root = Path(__file__).resolve().parents[1]
+            numeric = root/".local/detector/.pixi/envs/default/bin/python"
+            isaac = Path(os.environ.get("ISAAC_SIM_ROOT", root/".local/isaac-sim-6.2.0"))
+            bundle = isaac/"exts/omni.pip.compute/pip_prebundle"
+            env = dict(os.environ, PYTHONPATH=os.pathsep.join(filter(None, (str(bundle), os.environ.get("PYTHONPATH")))))
+            env[PROFILE_ENV] = str(source)
+            subprocess.run([numeric, __file__, run.resolve(), str(expected), str(fps), course_name], env=env, check=True)
+            return json.loads((run/"verification.json").read_text())
+    if course_name in DESIGN_COURSES:
+        # Use the same workstation numeric environments as the detector and native controller.
+        # The supervisor itself also runs under bare system Python.
+        import importlib.util
+        handling = bool(config.get("handling_event"))
+        if importlib.util.find_spec("numpy") and importlib.util.find_spec("scipy"):
+            if handling:
+                from score_reposition import score_reposition
+                verdict = score_reposition(run)
+                (run/"verification.json").write_text(json.dumps(verdict, indent=2, allow_nan=False)+"\n")
+                return verdict
+            from split_sensor import score
+            return score(run,expected,fps,course_name)
+        root=Path(__file__).resolve().parents[1]
+        interpreter=root/".local/detector/.pixi/envs/default/bin/python"
+        isaac=Path(os.environ.get("ISAAC_SIM_ROOT",root/".local/isaac-sim-6.2.0"))
+        bundle=isaac/"exts/omni.pip.compute/pip_prebundle"
+        env=dict(os.environ,PYTHONPATH=os.pathsep.join(filter(None,(str(bundle),os.environ.get("PYTHONPATH")))))
+        env[PROFILE_ENV] = str(source)
+        if handling:
+            # A completed negative trial has a valid report and a false verdict.
+            proc = subprocess.run([interpreter, Path(__file__).with_name("score_reposition.py"), run.resolve()],
+                                  env=env, stdout=subprocess.PIPE, text=True)
+            if not proc.stdout.strip():
+                proc.check_returncode()
+            verdict = json.loads(proc.stdout)
+            if proc.returncode != (0 if verdict["passed"] else 1):
+                raise RuntimeError("reposition scorer exit status disagrees with its report")
+            (run/"verification.json").write_text(proc.stdout)
+            return verdict
+        else:
+            subprocess.run([interpreter,Path(__file__).with_name("split_sensor.py"),run.resolve(),
+                            str(expected),str(fps),course_name],env=env,check=True)
+        return json.loads((Path(run)/"verification.json").read_text())
     cruise, adaptive, mode = config.get("speed_m_s",.5), config.get("adaptive",False), config.get("plant","ideal")
     odometry_mode = config.get("odometry","vo")
     if odometry_mode not in ("vo","vio","off"):
         raise ValueError(f"unsupported odometry mode {odometry_mode}")
-    if mode not in ("ideal","limited") or type(adaptive) is not bool or not 0 < cruise <= 10:
+    if mode not in ("ideal","limited") or type(adaptive) is not bool or not 0 < cruise <= PARAMS.vehicle.max_command_speed_m_s:
         raise ValueError("unsupported logged speed, controller or plant configuration")
+    layout = config.get("cone_layout", "authored")
     if course_name == "bend":
-        course, cones = None, CONES
+        from courses import legacy_missing_cones
+        omitted = set(legacy_missing_cones("bend")) if layout == "missing" else set()
+        course, cones = None, [c for c in CONES if c.id not in omitted]
     else:
         from courses import get_course
-        course = get_course(course_name)
+        course = get_course(course_name, layout)
         cones = course.cones
     trial = course is not None and course.closed and mode == "limited"
     projection = SurveyProjection(course) if course else None
@@ -730,12 +829,14 @@ def evaluate(run, expected, fps, course_name="bend"):
     if imu_profile is None and config.get("imu_profile") is None:
         imu_profile = {}  # Historical runs with no override used the bundled defaults.
     input_check, input_evidence = check_odometry_inputs(rows, odometry_mode, fps, explicit="odometry" in config,
-                                                        imu_profile=imu_profile,camera_model=config.get("camera_model","generic"))
+                                                        imu_profile=imu_profile,camera_model=config.get("camera_model","generic"),
+                                                        motion_filter_version=setup.get("motion_filter_version",0), pan_config=config,
+                                                        pan_truth_path=run/"pan-truth.jsonl")
     complete = recorded==expected and all(r["sequence"]==i for i,r in enumerate(rows,1))
-    if trial:
+    if trial or single_row:
         full_stations = [projection.project(*r["truth_xy_yaw"][:2])[0] for r in rows]
         _,full_course = course_progress(course,rows,full_stations,cruise)
-        crossing = full_course["lap_crossing"]
+        crossing = full_course["open_finish_crossing" if single_row else "lap_crossing"]
         if crossing:
             rows = rows[:next(i for i,r in enumerate(rows,1) if r["sequence"]==crossing["sequence"])]
     poses = [r["truth_xy_yaw"] for r in rows]
@@ -757,6 +858,8 @@ def evaluate(run, expected, fps, course_name="bend"):
             yaw += angle
         if odometry_mode!="off":
             errors.append(math.hypot(x-tx, y-ty))
+        if single_row:
+            continue  # The measured row and its flanges are checked on every replayed subarc below.
         clearance = min(clearance, min(distance_to_body(p, tx, ty, heading) for p in cones))
         c, sn = math.cos(heading), math.sin(heading)
         for a, b in outline:
@@ -767,13 +870,23 @@ def evaluate(run, expected, fps, course_name="bend"):
         stations, offsets = zip(*(projection.project(*p[:2]) for p in poses))
         course_checks, course_detail = course_progress(course, rows, stations, cruise)
         progress = course_detail["net_forward_progress_m"]
-        outer_offset += .0725/2
-        course_detail["footprint_sampling_allowance_m"] = .0725/2
+        if single_row:
+            from single_row_score import score_sweep
+            sweep = score_sweep(course, projection, rows, fps, mode)
+            boundary_margin = sweep["minimum_swept_row_margin_m"]
+            clearance = sweep["minimum_swept_body_to_cone_flange_m"]
+            course_detail["scored_through_sequence"] = rows[-1]["sequence"]
+            course_detail["recorded_frames"] = recorded
+        else:
+            outer_offset += .0725/2
+            course_detail["footprint_sampling_allowance_m"] = .0725/2
+            boundary_margin = WIDTH_M/2-outer_offset
     else:
         progress = RADIUS_M * (math.atan2(poses[-1][0], RADIUS_M-poses[-1][1])
                                - math.atan2(poses[0][0], RADIUS_M-poses[0][1]))
         offsets = [lateral(*p[:2]) for p in poses]
         course_checks, course_detail = {}, {}
+        boundary_margin = WIDTH_M/2-outer_offset
     n = len(rows)
     rate = (n-1)*1e9/(rows[-1]["acquisition_ns"]-rows[0]["acquisition_ns"])
     valid = sum(r["vo"]["valid"] for r in rows[1:])
@@ -794,14 +907,15 @@ def evaluate(run, expected, fps, course_name="bend"):
                   generation=len({r["generation"] for r in rows}) == 1,
                   odometry_inputs=input_check,
                   steering_from_cones=all(validate_decision(r,cruise,adaptive,1/fps,odometry_mode,
-                                                           rows[i-1]["command"]["speed_m_s"] if i else 0.)
+                                                           rows[i-1]["command"]["speed_m_s"] if i else 0.,
+                                                           policy_sha256=setup.get("policy_sha256"))
                                           for i,r in enumerate(rows)),
                   boundary_history=validate_boundary_history(rows,odometry_mode),
                   motion_from_commands=full_motion_ok if full_motion_ok is not None else (
                       state_matches(rows[0],mode,0.,0.) and all(follows_command(a,b,fps,mode) for a,b in zip(rows,rows[1:]))),
                   detector_delivery=(matched == n),
                   progress=progress >= min(5., .7*(n-1)*cruise/fps),
-                  inside_boundary=outer_offset < WIDTH_M/2, cone_clearance=clearance > 0,
+                  inside_boundary=boundary_margin > 0, cone_clearance=clearance > 0,
                   speed_bound=all(0 <= c["speed_m_s"] <= cruise+1e-8 for c in commands),
                   stopped_on_missing_input=all(r["command"]["speed_m_s"]==0 for r in rows
                                               if (odometry_mode!="off" and not r["vo"]["valid"]) or not r.get("input_fresh",r["detector_matched"])))
@@ -827,7 +941,7 @@ def evaluate(run, expected, fps, course_name="bend"):
                   initial_center_offset_m=offsets[0],final_center_offset_m=offsets[-1],
                   rms_center_offset_m=center_rms,
                   max_center_offset_m=max(map(abs,offsets)), min_body_to_cone_clearance_m=clearance,
-                  min_body_to_boundary_margin_m=WIDTH_M/2-outer_offset, measured_capture_hz=rate,
+                  min_body_to_boundary_margin_m=boundary_margin, measured_capture_hz=rate,
                   target_hz=fps,policy_states=dict(policy_states),path_mode_frames=dict(path_modes),
                   driving_commands_by_mode=dict(driving_modes),drive_commands=sum(moving),
                   driving_segments=sum(on and (i == 0 or not moving[i-1]) for i,on in enumerate(moving)),
@@ -836,6 +950,8 @@ def evaluate(run, expected, fps, course_name="bend"):
                   maximum_steer_deg=max(abs(math.degrees(c["steering_rad"])) for c in commands),
                   cone_tracking=score_track_ids(rows, cones),
                   initial_base_pose=poses[0],final_base_pose=poses[-1])
+    if single_row:
+        report.update(single_row_sweep=sweep, first_departure=sweep["first_departure"])
     # Retain the original VO fields for consumers of historical stereo-only runs.
     if odometry_mode=="vo":
         for key in ("backend","valid_deltas","intervals","final_position_error_m","final_yaw_error_deg","max_position_error_m"):
@@ -846,3 +962,7 @@ def evaluate(run, expected, fps, course_name="bend"):
         report["command_timing"] = timing_evidence
     (run/"verification.json").write_text(json.dumps(report,indent=2,allow_nan=False)+"\n")
     return report
+
+
+if __name__ == "__main__":
+    evaluate(Path(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3]), sys.argv[4])

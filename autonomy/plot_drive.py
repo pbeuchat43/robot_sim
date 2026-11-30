@@ -17,7 +17,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "perception"))
 from cone_track import CONES, RADIUS_M
-from courses import COURSE_NAMES
+from variable_s import DESIGN_COURSES, DRIVE_COURSES, SHUTTLE, SPLIT_REJOIN, course_archive, fixtures
 
 INK, MUTED = "#202e38", "#50636e"
 BLUE, TEAL, ORANGE = "#325d9f", "#08766f", "#b34d16"
@@ -48,31 +48,62 @@ def metric_axes(ax, x_label, y_label):
         spine.set_color("#cbd5d8")
 
 
-def world_panel(ax, rows, frame, course_name="bend", title="World trajectory"):
+def world_panel(ax, rows, frame, course_name="bend", title="World trajectory", *, mirror=False, cone_layout="authored"):
     truth = np.array([r["truth_xy_yaw"][:2] for r in rows])
     odometry_mode = rows[0].get("odometry_mode", "vo")
     metric_axes(ax, "World X (m)", "World Y (m)")
     ax.set_title(title, loc="left", weight="bold", pad=17)
-    if course_name == "bend":
-        cones = CONES
-        angles = np.array([math.atan2(c.x, RADIUS_M-c.y) for c in cones])
-        angles = np.linspace(angles.min(), angles.max(), 160)
-        center = np.column_stack([RADIUS_M*np.sin(angles), RADIUS_M*(1-np.cos(angles))])
-        offset = RADIUS_M - math.hypot(truth[0,0], truth[0,1]-RADIUS_M)
-        course = None
+    course = None
+    wall_lines = None
+    if course_name in DESIGN_COURSES:
+        marker_size = 9
+        split = course_name in SPLIT_REJOIN
+        survey = course_archive(course_name, cone_layout)
+        placement = survey["placements"][course_name.split("-")[-1]]
+        orient = np.array([1, -1 if mirror else 1])
+        paths = survey["geometry"]["paths"]
+        path_names = ("upper", "lower") if split else ("shuttle",) if course_name in SHUTTLE else ("remembered",)
+        centerlines = [np.asarray(paths[k]) * orient for k in path_names]
+        reference_label = "Reference lane paths" if split else "Reference centerline"
+        # Entry and exit are different physical rows. Joining them would draw
+        # an imaginary right boundary through the entire one-sided stretch.
+        boundaries = []
+        for row in survey["geometry"]["rows"]:
+            cones = [c for c in placement["cones"] if c["row"] == row["name"]]
+            boundaries.append(np.asarray([c["xy"] for c in sorted(cones,key=lambda c:c["station_m"])]) * orient)
+        if course_name in fixtures.COURSES or "wall_cones" in placement:
+            from stress_series.shuttle import surveyed_walls
+            walls = placement.get("wall_cones",placement["cones"])
+            # Original split plots and their scorer connect the archived displaced cones directly.
+            geom = None if split and course_name in fixtures.ORIGINAL_COURSES else survey["geometry"]
+            fitted = surveyed_walls(walls, geom)
+            wall_lines = [fitted[row["name"]] * orient for row in survey["geometry"]["rows"]]
     else:
-        from courses import get_course
-        from evaluate import SurveyProjection
-        course = get_course(course_name)
-        cones, center = course.cones, np.asarray(course.centerline)
-        _, offset = SurveyProjection(course).project(*truth[0])
-    for side in ("left", "right"):
-        pts = np.array([(c.x, c.y) for c in cones if c.side == side])
+        if course_name == "bend":
+            marker_size = 29
+            from courses import legacy_missing_cones
+            removed = set(legacy_missing_cones("bend")) if cone_layout=="missing" else set()
+            cones = [c for c in CONES if c.id not in removed]
+            angles = np.array([math.atan2(c.x, RADIUS_M-c.y) for c in cones])
+            angles = np.linspace(angles.min(), angles.max(), 160)
+            center = np.column_stack([RADIUS_M*np.sin(angles), RADIUS_M*(1-np.cos(angles))])
+            offset = RADIUS_M - math.hypot(truth[0,0], truth[0,1]-RADIUS_M)
+        else:
+            from courses import get_course
+            marker_size = 20
+            course = get_course(course_name, cone_layout)
+            cones,center = course.cones,np.asarray(course.centerline)
+        boundaries = [np.array([(c.x,c.y) for c in cones if c.side==side]) for side in dict.fromkeys(c.side for c in cones)]
+        centerlines = [center]
+        reference_label = "Surveyed centerline"
+    for i,pts in enumerate(boundaries):
         boundary = np.vstack((pts,pts[0])) if course and course.closed else pts
-        ax.plot(*boundary.T, color=BLUE, alpha=.30, lw=.9)
-        ax.scatter(*pts.T, marker="^", s=20 if course else 29, color=BLUE, linewidths=0,
-                   label="Surveyed cones" if side == "left" else None)
-    ax.plot(*center.T, ls=":", lw=1.8, color="#81949d", label="Surveyed centerline")
+        line = wall_lines[i] if wall_lines is not None else boundary
+        ax.plot(*line.T, color=BLUE, alpha=.30, lw=.9)
+        ax.scatter(*pts.T, marker="^", s=marker_size, color=BLUE, linewidths=0,
+                   label="Surveyed cones" if i==0 else None)
+    for i, center in enumerate(centerlines):
+        ax.plot(*center.T, ls=":", lw=1.8, color="#81949d", label=reference_label if i == 0 else None)
     if course:
         x, y, angle = course.pose(course.completion_station_m)
         normal = np.array([-math.sin(angle), math.cos(angle)])*.60
@@ -88,15 +119,16 @@ def world_panel(ax, rows, frame, course_name="bend", title="World trajectory"):
     if frame is not None:
         marker = rows[frame]["truth_xy_yaw"][:2]
         ax.scatter(*marker, s=57, facecolor="white", edgecolor=INK, lw=1.5, zorder=5)
-        ax.annotate(f"Frame {rows[frame]['sequence']}", marker, xytext=(4,-25),
+        label_offset = (-48,-24) if course_name in DESIGN_COURSES else (4,-25)
+        ax.annotate(f"Frame {rows[frame]['sequence']}", marker, xytext=label_offset,
                     textcoords="offset points", color=INK, weight="bold", fontsize=9,
                     arrowprops=dict(arrowstyle="-", color=INK))
-    if not course:
+    if course_name == "bend":
         ax.annotate(f"Start\n{offset:+.2f} m from center", truth[0], xytext=(6,28),
                     textcoords="offset points", fontsize=9, color=INK,
                     arrowprops=dict(arrowstyle="-", color=MUTED))
     ax.margins(x=.09, y=.15)
-    if course:
+    if course_name != "bend":
         ax.legend(loc="upper center", bbox_to_anchor=(.5,0),
                   bbox_transform=offset_copy(ax.transAxes, fig=ax.figure, y=-39, units="points"),
                   ncol=3, frameon=False,
@@ -125,10 +157,9 @@ def local_panel(ax, row):
     if len(path):
         ax.plot(*path.T, color=ORANGE if inferred else TEAL, ls=":" if inferred else "-",
                 marker=".", markersize=5, lw=2.2, label="Inferred center path" if inferred else "Midpoint path")
-    if inferred:
-        boundary = [tracks[k] for k in decision["boundary_track_ids"]]
-        if boundary:
-            ax.plot(*np.asarray(boundary).T, color=BLUE, lw=1.2, label="Observed boundary")
+    boundary = [tracks[k] for k in decision["boundary_track_ids"]] if inferred else []
+    if boundary:
+        ax.plot(*np.asarray(boundary).T, color=BLUE, lw=1.2, label="Observed boundary")
     if target is not None:
         ax.scatter(*target, color=ORANGE, marker="D", s=43, zorder=4, label="Pursuit target")
     # A scale footprint and the commanded front-wheel direction.
@@ -137,7 +168,7 @@ def local_panel(ax, row):
     ax.arrow(.16, 0, .35*math.cos(angle), .35*math.sin(angle), width=.019, color=INK,
              length_includes_head=True, head_width=.10, zorder=4)
     # Show the complete selected route and both sides of each selected gate.
-    selected = [p for edge in gates for p in edge] + list(path)
+    selected = [p for edge in gates for p in edge] + list(path) + boundary
     if not selected:
         selected = list(tracks.values()) or [(1.,0.)]
     xy = np.asarray(selected)
@@ -161,6 +192,9 @@ def recorded_course(run):
 
 def plot(run, output, sequence=None, course_name=None):
     course_name = course_name or recorded_course(run)
+    settings = json.loads((run/"setup.json").read_text())["settings"] if (run/"setup.json").is_file() else {}
+    mirror = course_name in SPLIT_REJOIN and settings.get("mirror_course",False)
+    cone_layout = settings.get("cone_layout","authored")
     with (run / "frames.jsonl").open() as stream:
         rows = [json.loads(line) for line in stream if line.strip()]
     if not rows:
@@ -180,14 +214,25 @@ def plot(run, output, sequence=None, course_name=None):
     fig.subplots_adjust(left=.068, right=.968, bottom=.135, top=.828, wspace=.18, hspace=.46)
     grid = fig.add_gridspec(2,2,width_ratios=(1.15,1),height_ratios=(1.18,1))
     title = {"bend":"Closed-loop cone following", "s-bend":"Closed-loop S-bend", "circuit":"Closed-loop circuit",
-             "technical":"Closed-loop technical circuit", "technical-scaled":"Closed-loop scaled technical circuit"}
-    fig.suptitle(title[course_name], x=.068, y=.971, ha="left",
+             "technical":"Closed-loop technical circuit", "technical-scaled":"Closed-loop scaled technical circuit",
+             "variable-s-clean":"Variable-width S-course · clean placement",
+             "variable-s-regular":"Variable-width S-course · regular placement",
+             "split-rejoin-clean":"Split and rejoin · clean placement",
+             "split-rejoin-regular":"Split and rejoin · regular placement"}
+    if course_name in fixtures.ALL_COURSES:
+        kind, variant = fixtures.ALL_COURSES[course_name]
+        family = {"s":"Variable-width S-bend", "split":"Split and rejoin", "shuttle":"Double turnaround"}[kind]
+        setting = (f"{fixtures.TARGET[variant]:g} m missing-gap target" if variant in fixtures.TARGET
+                   else f"±{round(100*fixtures.JITTER[variant])} cm cone scatter" if variant in fixtures.JITTER
+                   else f"{variant} placement")
+        title[course_name] = family + " · " + setting
+    fig.suptitle(title[course_name] + (" · mirrored" if mirror else ""), x=.068, y=.971, ha="left",
                  color=INK, fontsize=23, fontweight="bold")
     t = rows[-1]["simulation_time_s"]-rows[0]["simulation_time_s"]
     fig.text(.068,.904, f"{len(rows)} stereo captures over {t:.1f} simulated seconds.  "
              "The world survey and simulated pose are used for evaluation only.",
              fontsize=10.5, color=MUTED)
-    world_panel(fig.add_subplot(grid[:,0]), rows, i, course_name)
+    world_panel(fig.add_subplot(grid[:,0]), rows, i, course_name, mirror=mirror, cone_layout=cone_layout)
     camera = fig.add_subplot(grid[0,1])
     camera.imshow(plt.imread(images[sequence]))
     camera.set_axis_off()
@@ -211,7 +256,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path, help="directory containing frames.jsonl and saved left camera frames")
     parser.add_argument("output", type=Path, help="destination PNG")
-    parser.add_argument("--course", choices=COURSE_NAMES, help="defaults to the run's recorded course")
+    parser.add_argument("--course", choices=DRIVE_COURSES, help="defaults to the run's recorded course")
     parser.add_argument("--frame", type=int, help="choose a saved camera sequence (default: nearest midpoint)")
     args = parser.parse_args()
     plt.rcParams.update({"font.family":"DejaVu Sans", "axes.labelcolor":MUTED,

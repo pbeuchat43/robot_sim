@@ -1,0 +1,690 @@
+{
+  "method": "Minimum signed clearance from the swept body along each prescribed cubic-spline rear-axle route to retained cone flanges. Negative sampled clearance denotes geometric contact on this prescribed route. Uses stress_series/geometry_check.py with up to 8 mm station increments and a between-sample bound. Alternative routes and actual controller trajectories can differ.",
+  "source_manifest_sha256": "7c2a7601dff29ad52732ef399c85e87757e9557851337c6511bf4446fe900b79",
+  "courses": {
+    "variable-s-clean": {
+      "remembered": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": 0.19805161131905188,
+          "min_sampled_m": 0.20190887772094845,
+          "at_route_station_m": 65.62304682199031,
+          "closest_cone": "left continuous outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": 0.19805287526687504,
+          "min_sampled_m": 0.20191498201398733,
+          "at_route_station_m": 8.94626494250984,
+          "closest_cone": "left continuous outer"
+        }
+      },
+      "fixed": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": 0.19805161131905188,
+          "min_sampled_m": 0.20190887772094845,
+          "at_route_station_m": 65.2443108647881,
+          "closest_cone": "left continuous outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": 0.19805287526687504,
+          "min_sampled_m": 0.20191498201398733,
+          "at_route_station_m": 8.94626494250984,
+          "closest_cone": "left continuous outer"
+        }
+      }
+    },
+    "variable-s-regular": {
+      "remembered": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": 0.15299056914786235,
+          "min_sampled_m": 0.1568344649384067,
+          "at_route_station_m": 8.484285739673545,
+          "closest_cone": "left continuous outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": 0.15299056914786235,
+          "min_sampled_m": 0.1568344649384067,
+          "at_route_station_m": 8.484285739673545,
+          "closest_cone": "left continuous outer"
+        }
+      },
+      "fixed": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": 0.15299056914786235,
+          "min_sampled_m": 0.1568344649384067,
+          "at_route_station_m": 8.484285739673545,
+          "closest_cone": "left continuous outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": 0.15299056914786235,
+          "min_sampled_m": 0.1568344649384067,
+          "at_route_station_m": 8.484285739673545,
+          "closest_cone": "left continuous outer"
+        }
+      }
+    },
+    "variable-s-stress": {
+      "remembered": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": 0.05509809676692867,
+          "min_sampled_m": 0.05890599917359383,
+          "at_route_station_m": 1.7232557917963591,
+          "closest_cone": "right entry outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": 0.05509809676692867,
+          "min_sampled_m": 0.05890599917359383,
+          "at_route_station_m": 1.7232557917963591,
+          "closest_cone": "right entry outer"
+        }
+      },
+      "fixed": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": 0.05509809676692867,
+          "min_sampled_m": 0.05890599917359383,
+          "at_route_station_m": 1.7232557917963591,
+          "closest_cone": "right entry outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": 0.05509809676692867,
+          "min_sampled_m": 0.05890599917359383,
+          "at_route_station_m": 1.7232557917963591,
+          "closest_cone": "right entry outer"
+        }
+      }
+    },
+    "variable-s-j05": {
+      "remembered": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": 0.1524570951931155,
+          "min_sampled_m": 0.15626499759978066,
+          "at_route_station_m": 1.7232557917963591,
+          "closest_cone": "right entry outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": 0.1524570951931155,
+          "min_sampled_m": 0.15626499759978066,
+          "at_route_station_m": 1.7232557917963591,
+          "closest_cone": "right entry outer"
+        }
+      },
+      "fixed": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": 0.1524570951931155,
+          "min_sampled_m": 0.15626499759978066,
+          "at_route_station_m": 1.7232557917963591,
+          "closest_cone": "right entry outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": 0.1524570951931155,
+          "min_sampled_m": 0.15626499759978066,
+          "at_route_station_m": 1.7232557917963591,
+          "closest_cone": "right entry outer"
+        }
+      }
+    },
+    "variable-s-j08": {
+      "remembered": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": 0.12324865168600983,
+          "min_sampled_m": 0.127056554092675,
+          "at_route_station_m": 1.7232557917963591,
+          "closest_cone": "right entry outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": 0.12324865168600983,
+          "min_sampled_m": 0.127056554092675,
+          "at_route_station_m": 1.7232557917963591,
+          "closest_cone": "right entry outer"
+        }
+      },
+      "fixed": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": 0.12324865168600983,
+          "min_sampled_m": 0.127056554092675,
+          "at_route_station_m": 1.7232557917963591,
+          "closest_cone": "right entry outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": 0.12324865168600983,
+          "min_sampled_m": 0.127056554092675,
+          "at_route_station_m": 1.7232557917963591,
+          "closest_cone": "right entry outer"
+        }
+      }
+    },
+    "variable-s-j12": {
+      "remembered": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": 0.08430483049026134,
+          "min_sampled_m": 0.0881127328969265,
+          "at_route_station_m": 1.7232557917963591,
+          "closest_cone": "right entry outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": 0.08430483049026134,
+          "min_sampled_m": 0.0881127328969265,
+          "at_route_station_m": 1.7232557917963591,
+          "closest_cone": "right entry outer"
+        }
+      },
+      "fixed": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": 0.08430483049026134,
+          "min_sampled_m": 0.0881127328969265,
+          "at_route_station_m": 1.7232557917963591,
+          "closest_cone": "right entry outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": 0.08430483049026134,
+          "min_sampled_m": 0.0881127328969265,
+          "at_route_station_m": 1.7232557917963591,
+          "closest_cone": "right entry outer"
+        }
+      }
+    },
+    "variable-s-gap3": {
+      "remembered": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": 0.12324865168600983,
+          "min_sampled_m": 0.127056554092675,
+          "at_route_station_m": 1.7232557917963591,
+          "closest_cone": "right entry outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": 0.12324865168600983,
+          "min_sampled_m": 0.127056554092675,
+          "at_route_station_m": 1.7232557917963591,
+          "closest_cone": "right entry outer"
+        }
+      },
+      "fixed": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": 0.12324865168600983,
+          "min_sampled_m": 0.127056554092675,
+          "at_route_station_m": 1.7232557917963591,
+          "closest_cone": "right entry outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": 0.12324865168600983,
+          "min_sampled_m": 0.127056554092675,
+          "at_route_station_m": 1.7232557917963591,
+          "closest_cone": "right entry outer"
+        }
+      }
+    },
+    "variable-s-gap4": {
+      "remembered": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": 0.12324865168600983,
+          "min_sampled_m": 0.127056554092675,
+          "at_route_station_m": 1.7232557917963591,
+          "closest_cone": "right entry outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": 0.12324865168600983,
+          "min_sampled_m": 0.127056554092675,
+          "at_route_station_m": 1.7232557917963591,
+          "closest_cone": "right entry outer"
+        }
+      },
+      "fixed": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": 0.12324865168600983,
+          "min_sampled_m": 0.127056554092675,
+          "at_route_station_m": 1.7232557917963591,
+          "closest_cone": "right entry outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": 0.12324865168600983,
+          "min_sampled_m": 0.127056554092675,
+          "at_route_station_m": 1.7232557917963591,
+          "closest_cone": "right entry outer"
+        }
+      }
+    },
+    "variable-s-gap6": {
+      "remembered": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": 0.12324865168600983,
+          "min_sampled_m": 0.127056554092675,
+          "at_route_station_m": 1.7232557917963591,
+          "closest_cone": "right entry outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": 0.12324865168600983,
+          "min_sampled_m": 0.127056554092675,
+          "at_route_station_m": 1.7232557917963591,
+          "closest_cone": "right entry outer"
+        }
+      },
+      "fixed": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": 0.12324865168600983,
+          "min_sampled_m": 0.127056554092675,
+          "at_route_station_m": 1.7232557917963591,
+          "closest_cone": "right entry outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": 0.12324865168600983,
+          "min_sampled_m": 0.127056554092675,
+          "at_route_station_m": 1.7232557917963591,
+          "closest_cone": "right entry outer"
+        }
+      }
+    },
+    "split-rejoin-clean": {
+      "upper": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": 0.18984655893425412,
+          "min_sampled_m": 0.19385241010830143,
+          "at_route_station_m": 47.95805565822439,
+          "closest_cone": "right outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": 0.18984655893425412,
+          "min_sampled_m": 0.19385241010830143,
+          "at_route_station_m": 47.95805565822439,
+          "closest_cone": "right outer"
+        }
+      },
+      "lower": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": 0.18984655893425412,
+          "min_sampled_m": 0.19385241010830143,
+          "at_route_station_m": 46.148388534828904,
+          "closest_cone": "right outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": 0.18984655893425412,
+          "min_sampled_m": 0.19385241010830143,
+          "at_route_station_m": 46.148388534828904,
+          "closest_cone": "right outer"
+        }
+      }
+    },
+    "split-rejoin-regular": {
+      "upper": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": 0.13476706330306482,
+          "min_sampled_m": 0.1386715759959769,
+          "at_route_station_m": 19.91525801134852,
+          "closest_cone": "left outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": 0.13476706330306482,
+          "min_sampled_m": 0.1386715759959769,
+          "at_route_station_m": 19.91525801134852,
+          "closest_cone": "left outer"
+        }
+      },
+      "lower": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": 0.15284052719957159,
+          "min_sampled_m": 0.15674254454115327,
+          "at_route_station_m": 5.403433150589599,
+          "closest_cone": "right outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": 0.15284052719957159,
+          "min_sampled_m": 0.15674254454115327,
+          "at_route_station_m": 5.403433150589599,
+          "closest_cone": "right outer"
+        }
+      }
+    },
+    "split-rejoin-stress": {
+      "upper": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": -0.18264892613844563,
+          "min_sampled_m": -0.1788368045416305,
+          "at_route_station_m": 19.25458065386819,
+          "closest_cone": "left outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": -0.18264892613844563,
+          "min_sampled_m": -0.1788368045416305,
+          "at_route_station_m": 19.25458065386819,
+          "closest_cone": "left outer"
+        }
+      },
+      "lower": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": -0.12920832243548577,
+          "min_sampled_m": -0.1255327200450854,
+          "at_route_station_m": 19.67340647154131,
+          "closest_cone": "right outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": -0.12920832243548577,
+          "min_sampled_m": -0.1255327200450854,
+          "at_route_station_m": 19.67340647154131,
+          "closest_cone": "right outer"
+        }
+      }
+    },
+    "split-rejoin-j05": {
+      "upper": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": 0.14231094997806376,
+          "min_sampled_m": 0.14629850215858317,
+          "at_route_station_m": 49.783638747679376,
+          "closest_cone": "right outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": 0.1486648585236552,
+          "min_sampled_m": 0.15251833542086743,
+          "at_route_station_m": 6.488519112836257,
+          "closest_cone": "right outer"
+        }
+      },
+      "lower": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": 0.14231094997806376,
+          "min_sampled_m": 0.14629850215858317,
+          "at_route_station_m": 47.97397162428389,
+          "closest_cone": "right outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": 0.1486648585236552,
+          "min_sampled_m": 0.15251833542086743,
+          "at_route_station_m": 6.488519112836257,
+          "closest_cone": "right outer"
+        }
+      }
+    },
+    "split-rejoin-j08": {
+      "upper": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": 0.11307832261310871,
+          "min_sampled_m": 0.11706587479362812,
+          "at_route_station_m": 49.783638747679376,
+          "closest_cone": "right outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": 0.11869736691276184,
+          "min_sampled_m": 0.12255084380997405,
+          "at_route_station_m": 6.488519112836257,
+          "closest_cone": "right outer"
+        }
+      },
+      "lower": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": 0.11307832261310871,
+          "min_sampled_m": 0.11706587479362812,
+          "at_route_station_m": 47.97397162428389,
+          "closest_cone": "right outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": 0.11869736691276184,
+          "min_sampled_m": 0.12255084380997405,
+          "at_route_station_m": 6.488519112836257,
+          "closest_cone": "right outer"
+        }
+      }
+    },
+    "split-rejoin-j12": {
+      "upper": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": 0.07410335087312847,
+          "min_sampled_m": 0.07809090305364788,
+          "at_route_station_m": 49.783638747679376,
+          "closest_cone": "right outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": 0.07874352048935196,
+          "min_sampled_m": 0.08259699738656417,
+          "at_route_station_m": 6.488519112836257,
+          "closest_cone": "right outer"
+        }
+      },
+      "lower": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": 0.07410335087312847,
+          "min_sampled_m": 0.07809090305364788,
+          "at_route_station_m": 47.97397162428389,
+          "closest_cone": "right outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": 0.07874352048935196,
+          "min_sampled_m": 0.08259699738656417,
+          "at_route_station_m": 6.488519112836257,
+          "closest_cone": "right outer"
+        }
+      }
+    },
+    "split-rejoin-gap3": {
+      "upper": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": 0.11307832261310871,
+          "min_sampled_m": 0.11706587479362812,
+          "at_route_station_m": 49.783638747679376,
+          "closest_cone": "right outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": 0.11307832261310871,
+          "min_sampled_m": 0.11706587479362812,
+          "at_route_station_m": 49.783638747679376,
+          "closest_cone": "right outer"
+        }
+      },
+      "lower": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": 0.11307832261310871,
+          "min_sampled_m": 0.11706587479362812,
+          "at_route_station_m": 47.97397162428389,
+          "closest_cone": "right outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": 0.11307832261310871,
+          "min_sampled_m": 0.11706587479362812,
+          "at_route_station_m": 47.97397162428389,
+          "closest_cone": "right outer"
+        }
+      }
+    },
+    "split-rejoin-gap4": {
+      "upper": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": 0.11307832261310871,
+          "min_sampled_m": 0.11706587479362812,
+          "at_route_station_m": 49.783638747679376,
+          "closest_cone": "right outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": 0.11869736691276184,
+          "min_sampled_m": 0.12255084380997405,
+          "at_route_station_m": 6.488519112836257,
+          "closest_cone": "right outer"
+        }
+      },
+      "lower": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": 0.11307832261310871,
+          "min_sampled_m": 0.11706587479362812,
+          "at_route_station_m": 47.97397162428389,
+          "closest_cone": "right outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": 0.11869736691276184,
+          "min_sampled_m": 0.12255084380997405,
+          "at_route_station_m": 6.488519112836257,
+          "closest_cone": "right outer"
+        }
+      }
+    },
+    "split-rejoin-gap6": {
+      "upper": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": 0.11307832261310871,
+          "min_sampled_m": 0.11706587479362812,
+          "at_route_station_m": 49.783638747679376,
+          "closest_cone": "right outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": 0.11307832261310871,
+          "min_sampled_m": 0.11706587479362812,
+          "at_route_station_m": 49.783638747679376,
+          "closest_cone": "right outer"
+        }
+      },
+      "lower": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": 0.11307832261310871,
+          "min_sampled_m": 0.11706587479362812,
+          "at_route_station_m": 47.97397162428389,
+          "closest_cone": "right outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": 0.11307832261310871,
+          "min_sampled_m": 0.11706587479362812,
+          "at_route_station_m": 47.97397162428389,
+          "closest_cone": "right outer"
+        }
+      }
+    },
+    "double-turnaround-clean": {
+      "shuttle": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": 0.13043481905840693,
+          "min_sampled_m": 0.13614652781023115,
+          "at_route_station_m": 29.690699771755657,
+          "closest_cone": "left outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": 0.13043481905840693,
+          "min_sampled_m": 0.13614652781023115,
+          "at_route_station_m": 29.690699771755657,
+          "closest_cone": "left outer"
+        }
+      }
+    },
+    "double-turnaround-regular": {
+      "shuttle": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": 0.10018329024625267,
+          "min_sampled_m": 0.10590315111511883,
+          "at_route_station_m": 29.052974672411143,
+          "closest_cone": "left outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": 0.10018329024625267,
+          "min_sampled_m": 0.10590315111511883,
+          "at_route_station_m": 29.052974672411143,
+          "closest_cone": "left outer"
+        }
+      }
+    },
+    "double-turnaround-stress": {
+      "shuttle": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": -0.16392922045616393,
+          "min_sampled_m": -0.16005013636951004,
+          "at_route_station_m": 48.64178225322294,
+          "closest_cone": "right outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": -0.16392922045616393,
+          "min_sampled_m": -0.16005013636951004,
+          "at_route_station_m": 48.64178225322294,
+          "closest_cone": "right outer"
+        }
+      }
+    },
+    "double-turnaround-j05": {
+      "shuttle": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": 0.08663210797702764,
+          "min_sampled_m": 0.09234376811843376,
+          "at_route_station_m": 29.522105780701235,
+          "closest_cone": "left outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": 0.08663210797702764,
+          "min_sampled_m": 0.09234376811843376,
+          "at_route_station_m": 29.522105780701235,
+          "closest_cone": "left outer"
+        }
+      }
+    },
+    "double-turnaround-j08": {
+      "shuttle": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": 0.06032615216385606,
+          "min_sampled_m": 0.06603781230526218,
+          "at_route_station_m": 29.522105780701235,
+          "closest_cone": "left outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": 0.06032615216385606,
+          "min_sampled_m": 0.06603781230526218,
+          "at_route_station_m": 29.522105780701235,
+          "closest_cone": "left outer"
+        }
+      }
+    },
+    "double-turnaround-j12": {
+      "shuttle": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": 0.025263418081101545,
+          "min_sampled_m": 0.03097507822250766,
+          "at_route_station_m": 29.522105780701235,
+          "closest_cone": "left outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": 0.025263418081101545,
+          "min_sampled_m": 0.03097507822250766,
+          "at_route_station_m": 29.522105780701235,
+          "closest_cone": "left outer"
+        }
+      }
+    },
+    "double-turnaround-gap3": {
+      "shuttle": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": 0.06032615216385606,
+          "min_sampled_m": 0.06603781230526218,
+          "at_route_station_m": 29.522105780701235,
+          "closest_cone": "left outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": 0.06032615216385606,
+          "min_sampled_m": 0.06603781230526218,
+          "at_route_station_m": 29.522105780701235,
+          "closest_cone": "left outer"
+        }
+      }
+    },
+    "double-turnaround-gap4": {
+      "shuttle": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": 0.06032615216385606,
+          "min_sampled_m": 0.06603781230526218,
+          "at_route_station_m": 29.522105780701235,
+          "closest_cone": "left outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": 0.06032615216385606,
+          "min_sampled_m": 0.06603781230526218,
+          "at_route_station_m": 29.522105780701235,
+          "closest_cone": "left outer"
+        }
+      }
+    },
+    "double-turnaround-gap6": {
+      "shuttle": {
+        "authored": {
+          "swept_flange_margin_lower_bound_m": 0.06032615216385606,
+          "min_sampled_m": 0.06603781230526218,
+          "at_route_station_m": 29.522105780701235,
+          "closest_cone": "left outer"
+        },
+        "missing": {
+          "swept_flange_margin_lower_bound_m": 0.06032615216385606,
+          "min_sampled_m": 0.06603781230526218,
+          "at_route_station_m": 29.522105780701235,
+          "closest_cone": "left outer"
+        }
+      }
+    }
+  }
+}

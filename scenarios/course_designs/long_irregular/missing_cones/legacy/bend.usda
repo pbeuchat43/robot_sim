@@ -1,0 +1,18 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+    subLayers = [@../../../../blue_cone_track.usda@]
+)
+
+over "World"
+{
+    over "Cones"
+    {
+        over "L07" (active = false) {}
+        over "L14" (active = false) {}
+        over "R05" (active = false) {}
+        over "R13" (active = false) {}
+    }
+}

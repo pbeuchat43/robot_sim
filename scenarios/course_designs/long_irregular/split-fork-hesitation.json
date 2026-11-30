@@ -1,0 +1,246 @@
+{
+  "run": ".local/runs/autonomy-20261128T164808Z-j1hm0op0",
+  "course": "split-rejoin-clean",
+  "orientation": "authored",
+  "initial_lateral_offset_m": 0.0,
+  "control_hz": 30,
+  "provenance_sha256": {
+    "frames.jsonl": "1a69225062a42a4922cd8c96ff7f6a6e301bb11ef2b9021340fae36c9c9e3b1f",
+    "setup.json": "9d698e6793f6a1d4b682263d5e64fcb0bd8d8ab7d216b491a12891d5776833fd",
+    "verification.json": "5864a40046c8bd1a8a1504dce52570a3a12f2b884f04f63be9946e1c9a53e48a",
+    "split_score.py": "5ddf20640f6d929afb72ca3bd7229f2abde3ea1161afbac24aee14e667e69ff2",
+    "v7.py": "25366060b7d3b63611d11fb69eee00fd17c697af1b39583ec5636aa48f779fb9",
+    "v8.py": "498f3590266f1867681a257644858feb37cc237f17925efc168649b250db63b7"
+  },
+  "replay": {
+    "method": "Independent stateful replay from capture 1 using ordered anonymous D455 observations and recorded motion_used deltas. Both versions share the measured poses and inputs.",
+    "frames": 1590,
+    "v8_matches_logged_gate_ids_all_frames": true,
+    "v8_max_abs_steering_error_to_logged_deg": 1.1463052729254741e-14,
+    "v7_v8_max_abs_steer_difference_deg": 0.0,
+    "v7_v8_max_abs_speed_difference_m_s": 0.0,
+    "v7_v8_targets_and_modes_equal_all_frames": true,
+    "v7_v8_different_gate_lists": {
+      "frames": 64,
+      "first_sequence": 458,
+      "last_sequence": 521
+    },
+    "upper_path_first_sequence": 556,
+    "upper_path_last_sequence": 559,
+    "upper_command_duration_s": 0.133333,
+    "rear_travel_along_station_before_lower_return_m": 0.129,
+    "near_gate_max_reach_m": 1.75,
+    "near_gate_divided_zone_station_m": [
+      22.2,
+      35.8
+    ],
+    "near_upper_sequences": [
+      558,
+      559
+    ],
+    "near_gate_timeline": [
+      {
+        "station_m": 20.5968,
+        "value": "lower"
+      },
+      {
+        "station_m": 20.8235,
+        "value": "upper"
+      },
+      {
+        "station_m": 20.8882,
+        "value": "lower"
+      }
+    ],
+    "peak_fork_command_step_deg": 32.825036580398915,
+    "peak_actuated_left_steering_during_transient_deg": 15.442,
+    "near_gate_matching": {
+      "max_endpoint_to_cone_m": 0.15,
+      "minimum_separation_from_second_row_match_m": 0.05
+    }
+  },
+  "policy_gate_trace": {
+    "trunk_root_track_ids": [
+      53,
+      51
+    ],
+    "direct_lower_root_track_ids": [
+      58,
+      53
+    ],
+    "direct_upper_edge_track_ids": [
+      51,
+      58
+    ],
+    "scored_lower_gate_track_ids": [
+      58,
+      57
+    ],
+    "scored_upper_gate_track_ids": [
+      59,
+      56
+    ],
+    "root_group_radius_m": 0.38,
+    "minimum_root_forward_component_m": 0.055,
+    "conclusion": "As the short ray from rear axle to the trunk gate rotates left, the existing lower continuation exceeds its first-bend limit. An upper path passes in the first root group, ending the search before direct lower roots can compete. Once the trunk gate drops behind the minimum forward component, the lower passage wins again. Both policy versions made these same choices.",
+    "window": [
+      {
+        "sequence": 555,
+        "time_s": 18.4667,
+        "rear_station_m": 20.7269,
+        "selected_divided_gates": [
+          "lower"
+        ],
+        "near_divided_gate_ids": [
+          [
+            58,
+            57
+          ]
+        ],
+        "commanded_steer_deg": -7.476,
+        "actuated_steer_at_capture_deg": -8.244,
+        "trunk_root_distance_m": 0.228,
+        "trunk_root_forward_component_m": 0.199,
+        "trunk_root_eligible": true,
+        "heading_to_trunk_midpoint_deg": 29.03,
+        "lower_first_edge_heading_deg": -24.06,
+        "lower_first_bend_deg": 53.1,
+        "lower_first_bend_limit_deg": 54.4,
+        "direct_lower_root_distance_m": 0.953
+      },
+      {
+        "sequence": 556,
+        "time_s": 18.5,
+        "rear_station_m": 20.7591,
+        "selected_divided_gates": [
+          "upper"
+        ],
+        "near_divided_gate_ids": [],
+        "commanded_steer_deg": 25.349,
+        "actuated_steer_at_capture_deg": -7.476,
+        "trunk_root_distance_m": 0.2,
+        "trunk_root_forward_component_m": 0.165,
+        "trunk_root_eligible": true,
+        "heading_to_trunk_midpoint_deg": 34.52,
+        "lower_first_edge_heading_deg": -23.21,
+        "lower_first_bend_deg": 57.73,
+        "lower_first_bend_limit_deg": 54.4,
+        "direct_lower_root_distance_m": 0.921
+      },
+      {
+        "sequence": 557,
+        "time_s": 18.5333,
+        "rear_station_m": 20.7914,
+        "selected_divided_gates": [
+          "upper"
+        ],
+        "near_divided_gate_ids": [],
+        "commanded_steer_deg": 25.783,
+        "actuated_steer_at_capture_deg": -1.746,
+        "trunk_root_distance_m": 0.174,
+        "trunk_root_forward_component_m": 0.128,
+        "trunk_root_eligible": true,
+        "heading_to_trunk_midpoint_deg": 42.66,
+        "lower_first_edge_heading_deg": -22.53,
+        "lower_first_bend_deg": 65.18,
+        "lower_first_bend_limit_deg": 54.4,
+        "direct_lower_root_distance_m": 0.886
+      },
+      {
+        "sequence": 558,
+        "time_s": 18.5667,
+        "rear_station_m": 20.8235,
+        "selected_divided_gates": [
+          "upper"
+        ],
+        "near_divided_gate_ids": [
+          [
+            59,
+            56
+          ]
+        ],
+        "commanded_steer_deg": 25.783,
+        "actuated_steer_at_capture_deg": 3.983,
+        "trunk_root_distance_m": 0.154,
+        "trunk_root_forward_component_m": 0.091,
+        "trunk_root_eligible": true,
+        "heading_to_trunk_midpoint_deg": 53.72,
+        "lower_first_edge_heading_deg": -22.2,
+        "lower_first_bend_deg": 75.92,
+        "lower_first_bend_limit_deg": 54.4,
+        "direct_lower_root_distance_m": 0.85
+      },
+      {
+        "sequence": 559,
+        "time_s": 18.6,
+        "rear_station_m": 20.8558,
+        "selected_divided_gates": [
+          "upper"
+        ],
+        "near_divided_gate_ids": [
+          [
+            59,
+            56
+          ]
+        ],
+        "commanded_steer_deg": 25.783,
+        "actuated_steer_at_capture_deg": 9.713,
+        "trunk_root_distance_m": 0.143,
+        "trunk_root_forward_component_m": 0.077,
+        "trunk_root_eligible": true,
+        "heading_to_trunk_midpoint_deg": 57.23,
+        "lower_first_edge_heading_deg": -22.73,
+        "lower_first_bend_deg": 79.96,
+        "lower_first_bend_limit_deg": 54.4,
+        "direct_lower_root_distance_m": 0.834
+      },
+      {
+        "sequence": 560,
+        "time_s": 18.6333,
+        "rear_station_m": 20.8882,
+        "selected_divided_gates": [
+          "lower"
+        ],
+        "near_divided_gate_ids": [
+          [
+            58,
+            57
+          ]
+        ],
+        "commanded_steer_deg": -3.9,
+        "actuated_steer_at_capture_deg": 15.442,
+        "trunk_root_distance_m": 0.133,
+        "trunk_root_forward_component_m": 0.052,
+        "trunk_root_eligible": false,
+        "heading_to_trunk_midpoint_deg": 67.01,
+        "lower_first_edge_heading_deg": -23.49,
+        "lower_first_bend_deg": 90.5,
+        "lower_first_bend_limit_deg": null,
+        "direct_lower_root_distance_m": 0.806
+      }
+    ]
+  },
+  "physical_drive": {
+    "course_qualified": false,
+    "failed_checks": [
+      "near_plan_matches_driven_branch"
+    ],
+    "occupied": [
+      {
+        "station_m": 22.5029,
+        "value": "lower"
+      }
+    ],
+    "driver_branch": "right",
+    "end_station_m": 51.66721534987804,
+    "minimum_swept_flange_m": 0.19288365586858508,
+    "minimum_swept_outer_row_m": 0.22452306311034326,
+    "minimum_swept_divider_m": 0.2353836558685851,
+    "divided_gate_types": {
+      "lower": 4615,
+      "upper": 28
+    },
+    "gate_or_path_violations": {}
+  },
+  "follow_up": "Replay this fork and its reflection. When the nearest trunk gate is close and its first-bend test rejects the previously supported passage, evaluate the next root group against the same bilateral-evidence and footprint checks. Verify the selected branch through the fork, both first-time branch choices, and tight hairpins before considering a policy change."
+}

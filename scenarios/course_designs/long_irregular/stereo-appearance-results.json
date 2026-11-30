@@ -1,0 +1,487 @@
+{
+  "method": "Rerender each 360-frame trajectory from its first exposure at 30 Hz. All four conditions share timestamps, truth poses, IMU samples, intrinsics and extrinsics. Replay each pair of image streams three times from a fresh native stereo-inertial tracker. Scoring uses truth after odometry. A reverse jump is a native-valid forward-axis displacement below -0.05 m during true forward travel.",
+  "floor_plain": "Hide /World/Surface aggregated stone geometry, leaving underlying floor plane and lighting.",
+  "spacing_perturbed": "Independently move interior cones along their physical rows using seed 6102 and a uniform displacement up to 30% of the smaller adjacent gap; preserve endpoints, order, count and signed lateral offsets.",
+  "native_library_sha256": "f6cbc60d6414caaf67a7ae191ace3d350a27003ba3b35496debb0366b18bdeac",
+  "original": {
+    "clean": {
+      "run": "autonomy-20261128T144427Z-4hl0q4cm",
+      "log_sha256": "a9d8edeb6d1619032dc6a59025656b880dee26635c2a4cffe9dbd72690986d22",
+      "native_version": "17.0.1+51631ba",
+      "first_gravity_capture": 296,
+      "reverse_jumps": [
+        {
+          "sequence": 297,
+          "native_forward_m": -0.09876401529033366,
+          "true_forward_m": 0.033331738743508574
+        }
+      ],
+      "first_360_input_metadata_sha256": "dbddb899c07fd95f8ad68c1ee634b450363011991a80d5fdd8bc0287ed29864d",
+      "setup_sha256": "29e4c6d2cbe36375fdddabcea9193ded0dac409d215025e0d3ff53529ff28a9b",
+      "verified_scene_model_and_rig_files": {
+        "scenarios/course_designs/long_irregular/split_rejoin_clean.usda": "5ee6a114fe981c2ed53e9eb33e5ac3acc954bb3468af78d504e3d846f43ed196",
+        "models/slash_campus.usda": "7fa05340a0e5c8d572ad0b934564b58a43f6d9e90e3f311fa425bc150b6a3c45",
+        "models/blue_cone.usda": "ab54acc2e2ff3db744a42eb41cbde42b9db69b04a0931846975afac8a60df75e",
+        "scenarios/course_designs/long_irregular/surveys.json.gz": "a581eb3a9caf013fd027d3ea8defaeadaae5b01ddf60c0ccbd0815fd15de282e",
+        "scenarios/technical_scaled_course_floor.usdc": "48879a09d1a48517f953fb71aba6355be9ae7b3b33ea798a528fee61a7f32610",
+        "models/camera_profiles.py": "e9a15fd6fab5d0f893ffa28e5816b00ca7c141fe50672c652a6f4b56bafca172",
+        "models/camera_rig.py": "82c78f50587a52e4def06dfc270868d54ebff22876643f1153af6b3a757acb2c",
+        "models/cameras/rigs.json": "8412ac8d140142bef000f0526aacefeddee8608bb6cfb6ab799cfaf34588d85a",
+        "models/cameras/d455/sensor.usda": "efc5936a30f17f748d0624a461f6ff97f896f0e5bf69ca2ead82ef260217ef0b",
+        "models/cameras/housings/d455.usdc": "a0546dc67490b52fcae88633fcb95215f1b9d812fc07a7be3efede8a4b606bb0"
+      }
+    },
+    "regular": {
+      "run": "autonomy-20261128T144134Z-xg1gaufg",
+      "log_sha256": "957d15aae43b8ebcdf037d12c5ba0bec1b4126508198526ccf2eeb3ee5f7dd1b",
+      "native_version": "17.0.1+51631ba",
+      "first_gravity_capture": 250,
+      "reverse_jumps": [
+        {
+          "sequence": 251,
+          "native_forward_m": -0.15173716621217323,
+          "true_forward_m": 0.033332322605581645
+        }
+      ],
+      "first_360_input_metadata_sha256": "d5991a13539415f82fefbacb76d9d73cb596d81988a742af47c851c84739ccab",
+      "setup_sha256": "5a7be4d810d882d8023679563e7c0ecab13947d073d7f88934cfdcd3d84a3431",
+      "verified_scene_model_and_rig_files": {
+        "scenarios/course_designs/long_irregular/split_rejoin_regular.usda": "296590e2cb0f6f23882c655f9c89616570edf6740e32247cad6c9f1393bdeb3b",
+        "models/slash_campus.usda": "7fa05340a0e5c8d572ad0b934564b58a43f6d9e90e3f311fa425bc150b6a3c45",
+        "models/blue_cone.usda": "ab54acc2e2ff3db744a42eb41cbde42b9db69b04a0931846975afac8a60df75e",
+        "scenarios/course_designs/long_irregular/surveys.json.gz": "a581eb3a9caf013fd027d3ea8defaeadaae5b01ddf60c0ccbd0815fd15de282e",
+        "scenarios/technical_scaled_course_floor.usdc": "48879a09d1a48517f953fb71aba6355be9ae7b3b33ea798a528fee61a7f32610",
+        "models/camera_profiles.py": "e9a15fd6fab5d0f893ffa28e5816b00ca7c141fe50672c652a6f4b56bafca172",
+        "models/camera_rig.py": "82c78f50587a52e4def06dfc270868d54ebff22876643f1153af6b3a757acb2c",
+        "models/cameras/rigs.json": "8412ac8d140142bef000f0526aacefeddee8608bb6cfb6ab799cfaf34588d85a",
+        "models/cameras/d455/sensor.usda": "efc5936a30f17f748d0624a461f6ff97f896f0e5bf69ca2ead82ef260217ef0b",
+        "models/cameras/housings/d455.usdc": "a0546dc67490b52fcae88633fcb95215f1b9d812fc07a7be3efede8a4b606bb0"
+      }
+    }
+  },
+  "conditions": [
+    {
+      "course": "clean",
+      "spacing": "authored",
+      "floor": "authored",
+      "frames": 360,
+      "stereo_sha256": "4f5e6fc693eb58de9873ce9d9eb516133eb9b32dfc53493f5b8ea4b2e427e524",
+      "runs": [
+        {
+          "valid_increments": 359,
+          "first_gravity_capture": 202,
+          "maximum_increment_translation_error_m": 0.03642663280146687,
+          "reverse_jumps": []
+        },
+        {
+          "valid_increments": 359,
+          "first_gravity_capture": 197,
+          "maximum_increment_translation_error_m": 0.0449715845426846,
+          "reverse_jumps": []
+        },
+        {
+          "valid_increments": 359,
+          "first_gravity_capture": 215,
+          "maximum_increment_translation_error_m": 0.032984198778920774,
+          "reverse_jumps": []
+        }
+      ]
+    },
+    {
+      "course": "clean",
+      "spacing": "authored",
+      "floor": "plain",
+      "frames": 360,
+      "stereo_sha256": "f9ed931cfd3f2942e96530651b5edfef3491540991eaa4197ab73fce6caccb35",
+      "runs": [
+        {
+          "valid_increments": 359,
+          "first_gravity_capture": 160,
+          "maximum_increment_translation_error_m": 0.03061005458179819,
+          "reverse_jumps": []
+        },
+        {
+          "valid_increments": 359,
+          "first_gravity_capture": 117,
+          "maximum_increment_translation_error_m": 0.03093492192992426,
+          "reverse_jumps": []
+        },
+        {
+          "valid_increments": 359,
+          "first_gravity_capture": 173,
+          "maximum_increment_translation_error_m": 0.0325114192953978,
+          "reverse_jumps": []
+        }
+      ]
+    },
+    {
+      "course": "clean",
+      "spacing": "perturbed",
+      "floor": "authored",
+      "frames": 360,
+      "stereo_sha256": "2e2987026851ab6f57fcbfadf512b4d8bc564f74bb479e77567bf851978773ee",
+      "runs": [
+        {
+          "valid_increments": 359,
+          "first_gravity_capture": 165,
+          "maximum_increment_translation_error_m": 0.03377703782165865,
+          "reverse_jumps": []
+        },
+        {
+          "valid_increments": 359,
+          "first_gravity_capture": 198,
+          "maximum_increment_translation_error_m": 0.04192160202212416,
+          "reverse_jumps": []
+        },
+        {
+          "valid_increments": 359,
+          "first_gravity_capture": 212,
+          "maximum_increment_translation_error_m": 0.05230769506886328,
+          "reverse_jumps": []
+        }
+      ]
+    },
+    {
+      "course": "clean",
+      "spacing": "perturbed",
+      "floor": "plain",
+      "frames": 360,
+      "stereo_sha256": "a943358efeefc4d3c93257928bc4d1392aa3de897d2628b414fbb2e42bd25b7f",
+      "runs": [
+        {
+          "valid_increments": 359,
+          "first_gravity_capture": 163,
+          "maximum_increment_translation_error_m": 0.029110991165701577,
+          "reverse_jumps": []
+        },
+        {
+          "valid_increments": 359,
+          "first_gravity_capture": 175,
+          "maximum_increment_translation_error_m": 0.027845809021686548,
+          "reverse_jumps": []
+        },
+        {
+          "valid_increments": 359,
+          "first_gravity_capture": 127,
+          "maximum_increment_translation_error_m": 0.028854140277024345,
+          "reverse_jumps": []
+        }
+      ]
+    },
+    {
+      "course": "regular",
+      "spacing": "authored",
+      "floor": "authored",
+      "frames": 360,
+      "stereo_sha256": "56370ec85259877d643e60af1c21fc1461fe5e51c9f530bb50ac3880b23175b1",
+      "runs": [
+        {
+          "valid_increments": 359,
+          "first_gravity_capture": 178,
+          "maximum_increment_translation_error_m": 0.03626336669449374,
+          "reverse_jumps": []
+        },
+        {
+          "valid_increments": 359,
+          "first_gravity_capture": 208,
+          "maximum_increment_translation_error_m": 0.03393082331426144,
+          "reverse_jumps": []
+        },
+        {
+          "valid_increments": 359,
+          "first_gravity_capture": 208,
+          "maximum_increment_translation_error_m": 0.03398353813195874,
+          "reverse_jumps": []
+        }
+      ]
+    },
+    {
+      "course": "regular",
+      "spacing": "authored",
+      "floor": "plain",
+      "frames": 360,
+      "stereo_sha256": "7646989b129226fb98d1d89a2b1f09d94433f77555a4b66ac14f8c528ecb0e50",
+      "runs": [
+        {
+          "valid_increments": 359,
+          "first_gravity_capture": 134,
+          "maximum_increment_translation_error_m": 0.034064596384145086,
+          "reverse_jumps": []
+        },
+        {
+          "valid_increments": 359,
+          "first_gravity_capture": 138,
+          "maximum_increment_translation_error_m": 0.03238815964586269,
+          "reverse_jumps": []
+        },
+        {
+          "valid_increments": 359,
+          "first_gravity_capture": 154,
+          "maximum_increment_translation_error_m": 0.03258161782031812,
+          "reverse_jumps": []
+        }
+      ]
+    },
+    {
+      "course": "regular",
+      "spacing": "perturbed",
+      "floor": "authored",
+      "frames": 360,
+      "stereo_sha256": "04bfa03c0b592ce4c6ee8f9499b972610328da43855a03eddacd04fd4a27063b",
+      "runs": [
+        {
+          "valid_increments": 359,
+          "first_gravity_capture": 202,
+          "maximum_increment_translation_error_m": 0.04920220044833034,
+          "reverse_jumps": []
+        },
+        {
+          "valid_increments": 359,
+          "first_gravity_capture": 182,
+          "maximum_increment_translation_error_m": 0.03470286880646228,
+          "reverse_jumps": []
+        },
+        {
+          "valid_increments": 359,
+          "first_gravity_capture": 186,
+          "maximum_increment_translation_error_m": 0.03368877337368491,
+          "reverse_jumps": []
+        }
+      ]
+    },
+    {
+      "course": "regular",
+      "spacing": "perturbed",
+      "floor": "plain",
+      "frames": 360,
+      "stereo_sha256": "38eb6e2e7e8304183492424bff58c232250c5727542bfe92c98805de30af81f6",
+      "runs": [
+        {
+          "valid_increments": 359,
+          "first_gravity_capture": 146,
+          "maximum_increment_translation_error_m": 0.03217680510398134,
+          "reverse_jumps": []
+        },
+        {
+          "valid_increments": 359,
+          "first_gravity_capture": 132,
+          "maximum_increment_translation_error_m": 0.03177208666778979,
+          "reverse_jumps": []
+        },
+        {
+          "valid_increments": 359,
+          "first_gravity_capture": 149,
+          "maximum_increment_translation_error_m": 0.030570886002209027,
+          "reverse_jumps": []
+        }
+      ]
+    }
+  ],
+  "trials": 24,
+  "reverse_jumps_total": 0,
+  "fixed_trajectory_capture_root": ".local/runs/stereo-factorial-01",
+  "capture_tool_sha256": "7dab004f030aadae400bc54cc3acf2862c25680cd6b43b477be88291ce79a251",
+  "exact_capture_control": {
+    "run": ".local/runs/autonomy-20261128T153632Z-5n8yi38y",
+    "source": "5314ddd0425bb9496bf924760a0812e0d262e7e3a45951e8625955bdfaaf4f75",
+    "course": "split-rejoin-regular",
+    "frames": 1020,
+    "stored_pairs": 1020,
+    "stereo_sha256": "92713d66562e086ae88a414d6e4e9a06b0eb270eb0b8c9f7158709677df1f5fb",
+    "log_sha256": "8d00acb9c57a0e4869a9491503b256a9d664e3f495278f4e3d66e5165b9dbe86",
+    "live_first_gravity_capture": 303,
+    "live_reverse_jump_sequences": [],
+    "native_replays": [
+      {
+        "first_gravity_capture": 309,
+        "valid_increments": 1019,
+        "reverse_jumps": [],
+        "max_translation_increment_error_m": 0.01337308892222067,
+        "max_translation_increment_difference_from_live_m": 0.01290217934686552,
+        "median_translation_increment_difference_from_live_m": 0.00036732695141326784,
+        "native_validity_disagreements": 0
+      },
+      {
+        "first_gravity_capture": 317,
+        "valid_increments": 1019,
+        "reverse_jumps": [],
+        "max_translation_increment_error_m": 0.019177431889824036,
+        "max_translation_increment_difference_from_live_m": 0.01874257222604836,
+        "median_translation_increment_difference_from_live_m": 0.0003584352992451286,
+        "native_validity_disagreements": 0
+      },
+      {
+        "first_gravity_capture": 314,
+        "valid_increments": 1019,
+        "reverse_jumps": [],
+        "max_translation_increment_error_m": 0.0076907448437784345,
+        "max_translation_increment_difference_from_live_m": 0.007464702428070622,
+        "median_translation_increment_difference_from_live_m": 0.00037334653569741247,
+        "native_validity_disagreements": 0
+      }
+    ],
+    "strict_score": true
+  },
+  "exact_capture_with_live_reverse_jump": {
+    "run": ".local/runs/autonomy-20261128T160028Z-b1cwbss6",
+    "policy_sha256": "7582aacec78aa15908219966983ebafb39a6deaf13db8d75515f7a01f13580aa",
+    "frames": 1020,
+    "stereo_sha256": "709f087f731d4a8934c34f11525ede7073e2dcde31007f33d93505525e02ce58",
+    "frame_log_sha256": "f51ba1c129bda84233df4aaba8f8002bca70e7b27c739a4d9b4958237ca457ab",
+    "live_first_gravity_capture": 316,
+    "screened_motion_events": [
+      {
+        "sequence": 317,
+        "raw_delta": [
+          -0.05552078730460324,
+          0.03203339520927154,
+          0.0020014830178949014
+        ],
+        "delivered_delta": [
+          0.0334788699743194,
+          0.00098287536527486,
+          0.005169139776274581
+        ],
+        "true_delta": [
+          0.03333109971291258,
+          0.0009026592773128663,
+          0.005109607253405812
+        ],
+        "raw_translation_error_m": 0.09414765289819357,
+        "screened_translation_error_m": 0.0001681388441858862,
+        "witness_count": 16,
+        "reason": "native_inconsistent"
+      },
+      {
+        "sequence": 318,
+        "raw_delta": [
+          0.028063862930810837,
+          0.003599947954994578,
+          0.004339796654670734
+        ],
+        "delivered_delta": [
+          0.03290697940983767,
+          0.0011706040971591336,
+          0.005023267459449715
+        ],
+        "true_delta": [
+          0.03333121121519572,
+          0.0008799487783478265,
+          0.004980040940849473
+        ],
+        "raw_translation_error_m": 0.005928182982159997,
+        "screened_translation_error_m": 0.0005142500744099677,
+        "witness_count": 15,
+        "reason": "confirming_native"
+      },
+      {
+        "sequence": 390,
+        "raw_delta": [
+          -0.02224903514518429,
+          0.0005928955669014395,
+          -0.0021614961798731027
+        ],
+        "delivered_delta": [
+          0.023519612966728776,
+          -0.0029807756827888695,
+          0.00429480602231906
+        ],
+        "true_delta": [
+          0.03333178299757478,
+          0.0007519478495479209,
+          0.004257204044334606
+        ],
+        "raw_translation_error_m": 0.05558104571746622,
+        "screened_translation_error_m": 0.01049818582818447,
+        "witness_count": 16,
+        "reason": "native_inconsistent"
+      },
+      {
+        "sequence": 391,
+        "raw_delta": [
+          0.025681001566418178,
+          0.0014550319907627744,
+          0.003469103807558431
+        ],
+        "delivered_delta": [
+          0.033770932810559984,
+          0.00039482624706718705,
+          0.004567081246784221
+        ],
+        "true_delta": [
+          0.033331620638388994,
+          0.0007903030834898756,
+          0.004474712976840878
+        ],
+        "raw_translation_error_m": 0.007679442473550265,
+        "screened_translation_error_m": 0.000591098225986588,
+        "witness_count": 15,
+        "reason": "confirming_native"
+      }
+    ],
+    "strict_score": true,
+    "native_repeats": [
+      {
+        "frames": 1020,
+        "valid_increments": 1019,
+        "first_gravity_capture": 299,
+        "maximum_increment_translation_error_m": 0.06655673563433091,
+        "reverse_jumps": [],
+        "raw_delta_on_original_event_capture_317": [
+          0.03355293516747676,
+          0.0010807164083678814,
+          0.004925712114528139
+        ]
+      },
+      {
+        "frames": 1020,
+        "valid_increments": 1019,
+        "first_gravity_capture": 266,
+        "maximum_increment_translation_error_m": 0.07816284972006025,
+        "reverse_jumps": [],
+        "raw_delta_on_original_event_capture_317": [
+          0.03245557141850164,
+          0.0007857777707693847,
+          0.005002642222674025
+        ]
+      },
+      {
+        "frames": 1020,
+        "valid_increments": 1019,
+        "first_gravity_capture": 317,
+        "maximum_increment_translation_error_m": 0.053467167665295114,
+        "reverse_jumps": [],
+        "raw_delta_on_original_event_capture_317": [
+          0.03383292909601934,
+          0.00023842665841591104,
+          0.0052444287460701525
+        ]
+      },
+      {
+        "frames": 1020,
+        "valid_increments": 1019,
+        "first_gravity_capture": 273,
+        "maximum_increment_translation_error_m": 0.05656189185276646,
+        "reverse_jumps": [],
+        "raw_delta_on_original_event_capture_317": [
+          0.032756277348790254,
+          0.0013318623220961456,
+          0.004786803633524789
+        ]
+      },
+      {
+        "frames": 1020,
+        "valid_increments": 1019,
+        "first_gravity_capture": 306,
+        "maximum_increment_translation_error_m": 0.04664451958144209,
+        "reverse_jumps": [],
+        "raw_delta_on_original_event_capture_317": [
+          0.03306271004166516,
+          0.0007935582926807343,
+          0.0050534057887293635
+        ]
+      }
+    ]
+  },
+  "current_replay_with_count_validation_sha256": "8be5586ab9181cdf9c7d7bcf2f6853334aad838a63d4eed05612cf11f192d8c7"
+}

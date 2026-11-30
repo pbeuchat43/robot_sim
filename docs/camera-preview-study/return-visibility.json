@@ -1,0 +1,239 @@
+{
+  "method": "Earliest forward, projected returning right-row cone center, with and without a 4 m planar cap from the chassis origin. The paired measure also needs two continuous left-row centers within 2 m in the same exposure. Uses the calibrated RGB view, recorded detector optical-depth window and chassis-frame observation bounds. Alternative views are evaluated offline at each recorded pose with instantaneous pan from -60 to +60 degrees at 5-degree increments plus the actual shaft angle. Does not simulate occlusion, stereo depth, detector acceptance, servo slew or a changed vehicle trajectory.",
+  "runs": [
+    {
+      "run": ".local/runs/autonomy-20261130T133252Z-ibe5aohh",
+      "camera_radius_m": 0.5,
+      "planar_range_limit_m": null,
+      "first": {
+        "best_sampled": {
+          "capture": 597,
+          "time_s": 19.866666666666667,
+          "pan_deg": -14.999999999999998,
+          "returning_centers": 1,
+          "near_known_centers": 1,
+          "nearest_return_center_m": 7.115822200006842
+        },
+        "best_sampled_with_near_row": {
+          "capture": 624,
+          "time_s": 20.766666666666666,
+          "pan_deg": 59.99999999999999,
+          "returning_centers": 1,
+          "near_known_centers": 2,
+          "nearest_return_center_m": 6.306103819483098
+        },
+        "recorded": {
+          "capture": 661,
+          "time_s": 22.0,
+          "pan_deg": 7.908781262392761,
+          "returning_centers": 1,
+          "near_known_centers": 2,
+          "nearest_return_center_m": 5.132133058891287
+        },
+        "recorded_with_near_row": {
+          "capture": 661,
+          "time_s": 22.0,
+          "pan_deg": 7.908781262392761,
+          "returning_centers": 1,
+          "near_known_centers": 2,
+          "nearest_return_center_m": 5.132133058891287
+        }
+      }
+    },
+    {
+      "run": ".local/runs/autonomy-20261130T133252Z-ibe5aohh",
+      "camera_radius_m": 0.5,
+      "planar_range_limit_m": 4.0,
+      "first": {
+        "recorded": {
+          "capture": 696,
+          "time_s": 23.166666666666668,
+          "pan_deg": 8.465429059589628,
+          "returning_centers": 1,
+          "near_known_centers": 2,
+          "nearest_return_center_m": 3.972400176291149
+        },
+        "recorded_with_near_row": {
+          "capture": 696,
+          "time_s": 23.166666666666668,
+          "pan_deg": 8.465429059589628,
+          "returning_centers": 1,
+          "near_known_centers": 2,
+          "nearest_return_center_m": 3.972400176291149
+        },
+        "best_sampled": {
+          "capture": 696,
+          "time_s": 23.166666666666668,
+          "pan_deg": 8.465429059589628,
+          "returning_centers": 1,
+          "near_known_centers": 2,
+          "nearest_return_center_m": 3.972400176291149
+        },
+        "best_sampled_with_near_row": {
+          "capture": 696,
+          "time_s": 23.166666666666668,
+          "pan_deg": 8.465429059589628,
+          "returning_centers": 1,
+          "near_known_centers": 2,
+          "nearest_return_center_m": 3.972400176291149
+        }
+      }
+    },
+    {
+      "run": ".local/runs/autonomy-20261130T133740Z-jyyc861d",
+      "camera_radius_m": 1.0,
+      "planar_range_limit_m": null,
+      "first": {
+        "best_sampled": {
+          "capture": 597,
+          "time_s": 19.866666666666667,
+          "pan_deg": -14.999999999999998,
+          "returning_centers": 1,
+          "near_known_centers": 1,
+          "nearest_return_center_m": 7.1151630200903755
+        },
+        "best_sampled_with_near_row": {
+          "capture": 624,
+          "time_s": 20.766666666666666,
+          "pan_deg": 59.99999999999999,
+          "returning_centers": 1,
+          "near_known_centers": 2,
+          "nearest_return_center_m": 6.305826652745987
+        },
+        "recorded": {
+          "capture": 662,
+          "time_s": 22.03333333333333,
+          "pan_deg": 11.131761313671213,
+          "returning_centers": 1,
+          "near_known_centers": 2,
+          "nearest_return_center_m": 5.098996874613317
+        },
+        "recorded_with_near_row": {
+          "capture": 662,
+          "time_s": 22.03333333333333,
+          "pan_deg": 11.131761313671213,
+          "returning_centers": 1,
+          "near_known_centers": 2,
+          "nearest_return_center_m": 5.098996874613317
+        }
+      }
+    },
+    {
+      "run": ".local/runs/autonomy-20261130T133740Z-jyyc861d",
+      "camera_radius_m": 1.0,
+      "planar_range_limit_m": 4.0,
+      "first": {
+        "recorded": {
+          "capture": 696,
+          "time_s": 23.166666666666668,
+          "pan_deg": 7.644859922638293,
+          "returning_centers": 1,
+          "near_known_centers": 2,
+          "nearest_return_center_m": 3.9719349260950594
+        },
+        "recorded_with_near_row": {
+          "capture": 696,
+          "time_s": 23.166666666666668,
+          "pan_deg": 7.644859922638293,
+          "returning_centers": 1,
+          "near_known_centers": 2,
+          "nearest_return_center_m": 3.9719349260950594
+        },
+        "best_sampled": {
+          "capture": 696,
+          "time_s": 23.166666666666668,
+          "pan_deg": 7.644859922638293,
+          "returning_centers": 1,
+          "near_known_centers": 2,
+          "nearest_return_center_m": 3.9719349260950594
+        },
+        "best_sampled_with_near_row": {
+          "capture": 696,
+          "time_s": 23.166666666666668,
+          "pan_deg": 7.644859922638293,
+          "returning_centers": 1,
+          "near_known_centers": 2,
+          "nearest_return_center_m": 3.9719349260950594
+        }
+      }
+    },
+    {
+      "run": ".local/runs/autonomy-20261130T134236Z-s_yi92c5",
+      "camera_radius_m": 1.5,
+      "planar_range_limit_m": null,
+      "first": {
+        "best_sampled": {
+          "capture": 597,
+          "time_s": 19.866666666666667,
+          "pan_deg": -14.999999999999998,
+          "returning_centers": 1,
+          "near_known_centers": 1,
+          "nearest_return_center_m": 7.115195562679756
+        },
+        "best_sampled_with_near_row": {
+          "capture": 624,
+          "time_s": 20.766666666666666,
+          "pan_deg": 59.99999999999999,
+          "returning_centers": 1,
+          "near_known_centers": 2,
+          "nearest_return_center_m": 6.3054806698587695
+        },
+        "recorded": {
+          "capture": 661,
+          "time_s": 22.0,
+          "pan_deg": 11.118821406019253,
+          "returning_centers": 1,
+          "near_known_centers": 2,
+          "nearest_return_center_m": 5.131114883451859
+        },
+        "recorded_with_near_row": {
+          "capture": 661,
+          "time_s": 22.0,
+          "pan_deg": 11.118821406019253,
+          "returning_centers": 1,
+          "near_known_centers": 2,
+          "nearest_return_center_m": 5.131114883451859
+        }
+      }
+    },
+    {
+      "run": ".local/runs/autonomy-20261130T134236Z-s_yi92c5",
+      "camera_radius_m": 1.5,
+      "planar_range_limit_m": 4.0,
+      "first": {
+        "recorded": {
+          "capture": 696,
+          "time_s": 23.166666666666668,
+          "pan_deg": 9.63817108669407,
+          "returning_centers": 1,
+          "near_known_centers": 2,
+          "nearest_return_center_m": 3.9714044265756225
+        },
+        "recorded_with_near_row": {
+          "capture": 696,
+          "time_s": 23.166666666666668,
+          "pan_deg": 9.63817108669407,
+          "returning_centers": 1,
+          "near_known_centers": 2,
+          "nearest_return_center_m": 3.9714044265756225
+        },
+        "best_sampled": {
+          "capture": 696,
+          "time_s": 23.166666666666668,
+          "pan_deg": 9.63817108669407,
+          "returning_centers": 1,
+          "near_known_centers": 2,
+          "nearest_return_center_m": 3.9714044265756225
+        },
+        "best_sampled_with_near_row": {
+          "capture": 696,
+          "time_s": 23.166666666666668,
+          "pan_deg": 9.63817108669407,
+          "returning_centers": 1,
+          "near_known_centers": 2,
+          "nearest_return_center_m": 3.9714044265756225
+        }
+      }
+    }
+  ]
+}

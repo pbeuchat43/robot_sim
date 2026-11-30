@@ -4,7 +4,8 @@ from math import cos, pi, sin
 
 from pxr import Gf, UsdGeom
 
-from campus_chassis import FRONT_AXLE_X, REAR_AXLE_X
+from campus_chassis import FRONT_AXLE_X
+from campus_camera_mount import camera_adapter, mast, pan_head
 from camera_rig import author_variants
 
 
@@ -31,71 +32,32 @@ def materials(g):
     g.material("SensorOpticalGlass", (.035, .083, .114), .57, .12)
     g.material("SensorPCB", (.027, .088, .057), .12, .46)
     g.material("SensorGold", (.48, .31, .077), .72, .32)
-    g.material("SensorWireRed", (.48, .025, .012), 0, .55)
-    g.material("SensorCable", (.015, .017, .019), 0, .61)
     g.material("SensorWhipBlue", (.013, .205, .64), .08, .42)
-
-
-def plywood_mast(g):
-    mast = "/Robot/CameraMast"
-    # The camera sits above and forward of the cheeks' rear edge. Their long
-    # stepped cut-out leaves the wiring and the bay between the rails visible.
-    profile = [(-.066,.112), (-.122,.112), (-.148,.126), (-.152,.210),
-               (-.150,.221), (-.131,.269), (-.125,.281), (-.118,.285),
-               (-.110,.284), (-.102,.278), (-.100,.266), (-.120,.215),
-               (-.118,.165), (-.113,.155), (-.076,.138), (-.066,.128)]
-    for side, sign in (("Left", 1), ("Right", -1)):
-        y = sign * .047
-        path = mast + "/" + side
-        for name, dy, width, mat in (("PlyCore", -.003, .006, "SensorPlyEdge"),
-                                     ("VeneerA", -.0036, .0006, "SensorBirch"),
-                                     ("VeneerB", .003, .0006, "SensorBirch")):
-            prism(g, path+"/"+name, [(x, y+dy, z) for x,z in profile], (0, width, 0), mat)
-        g.box(path+"/HingeLeaf", (-.085, y, .1105), (.043, .018, .003), "SensorAluminium")
-        g.cylinder(path+"/HingePin", (-.088, y+sign*.004, .119), .0036, .045, "X", "SensorChrome")
-        for i, x in enumerate((-.103, -.073)):
-            g.cylinder(path+f"/FootScrew{i}", (x, y+sign*.006, .113), .0026, .002, "Z", "SensorChrome")
-        for i, (x,z) in enumerate(((-.140,.141),(-.141,.171),(-.143,.206),
-                                   (-.123,.210),(-.124,.268),(-.114,.278),(-.110,.264))):
-            g.cylinder(path+f"/Fastener{i}", (x,y+sign*.0044,z), .0032, .002, "Y", "SensorChrome")
-        g.cylinder(path+"/PivotWasher", (-.118, y+sign*.0039, .271), .008, .0018, "Y", "SensorAluminium")
-        g.cylinder(path+"/PivotBolt", (-.118, y+sign*.0057, .271), .0041, .003, "Y", "SensorChrome")
-    g.box(mast+"/LowerCrossTie", (-.136, 0, .146), (.009, .089, .011), "SensorPlyEdge")
-    g.box(mast+"/UpperCrossTie", (-.143, 0, .208), (.008, .089, .012), "SensorBirch")
-    g.cylinder(mast+"/TiltSpindle", (-.118, 0, .271), .0075, .094, "Y", "SensorChrome")
-    for side, s in (("Left", 1), ("Right", -1)):
-        # Zinc-coloured tilt links and the transverse clamp connect the mast
-        # spindle to the back of the pitched camera carrier.
-        arm = [(-.125,.269),(-.123,.305),(-.113,.331),(-.106,.334),
-               (-.102,.330),(-.111,.301),(-.111,.270),(-.117,.263)]
-        prism(g, mast+"/"+side+"TiltLink", [(x,s*.035-.0025,z) for x,z in arm],
-              (0,.005,0), "SensorAluminium")
-        g.cylinder(mast+"/"+side+"ClampScrew", (-.112,s*.039,.314), .0038, .005, "Y", "SensorChrome")
-    g.box(mast+"/ClampBridge", (-.111, 0, .323), (.018,.074,.009), "SensorAluminium")
 
 
 def stereo_camera(g, output_dir):
     mount = UsdGeom.Xform.Define(g.stage, "/Robot/front_camera_mount")
-    mount.AddTranslateOp().Set(Gf.Vec3d(REAR_AXLE_X + .080, 0, .340))
-    mount.AddRotateYOp().Set(20)
-    mount.GetPrim().SetDocumentation("Optical midpoint. Positive vehicle-Y pitch aims the lenses down.")
+    head = pan_head(g, mount)
     p = str(mount.GetPath())
-    # Generic enclosure proportions and 65 mm stereo baseline are visual estimates.
-    g.box(p+"/TiltBackplate", (-.028,0,-.001), (.005,.081,.041), "SensorBirch")
-    g.box(p+"/LowerAngle", (-.029,0,-.019), (.013,.073,.005), "SensorAluminium")
+
     def generic_housing():
-        g.box(p+"/Housing", (-.015,0,0), (.022,.093,.030), "SensorBlack")
+        g.box(p+"/Housing", (-.011,0,0), (.0162,.093,.030), "SensorBlack")
         g.box(p+"/FrontBezel", (-.0034,0,0), (.002,.090,.026), "SensorGraphite")
         for i in range(14):
-            g.box(p+f"/CoolingRib{i:02d}", (-.017,(i-6.5)*.0059,.0158), (.016,.0017,.0016), "SensorBlack")
+            g.box(p+f"/CoolingRib{i:02d}", (-.011,(i-6.5)*.0059,.0158), (.015,.0017,.0016), "SensorBlack")
         for name, y in (("Left", .0325), ("Right", -.0325)):
             g.cylinder(p+"/"+name+"LensRing", (-.0011,y,0), .0084, .003, "X", "SensorBlack")
             g.cylinder(p+"/"+name+"Lens", (0,y,0), .0059, .001, "X", "SensorOpticalGlass")
         for i, y in enumerate((-.042,.042)):
             g.cylinder(p+f"/BezelScrew{i}", (-.0020,y,.0085), .0015, .001, "X", "SensorChrome")
-            g.cylinder(p+f"/BackingScrew{i}", (-.0308,y*.78,.013), .0026, .0016, "X", "SensorChrome")
 
     author_variants(g.stage, mount.GetPrim(), generic_housing, output_dir)
+    variants = mount.GetPrim().GetVariantSet("cameraModel")
+    for model in variants.GetVariantNames():
+        variants.SetVariantSelection(model)
+        with variants.GetVariantEditContext():
+            camera_adapter(g, head, model)
+    variants.SetVariantSelection("generic")
 
 
 def fan(g, path, x, y, z):
@@ -178,26 +140,8 @@ def lidar(g):
         g.cylinder(p+f"/CoverScrew{i}", (sx*.0215,sy*.0215,-.0086), .002,.001,"Z","SensorBlack")
 
 
-def wiring(g):
-    p = "/Robot/InstrumentWiring"
-    runs = [
-        ("CameraUSB", .0024, "SensorCable",
-         [(-.102,-.035,.333),(-.095,-.033,.308),(-.088,-.036,.275),(-.081,-.039,.230),
-          (-.069,-.037,.199),(-.048,-.031,.175),(-.015,-.024,.156),(.018,-.017,.137),(.036,-.015,.132)]),
-        ("LidarData", .0018, "SensorCable",
-         [(.173,.017,.122),(.157,.019,.120),(.146,.033,.114),(.112,.042,.115),(.084,.041,.123),(.079,.034,.130)]),
-        ("ComputePowerRed", .0022, "SensorWireRed",
-         [(-.116,.024,.149),(-.093,.028,.154),(-.072,.028,.154),(-.043,.023,.146),
-          (-.018,.018,.135),(.018,.021,.128),(.034,.021,.130)]),
-        ("ComputePowerBlack", .0021, "SensorCable",
-         [(-.116,.020,.149),(-.094,.024,.150),(-.072,.024,.150),(-.043,.020,.142),
-          (-.018,.015,.132),(.018,.018,.125),(.034,.017,.130)]),
-    ]
-    for name, radius, mat, points in runs:
-        for i, (a,b) in enumerate(zip(points, points[1:])):
-            g.rod(p+f"/{name}/Segment{i}", a, b, radius, mat)
-    g.box(p+"/CameraStrainRelief", (-.103,-.035,.334), (.010,.009,.011), "SensorBlack")
-    g.box(p+"/DCConnector", (.036,.019,.131), (.008,.013,.009), "SensorBlack")
+def antenna(g):
+    p = "/Robot/RadioAntenna"
     g.rod(p+"/AntennaFoot", (.018,-.049,.109), (.017,-.049,.119), .0038, "SensorBlack")
     g.rod(p+"/AntennaWhip", (.017,-.049,.119), (.011,-.048,.237), .00145, "SensorWhipBlue")
     g.rod(p+"/AntennaCap", (.011,-.048,.237), (.0105,-.048,.247), .00225, "SensorBlack")
@@ -205,8 +149,8 @@ def wiring(g):
 
 def build_instruments(g, output_dir):
     materials(g)
-    plywood_mast(g)
+    mast(g)
     stereo_camera(g, output_dir)
     computer(g)
     lidar(g)
-    wiring(g)
+    antenna(g)

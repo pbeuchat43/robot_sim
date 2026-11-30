@@ -1,0 +1,1250 @@
+{
+  "course": "double-turnaround-j08",
+  "layout": "missing",
+  "closed_loop": [
+    {
+      "label": "preview reference",
+      "run": ".local/runs/autonomy-20261130T032114Z-44hbh7qm",
+      "arguments": [
+        "autonomy/run.py",
+        "--course",
+        "double-turnaround-j08",
+        "--camera-model",
+        "d455",
+        "--plant",
+        "limited",
+        "--odometry",
+        "vio",
+        "--vio-motion",
+        "screened",
+        "--fps",
+        "30",
+        "--speed-m-s",
+        "1",
+        "--cone-layout",
+        "missing",
+        "--offset-mode",
+        "remembered",
+        "--start-station-m",
+        "18",
+        "--initial-y-m",
+        "0.0",
+        "--pan-rule",
+        "preview",
+        "--frames",
+        "820",
+        "--timeout",
+        "445"
+      ],
+      "pan_mode": "preview",
+      "speed_m_s": 1.0,
+      "wheel_lookahead_m": 1.0,
+      "curvature_gain_m2": 0.25,
+      "frames": 820,
+      "fresh_results": 820,
+      "last_driving_frame": 349,
+      "rear_axle_travel_m": 11.566641138650093,
+      "minimum_swept_row_margin_m": 0.09397344678996278,
+      "minimum_swept_body_to_cone_flange_m": 0.11356316040171156,
+      "visits": [],
+      "unfinished_visit": {
+        "end": "east",
+        "entry_arm": "right",
+        "exit_arm": null,
+        "apex_reached": true,
+        "legal_return": false
+      }
+    },
+    {
+      "label": "default",
+      "run": ".local/runs/autonomy-20261130T035240Z-nbgkru9y",
+      "arguments": [
+        "autonomy/run.py",
+        "--course",
+        "double-turnaround-j08",
+        "--camera-model",
+        "d455",
+        "--plant",
+        "limited",
+        "--odometry",
+        "vio",
+        "--vio-motion",
+        "screened",
+        "--fps",
+        "30",
+        "--speed-m-s",
+        "1",
+        "--cone-layout",
+        "missing",
+        "--offset-mode",
+        "remembered",
+        "--start-station-m",
+        "18",
+        "--initial-y-m",
+        "0.0",
+        "--frames",
+        "820",
+        "--timeout",
+        "445"
+      ],
+      "pan_mode": "pursuit-preview",
+      "speed_m_s": 1.0,
+      "wheel_lookahead_m": 1.0,
+      "curvature_gain_m2": 0.25,
+      "frames": 820,
+      "fresh_results": 820,
+      "last_driving_frame": 347,
+      "rear_axle_travel_m": 11.499975254292274,
+      "minimum_swept_row_margin_m": 0.13782023384682923,
+      "minimum_swept_body_to_cone_flange_m": 0.11394986847216246,
+      "visits": [],
+      "unfinished_visit": {
+        "end": "east",
+        "entry_arm": "right",
+        "exit_arm": null,
+        "apex_reached": true,
+        "legal_return": false
+      }
+    },
+    {
+      "label": "stronger-pan",
+      "run": ".local/runs/autonomy-20261130T035035Z-isjooy7a",
+      "arguments": [
+        "autonomy/run.py",
+        "--course",
+        "double-turnaround-j08",
+        "--camera-model",
+        "d455",
+        "--plant",
+        "limited",
+        "--odometry",
+        "vio",
+        "--vio-motion",
+        "screened",
+        "--fps",
+        "30",
+        "--speed-m-s",
+        "1",
+        "--cone-layout",
+        "missing",
+        "--offset-mode",
+        "remembered",
+        "--start-station-m",
+        "18",
+        "--initial-y-m",
+        "0.0",
+        "--frames",
+        "820",
+        "--timeout",
+        "445"
+      ],
+      "pan_mode": "pursuit-preview",
+      "speed_m_s": 1.0,
+      "wheel_lookahead_m": 1.0,
+      "curvature_gain_m2": 0.5,
+      "frames": 820,
+      "fresh_results": 820,
+      "last_driving_frame": 349,
+      "rear_axle_travel_m": 11.566641131265268,
+      "minimum_swept_row_margin_m": 0.09414803289106838,
+      "minimum_swept_body_to_cone_flange_m": 0.11214486776045389,
+      "visits": [],
+      "unfinished_visit": {
+        "end": "east",
+        "entry_arm": "right",
+        "exit_arm": null,
+        "apex_reached": true,
+        "legal_return": false
+      }
+    },
+    {
+      "label": "shorter-pursuit",
+      "run": ".local/runs/autonomy-20261130T035035Z-3gx70ei1",
+      "arguments": [
+        "autonomy/run.py",
+        "--course",
+        "double-turnaround-j08",
+        "--camera-model",
+        "d455",
+        "--plant",
+        "limited",
+        "--odometry",
+        "vio",
+        "--vio-motion",
+        "screened",
+        "--fps",
+        "30",
+        "--speed-m-s",
+        "1",
+        "--cone-layout",
+        "missing",
+        "--offset-mode",
+        "remembered",
+        "--start-station-m",
+        "18",
+        "--initial-y-m",
+        "0.0",
+        "--pan-rule",
+        "preview",
+        "--frames",
+        "820",
+        "--timeout",
+        "445"
+      ],
+      "pan_mode": "preview",
+      "speed_m_s": 1.0,
+      "wheel_lookahead_m": 0.75,
+      "curvature_gain_m2": 0.25,
+      "frames": 820,
+      "fresh_results": 820,
+      "last_driving_frame": 351,
+      "rear_axle_travel_m": 11.618624214436185,
+      "minimum_swept_row_margin_m": 0.07990431972648933,
+      "minimum_swept_body_to_cone_flange_m": 0.15191356751030022,
+      "visits": [],
+      "unfinished_visit": {
+        "end": "east",
+        "entry_arm": "right",
+        "exit_arm": null,
+        "apex_reached": true,
+        "legal_return": false
+      }
+    },
+    {
+      "label": "half-speed",
+      "run": ".local/runs/autonomy-20261130T035240Z-ce3cfr2i",
+      "arguments": [
+        "autonomy/run.py",
+        "--course",
+        "double-turnaround-j08",
+        "--camera-model",
+        "d455",
+        "--plant",
+        "limited",
+        "--odometry",
+        "vio",
+        "--vio-motion",
+        "screened",
+        "--fps",
+        "30",
+        "--speed-m-s",
+        "0.5",
+        "--cone-layout",
+        "missing",
+        "--offset-mode",
+        "remembered",
+        "--start-station-m",
+        "18",
+        "--initial-y-m",
+        "0.0",
+        "--frames",
+        "1640",
+        "--timeout",
+        "650"
+      ],
+      "pan_mode": "pursuit-preview",
+      "speed_m_s": 0.5,
+      "wheel_lookahead_m": 1.0,
+      "curvature_gain_m2": 0.25,
+      "frames": 1640,
+      "fresh_results": 1640,
+      "last_driving_frame": 717,
+      "rear_axle_travel_m": 11.499992568988835,
+      "minimum_swept_row_margin_m": 0.1558478787562296,
+      "minimum_swept_body_to_cone_flange_m": 0.11334787875622958,
+      "visits": [],
+      "unfinished_visit": {
+        "end": "east",
+        "entry_arm": "right",
+        "exit_arm": null,
+        "apex_reached": true,
+        "legal_return": false
+      }
+    }
+  ],
+  "pair_probe": {
+    "run": ".local/runs/autonomy-20261130T032114Z-umndj12u",
+    "speed_m_s": 1.0,
+    "fps": 30,
+    "captures": {
+      "348": {
+        "D3\u2013L51": {
+          "3_frames": {
+            "requested_steer_deg": 25.69474990663232,
+            "pulse_row_gap_m": 0.17552975852834815,
+            "pulse_flange_gap_m": 0.13428107618105534,
+            "complete_row_gap_m": 0.018397076893004256,
+            "complete_flange_gap_m": 0.042238780273848635,
+            "sampled_row_intersection": false,
+            "clear_return": true
+          },
+          "6_frames": {
+            "requested_steer_deg": 25.69474990663232,
+            "pulse_row_gap_m": 0.1691451514546579,
+            "pulse_flange_gap_m": 0.13428107618105534,
+            "complete_row_gap_m": 0.017461355786365856,
+            "complete_flange_gap_m": 0.04652677024932352,
+            "sampled_row_intersection": false,
+            "clear_return": true
+          }
+        },
+        "D3\u2013R131": {
+          "3_frames": {
+            "requested_steer_deg": 7.3193707246309145,
+            "pulse_row_gap_m": 0.17552975852834815,
+            "pulse_flange_gap_m": 0.13428107618105534,
+            "complete_row_gap_m": -0.00404604166603792,
+            "complete_flange_gap_m": 0.007741390474591241,
+            "sampled_row_intersection": true,
+            "clear_return": false
+          },
+          "6_frames": {
+            "requested_steer_deg": 7.3193707246309145,
+            "pulse_row_gap_m": 0.12199277578496229,
+            "pulse_flange_gap_m": 0.13428107618105534,
+            "complete_row_gap_m": -0.00404604166603792,
+            "complete_flange_gap_m": -0.060634667684589576,
+            "sampled_row_intersection": true,
+            "clear_return": false
+          }
+        },
+        "D3\u2013R132": {
+          "3_frames": {
+            "requested_steer_deg": 20.04955616130231,
+            "pulse_row_gap_m": 0.17552975852834815,
+            "pulse_flange_gap_m": 0.13428107618105534,
+            "complete_row_gap_m": 0.01853058761850245,
+            "complete_flange_gap_m": 0.03956714992642881,
+            "sampled_row_intersection": false,
+            "clear_return": true
+          },
+          "6_frames": {
+            "requested_steer_deg": 20.04955616130231,
+            "pulse_row_gap_m": 0.15623458154707165,
+            "pulse_flange_gap_m": 0.13428107618105534,
+            "complete_row_gap_m": 0.018621725690142567,
+            "complete_flange_gap_m": 0.042471146867904146,
+            "sampled_row_intersection": false,
+            "clear_return": true
+          }
+        },
+        "L51\u2013R131": {
+          "3_frames": {
+            "requested_steer_deg": 10.501535992726348,
+            "pulse_row_gap_m": 0.17552975852834815,
+            "pulse_flange_gap_m": 0.13428107618105534,
+            "complete_row_gap_m": 0.00667827897899797,
+            "complete_flange_gap_m": 0.028786281969546433,
+            "sampled_row_intersection": false,
+            "clear_return": true
+          },
+          "6_frames": {
+            "requested_steer_deg": 10.501535992726348,
+            "pulse_row_gap_m": 0.13064150294868304,
+            "pulse_flange_gap_m": 0.13428107618105534,
+            "complete_row_gap_m": -0.00404604166603792,
+            "complete_flange_gap_m": -0.030460817205602606,
+            "sampled_row_intersection": true,
+            "clear_return": false
+          }
+        },
+        "L51\u2013R132": {
+          "3_frames": {
+            "requested_steer_deg": 12.761868063656783,
+            "pulse_row_gap_m": 0.17552975852834815,
+            "pulse_flange_gap_m": 0.13428107618105534,
+            "complete_row_gap_m": 0.012786906528471711,
+            "complete_flange_gap_m": 0.034584808598382706,
+            "sampled_row_intersection": false,
+            "clear_return": true
+          },
+          "6_frames": {
+            "requested_steer_deg": 12.761868063656783,
+            "pulse_row_gap_m": 0.13702853916470364,
+            "pulse_flange_gap_m": 0.13428107618105534,
+            "complete_row_gap_m": -0.00404604166603792,
+            "complete_flange_gap_m": -0.0067954081348177995,
+            "sampled_row_intersection": true,
+            "clear_return": false
+          }
+        },
+        "R131\u2013R132": {
+          "3_frames": {
+            "requested_steer_deg": -10.226959669121282,
+            "pulse_row_gap_m": 0.17552975852834815,
+            "pulse_flange_gap_m": 0.13428107618105534,
+            "complete_row_gap_m": -0.00404604166603792,
+            "complete_flange_gap_m": -0.08602049537562109,
+            "sampled_row_intersection": true,
+            "clear_return": false
+          },
+          "6_frames": {
+            "requested_steer_deg": -10.226959669121282,
+            "pulse_row_gap_m": 0.09661338152191808,
+            "pulse_flange_gap_m": 0.13428107618105534,
+            "complete_row_gap_m": -0.00404604166603792,
+            "complete_flange_gap_m": -0.19088160742571084,
+            "sampled_row_intersection": true,
+            "clear_return": false
+          }
+        }
+      },
+      "410": {
+        "D1\u2013D3": {
+          "3_frames": {
+            "behind_rear_axle": true
+          },
+          "6_frames": {
+            "behind_rear_axle": true
+          }
+        },
+        "D1\u2013L50": {
+          "3_frames": {
+            "requested_steer_deg": 23.69790838420509,
+            "pulse_row_gap_m": 0.12519241905023387,
+            "pulse_flange_gap_m": 0.17275027930914247,
+            "complete_row_gap_m": -0.00404604166603792,
+            "complete_flange_gap_m": -0.04508856613061415,
+            "sampled_row_intersection": true,
+            "clear_return": false
+          },
+          "6_frames": {
+            "requested_steer_deg": 23.69790838420509,
+            "pulse_row_gap_m": 0.10427958178163918,
+            "pulse_flange_gap_m": 0.17275027930914247,
+            "complete_row_gap_m": -0.00404604166603792,
+            "complete_flange_gap_m": -0.045843864876275474,
+            "sampled_row_intersection": true,
+            "clear_return": false
+          }
+        },
+        "D1\u2013L51": {
+          "3_frames": {
+            "requested_steer_deg": 25.783100780887047,
+            "pulse_row_gap_m": 0.12519241905023387,
+            "pulse_flange_gap_m": 0.17275027930914247,
+            "complete_row_gap_m": -0.00404604166603792,
+            "complete_flange_gap_m": -0.04508856613061415,
+            "sampled_row_intersection": true,
+            "clear_return": false
+          },
+          "6_frames": {
+            "requested_steer_deg": 25.783100780887047,
+            "pulse_row_gap_m": 0.10489124138215414,
+            "pulse_flange_gap_m": 0.17275027930914247,
+            "complete_row_gap_m": -0.00404604166603792,
+            "complete_flange_gap_m": -0.04508856613061415,
+            "sampled_row_intersection": true,
+            "clear_return": false
+          }
+        },
+        "D3\u2013L50": {
+          "3_frames": {
+            "requested_steer_deg": 25.783100780887047,
+            "pulse_row_gap_m": 0.12519241905023387,
+            "pulse_flange_gap_m": 0.17275027930914247,
+            "complete_row_gap_m": -0.00404604166603792,
+            "complete_flange_gap_m": -0.04508856613061415,
+            "sampled_row_intersection": true,
+            "clear_return": false
+          },
+          "6_frames": {
+            "requested_steer_deg": 25.783100780887047,
+            "pulse_row_gap_m": 0.10489124138215414,
+            "pulse_flange_gap_m": 0.17275027930914247,
+            "complete_row_gap_m": -0.00404604166603792,
+            "complete_flange_gap_m": -0.04508856613061415,
+            "sampled_row_intersection": true,
+            "clear_return": false
+          }
+        },
+        "D3\u2013L51": {
+          "3_frames": {
+            "requested_steer_deg": 25.783100780887047,
+            "pulse_row_gap_m": 0.12519241905023387,
+            "pulse_flange_gap_m": 0.17275027930914247,
+            "complete_row_gap_m": -0.00404604166603792,
+            "complete_flange_gap_m": -0.04508856613061415,
+            "sampled_row_intersection": true,
+            "clear_return": false
+          },
+          "6_frames": {
+            "requested_steer_deg": 25.783100780887047,
+            "pulse_row_gap_m": 0.10489124138215414,
+            "pulse_flange_gap_m": 0.17275027930914247,
+            "complete_row_gap_m": -0.00404604166603792,
+            "complete_flange_gap_m": -0.04508856613061415,
+            "sampled_row_intersection": true,
+            "clear_return": false
+          }
+        },
+        "L50\u2013L51": {
+          "3_frames": {
+            "requested_steer_deg": 21.31940484216844,
+            "pulse_row_gap_m": 0.12519241905023387,
+            "pulse_flange_gap_m": 0.17275027930914247,
+            "complete_row_gap_m": -0.00404604166603792,
+            "complete_flange_gap_m": -0.04508856613061415,
+            "sampled_row_intersection": true,
+            "clear_return": false
+          },
+          "6_frames": {
+            "requested_steer_deg": 21.31940484216844,
+            "pulse_row_gap_m": 0.10347899241549018,
+            "pulse_flange_gap_m": 0.17275027930914247,
+            "complete_row_gap_m": -0.00404604166603792,
+            "complete_flange_gap_m": -0.04883509053110612,
+            "sampled_row_intersection": true,
+            "clear_return": false
+          }
+        }
+      }
+    }
+  },
+  "planner_replay": [
+    {
+      "run": "autonomy-20261130T032114Z-umndj12u",
+      "probe_sequence": 348,
+      "segment_clearance_m": 0.2,
+      "probe_segment_clearance_m": 0.19998,
+      "previous_capture": {
+        "mode": "single_boundary",
+        "reason": "supported_boundary_row",
+        "candidate_gates": 14,
+        "candidate_paths": 0,
+        "row_track_ids": [
+          47,
+          42,
+          45
+        ],
+        "fresh_row_track_ids": [
+          42,
+          45
+        ],
+        "target_xy_m": [
+          0.8031279395437824,
+          0.2690438106891675
+        ],
+        "checked_body_sweep_m": 0.3,
+        "segment_endpoints_m": [
+          [
+            0.21537464290945546,
+            -0.00028428905342431365
+          ],
+          [
+            1.1468771038009868,
+            0.4265611053222196
+          ]
+        ],
+        "nearest_track_id": 46,
+        "nearest_segment_distance_m": 0.2005269099507963,
+        "survey_matches": {
+          "42": {
+            "nearest_row": "east inner bulb divider",
+            "index": 3,
+            "center_residual_m": 0.02095891615127321
+          },
+          "45": {
+            "nearest_row": "left outer",
+            "index": 51,
+            "center_residual_m": 0.02093386246933323
+          },
+          "46": {
+            "nearest_row": "right outer",
+            "index": 132,
+            "center_residual_m": 0.02072855158240656
+          },
+          "47": {
+            "nearest_row": "east inner bulb divider",
+            "index": 4,
+            "center_residual_m": 0.017303718859107822
+          }
+        }
+      },
+      "recorded_capture": {
+        "mode": "none",
+        "reason": "insufficient_forward_corridor",
+        "candidate_gates": 14,
+        "candidate_paths": 0
+      },
+      "probe_capture": {
+        "mode": "single_boundary",
+        "reason": "supported_boundary_row",
+        "candidate_gates": 14,
+        "candidate_paths": 0,
+        "row_track_ids": [
+          47,
+          42,
+          45
+        ],
+        "fresh_row_track_ids": [
+          42,
+          45
+        ],
+        "target_xy_m": [
+          0.8043887128509003,
+          0.2644889610660215
+        ],
+        "checked_body_sweep_m": 0.3,
+        "segment_endpoints_m": [
+          [
+            0.18531832981410976,
+            -0.006272015599115999
+          ],
+          [
+            1.1223842358068012,
+            0.4035697194578569
+          ]
+        ],
+        "nearest_track_id": 46,
+        "nearest_segment_distance_m": 0.19998973344473345,
+        "survey_matches": {
+          "42": {
+            "nearest_row": "east inner bulb divider",
+            "index": 3,
+            "center_residual_m": 0.01873034061462336
+          },
+          "45": {
+            "nearest_row": "left outer",
+            "index": 51,
+            "center_residual_m": 0.020247131525751604
+          },
+          "46": {
+            "nearest_row": "right outer",
+            "index": 132,
+            "center_residual_m": 0.020077965374680866
+          },
+          "47": {
+            "nearest_row": "east inner bulb divider",
+            "index": 4,
+            "center_residual_m": 0.016538052336339967
+          }
+        }
+      }
+    },
+    {
+      "run": "autonomy-20261130T032650Z-1rjbcb23",
+      "probe_sequence": 348,
+      "segment_clearance_m": 0.2,
+      "probe_segment_clearance_m": 0.19998,
+      "previous_capture": {
+        "mode": "single_boundary",
+        "reason": "supported_boundary_row",
+        "candidate_gates": 14,
+        "candidate_paths": 0,
+        "row_track_ids": [
+          48,
+          43,
+          46
+        ],
+        "fresh_row_track_ids": [
+          43,
+          46
+        ],
+        "target_xy_m": [
+          0.803150640891632,
+          0.2689625307548216
+        ],
+        "checked_body_sweep_m": 0.3,
+        "segment_endpoints_m": [
+          [
+            0.21500630865644071,
+            -0.0002122554878162819
+          ],
+          [
+            1.1457776469162175,
+            0.42577191588843977
+          ]
+        ],
+        "nearest_track_id": 47,
+        "nearest_segment_distance_m": 0.2004920095546875,
+        "survey_matches": {
+          "43": {
+            "nearest_row": "east inner bulb divider",
+            "index": 3,
+            "center_residual_m": 0.021051590680680243
+          },
+          "46": {
+            "nearest_row": "left outer",
+            "index": 51,
+            "center_residual_m": 0.021382249671986684
+          },
+          "47": {
+            "nearest_row": "right outer",
+            "index": 132,
+            "center_residual_m": 0.02131700253507963
+          },
+          "48": {
+            "nearest_row": "east inner bulb divider",
+            "index": 4,
+            "center_residual_m": 0.01797596323756221
+          }
+        }
+      },
+      "recorded_capture": {
+        "mode": "none",
+        "reason": "insufficient_forward_corridor",
+        "candidate_gates": 14,
+        "candidate_paths": 0
+      },
+      "probe_capture": {
+        "mode": "single_boundary",
+        "reason": "supported_boundary_row",
+        "candidate_gates": 14,
+        "candidate_paths": 0,
+        "row_track_ids": [
+          48,
+          43,
+          46
+        ],
+        "fresh_row_track_ids": [
+          43,
+          46
+        ],
+        "target_xy_m": [
+          0.804404096343452,
+          0.26443286285174494
+        ],
+        "checked_body_sweep_m": 0.3,
+        "segment_endpoints_m": [
+          [
+            0.18465286461170605,
+            -0.006312886430000331
+          ],
+          [
+            1.1209815120678432,
+            0.4027334990384247
+          ]
+        ],
+        "nearest_track_id": 47,
+        "nearest_segment_distance_m": 0.19998851050440083,
+        "survey_matches": {
+          "43": {
+            "nearest_row": "east inner bulb divider",
+            "index": 3,
+            "center_residual_m": 0.01902525643151178
+          },
+          "46": {
+            "nearest_row": "left outer",
+            "index": 51,
+            "center_residual_m": 0.02100045831740186
+          },
+          "47": {
+            "nearest_row": "right outer",
+            "index": 132,
+            "center_residual_m": 0.020965518224218563
+          },
+          "48": {
+            "nearest_row": "east inner bulb divider",
+            "index": 4,
+            "center_residual_m": 0.017603731138372606
+          }
+        }
+      }
+    }
+  ],
+  "surveyed_route_probes": [
+    {
+      "run": "autonomy-20261130T032114Z-umndj12u",
+      "max_steer_rad": 0.45,
+      "min_rear_radius_m": 0.6624503556163881,
+      "seam_max_vertex_outside_m": 0.0,
+      "measured": [
+        {
+          "sequence": 335,
+          "chain": [
+            {
+              "track": 36,
+              "row": "east inner bulb divider",
+              "index": 5,
+              "residual_m": 0.02294768035266438
+            },
+            {
+              "track": 42,
+              "row": "east inner bulb divider",
+              "index": 3,
+              "residual_m": 0.021385430017820898
+            },
+            {
+              "track": 45,
+              "row": "left outer",
+              "index": 51,
+              "residual_m": 0.02148472077509139
+            }
+          ],
+          "survey_circle_target_base_xy_m": [
+            0.7599792005124925,
+            0.3919671805449981
+          ],
+          "survey_circle_steering_deg": 14.082555809878606,
+          "yaw_minus_survey_tangent_deg": 10.171995996217126,
+          "body_row_gap_m": 0.1711374800829328,
+          "body_flange_gap_m": 0.1286374800829328
+        },
+        {
+          "sequence": 347,
+          "chain": [
+            {
+              "track": 47,
+              "row": "east inner bulb divider",
+              "index": 4,
+              "residual_m": 0.017303718859107795
+            },
+            {
+              "track": 42,
+              "row": "east inner bulb divider",
+              "index": 3,
+              "residual_m": 0.020958916151273266
+            },
+            {
+              "track": 45,
+              "row": "left outer",
+              "index": 51,
+              "residual_m": 0.02093386246933323
+            }
+          ],
+          "survey_circle_target_base_xy_m": [
+            0.5941097707378481,
+            0.6567483944995298
+          ],
+          "survey_circle_steering_deg": 22.797939303595623,
+          "yaw_minus_survey_tangent_deg": -6.988769267254068,
+          "body_row_gap_m": 0.1705076307512625,
+          "body_flange_gap_m": 0.1280076307512625
+        },
+        {
+          "sequence": 348,
+          "chain": [],
+          "survey_circle_target_base_xy_m": [
+            0.5746877241955951,
+            0.6784054450815509
+          ],
+          "survey_circle_steering_deg": 23.469496688215575,
+          "yaw_minus_survey_tangent_deg": -8.959906400919095,
+          "body_row_gap_m": 0.17957580019438607,
+          "body_flange_gap_m": 0.13832711784709326
+        },
+        {
+          "sequence": 358,
+          "chain": [],
+          "survey_circle_target_base_xy_m": [
+            0.4124018653184579,
+            0.8199732340631308
+          ],
+          "survey_circle_steering_deg": 25.783100780887047,
+          "yaw_minus_survey_tangent_deg": -20.13736355972728,
+          "body_row_gap_m": 0.13793298859160485,
+          "body_flange_gap_m": 0.17679685166412784
+        }
+      ],
+      "sightlines": [
+        {
+          "sequence": 320,
+          "actual_pan_deg": 22.189089944875867,
+          "cones": [
+            {
+              "row": "left outer",
+              "index": 50,
+              "chassis_x_m": 0.3533778607205439,
+              "shaft_bearing_deg": 78.28563001329027,
+              "center_projects_at_actual_pan": false,
+              "center_projects_at_left_limit": true
+            },
+            {
+              "row": "left outer",
+              "index": 51,
+              "chassis_x_m": 1.2631663563175153,
+              "shaft_bearing_deg": 47.273823629539606,
+              "center_projects_at_actual_pan": true,
+              "center_projects_at_left_limit": true
+            },
+            {
+              "row": "east inner bulb divider",
+              "index": 1,
+              "chassis_x_m": 0.11943219247070305,
+              "shaft_bearing_deg": 80.44707738759728,
+              "center_projects_at_actual_pan": false,
+              "center_projects_at_left_limit": true
+            },
+            {
+              "row": "east inner bulb divider",
+              "index": 3,
+              "chassis_x_m": 0.7255631935749374,
+              "shaft_bearing_deg": 41.49185586537563,
+              "center_projects_at_actual_pan": true,
+              "center_projects_at_left_limit": true
+            }
+          ]
+        },
+        {
+          "sequence": 348,
+          "actual_pan_deg": 18.771470377777252,
+          "cones": [
+            {
+              "row": "left outer",
+              "index": 50,
+              "chassis_x_m": 0.46449061235737465,
+              "shaft_bearing_deg": 73.04808083008233,
+              "center_projects_at_actual_pan": false,
+              "center_projects_at_left_limit": true
+            },
+            {
+              "row": "left outer",
+              "index": 51,
+              "chassis_x_m": 0.9211351078889997,
+              "shaft_bearing_deg": 37.73158279727217,
+              "center_projects_at_actual_pan": true,
+              "center_projects_at_left_limit": true
+            },
+            {
+              "row": "east inner bulb divider",
+              "index": 1,
+              "chassis_x_m": -0.19939125274278674,
+              "shaft_bearing_deg": 96.04065650845298,
+              "center_projects_at_actual_pan": false,
+              "center_projects_at_left_limit": true
+            },
+            {
+              "row": "east inner bulb divider",
+              "index": 3,
+              "chassis_x_m": 0.07981585636575364,
+              "shaft_bearing_deg": 68.80699733413117,
+              "center_projects_at_actual_pan": true,
+              "center_projects_at_left_limit": true
+            }
+          ]
+        },
+        {
+          "sequence": 410,
+          "actual_pan_deg": 59.99999999999999,
+          "cones": [
+            {
+              "row": "left outer",
+              "index": 50,
+              "chassis_x_m": 0.3234045760440887,
+              "shaft_bearing_deg": 77.21268102044196,
+              "center_projects_at_actual_pan": true,
+              "center_projects_at_left_limit": true
+            },
+            {
+              "row": "left outer",
+              "index": 51,
+              "chassis_x_m": 0.7654788041236485,
+              "shaft_bearing_deg": 41.9260878334463,
+              "center_projects_at_actual_pan": true,
+              "center_projects_at_left_limit": true
+            },
+            {
+              "row": "east inner bulb divider",
+              "index": 1,
+              "chassis_x_m": -0.349856117653701,
+              "shaft_bearing_deg": 103.44352429191555,
+              "center_projects_at_actual_pan": true,
+              "center_projects_at_left_limit": true
+            },
+            {
+              "row": "east inner bulb divider",
+              "index": 3,
+              "chassis_x_m": -0.08095726554273203,
+              "shaft_bearing_deg": 90.1341179789587,
+              "center_projects_at_actual_pan": true,
+              "center_projects_at_left_limit": true
+            }
+          ]
+        }
+      ],
+      "first_positive_half_metre_bound": 353,
+      "stopped_pose_bound": {
+        "forward_travel_m": 0.5,
+        "initial_rear_inside_m": 0.6912776290302067,
+        "heading_to_outward_normal_deg": 15.361053210180241,
+        "rear_advance_at_least_m": 0.38998995629621325,
+        "body_beyond_rear_at_least_m": 0.3529756336039733,
+        "protrusion_at_least_m": 0.05168796086997984
+      },
+      "survey_drive": {
+        "minimum_swept_body_to_cone_flange_m": 0.034049520080254074,
+        "minimum_swept_row_margin_m": 0.01175811074610171,
+        "sampled_row_intersection": false,
+        "switched_at_frame": 348,
+        "cruise_m_s": 1.0,
+        "time_to_mouth_s": 9.766666666666667,
+        "visit": {
+          "end": "east",
+          "entry_arm": "right",
+          "exit_arm": "left",
+          "apex_reached": true,
+          "legal_return": true
+        },
+        "lookahead_along_route_m": 0.4
+      },
+      "early_survey_drive": {
+        "minimum_swept_body_to_cone_flange_m": 0.07241183098314632,
+        "minimum_swept_row_margin_m": 0.03870042324106414,
+        "sampled_row_intersection": false,
+        "switched_at_frame": 335,
+        "cruise_m_s": 1.0,
+        "time_to_mouth_s": 10.033333333333335,
+        "visit": {
+          "end": "east",
+          "entry_arm": "right",
+          "exit_arm": "left",
+          "apex_reached": true,
+          "legal_return": true
+        },
+        "lookahead_circle_radius_m": 1.0
+      }
+    },
+    {
+      "run": "autonomy-20261130T032650Z-1rjbcb23",
+      "max_steer_rad": 0.45,
+      "min_rear_radius_m": 0.6624503556163881,
+      "seam_max_vertex_outside_m": 0.0,
+      "measured": [
+        {
+          "sequence": 335,
+          "chain": [
+            {
+              "track": 37,
+              "row": "east inner bulb divider",
+              "index": 5,
+              "residual_m": 0.02358285789420558
+            },
+            {
+              "track": 43,
+              "row": "east inner bulb divider",
+              "index": 3,
+              "residual_m": 0.021723941498314435
+            },
+            {
+              "track": 46,
+              "row": "left outer",
+              "index": 51,
+              "residual_m": 0.022171086445767933
+            }
+          ],
+          "survey_circle_target_base_xy_m": [
+            0.7600418065447068,
+            0.3918202064850052
+          ],
+          "survey_circle_steering_deg": 14.0774853403539,
+          "yaw_minus_survey_tangent_deg": 10.180542251554703,
+          "body_row_gap_m": 0.17080183058150986,
+          "body_flange_gap_m": 0.12830183058150985
+        },
+        {
+          "sequence": 347,
+          "chain": [
+            {
+              "track": 48,
+              "row": "east inner bulb divider",
+              "index": 4,
+              "residual_m": 0.01797596323756224
+            },
+            {
+              "track": 43,
+              "row": "east inner bulb divider",
+              "index": 3,
+              "residual_m": 0.02105159068068019
+            },
+            {
+              "track": 46,
+              "row": "left outer",
+              "index": 51,
+              "residual_m": 0.021382249671986906
+            }
+          ],
+          "survey_circle_target_base_xy_m": [
+            0.5939160517888744,
+            0.6569707656015413
+          ],
+          "survey_circle_steering_deg": 22.804868851760002,
+          "yaw_minus_survey_tangent_deg": -6.991110267219712,
+          "body_row_gap_m": 0.17025272341623066,
+          "body_flange_gap_m": 0.12775272341623067
+        },
+        {
+          "sequence": 348,
+          "chain": [],
+          "survey_circle_target_base_xy_m": [
+            0.5744801044963236,
+            0.6786302204434087
+          ],
+          "survey_circle_steering_deg": 23.476431345135225,
+          "yaw_minus_survey_tangent_deg": -8.962537774458573,
+          "body_row_gap_m": 0.17933413595892372,
+          "body_flange_gap_m": 0.13811905842207725
+        },
+        {
+          "sequence": 358,
+          "chain": [],
+          "survey_circle_target_base_xy_m": [
+            0.4120979154060067,
+            0.8201853297810816
+          ],
+          "survey_circle_steering_deg": 25.783100780887047,
+          "yaw_minus_survey_tangent_deg": -20.140454349821585,
+          "body_row_gap_m": 0.13793003280733548,
+          "body_flange_gap_m": 0.17704629818044892
+        }
+      ],
+      "sightlines": [
+        {
+          "sequence": 320,
+          "actual_pan_deg": 22.3597838915371,
+          "cones": [
+            {
+              "row": "left outer",
+              "index": 50,
+              "chassis_x_m": 0.35337888888412117,
+              "shaft_bearing_deg": 78.28367410218141,
+              "center_projects_at_actual_pan": false,
+              "center_projects_at_left_limit": true
+            },
+            {
+              "row": "left outer",
+              "index": 51,
+              "chassis_x_m": 1.2631579904257801,
+              "shaft_bearing_deg": 47.266787384412766,
+              "center_projects_at_actual_pan": true,
+              "center_projects_at_left_limit": true
+            },
+            {
+              "row": "east inner bulb divider",
+              "index": 1,
+              "chassis_x_m": 0.11941984929271729,
+              "shaft_bearing_deg": 80.44488435416332,
+              "center_projects_at_actual_pan": false,
+              "center_projects_at_left_limit": true
+            },
+            {
+              "row": "east inner bulb divider",
+              "index": 3,
+              "chassis_x_m": 0.7255438688228858,
+              "shaft_bearing_deg": 41.47819347313748,
+              "center_projects_at_actual_pan": true,
+              "center_projects_at_left_limit": true
+            }
+          ]
+        },
+        {
+          "sequence": 348,
+          "actual_pan_deg": 18.747415246706076,
+          "cones": [
+            {
+              "row": "left outer",
+              "index": 50,
+              "chassis_x_m": 0.46420655532585453,
+              "shaft_bearing_deg": 73.05407561344352,
+              "center_projects_at_actual_pan": false,
+              "center_projects_at_left_limit": true
+            },
+            {
+              "row": "left outer",
+              "index": 51,
+              "chassis_x_m": 0.9208975120757393,
+              "shaft_bearing_deg": 37.729538959077225,
+              "center_projects_at_actual_pan": true,
+              "center_projects_at_left_limit": true
+            },
+            {
+              "row": "east inner bulb divider",
+              "index": 1,
+              "chassis_x_m": -0.19964508608015885,
+              "shaft_bearing_deg": 96.05496157928204,
+              "center_projects_at_actual_pan": false,
+              "center_projects_at_left_limit": true
+            },
+            {
+              "row": "east inner bulb divider",
+              "index": 3,
+              "chassis_x_m": 0.07959490818588325,
+              "shaft_bearing_deg": 68.82060872867405,
+              "center_projects_at_actual_pan": true,
+              "center_projects_at_left_limit": true
+            }
+          ]
+        },
+        {
+          "sequence": 410,
+          "actual_pan_deg": 59.99999999999999,
+          "cones": [
+            {
+              "row": "left outer",
+              "index": 50,
+              "chassis_x_m": 0.32310253926056187,
+              "shaft_bearing_deg": 77.22018284461957,
+              "center_projects_at_actual_pan": true,
+              "center_projects_at_left_limit": true
+            },
+            {
+              "row": "left outer",
+              "index": 51,
+              "chassis_x_m": 0.7652316882430334,
+              "shaft_bearing_deg": 41.92582497739247,
+              "center_projects_at_actual_pan": true,
+              "center_projects_at_left_limit": true
+            },
+            {
+              "row": "east inner bulb divider",
+              "index": 1,
+              "chassis_x_m": -0.35012317155204237,
+              "shaft_bearing_deg": 103.45966600782705,
+              "center_projects_at_actual_pan": true,
+              "center_projects_at_left_limit": true
+            },
+            {
+              "row": "east inner bulb divider",
+              "index": 3,
+              "chassis_x_m": -0.08118548060428982,
+              "shaft_bearing_deg": 90.16620355625982,
+              "center_projects_at_actual_pan": true,
+              "center_projects_at_left_limit": true
+            }
+          ]
+        }
+      ],
+      "first_positive_half_metre_bound": 353,
+      "stopped_pose_bound": {
+        "forward_travel_m": 0.5,
+        "initial_rear_inside_m": 0.6911526909621015,
+        "heading_to_outward_normal_deg": 15.357962420085938,
+        "rear_advance_at_least_m": 0.3900057994787402,
+        "body_beyond_rear_at_least_m": 0.352991819414314,
+        "protrusion_at_least_m": 0.051844927930952744
+      },
+      "survey_drive": {
+        "minimum_swept_body_to_cone_flange_m": 0.033731401644651084,
+        "minimum_swept_row_margin_m": 0.011549506261763817,
+        "sampled_row_intersection": false,
+        "switched_at_frame": 348,
+        "cruise_m_s": 1.0,
+        "time_to_mouth_s": 9.766666666666667,
+        "visit": {
+          "end": "east",
+          "entry_arm": "right",
+          "exit_arm": "left",
+          "apex_reached": true,
+          "legal_return": true
+        },
+        "lookahead_along_route_m": 0.4
+      },
+      "early_survey_drive": {
+        "minimum_swept_body_to_cone_flange_m": 0.07219933497492778,
+        "minimum_swept_row_margin_m": 0.0387107278540969,
+        "sampled_row_intersection": false,
+        "switched_at_frame": 335,
+        "cruise_m_s": 1.0,
+        "time_to_mouth_s": 10.033333333333335,
+        "visit": {
+          "end": "east",
+          "entry_arm": "right",
+          "exit_arm": "left",
+          "apex_reached": true,
+          "legal_return": true
+        },
+        "lookahead_circle_radius_m": 1.0
+      }
+    }
+  ]
+}

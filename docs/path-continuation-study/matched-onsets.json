@@ -1,0 +1,640 @@
+{
+  "method": "Exact baseline replay through each published drive-to-stop onset, or through the published finish for runs with no onset. Run both constructors on identical archived inputs. Discard each changed command and restore the verified baseline state before evaluating later episodes. Each swept-clearance probe executes one proposed command from the logged pose and actuators, then brakes to rest. It does not predict future sensor feedback or assess full-course success.",
+  "source_sha256": "849e4af6f66c32113908b6ea4f3949ef850967a16dd47f83eeae3d54867fd431",
+  "archived_profile_sha256": "545d0e692916141b43ab66bbdeaee77224f160392b320da15c6ecada08aa1eaa",
+  "continuation_parameters": {
+    "enabled": false,
+    "max_duration_s": 2.0,
+    "max_speed_m_s": 0.4,
+    "max_sigma_m": 0.08,
+    "max_residual_m": 0.1
+  },
+  "runs": [
+    {
+      "case": "fork-gap3",
+      "mode": "adaptive",
+      "run": "autonomy-20261130T150141Z-28fuzi9u",
+      "published_task_exposures": 906,
+      "matched_prefix_captures": 906,
+      "stopped_before_first_motion": 1,
+      "stop_onsets": 0,
+      "activations": [],
+      "rejections": [],
+      "events": []
+    },
+    {
+      "case": "fork-gap3-approach",
+      "mode": "adaptive",
+      "run": "autonomy-20261130T145910Z-i5ln1bsq",
+      "published_task_exposures": 1500,
+      "matched_prefix_captures": 210,
+      "stopped_before_first_motion": 1,
+      "stop_onsets": 2,
+      "activations": [
+        94
+      ],
+      "rejections": [
+        210
+      ],
+      "events": [
+        {
+          "saved_path": true,
+          "previous_path_mode": "bilateral_delaunay",
+          "anchor_ids": [
+            4,
+            5,
+            7,
+            10
+          ],
+          "matched_ids": [
+            4,
+            5,
+            10
+          ],
+          "matched_sides": [
+            -1,
+            1
+          ],
+          "max_predicted_anchor_residual_m": 0.0031828673753861083,
+          "max_posterior_std_m": 0.01329813000976445,
+          "action": "path_continuation",
+          "speed_m_s": 0.4,
+          "steering_rad": -0.020467007223433458,
+          "sequence": 94,
+          "recorded_stopped_captures": 102,
+          "baseline_brake": {
+            "minimum_swept_body_to_cone_flange_m": 0.32530143050583926,
+            "minimum_swept_row_margin_m": 0.3328313699056078,
+            "sampled_row_intersection": false
+          },
+          "candidate_one_capture_then_brake": {
+            "minimum_swept_body_to_cone_flange_m": 0.3252774789096449,
+            "minimum_swept_row_margin_m": 0.33280741830941346,
+            "sampled_row_intersection": false
+          }
+        },
+        {
+          "saved_path": false,
+          "action": "none",
+          "speed_m_s": 0.0,
+          "steering_rad": 0.0,
+          "sequence": 210,
+          "recorded_stopped_captures": 1291,
+          "preceding_row_tracks": [
+            {
+              "id": 4,
+              "hits": 145,
+              "unseen_s": 0.0,
+              "major_std_m": 0.010913022670065784
+            },
+            {
+              "id": 10,
+              "hits": 125,
+              "unseen_s": 0.1,
+              "major_std_m": 0.01061765176860079
+            },
+            {
+              "id": 23,
+              "hits": 1,
+              "unseen_s": 0.4333333333333333,
+              "major_std_m": 0.031740560348261705
+            }
+          ],
+          "baseline_brake": {
+            "minimum_swept_body_to_cone_flange_m": 0.3714014782870443,
+            "minimum_swept_row_margin_m": 0.37308584578159426,
+            "sampled_row_intersection": false
+          },
+          "candidate_one_capture_then_brake": {
+            "minimum_swept_body_to_cone_flange_m": 0.3714014782870443,
+            "minimum_swept_row_margin_m": 0.37308584578159426,
+            "sampled_row_intersection": false
+          }
+        }
+      ]
+    },
+    {
+      "case": "fork-gap3-approach",
+      "mode": "fixed",
+      "run": "autonomy-20261130T145910Z-891817ds",
+      "published_task_exposures": 1500,
+      "matched_prefix_captures": 204,
+      "stopped_before_first_motion": 1,
+      "stop_onsets": 2,
+      "activations": [
+        88
+      ],
+      "rejections": [
+        204
+      ],
+      "events": [
+        {
+          "saved_path": true,
+          "previous_path_mode": "bilateral_delaunay",
+          "anchor_ids": [
+            4,
+            5,
+            6,
+            10
+          ],
+          "matched_ids": [
+            4,
+            5,
+            10
+          ],
+          "matched_sides": [
+            -1,
+            1
+          ],
+          "max_predicted_anchor_residual_m": 0.0035515773839174952,
+          "max_posterior_std_m": 0.013286693111485446,
+          "action": "path_continuation",
+          "speed_m_s": 0.4,
+          "steering_rad": -0.019576780350068226,
+          "sequence": 88,
+          "recorded_stopped_captures": 102,
+          "baseline_brake": {
+            "minimum_swept_body_to_cone_flange_m": 0.32374729179124323,
+            "minimum_swept_row_margin_m": 0.3350994090131338,
+            "sampled_row_intersection": false
+          },
+          "candidate_one_capture_then_brake": {
+            "minimum_swept_body_to_cone_flange_m": 0.3237233400043292,
+            "minimum_swept_row_margin_m": 0.33507545722621973,
+            "sampled_row_intersection": false
+          }
+        },
+        {
+          "saved_path": false,
+          "action": "none",
+          "speed_m_s": 0.0,
+          "steering_rad": 0.0,
+          "sequence": 204,
+          "recorded_stopped_captures": 1297,
+          "preceding_row_tracks": [
+            {
+              "id": 4,
+              "hits": 139,
+              "unseen_s": 0.0,
+              "major_std_m": 0.011596108166153415
+            },
+            {
+              "id": 10,
+              "hits": 118,
+              "unseen_s": 0.16666666666666666,
+              "major_std_m": 0.012459565109621562
+            },
+            {
+              "id": 22,
+              "hits": 1,
+              "unseen_s": 0.4333333333333333,
+              "major_std_m": 0.032211007150957566
+            }
+          ],
+          "baseline_brake": {
+            "minimum_swept_body_to_cone_flange_m": 0.37409185959898933,
+            "minimum_swept_row_margin_m": 0.38707006520840453,
+            "sampled_row_intersection": false
+          },
+          "candidate_one_capture_then_brake": {
+            "minimum_swept_body_to_cone_flange_m": 0.37409185959898933,
+            "minimum_swept_row_margin_m": 0.38707006520840453,
+            "sampled_row_intersection": false
+          }
+        }
+      ]
+    },
+    {
+      "case": "fork-gap3",
+      "mode": "fixed",
+      "run": "autonomy-20261130T150141Z-j9pp5fkc",
+      "published_task_exposures": 895,
+      "matched_prefix_captures": 895,
+      "stopped_before_first_motion": 1,
+      "stop_onsets": 0,
+      "activations": [],
+      "rejections": [],
+      "events": []
+    },
+    {
+      "case": "full-s-gap3",
+      "mode": "adaptive",
+      "run": "autonomy-20261130T150340Z-joeo3l1q",
+      "published_task_exposures": 3050,
+      "matched_prefix_captures": 702,
+      "stopped_before_first_motion": 1,
+      "stop_onsets": 3,
+      "activations": [
+        78,
+        695
+      ],
+      "rejections": [
+        702
+      ],
+      "events": [
+        {
+          "saved_path": true,
+          "previous_path_mode": "single_boundary",
+          "anchor_ids": [
+            3,
+            6,
+            7,
+            12,
+            13
+          ],
+          "matched_ids": [
+            3,
+            7,
+            12,
+            13
+          ],
+          "matched_sides": [
+            -1
+          ],
+          "max_predicted_anchor_residual_m": 0.0027042588747760075,
+          "max_posterior_std_m": 0.017387838322697486,
+          "action": "path_continuation",
+          "speed_m_s": 0.4,
+          "steering_rad": 0.06816063434696934,
+          "sequence": 78,
+          "recorded_stopped_captures": 5,
+          "baseline_brake": {
+            "minimum_swept_body_to_cone_flange_m": 0.13583336610666366,
+            "minimum_swept_row_margin_m": 0.17833336610666367,
+            "sampled_row_intersection": false
+          },
+          "candidate_one_capture_then_brake": {
+            "minimum_swept_body_to_cone_flange_m": 0.13581013477811846,
+            "minimum_swept_row_margin_m": 0.17831013477811847,
+            "sampled_row_intersection": false
+          }
+        },
+        {
+          "saved_path": true,
+          "previous_path_mode": "bilateral_delaunay",
+          "anchor_ids": [
+            63,
+            64,
+            65,
+            66,
+            67
+          ],
+          "matched_ids": [
+            64,
+            67
+          ],
+          "matched_sides": [
+            -1,
+            1
+          ],
+          "max_predicted_anchor_residual_m": 0.0045743642563694925,
+          "max_posterior_std_m": 0.013453385752626286,
+          "action": "path_continuation",
+          "speed_m_s": 0.4,
+          "steering_rad": -0.03725823017211376,
+          "sequence": 695,
+          "recorded_stopped_captures": 4,
+          "baseline_brake": {
+            "minimum_swept_body_to_cone_flange_m": 0.6157598564036921,
+            "minimum_swept_row_margin_m": 0.6511060526930394,
+            "sampled_row_intersection": false
+          },
+          "candidate_one_capture_then_brake": {
+            "minimum_swept_body_to_cone_flange_m": 0.6157369766979821,
+            "minimum_swept_row_margin_m": 0.6510831729873294,
+            "sampled_row_intersection": false
+          }
+        },
+        {
+          "saved_path": true,
+          "previous_path_mode": "single_boundary",
+          "anchor_ids": [
+            63,
+            64,
+            66
+          ],
+          "matched_ids": [
+            64
+          ],
+          "matched_sides": [
+            -1
+          ],
+          "max_predicted_anchor_residual_m": 0.002264982319104544,
+          "max_posterior_std_m": 0.011893363350751444,
+          "rejected_by": "len(ids) < 2 or (self.mode == 'bilateral_delaunay' and {self.sides[i] for i in ids} != {-1, 1})",
+          "action": "none",
+          "speed_m_s": 0.0,
+          "steering_rad": 0.0,
+          "sequence": 702,
+          "recorded_stopped_captures": 2349,
+          "baseline_brake": {
+            "minimum_swept_body_to_cone_flange_m": 0.6016957809331058,
+            "minimum_swept_row_margin_m": 0.6441957809331058,
+            "sampled_row_intersection": false
+          },
+          "candidate_one_capture_then_brake": {
+            "minimum_swept_body_to_cone_flange_m": 0.6016957809331058,
+            "minimum_swept_row_margin_m": 0.6441957809331058,
+            "sampled_row_intersection": false
+          }
+        }
+      ]
+    },
+    {
+      "case": "full-s-gap3",
+      "mode": "fixed",
+      "run": "autonomy-20261130T150340Z-hbaph0vh",
+      "published_task_exposures": 3050,
+      "matched_prefix_captures": 341,
+      "stopped_before_first_motion": 1,
+      "stop_onsets": 3,
+      "activations": [
+        73,
+        284
+      ],
+      "rejections": [
+        341
+      ],
+      "events": [
+        {
+          "saved_path": true,
+          "previous_path_mode": "single_boundary",
+          "anchor_ids": [
+            3,
+            6,
+            7,
+            12,
+            13
+          ],
+          "matched_ids": [
+            3,
+            7,
+            12,
+            13
+          ],
+          "matched_sides": [
+            -1
+          ],
+          "max_predicted_anchor_residual_m": 0.00249783715432549,
+          "max_posterior_std_m": 0.0168533690586714,
+          "action": "path_continuation",
+          "speed_m_s": 0.4,
+          "steering_rad": 0.0629742092759181,
+          "sequence": 73,
+          "recorded_stopped_captures": 4,
+          "baseline_brake": {
+            "minimum_swept_body_to_cone_flange_m": 0.1440796670405503,
+            "minimum_swept_row_margin_m": 0.17332933763438332,
+            "sampled_row_intersection": false
+          },
+          "candidate_one_capture_then_brake": {
+            "minimum_swept_body_to_cone_flange_m": 0.14404179559337246,
+            "minimum_swept_row_margin_m": 0.16989779945760855,
+            "sampled_row_intersection": false
+          }
+        },
+        {
+          "saved_path": true,
+          "previous_path_mode": "single_boundary",
+          "anchor_ids": [
+            24,
+            27,
+            31
+          ],
+          "matched_ids": [
+            27,
+            31
+          ],
+          "matched_sides": [
+            -1
+          ],
+          "max_predicted_anchor_residual_m": 0.0029166158437708037,
+          "max_posterior_std_m": 0.013916317834863988,
+          "action": "path_continuation",
+          "speed_m_s": 0.4,
+          "steering_rad": -0.019529066759645556,
+          "sequence": 284,
+          "recorded_stopped_captures": 13,
+          "baseline_brake": {
+            "minimum_swept_body_to_cone_flange_m": 0.4458706255203853,
+            "minimum_swept_row_margin_m": 0.4607950822640898,
+            "sampled_row_intersection": false
+          },
+          "candidate_one_capture_then_brake": {
+            "minimum_swept_body_to_cone_flange_m": 0.44584307628172376,
+            "minimum_swept_row_margin_m": 0.4607675330254282,
+            "sampled_row_intersection": false
+          }
+        },
+        {
+          "saved_path": true,
+          "previous_path_mode": "single_boundary",
+          "anchor_ids": [
+            31,
+            34,
+            35,
+            36
+          ],
+          "matched_ids": [
+            31,
+            34,
+            35,
+            36
+          ],
+          "matched_sides": [
+            -1
+          ],
+          "max_predicted_anchor_residual_m": 0.003135328895546803,
+          "max_posterior_std_m": 0.0184397294975225,
+          "rejected_by": "target is None or not clear_pursuit_arc(steer, sweep_distance, positions) or any((not clear_segment(a, b, positions) for a, b in zip(path, path[1:]) if np.linalg.norm(b - a) > 1e-09))",
+          "target_found": true,
+          "body_sweep_clear": false,
+          "blocked_segments": [],
+          "action": "none",
+          "speed_m_s": 0.0,
+          "steering_rad": 0.0,
+          "sequence": 341,
+          "recorded_stopped_captures": 2710,
+          "baseline_brake": {
+            "minimum_swept_body_to_cone_flange_m": 0.09479195717689082,
+            "minimum_swept_row_margin_m": -0.00039115646258503655,
+            "sampled_row_intersection": true
+          },
+          "candidate_one_capture_then_brake": {
+            "minimum_swept_body_to_cone_flange_m": 0.09479195717689082,
+            "minimum_swept_row_margin_m": -0.00039115646258503655,
+            "sampled_row_intersection": true
+          }
+        }
+      ]
+    },
+    {
+      "case": "round-trip",
+      "mode": "adaptive",
+      "run": "autonomy-20261130T150842Z-9tghh0nw",
+      "published_task_exposures": 4500,
+      "matched_prefix_captures": 1789,
+      "stopped_before_first_motion": 2,
+      "stop_onsets": 1,
+      "activations": [
+        1789
+      ],
+      "rejections": [],
+      "events": [
+        {
+          "saved_path": true,
+          "previous_path_mode": "single_boundary",
+          "anchor_ids": [
+            187,
+            188,
+            190
+          ],
+          "matched_ids": [
+            188,
+            190
+          ],
+          "matched_sides": [
+            1
+          ],
+          "max_predicted_anchor_residual_m": 0.02069847555553981,
+          "max_posterior_std_m": 0.011584441981292297,
+          "action": "path_continuation",
+          "speed_m_s": 0.4,
+          "steering_rad": 0.07251598592937346,
+          "sequence": 1789,
+          "recorded_stopped_captures": 2712,
+          "baseline_brake": {
+            "minimum_swept_body_to_cone_flange_m": 0.3429693983385387,
+            "minimum_swept_row_margin_m": 0.3310053716680441,
+            "sampled_row_intersection": false
+          },
+          "candidate_one_capture_then_brake": {
+            "minimum_swept_body_to_cone_flange_m": 0.34294803169740634,
+            "minimum_swept_row_margin_m": 0.3309840050269118,
+            "sampled_row_intersection": false
+          }
+        }
+      ]
+    },
+    {
+      "case": "round-trip",
+      "mode": "fixed",
+      "run": "autonomy-20261130T150842Z-zyi0tt7t",
+      "published_task_exposures": 4500,
+      "matched_prefix_captures": 1775,
+      "stopped_before_first_motion": 2,
+      "stop_onsets": 1,
+      "activations": [
+        1775
+      ],
+      "rejections": [],
+      "events": [
+        {
+          "saved_path": true,
+          "previous_path_mode": "single_boundary",
+          "anchor_ids": [
+            184,
+            185,
+            187
+          ],
+          "matched_ids": [
+            185,
+            187
+          ],
+          "matched_sides": [
+            1
+          ],
+          "max_predicted_anchor_residual_m": 0.021464747848434853,
+          "max_posterior_std_m": 0.011588919788425349,
+          "action": "path_continuation",
+          "speed_m_s": 0.4,
+          "steering_rad": 0.07284516621681279,
+          "sequence": 1775,
+          "recorded_stopped_captures": 2726,
+          "baseline_brake": {
+            "minimum_swept_body_to_cone_flange_m": 0.3431781529090578,
+            "minimum_swept_row_margin_m": 0.3321000274464103,
+            "sampled_row_intersection": false
+          },
+          "candidate_one_capture_then_brake": {
+            "minimum_swept_body_to_cone_flange_m": 0.34315453298551685,
+            "minimum_swept_row_margin_m": 0.3320764075228694,
+            "sampled_row_intersection": false
+          }
+        }
+      ]
+    },
+    {
+      "case": "single-row-irregular",
+      "mode": "adaptive",
+      "run": "autonomy-20261130T145202Z-f68vejdr",
+      "published_task_exposures": 389,
+      "matched_prefix_captures": 389,
+      "stopped_before_first_motion": 2,
+      "stop_onsets": 0,
+      "activations": [],
+      "rejections": [],
+      "events": []
+    },
+    {
+      "case": "single-row-irregular",
+      "mode": "fixed",
+      "run": "autonomy-20261130T145203Z-o5gtd80b",
+      "published_task_exposures": 379,
+      "matched_prefix_captures": 379,
+      "stopped_before_first_motion": 2,
+      "stop_onsets": 0,
+      "activations": [],
+      "rejections": [],
+      "events": []
+    },
+    {
+      "case": "single-row-left",
+      "mode": "adaptive",
+      "run": "autonomy-20261130T144945Z-x9l6s9qb",
+      "published_task_exposures": 372,
+      "matched_prefix_captures": 372,
+      "stopped_before_first_motion": 2,
+      "stop_onsets": 0,
+      "activations": [],
+      "rejections": [],
+      "events": []
+    },
+    {
+      "case": "single-row-left",
+      "mode": "fixed",
+      "run": "autonomy-20261130T144945Z-y6urmwuh",
+      "published_task_exposures": 365,
+      "matched_prefix_captures": 365,
+      "stopped_before_first_motion": 2,
+      "stop_onsets": 0,
+      "activations": [],
+      "rejections": [],
+      "events": []
+    },
+    {
+      "case": "single-row-right",
+      "mode": "adaptive",
+      "run": "autonomy-20261130T145053Z-z0u98327",
+      "published_task_exposures": 372,
+      "matched_prefix_captures": 372,
+      "stopped_before_first_motion": 2,
+      "stop_onsets": 0,
+      "activations": [],
+      "rejections": [],
+      "events": []
+    },
+    {
+      "case": "single-row-right",
+      "mode": "fixed",
+      "run": "autonomy-20261130T145054Z-in2t0dz7",
+      "published_task_exposures": 365,
+      "matched_prefix_captures": 365,
+      "stopped_before_first_motion": 2,
+      "stop_onsets": 0,
+      "activations": [],
+      "rejections": [],
+      "events": []
+    }
+  ]
+}

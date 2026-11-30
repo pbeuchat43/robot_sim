@@ -1,0 +1,2774 @@
+{
+  "policy_sha256": "e088bfdfeffc088f59b9c6cee240496cab5dbb95600f2b4e56456f1574733c49",
+  "plant_sha256": "fb28a2b79dec264f737401d213ece09272540532a0369b57872f662bf0fde850",
+  "survey_sha256": "a581eb3a9caf013fd027d3ea8defaeadaae5b01ddf60c0ccbd0815fd15de282e",
+  "runner_sha256": "8a6c704448ff882ad7664d41c8e7575450303d285555c035d30b5ececbd2b89e",
+  "settings": {
+    "control_hz": 10.0,
+    "plant": "limited",
+    "plant_substeps_per_second": 200,
+    "speed_m_s": 1.0,
+    "adaptive": false,
+    "forward_fan_half_angle_deg": 45.0,
+    "observation_x_min_m": 0.25,
+    "observation_x_max_m": 4.0,
+    "control_delay_s": 0.0,
+    "cone_flange_radius_m": 0.0425,
+    "body_length_m": 0.56,
+    "body_width_m": 0.29,
+    "rear_to_body_midpoint_m": 0.16,
+    "minimum_stationary_stop_duration_s": 3.0,
+    "offset_scoring_station_range_m": [
+      28.0,
+      50.0
+    ],
+    "one_row_station_range_m": [
+      24.0,
+      55.0
+    ],
+    "observations": "Exact anonymous cone centers sorted by measured range and exact relative body motion. No images, occlusion or detector.",
+    "right_hand_variant": "Reflection of the entire S course and spawn through the world X axis.",
+    "minimum_clearance": "Full body against physical cone disks at plant endpoints with a swept bound. Inconclusive intervals use up to 64 times finer spacing on the exact same subarcs.",
+    "verified_rejoin": "All selected gate track positions match physical cone centers within 0.1 mm, with opposite true rows for every gate, continuously for at least 3 m after station 55.",
+    "offset_measurement": "Signed perpendicular rear-axle distance to the realized piecewise-linear marked row.",
+    "progress": "Rear axle projected onto the nominal centerline. Finish gate is four metres before the open survey end by default."
+  },
+  "trials": [
+    {
+      "placement": "clean",
+      "start": "cold",
+      "marked_side": "left",
+      "offset_mode": "baseline",
+      "outcome": "stopped",
+      "clean_finish": false,
+      "frames": 30,
+      "first_drive_frame": null,
+      "first_stop_after_motion": null,
+      "start_station_m": 28.0,
+      "end_station_m": 27.999994624398006,
+      "maximum_station_m": 28.0,
+      "rear_axle_travel_m": 0.0,
+      "finish_gate_station_m": 85.24998476027929,
+      "reached_after_rejoin_gate": false,
+      "first_verified_bilateral_after_gap_station_m": null,
+      "verified_three_metre_bilateral_run": null,
+      "handover": {
+        "first_grounded_bilateral_station_m": null,
+        "first_grounded_change_steering_deg": null,
+        "max_step_change_steering_deg_50_to_58m": null,
+        "min_swept_cone_clearance_m_50_to_58m": null
+      },
+      "min_sampled_body_to_cone_flange_m": 0.6112254413231746,
+      "min_swept_body_to_cone_flange_lower_bound_m": 0.6112254413231746,
+      "tightest_approach": {
+        "station_m": 27.999994624398006,
+        "cone_index_zero_based": 42,
+        "physical_cone_xy": [
+          18.55083656372163,
+          6.618735839947224
+        ],
+        "survey_row": "left continuous outer"
+      },
+      "min_swept_body_to_marked_row_lower_bound_m": 0.6524709757030562,
+      "min_signed_inward_rear_offset_in_gap_m": 0.798882874766648,
+      "interior_offset_to_physical_row": null,
+      "interior_commanded_offset": null,
+      "interior_remembered_width": null,
+      "interior_absolute_offset_error": null,
+      "peak_abs_command_steering_deg": 0.0,
+      "mode_counts": {
+        "stopped": 30
+      },
+      "interior_mode_counts": {
+        "stopped": 1
+      },
+      "interior_inferred_side_counts": {},
+      "interior_unverified_bilateral_frames": 0,
+      "correct_interior_side": false,
+      "transitions": [
+        {
+          "frame": 0,
+          "station_m": 28.0,
+          "mode": "stopped",
+          "reason": "insufficient_forward_corridor"
+        }
+      ],
+      "last_decision": {
+        "state": "stopped",
+        "reason": "insufficient_forward_corridor",
+        "detected_cones": 5,
+        "tracks": 5,
+        "boundary_source": null,
+        "capture_body_xy_yaw": [
+          17.81967206,
+          6.24164838,
+          -0.85274781
+        ],
+        "visible_cones_xy_base_m": [
+          [
+            0.9255,
+            0.7883
+          ],
+          [
+            1.5919,
+            0.7695
+          ],
+          [
+            2.2707,
+            0.7412
+          ],
+          [
+            3.0185,
+            0.699
+          ],
+          [
+            3.7189,
+            0.6487
+          ]
+        ]
+      }
+    },
+    {
+      "placement": "clean",
+      "start": "cold",
+      "marked_side": "right",
+      "offset_mode": "baseline",
+      "outcome": "stopped",
+      "clean_finish": false,
+      "frames": 30,
+      "first_drive_frame": null,
+      "first_stop_after_motion": null,
+      "start_station_m": 28.0,
+      "end_station_m": 27.999994624398006,
+      "maximum_station_m": 28.0,
+      "rear_axle_travel_m": 0.0,
+      "finish_gate_station_m": 85.24998476027929,
+      "reached_after_rejoin_gate": false,
+      "first_verified_bilateral_after_gap_station_m": null,
+      "verified_three_metre_bilateral_run": null,
+      "handover": {
+        "first_grounded_bilateral_station_m": null,
+        "first_grounded_change_steering_deg": null,
+        "max_step_change_steering_deg_50_to_58m": null,
+        "min_swept_cone_clearance_m_50_to_58m": null
+      },
+      "min_sampled_body_to_cone_flange_m": 0.6112254413231746,
+      "min_swept_body_to_cone_flange_lower_bound_m": 0.6112254413231746,
+      "tightest_approach": {
+        "station_m": 27.999994624398006,
+        "cone_index_zero_based": 42,
+        "physical_cone_xy": [
+          18.55083656372163,
+          -6.618735839947224
+        ],
+        "survey_row": "left continuous outer"
+      },
+      "min_swept_body_to_marked_row_lower_bound_m": 0.6524709757030562,
+      "min_signed_inward_rear_offset_in_gap_m": 0.798882874766648,
+      "interior_offset_to_physical_row": null,
+      "interior_commanded_offset": null,
+      "interior_remembered_width": null,
+      "interior_absolute_offset_error": null,
+      "peak_abs_command_steering_deg": 0.0,
+      "mode_counts": {
+        "stopped": 30
+      },
+      "interior_mode_counts": {
+        "stopped": 1
+      },
+      "interior_inferred_side_counts": {},
+      "interior_unverified_bilateral_frames": 0,
+      "correct_interior_side": false,
+      "transitions": [
+        {
+          "frame": 0,
+          "station_m": 28.0,
+          "mode": "stopped",
+          "reason": "insufficient_forward_corridor"
+        }
+      ],
+      "last_decision": {
+        "state": "stopped",
+        "reason": "insufficient_forward_corridor",
+        "detected_cones": 5,
+        "tracks": 5,
+        "boundary_source": null,
+        "capture_body_xy_yaw": [
+          17.81967206,
+          -6.24164838,
+          0.85274781
+        ],
+        "visible_cones_xy_base_m": [
+          [
+            0.9255,
+            -0.7883
+          ],
+          [
+            1.5919,
+            -0.7695
+          ],
+          [
+            2.2707,
+            -0.7412
+          ],
+          [
+            3.0185,
+            -0.699
+          ],
+          [
+            3.7189,
+            -0.6487
+          ]
+        ]
+      }
+    },
+    {
+      "placement": "clean",
+      "start": "approach",
+      "marked_side": "left",
+      "offset_mode": "baseline",
+      "outcome": "stopped",
+      "clean_finish": false,
+      "frames": 169,
+      "first_drive_frame": 0,
+      "first_stop_after_motion": {
+        "frame": 135,
+        "station_m": 25.19084766857316,
+        "reason": "insufficient_forward_corridor"
+      },
+      "start_station_m": 12.0,
+      "end_station_m": 25.35657869933789,
+      "maximum_station_m": 25.35657869933789,
+      "rear_axle_travel_m": 13.466674756191717,
+      "finish_gate_station_m": 85.24998476027929,
+      "reached_after_rejoin_gate": false,
+      "first_verified_bilateral_after_gap_station_m": null,
+      "verified_three_metre_bilateral_run": null,
+      "handover": {
+        "first_grounded_bilateral_station_m": null,
+        "first_grounded_change_steering_deg": null,
+        "max_step_change_steering_deg_50_to_58m": null,
+        "min_swept_cone_clearance_m_50_to_58m": null
+      },
+      "min_sampled_body_to_cone_flange_m": 0.32957030941012533,
+      "min_swept_body_to_cone_flange_lower_bound_m": 0.32915658400448305,
+      "tightest_approach": {
+        "station_m": 12.015125036593862,
+        "cone_index_zero_based": 145,
+        "physical_cone_xy": [
+          4.465221996909332,
+          10.565827886747238
+        ],
+        "survey_row": "right entry outer"
+      },
+      "min_swept_body_to_marked_row_lower_bound_m": 0.4465087435021612,
+      "min_signed_inward_rear_offset_in_gap_m": 0.5978589730852089,
+      "interior_offset_to_physical_row": null,
+      "interior_commanded_offset": null,
+      "interior_remembered_width": null,
+      "interior_absolute_offset_error": null,
+      "peak_abs_command_steering_deg": 4.649648229680354,
+      "mode_counts": {
+        "bilateral_delaunay": 55,
+        "single_boundary": 80,
+        "stopped": 34
+      },
+      "interior_mode_counts": {},
+      "interior_inferred_side_counts": {},
+      "interior_unverified_bilateral_frames": 0,
+      "correct_interior_side": false,
+      "transitions": [
+        {
+          "frame": 0,
+          "station_m": 12.0,
+          "mode": "bilateral_delaunay",
+          "reason": "supported_gate_path"
+        },
+        {
+          "frame": 55,
+          "station_m": 17.303,
+          "mode": "single_boundary",
+          "reason": "tracked_outer_boundary"
+        },
+        {
+          "frame": 135,
+          "station_m": 25.191,
+          "mode": "stopped",
+          "reason": "insufficient_forward_corridor"
+        }
+      ],
+      "last_decision": {
+        "state": "stopped",
+        "reason": "insufficient_forward_corridor",
+        "detected_cones": 5,
+        "tracks": 5,
+        "boundary_source": null,
+        "capture_body_xy_yaw": [
+          16.172888234737627,
+          8.328311963632219,
+          -0.7846726211389499
+        ],
+        "visible_cones_xy_base_m": [
+          [
+            0.8416,
+            0.5812
+          ],
+          [
+            1.4993,
+            0.5556
+          ],
+          [
+            2.2237,
+            0.5163
+          ],
+          [
+            2.8907,
+            0.4705
+          ],
+          [
+            3.6167,
+            0.4106
+          ]
+        ]
+      }
+    },
+    {
+      "placement": "clean",
+      "start": "approach",
+      "marked_side": "right",
+      "offset_mode": "baseline",
+      "outcome": "stopped",
+      "clean_finish": false,
+      "frames": 169,
+      "first_drive_frame": 0,
+      "first_stop_after_motion": {
+        "frame": 135,
+        "station_m": 25.19084766857316,
+        "reason": "insufficient_forward_corridor"
+      },
+      "start_station_m": 12.0,
+      "end_station_m": 25.35657869933789,
+      "maximum_station_m": 25.35657869933789,
+      "rear_axle_travel_m": 13.466674756191717,
+      "finish_gate_station_m": 85.24998476027929,
+      "reached_after_rejoin_gate": false,
+      "first_verified_bilateral_after_gap_station_m": null,
+      "verified_three_metre_bilateral_run": null,
+      "handover": {
+        "first_grounded_bilateral_station_m": null,
+        "first_grounded_change_steering_deg": null,
+        "max_step_change_steering_deg_50_to_58m": null,
+        "min_swept_cone_clearance_m_50_to_58m": null
+      },
+      "min_sampled_body_to_cone_flange_m": 0.32957030941012533,
+      "min_swept_body_to_cone_flange_lower_bound_m": 0.32915658400448305,
+      "tightest_approach": {
+        "station_m": 12.015125036593862,
+        "cone_index_zero_based": 145,
+        "physical_cone_xy": [
+          4.465221996909332,
+          -10.565827886747238
+        ],
+        "survey_row": "right entry outer"
+      },
+      "min_swept_body_to_marked_row_lower_bound_m": 0.4465087435021612,
+      "min_signed_inward_rear_offset_in_gap_m": 0.5978589730852089,
+      "interior_offset_to_physical_row": null,
+      "interior_commanded_offset": null,
+      "interior_remembered_width": null,
+      "interior_absolute_offset_error": null,
+      "peak_abs_command_steering_deg": 4.649648229680354,
+      "mode_counts": {
+        "bilateral_delaunay": 55,
+        "single_boundary": 80,
+        "stopped": 34
+      },
+      "interior_mode_counts": {},
+      "interior_inferred_side_counts": {},
+      "interior_unverified_bilateral_frames": 0,
+      "correct_interior_side": false,
+      "transitions": [
+        {
+          "frame": 0,
+          "station_m": 12.0,
+          "mode": "bilateral_delaunay",
+          "reason": "supported_gate_path"
+        },
+        {
+          "frame": 55,
+          "station_m": 17.303,
+          "mode": "single_boundary",
+          "reason": "tracked_outer_boundary"
+        },
+        {
+          "frame": 135,
+          "station_m": 25.191,
+          "mode": "stopped",
+          "reason": "insufficient_forward_corridor"
+        }
+      ],
+      "last_decision": {
+        "state": "stopped",
+        "reason": "insufficient_forward_corridor",
+        "detected_cones": 5,
+        "tracks": 5,
+        "boundary_source": null,
+        "capture_body_xy_yaw": [
+          16.172888234737627,
+          -8.328311963632219,
+          0.7846726211389499
+        ],
+        "visible_cones_xy_base_m": [
+          [
+            0.8416,
+            -0.5812
+          ],
+          [
+            1.4993,
+            -0.5556
+          ],
+          [
+            2.2237,
+            -0.5163
+          ],
+          [
+            2.8907,
+            -0.4705
+          ],
+          [
+            3.6167,
+            -0.4106
+          ]
+        ]
+      }
+    },
+    {
+      "placement": "clean",
+      "start": "wide_approach",
+      "marked_side": "left",
+      "offset_mode": "baseline",
+      "outcome": "stopped",
+      "clean_finish": false,
+      "frames": 30,
+      "first_drive_frame": null,
+      "first_stop_after_motion": null,
+      "start_station_m": 18.0,
+      "end_station_m": 18.0,
+      "maximum_station_m": 18.0,
+      "rear_axle_travel_m": 0.0,
+      "finish_gate_station_m": 85.24998476027929,
+      "reached_after_rejoin_gate": false,
+      "first_verified_bilateral_after_gap_station_m": null,
+      "verified_three_metre_bilateral_run": null,
+      "handover": {
+        "first_grounded_bilateral_station_m": null,
+        "first_grounded_change_steering_deg": null,
+        "max_step_change_steering_deg_50_to_58m": null,
+        "min_swept_cone_clearance_m_50_to_58m": null
+      },
+      "min_sampled_body_to_cone_flange_m": 0.5998324390211573,
+      "min_swept_body_to_cone_flange_lower_bound_m": 0.5998324390211573,
+      "tightest_approach": {
+        "station_m": 18.0,
+        "cone_index_zero_based": 27,
+        "physical_cone_xy": [
+          10.370429743712318,
+          12.957679279778805
+        ],
+        "survey_row": "left continuous outer"
+      },
+      "min_swept_body_to_marked_row_lower_bound_m": null,
+      "min_signed_inward_rear_offset_in_gap_m": null,
+      "interior_offset_to_physical_row": null,
+      "interior_commanded_offset": null,
+      "interior_remembered_width": null,
+      "interior_absolute_offset_error": null,
+      "peak_abs_command_steering_deg": 0.0,
+      "mode_counts": {
+        "stopped": 30
+      },
+      "interior_mode_counts": {},
+      "interior_inferred_side_counts": {},
+      "interior_unverified_bilateral_frames": 0,
+      "correct_interior_side": false,
+      "transitions": [
+        {
+          "frame": 0,
+          "station_m": 18.0,
+          "mode": "stopped",
+          "reason": "insufficient_forward_corridor"
+        }
+      ],
+      "last_decision": {
+        "state": "stopped",
+        "reason": "insufficient_forward_corridor",
+        "detected_cones": 9,
+        "tracks": 9,
+        "boundary_source": null,
+        "capture_body_xy_yaw": [
+          9.994104157031552,
+          12.239366003312897,
+          -0.24079130553306788
+        ],
+        "visible_cones_xy_base_m": [
+          [
+            0.8546,
+            0.7416
+          ],
+          [
+            1.3443,
+            -0.9534
+          ],
+          [
+            1.5902,
+            0.6288
+          ],
+          [
+            1.9896,
+            -1.1057
+          ],
+          [
+            2.2702,
+            0.4753
+          ],
+          [
+            2.6595,
+            -1.3126
+          ],
+          [
+            2.9542,
+            0.2758
+          ],
+          [
+            3.6102,
+            0.0445
+          ],
+          [
+            3.3361,
+            -1.5673
+          ]
+        ]
+      }
+    },
+    {
+      "placement": "clean",
+      "start": "wide_approach",
+      "marked_side": "right",
+      "offset_mode": "baseline",
+      "outcome": "stopped",
+      "clean_finish": false,
+      "frames": 30,
+      "first_drive_frame": null,
+      "first_stop_after_motion": null,
+      "start_station_m": 18.0,
+      "end_station_m": 18.0,
+      "maximum_station_m": 18.0,
+      "rear_axle_travel_m": 0.0,
+      "finish_gate_station_m": 85.24998476027929,
+      "reached_after_rejoin_gate": false,
+      "first_verified_bilateral_after_gap_station_m": null,
+      "verified_three_metre_bilateral_run": null,
+      "handover": {
+        "first_grounded_bilateral_station_m": null,
+        "first_grounded_change_steering_deg": null,
+        "max_step_change_steering_deg_50_to_58m": null,
+        "min_swept_cone_clearance_m_50_to_58m": null
+      },
+      "min_sampled_body_to_cone_flange_m": 0.5998324390211573,
+      "min_swept_body_to_cone_flange_lower_bound_m": 0.5998324390211573,
+      "tightest_approach": {
+        "station_m": 18.0,
+        "cone_index_zero_based": 27,
+        "physical_cone_xy": [
+          10.370429743712318,
+          -12.957679279778805
+        ],
+        "survey_row": "left continuous outer"
+      },
+      "min_swept_body_to_marked_row_lower_bound_m": null,
+      "min_signed_inward_rear_offset_in_gap_m": null,
+      "interior_offset_to_physical_row": null,
+      "interior_commanded_offset": null,
+      "interior_remembered_width": null,
+      "interior_absolute_offset_error": null,
+      "peak_abs_command_steering_deg": 0.0,
+      "mode_counts": {
+        "stopped": 30
+      },
+      "interior_mode_counts": {},
+      "interior_inferred_side_counts": {},
+      "interior_unverified_bilateral_frames": 0,
+      "correct_interior_side": false,
+      "transitions": [
+        {
+          "frame": 0,
+          "station_m": 18.0,
+          "mode": "stopped",
+          "reason": "insufficient_forward_corridor"
+        }
+      ],
+      "last_decision": {
+        "state": "stopped",
+        "reason": "insufficient_forward_corridor",
+        "detected_cones": 9,
+        "tracks": 9,
+        "boundary_source": null,
+        "capture_body_xy_yaw": [
+          9.994104157031552,
+          -12.239366003312897,
+          0.24079130553306788
+        ],
+        "visible_cones_xy_base_m": [
+          [
+            0.8546,
+            -0.7416
+          ],
+          [
+            1.3443,
+            0.9534
+          ],
+          [
+            1.5902,
+            -0.6288
+          ],
+          [
+            1.9896,
+            1.1057
+          ],
+          [
+            2.2702,
+            -0.4753
+          ],
+          [
+            2.6595,
+            1.3126
+          ],
+          [
+            2.9542,
+            -0.2758
+          ],
+          [
+            3.6102,
+            -0.0445
+          ],
+          [
+            3.3361,
+            1.5673
+          ]
+        ]
+      }
+    },
+    {
+      "placement": "clean",
+      "start": "entry",
+      "marked_side": "left",
+      "offset_mode": "baseline",
+      "outcome": "stopped",
+      "clean_finish": false,
+      "frames": 30,
+      "first_drive_frame": null,
+      "first_stop_after_motion": null,
+      "start_station_m": 0.0,
+      "end_station_m": 0.0,
+      "maximum_station_m": 0.0,
+      "rear_axle_travel_m": 0.0,
+      "finish_gate_station_m": 85.24998476027929,
+      "reached_after_rejoin_gate": false,
+      "first_verified_bilateral_after_gap_station_m": null,
+      "verified_three_metre_bilateral_run": null,
+      "handover": {
+        "first_grounded_bilateral_station_m": null,
+        "first_grounded_change_steering_deg": null,
+        "max_step_change_steering_deg_50_to_58m": null,
+        "min_swept_cone_clearance_m_50_to_58m": null
+      },
+      "min_sampled_body_to_cone_flange_m": 0.22130491013807205,
+      "min_swept_body_to_cone_flange_lower_bound_m": 0.22130491013807205,
+      "tightest_approach": {
+        "station_m": 0.0,
+        "cone_index_zero_based": 0,
+        "physical_cone_xy": [
+          -0.17852775273048882,
+          0.5403082690328022
+        ],
+        "survey_row": "left continuous outer"
+      },
+      "min_swept_body_to_marked_row_lower_bound_m": null,
+      "min_signed_inward_rear_offset_in_gap_m": null,
+      "interior_offset_to_physical_row": null,
+      "interior_commanded_offset": null,
+      "interior_remembered_width": null,
+      "interior_absolute_offset_error": null,
+      "peak_abs_command_steering_deg": 0.0,
+      "mode_counts": {
+        "stopped": 30
+      },
+      "interior_mode_counts": {},
+      "interior_inferred_side_counts": {},
+      "interior_unverified_bilateral_frames": 0,
+      "correct_interior_side": false,
+      "transitions": [
+        {
+          "frame": 0,
+          "station_m": 0.0,
+          "mode": "stopped",
+          "reason": "insufficient_forward_corridor"
+        }
+      ],
+      "last_decision": {
+        "state": "stopped",
+        "reason": "insufficient_forward_corridor",
+        "detected_cones": 11,
+        "tracks": 11,
+        "boundary_source": null,
+        "capture_body_xy_yaw": [
+          0.07422413849133051,
+          0.14174193897791784,
+          1.0884028353308253
+        ],
+        "visible_cones_xy_base_m": [
+          [
+            0.4253,
+            -0.3822
+          ],
+          [
+            0.9246,
+            0.4661
+          ],
+          [
+            1.1423,
+            -0.3129
+          ],
+          [
+            1.6027,
+            0.5693
+          ],
+          [
+            1.8743,
+            -0.1936
+          ],
+          [
+            2.2715,
+            0.7099
+          ],
+          [
+            2.5843,
+            -0.0378
+          ],
+          [
+            2.9801,
+            0.8924
+          ],
+          [
+            3.2367,
+            0.1334
+          ],
+          [
+            3.6059,
+            1.0741
+          ],
+          [
+            3.8852,
+            0.3228
+          ]
+        ]
+      }
+    },
+    {
+      "placement": "clean",
+      "start": "entry",
+      "marked_side": "right",
+      "offset_mode": "baseline",
+      "outcome": "stopped",
+      "clean_finish": false,
+      "frames": 30,
+      "first_drive_frame": null,
+      "first_stop_after_motion": null,
+      "start_station_m": 0.0,
+      "end_station_m": 0.0,
+      "maximum_station_m": 0.0,
+      "rear_axle_travel_m": 0.0,
+      "finish_gate_station_m": 85.24998476027929,
+      "reached_after_rejoin_gate": false,
+      "first_verified_bilateral_after_gap_station_m": null,
+      "verified_three_metre_bilateral_run": null,
+      "handover": {
+        "first_grounded_bilateral_station_m": null,
+        "first_grounded_change_steering_deg": null,
+        "max_step_change_steering_deg_50_to_58m": null,
+        "min_swept_cone_clearance_m_50_to_58m": null
+      },
+      "min_sampled_body_to_cone_flange_m": 0.22130491013807205,
+      "min_swept_body_to_cone_flange_lower_bound_m": 0.22130491013807205,
+      "tightest_approach": {
+        "station_m": 0.0,
+        "cone_index_zero_based": 0,
+        "physical_cone_xy": [
+          -0.17852775273048882,
+          -0.5403082690328022
+        ],
+        "survey_row": "left continuous outer"
+      },
+      "min_swept_body_to_marked_row_lower_bound_m": null,
+      "min_signed_inward_rear_offset_in_gap_m": null,
+      "interior_offset_to_physical_row": null,
+      "interior_commanded_offset": null,
+      "interior_remembered_width": null,
+      "interior_absolute_offset_error": null,
+      "peak_abs_command_steering_deg": 0.0,
+      "mode_counts": {
+        "stopped": 30
+      },
+      "interior_mode_counts": {},
+      "interior_inferred_side_counts": {},
+      "interior_unverified_bilateral_frames": 0,
+      "correct_interior_side": false,
+      "transitions": [
+        {
+          "frame": 0,
+          "station_m": 0.0,
+          "mode": "stopped",
+          "reason": "insufficient_forward_corridor"
+        }
+      ],
+      "last_decision": {
+        "state": "stopped",
+        "reason": "insufficient_forward_corridor",
+        "detected_cones": 11,
+        "tracks": 11,
+        "boundary_source": null,
+        "capture_body_xy_yaw": [
+          0.07422413849133051,
+          -0.14174193897791784,
+          -1.0884028353308253
+        ],
+        "visible_cones_xy_base_m": [
+          [
+            0.4253,
+            0.3822
+          ],
+          [
+            0.9246,
+            -0.4661
+          ],
+          [
+            1.1423,
+            0.3129
+          ],
+          [
+            1.6027,
+            -0.5693
+          ],
+          [
+            1.8743,
+            0.1936
+          ],
+          [
+            2.2715,
+            -0.7099
+          ],
+          [
+            2.5843,
+            0.0378
+          ],
+          [
+            2.9801,
+            -0.8924
+          ],
+          [
+            3.2367,
+            -0.1334
+          ],
+          [
+            3.6059,
+            -1.0741
+          ],
+          [
+            3.8852,
+            -0.3228
+          ]
+        ]
+      }
+    },
+    {
+      "placement": "regular",
+      "start": "cold",
+      "marked_side": "left",
+      "offset_mode": "baseline",
+      "outcome": "stopped",
+      "clean_finish": false,
+      "frames": 30,
+      "first_drive_frame": null,
+      "first_stop_after_motion": null,
+      "start_station_m": 28.0,
+      "end_station_m": 27.999994624398006,
+      "maximum_station_m": 28.0,
+      "rear_axle_travel_m": 0.0,
+      "finish_gate_station_m": 85.24998476027929,
+      "reached_after_rejoin_gate": false,
+      "first_verified_bilateral_after_gap_station_m": null,
+      "verified_three_metre_bilateral_run": null,
+      "handover": {
+        "first_grounded_bilateral_station_m": null,
+        "first_grounded_change_steering_deg": null,
+        "max_step_change_steering_deg_50_to_58m": null,
+        "min_swept_cone_clearance_m_50_to_58m": null
+      },
+      "min_sampled_body_to_cone_flange_m": 0.6470020997066342,
+      "min_swept_body_to_cone_flange_lower_bound_m": 0.6470020997066342,
+      "tightest_approach": {
+        "station_m": 27.999994624398006,
+        "cone_index_zero_based": 34,
+        "physical_cone_xy": [
+          18.364149996538593,
+          6.886807403155852
+        ],
+        "survey_row": "left continuous outer"
+      },
+      "min_swept_body_to_marked_row_lower_bound_m": 0.6592641009098669,
+      "min_signed_inward_rear_offset_in_gap_m": 0.8262358218962981,
+      "interior_offset_to_physical_row": null,
+      "interior_commanded_offset": null,
+      "interior_remembered_width": null,
+      "interior_absolute_offset_error": null,
+      "peak_abs_command_steering_deg": 0.0,
+      "mode_counts": {
+        "stopped": 30
+      },
+      "interior_mode_counts": {
+        "stopped": 1
+      },
+      "interior_inferred_side_counts": {},
+      "interior_unverified_bilateral_frames": 0,
+      "correct_interior_side": false,
+      "transitions": [
+        {
+          "frame": 0,
+          "station_m": 28.0,
+          "mode": "stopped",
+          "reason": "insufficient_forward_corridor"
+        }
+      ],
+      "last_decision": {
+        "state": "stopped",
+        "reason": "insufficient_forward_corridor",
+        "detected_cones": 3,
+        "tracks": 3,
+        "boundary_source": null,
+        "capture_body_xy_yaw": [
+          17.81967206,
+          6.24164838,
+          -0.85274781
+        ],
+        "visible_cones_xy_base_m": [
+          [
+            1.6358,
+            0.7768
+          ],
+          [
+            2.4464,
+            0.7356
+          ],
+          [
+            3.3351,
+            0.6498
+          ]
+        ]
+      }
+    },
+    {
+      "placement": "regular",
+      "start": "cold",
+      "marked_side": "right",
+      "offset_mode": "baseline",
+      "outcome": "stopped",
+      "clean_finish": false,
+      "frames": 30,
+      "first_drive_frame": null,
+      "first_stop_after_motion": null,
+      "start_station_m": 28.0,
+      "end_station_m": 27.999994624398006,
+      "maximum_station_m": 28.0,
+      "rear_axle_travel_m": 0.0,
+      "finish_gate_station_m": 85.24998476027929,
+      "reached_after_rejoin_gate": false,
+      "first_verified_bilateral_after_gap_station_m": null,
+      "verified_three_metre_bilateral_run": null,
+      "handover": {
+        "first_grounded_bilateral_station_m": null,
+        "first_grounded_change_steering_deg": null,
+        "max_step_change_steering_deg_50_to_58m": null,
+        "min_swept_cone_clearance_m_50_to_58m": null
+      },
+      "min_sampled_body_to_cone_flange_m": 0.6470020997066342,
+      "min_swept_body_to_cone_flange_lower_bound_m": 0.6470020997066342,
+      "tightest_approach": {
+        "station_m": 27.999994624398006,
+        "cone_index_zero_based": 34,
+        "physical_cone_xy": [
+          18.364149996538593,
+          -6.886807403155852
+        ],
+        "survey_row": "left continuous outer"
+      },
+      "min_swept_body_to_marked_row_lower_bound_m": 0.6592641009098669,
+      "min_signed_inward_rear_offset_in_gap_m": 0.8262358218962981,
+      "interior_offset_to_physical_row": null,
+      "interior_commanded_offset": null,
+      "interior_remembered_width": null,
+      "interior_absolute_offset_error": null,
+      "peak_abs_command_steering_deg": 0.0,
+      "mode_counts": {
+        "stopped": 30
+      },
+      "interior_mode_counts": {
+        "stopped": 1
+      },
+      "interior_inferred_side_counts": {},
+      "interior_unverified_bilateral_frames": 0,
+      "correct_interior_side": false,
+      "transitions": [
+        {
+          "frame": 0,
+          "station_m": 28.0,
+          "mode": "stopped",
+          "reason": "insufficient_forward_corridor"
+        }
+      ],
+      "last_decision": {
+        "state": "stopped",
+        "reason": "insufficient_forward_corridor",
+        "detected_cones": 3,
+        "tracks": 3,
+        "boundary_source": null,
+        "capture_body_xy_yaw": [
+          17.81967206,
+          -6.24164838,
+          0.85274781
+        ],
+        "visible_cones_xy_base_m": [
+          [
+            1.6358,
+            -0.7768
+          ],
+          [
+            2.4464,
+            -0.7356
+          ],
+          [
+            3.3351,
+            -0.6498
+          ]
+        ]
+      }
+    },
+    {
+      "placement": "regular",
+      "start": "approach",
+      "marked_side": "left",
+      "offset_mode": "baseline",
+      "outcome": "stopped",
+      "clean_finish": false,
+      "frames": 165,
+      "first_drive_frame": 0,
+      "first_stop_after_motion": {
+        "frame": 89,
+        "station_m": 20.641425908760212,
+        "reason": "insufficient_forward_corridor"
+      },
+      "start_station_m": 12.0,
+      "end_station_m": 22.552156690242313,
+      "maximum_station_m": 22.552156690242313,
+      "rear_axle_travel_m": 10.633349683996501,
+      "finish_gate_station_m": 85.24998476027929,
+      "reached_after_rejoin_gate": false,
+      "first_verified_bilateral_after_gap_station_m": null,
+      "verified_three_metre_bilateral_run": null,
+      "handover": {
+        "first_grounded_bilateral_station_m": null,
+        "first_grounded_change_steering_deg": null,
+        "max_step_change_steering_deg_50_to_58m": null,
+        "min_swept_cone_clearance_m_50_to_58m": null
+      },
+      "min_sampled_body_to_cone_flange_m": 0.30519012298549786,
+      "min_swept_body_to_cone_flange_lower_bound_m": 0.30305449186637995,
+      "tightest_approach": {
+        "station_m": 12.1402836451716,
+        "cone_index_zero_based": 126,
+        "physical_cone_xy": [
+          4.593493293208655,
+          10.707199736966501
+        ],
+        "survey_row": "right entry outer"
+      },
+      "min_swept_body_to_marked_row_lower_bound_m": null,
+      "min_signed_inward_rear_offset_in_gap_m": null,
+      "interior_offset_to_physical_row": null,
+      "interior_commanded_offset": null,
+      "interior_remembered_width": null,
+      "interior_absolute_offset_error": null,
+      "peak_abs_command_steering_deg": 8.090113294159549,
+      "mode_counts": {
+        "bilateral_delaunay": 58,
+        "single_boundary": 49,
+        "stopped": 58
+      },
+      "interior_mode_counts": {},
+      "interior_inferred_side_counts": {},
+      "interior_unverified_bilateral_frames": 0,
+      "correct_interior_side": false,
+      "transitions": [
+        {
+          "frame": 0,
+          "station_m": 12.0,
+          "mode": "bilateral_delaunay",
+          "reason": "supported_gate_path"
+        },
+        {
+          "frame": 52,
+          "station_m": 17.011,
+          "mode": "single_boundary",
+          "reason": "tracked_outer_boundary"
+        },
+        {
+          "frame": 83,
+          "station_m": 20.054,
+          "mode": "bilateral_delaunay",
+          "reason": "supported_gate_path"
+        },
+        {
+          "frame": 89,
+          "station_m": 20.641,
+          "mode": "stopped",
+          "reason": "insufficient_forward_corridor"
+        },
+        {
+          "frame": 113,
+          "station_m": 20.805,
+          "mode": "single_boundary",
+          "reason": "tracked_outer_boundary"
+        },
+        {
+          "frame": 131,
+          "station_m": 22.388,
+          "mode": "stopped",
+          "reason": "insufficient_forward_corridor"
+        }
+      ],
+      "last_decision": {
+        "state": "stopped",
+        "reason": "insufficient_forward_corridor",
+        "detected_cones": 4,
+        "tracks": 4,
+        "boundary_source": null,
+        "capture_body_xy_yaw": [
+          14.081444437365809,
+          10.229222978446145,
+          -0.6140961361570271
+        ],
+        "visible_cones_xy_base_m": [
+          [
+            1.3155,
+            0.4887
+          ],
+          [
+            2.131,
+            0.3935
+          ],
+          [
+            2.9306,
+            0.2568
+          ],
+          [
+            3.7794,
+            0.1221
+          ]
+        ]
+      }
+    },
+    {
+      "placement": "regular",
+      "start": "approach",
+      "marked_side": "right",
+      "offset_mode": "baseline",
+      "outcome": "stopped",
+      "clean_finish": false,
+      "frames": 165,
+      "first_drive_frame": 0,
+      "first_stop_after_motion": {
+        "frame": 89,
+        "station_m": 20.641425908760212,
+        "reason": "insufficient_forward_corridor"
+      },
+      "start_station_m": 12.0,
+      "end_station_m": 22.552156690242313,
+      "maximum_station_m": 22.552156690242313,
+      "rear_axle_travel_m": 10.633349683996501,
+      "finish_gate_station_m": 85.24998476027929,
+      "reached_after_rejoin_gate": false,
+      "first_verified_bilateral_after_gap_station_m": null,
+      "verified_three_metre_bilateral_run": null,
+      "handover": {
+        "first_grounded_bilateral_station_m": null,
+        "first_grounded_change_steering_deg": null,
+        "max_step_change_steering_deg_50_to_58m": null,
+        "min_swept_cone_clearance_m_50_to_58m": null
+      },
+      "min_sampled_body_to_cone_flange_m": 0.30519012298549786,
+      "min_swept_body_to_cone_flange_lower_bound_m": 0.30305449186637995,
+      "tightest_approach": {
+        "station_m": 12.1402836451716,
+        "cone_index_zero_based": 126,
+        "physical_cone_xy": [
+          4.593493293208655,
+          -10.707199736966501
+        ],
+        "survey_row": "right entry outer"
+      },
+      "min_swept_body_to_marked_row_lower_bound_m": null,
+      "min_signed_inward_rear_offset_in_gap_m": null,
+      "interior_offset_to_physical_row": null,
+      "interior_commanded_offset": null,
+      "interior_remembered_width": null,
+      "interior_absolute_offset_error": null,
+      "peak_abs_command_steering_deg": 8.090113294159549,
+      "mode_counts": {
+        "bilateral_delaunay": 58,
+        "single_boundary": 49,
+        "stopped": 58
+      },
+      "interior_mode_counts": {},
+      "interior_inferred_side_counts": {},
+      "interior_unverified_bilateral_frames": 0,
+      "correct_interior_side": false,
+      "transitions": [
+        {
+          "frame": 0,
+          "station_m": 12.0,
+          "mode": "bilateral_delaunay",
+          "reason": "supported_gate_path"
+        },
+        {
+          "frame": 52,
+          "station_m": 17.011,
+          "mode": "single_boundary",
+          "reason": "tracked_outer_boundary"
+        },
+        {
+          "frame": 83,
+          "station_m": 20.054,
+          "mode": "bilateral_delaunay",
+          "reason": "supported_gate_path"
+        },
+        {
+          "frame": 89,
+          "station_m": 20.641,
+          "mode": "stopped",
+          "reason": "insufficient_forward_corridor"
+        },
+        {
+          "frame": 113,
+          "station_m": 20.805,
+          "mode": "single_boundary",
+          "reason": "tracked_outer_boundary"
+        },
+        {
+          "frame": 131,
+          "station_m": 22.388,
+          "mode": "stopped",
+          "reason": "insufficient_forward_corridor"
+        }
+      ],
+      "last_decision": {
+        "state": "stopped",
+        "reason": "insufficient_forward_corridor",
+        "detected_cones": 4,
+        "tracks": 4,
+        "boundary_source": null,
+        "capture_body_xy_yaw": [
+          14.081444437365809,
+          -10.229222978446145,
+          0.6140961361570271
+        ],
+        "visible_cones_xy_base_m": [
+          [
+            1.3155,
+            -0.4887
+          ],
+          [
+            2.131,
+            -0.3935
+          ],
+          [
+            2.9306,
+            -0.2568
+          ],
+          [
+            3.7794,
+            -0.1221
+          ]
+        ]
+      }
+    },
+    {
+      "placement": "regular",
+      "start": "wide_approach",
+      "marked_side": "left",
+      "offset_mode": "baseline",
+      "outcome": "stopped",
+      "clean_finish": false,
+      "frames": 30,
+      "first_drive_frame": null,
+      "first_stop_after_motion": null,
+      "start_station_m": 18.0,
+      "end_station_m": 18.0,
+      "maximum_station_m": 18.0,
+      "rear_axle_travel_m": 0.0,
+      "finish_gate_station_m": 85.24998476027929,
+      "reached_after_rejoin_gate": false,
+      "first_verified_bilateral_after_gap_station_m": null,
+      "verified_three_metre_bilateral_run": null,
+      "handover": {
+        "first_grounded_bilateral_station_m": null,
+        "first_grounded_change_steering_deg": null,
+        "max_step_change_steering_deg_50_to_58m": null,
+        "min_swept_cone_clearance_m_50_to_58m": null
+      },
+      "min_sampled_body_to_cone_flange_m": 0.6026015878454036,
+      "min_swept_body_to_cone_flange_lower_bound_m": 0.6026015878454036,
+      "tightest_approach": {
+        "station_m": 18.0,
+        "cone_index_zero_based": 136,
+        "physical_cone_xy": [
+          9.852124978892709,
+          11.460656250142847
+        ],
+        "survey_row": "right entry outer"
+      },
+      "min_swept_body_to_marked_row_lower_bound_m": null,
+      "min_signed_inward_rear_offset_in_gap_m": null,
+      "interior_offset_to_physical_row": null,
+      "interior_commanded_offset": null,
+      "interior_remembered_width": null,
+      "interior_absolute_offset_error": null,
+      "peak_abs_command_steering_deg": 0.0,
+      "mode_counts": {
+        "stopped": 30
+      },
+      "interior_mode_counts": {},
+      "interior_inferred_side_counts": {},
+      "interior_unverified_bilateral_frames": 0,
+      "correct_interior_side": false,
+      "transitions": [
+        {
+          "frame": 0,
+          "station_m": 18.0,
+          "mode": "stopped",
+          "reason": "insufficient_forward_corridor"
+        }
+      ],
+      "last_decision": {
+        "state": "stopped",
+        "reason": "insufficient_forward_corridor",
+        "detected_cones": 10,
+        "tracks": 10,
+        "boundary_source": null,
+        "capture_body_xy_yaw": [
+          9.994104157031552,
+          12.239366003312897,
+          -0.24079130553306788
+        ],
+        "visible_cones_xy_base_m": [
+          [
+            0.898,
+            0.7479
+          ],
+          [
+            1.0555,
+            -0.9372
+          ],
+          [
+            1.7628,
+            0.5919
+          ],
+          [
+            1.5957,
+            -1.0071
+          ],
+          [
+            2.1303,
+            -1.1647
+          ],
+          [
+            2.6096,
+            0.3565
+          ],
+          [
+            2.6566,
+            -1.2789
+          ],
+          [
+            3.4573,
+            0.0749
+          ],
+          [
+            3.1962,
+            -1.5417
+          ],
+          [
+            3.7495,
+            -1.7376
+          ]
+        ]
+      }
+    },
+    {
+      "placement": "regular",
+      "start": "wide_approach",
+      "marked_side": "right",
+      "offset_mode": "baseline",
+      "outcome": "stopped",
+      "clean_finish": false,
+      "frames": 30,
+      "first_drive_frame": null,
+      "first_stop_after_motion": null,
+      "start_station_m": 18.0,
+      "end_station_m": 18.0,
+      "maximum_station_m": 18.0,
+      "rear_axle_travel_m": 0.0,
+      "finish_gate_station_m": 85.24998476027929,
+      "reached_after_rejoin_gate": false,
+      "first_verified_bilateral_after_gap_station_m": null,
+      "verified_three_metre_bilateral_run": null,
+      "handover": {
+        "first_grounded_bilateral_station_m": null,
+        "first_grounded_change_steering_deg": null,
+        "max_step_change_steering_deg_50_to_58m": null,
+        "min_swept_cone_clearance_m_50_to_58m": null
+      },
+      "min_sampled_body_to_cone_flange_m": 0.6026015878454036,
+      "min_swept_body_to_cone_flange_lower_bound_m": 0.6026015878454036,
+      "tightest_approach": {
+        "station_m": 18.0,
+        "cone_index_zero_based": 136,
+        "physical_cone_xy": [
+          9.852124978892709,
+          -11.460656250142847
+        ],
+        "survey_row": "right entry outer"
+      },
+      "min_swept_body_to_marked_row_lower_bound_m": null,
+      "min_signed_inward_rear_offset_in_gap_m": null,
+      "interior_offset_to_physical_row": null,
+      "interior_commanded_offset": null,
+      "interior_remembered_width": null,
+      "interior_absolute_offset_error": null,
+      "peak_abs_command_steering_deg": 0.0,
+      "mode_counts": {
+        "stopped": 30
+      },
+      "interior_mode_counts": {},
+      "interior_inferred_side_counts": {},
+      "interior_unverified_bilateral_frames": 0,
+      "correct_interior_side": false,
+      "transitions": [
+        {
+          "frame": 0,
+          "station_m": 18.0,
+          "mode": "stopped",
+          "reason": "insufficient_forward_corridor"
+        }
+      ],
+      "last_decision": {
+        "state": "stopped",
+        "reason": "insufficient_forward_corridor",
+        "detected_cones": 10,
+        "tracks": 10,
+        "boundary_source": null,
+        "capture_body_xy_yaw": [
+          9.994104157031552,
+          -12.239366003312897,
+          0.24079130553306788
+        ],
+        "visible_cones_xy_base_m": [
+          [
+            0.898,
+            -0.7479
+          ],
+          [
+            1.0555,
+            0.9372
+          ],
+          [
+            1.7628,
+            -0.5919
+          ],
+          [
+            1.5957,
+            1.0071
+          ],
+          [
+            2.1303,
+            1.1647
+          ],
+          [
+            2.6096,
+            -0.3565
+          ],
+          [
+            2.6566,
+            1.2789
+          ],
+          [
+            3.4573,
+            -0.0749
+          ],
+          [
+            3.1962,
+            1.5417
+          ],
+          [
+            3.7495,
+            1.7376
+          ]
+        ]
+      }
+    },
+    {
+      "placement": "regular",
+      "start": "entry",
+      "marked_side": "left",
+      "offset_mode": "baseline",
+      "outcome": "stopped",
+      "clean_finish": false,
+      "frames": 30,
+      "first_drive_frame": null,
+      "first_stop_after_motion": null,
+      "start_station_m": 0.0,
+      "end_station_m": 0.0,
+      "maximum_station_m": 0.0,
+      "rear_axle_travel_m": 0.0,
+      "finish_gate_station_m": 85.24998476027929,
+      "reached_after_rejoin_gate": false,
+      "first_verified_bilateral_after_gap_station_m": null,
+      "verified_three_metre_bilateral_run": null,
+      "handover": {
+        "first_grounded_bilateral_station_m": null,
+        "first_grounded_change_steering_deg": null,
+        "max_step_change_steering_deg_50_to_58m": null,
+        "min_swept_cone_clearance_m_50_to_58m": null
+      },
+      "min_sampled_body_to_cone_flange_m": 0.17175503139506607,
+      "min_swept_body_to_cone_flange_lower_bound_m": 0.17175503139506607,
+      "tightest_approach": {
+        "station_m": 0.0,
+        "cone_index_zero_based": 105,
+        "physical_cone_xy": [
+          0.5302181283394214,
+          0.23981774808309272
+        ],
+        "survey_row": "right entry outer"
+      },
+      "min_swept_body_to_marked_row_lower_bound_m": null,
+      "min_signed_inward_rear_offset_in_gap_m": null,
+      "interior_offset_to_physical_row": null,
+      "interior_commanded_offset": null,
+      "interior_remembered_width": null,
+      "interior_absolute_offset_error": null,
+      "peak_abs_command_steering_deg": 0.0,
+      "mode_counts": {
+        "stopped": 30
+      },
+      "interior_mode_counts": {},
+      "interior_inferred_side_counts": {},
+      "interior_unverified_bilateral_frames": 0,
+      "correct_interior_side": false,
+      "transitions": [
+        {
+          "frame": 0,
+          "station_m": 0.0,
+          "mode": "stopped",
+          "reason": "insufficient_forward_corridor"
+        }
+      ],
+      "last_decision": {
+        "state": "stopped",
+        "reason": "insufficient_forward_corridor",
+        "detected_cones": 10,
+        "tracks": 10,
+        "boundary_source": null,
+        "capture_body_xy_yaw": [
+          0.07422413849133051,
+          0.14174193897791784,
+          1.0884028353308253
+        ],
+        "visible_cones_xy_base_m": [
+          [
+            0.8667,
+            -0.3402
+          ],
+          [
+            1.1477,
+            0.4642
+          ],
+          [
+            1.4552,
+            -0.279
+          ],
+          [
+            2.0296,
+            -0.2113
+          ],
+          [
+            2.009,
+            0.6103
+          ],
+          [
+            2.5173,
+            -0.0039
+          ],
+          [
+            2.8266,
+            0.8899
+          ],
+          [
+            3.0446,
+            0.0411
+          ],
+          [
+            3.5892,
+            0.2063
+          ],
+          [
+            3.6307,
+            1.0299
+          ]
+        ]
+      }
+    },
+    {
+      "placement": "regular",
+      "start": "entry",
+      "marked_side": "right",
+      "offset_mode": "baseline",
+      "outcome": "stopped",
+      "clean_finish": false,
+      "frames": 30,
+      "first_drive_frame": null,
+      "first_stop_after_motion": null,
+      "start_station_m": 0.0,
+      "end_station_m": 0.0,
+      "maximum_station_m": 0.0,
+      "rear_axle_travel_m": 0.0,
+      "finish_gate_station_m": 85.24998476027929,
+      "reached_after_rejoin_gate": false,
+      "first_verified_bilateral_after_gap_station_m": null,
+      "verified_three_metre_bilateral_run": null,
+      "handover": {
+        "first_grounded_bilateral_station_m": null,
+        "first_grounded_change_steering_deg": null,
+        "max_step_change_steering_deg_50_to_58m": null,
+        "min_swept_cone_clearance_m_50_to_58m": null
+      },
+      "min_sampled_body_to_cone_flange_m": 0.17175503139506607,
+      "min_swept_body_to_cone_flange_lower_bound_m": 0.17175503139506607,
+      "tightest_approach": {
+        "station_m": 0.0,
+        "cone_index_zero_based": 105,
+        "physical_cone_xy": [
+          0.5302181283394214,
+          -0.23981774808309272
+        ],
+        "survey_row": "right entry outer"
+      },
+      "min_swept_body_to_marked_row_lower_bound_m": null,
+      "min_signed_inward_rear_offset_in_gap_m": null,
+      "interior_offset_to_physical_row": null,
+      "interior_commanded_offset": null,
+      "interior_remembered_width": null,
+      "interior_absolute_offset_error": null,
+      "peak_abs_command_steering_deg": 0.0,
+      "mode_counts": {
+        "stopped": 30
+      },
+      "interior_mode_counts": {},
+      "interior_inferred_side_counts": {},
+      "interior_unverified_bilateral_frames": 0,
+      "correct_interior_side": false,
+      "transitions": [
+        {
+          "frame": 0,
+          "station_m": 0.0,
+          "mode": "stopped",
+          "reason": "insufficient_forward_corridor"
+        }
+      ],
+      "last_decision": {
+        "state": "stopped",
+        "reason": "insufficient_forward_corridor",
+        "detected_cones": 10,
+        "tracks": 10,
+        "boundary_source": null,
+        "capture_body_xy_yaw": [
+          0.07422413849133051,
+          -0.14174193897791784,
+          -1.0884028353308253
+        ],
+        "visible_cones_xy_base_m": [
+          [
+            0.8667,
+            0.3402
+          ],
+          [
+            1.1477,
+            -0.4642
+          ],
+          [
+            1.4552,
+            0.279
+          ],
+          [
+            2.0296,
+            0.2113
+          ],
+          [
+            2.009,
+            -0.6103
+          ],
+          [
+            2.5173,
+            0.0039
+          ],
+          [
+            2.8266,
+            -0.8899
+          ],
+          [
+            3.0446,
+            -0.0411
+          ],
+          [
+            3.5892,
+            -0.2063
+          ],
+          [
+            3.6307,
+            -1.0299
+          ]
+        ]
+      }
+    },
+    {
+      "placement": "stress",
+      "start": "cold",
+      "marked_side": "left",
+      "offset_mode": "baseline",
+      "outcome": "stopped",
+      "clean_finish": false,
+      "frames": 30,
+      "first_drive_frame": null,
+      "first_stop_after_motion": null,
+      "start_station_m": 28.0,
+      "end_station_m": 27.999994624398006,
+      "maximum_station_m": 28.0,
+      "rear_axle_travel_m": 0.0,
+      "finish_gate_station_m": 85.24998476027929,
+      "reached_after_rejoin_gate": false,
+      "first_verified_bilateral_after_gap_station_m": null,
+      "verified_three_metre_bilateral_run": null,
+      "handover": {
+        "first_grounded_bilateral_station_m": null,
+        "first_grounded_change_steering_deg": null,
+        "max_step_change_steering_deg_50_to_58m": null,
+        "min_swept_cone_clearance_m_50_to_58m": null
+      },
+      "min_sampled_body_to_cone_flange_m": 0.5872208761745563,
+      "min_swept_body_to_cone_flange_lower_bound_m": 0.5872208761745563,
+      "tightest_approach": {
+        "station_m": 27.999994624398006,
+        "cone_index_zero_based": 25,
+        "physical_cone_xy": [
+          18.022516969915003,
+          7.113013846747622
+        ],
+        "survey_row": "left continuous outer"
+      },
+      "min_swept_body_to_marked_row_lower_bound_m": 0.5746976880654204,
+      "min_signed_inward_rear_offset_in_gap_m": 0.7231629525111785,
+      "interior_offset_to_physical_row": null,
+      "interior_commanded_offset": null,
+      "interior_remembered_width": null,
+      "interior_absolute_offset_error": null,
+      "peak_abs_command_steering_deg": 0.0,
+      "mode_counts": {
+        "stopped": 30
+      },
+      "interior_mode_counts": {
+        "stopped": 1
+      },
+      "interior_inferred_side_counts": {},
+      "interior_unverified_bilateral_frames": 0,
+      "correct_interior_side": false,
+      "transitions": [
+        {
+          "frame": 0,
+          "station_m": 28.0,
+          "mode": "stopped",
+          "reason": "insufficient_forward_corridor"
+        }
+      ],
+      "last_decision": {
+        "state": "stopped",
+        "reason": "insufficient_forward_corridor",
+        "detected_cones": 3,
+        "tracks": 3,
+        "boundary_source": null,
+        "capture_body_xy_yaw": [
+          17.81967206,
+          6.24164838,
+          -0.85274781
+        ],
+        "visible_cones_xy_base_m": [
+          [
+            0.76,
+            0.7159
+          ],
+          [
+            1.9699,
+            0.8374
+          ],
+          [
+            3.1545,
+            0.6435
+          ]
+        ]
+      }
+    },
+    {
+      "placement": "stress",
+      "start": "cold",
+      "marked_side": "right",
+      "offset_mode": "baseline",
+      "outcome": "stopped",
+      "clean_finish": false,
+      "frames": 30,
+      "first_drive_frame": null,
+      "first_stop_after_motion": null,
+      "start_station_m": 28.0,
+      "end_station_m": 27.999994624398006,
+      "maximum_station_m": 28.0,
+      "rear_axle_travel_m": 0.0,
+      "finish_gate_station_m": 85.24998476027929,
+      "reached_after_rejoin_gate": false,
+      "first_verified_bilateral_after_gap_station_m": null,
+      "verified_three_metre_bilateral_run": null,
+      "handover": {
+        "first_grounded_bilateral_station_m": null,
+        "first_grounded_change_steering_deg": null,
+        "max_step_change_steering_deg_50_to_58m": null,
+        "min_swept_cone_clearance_m_50_to_58m": null
+      },
+      "min_sampled_body_to_cone_flange_m": 0.5872208761745563,
+      "min_swept_body_to_cone_flange_lower_bound_m": 0.5872208761745563,
+      "tightest_approach": {
+        "station_m": 27.999994624398006,
+        "cone_index_zero_based": 25,
+        "physical_cone_xy": [
+          18.022516969915003,
+          -7.113013846747622
+        ],
+        "survey_row": "left continuous outer"
+      },
+      "min_swept_body_to_marked_row_lower_bound_m": 0.5746976880654204,
+      "min_signed_inward_rear_offset_in_gap_m": 0.7231629525111785,
+      "interior_offset_to_physical_row": null,
+      "interior_commanded_offset": null,
+      "interior_remembered_width": null,
+      "interior_absolute_offset_error": null,
+      "peak_abs_command_steering_deg": 0.0,
+      "mode_counts": {
+        "stopped": 30
+      },
+      "interior_mode_counts": {
+        "stopped": 1
+      },
+      "interior_inferred_side_counts": {},
+      "interior_unverified_bilateral_frames": 0,
+      "correct_interior_side": false,
+      "transitions": [
+        {
+          "frame": 0,
+          "station_m": 28.0,
+          "mode": "stopped",
+          "reason": "insufficient_forward_corridor"
+        }
+      ],
+      "last_decision": {
+        "state": "stopped",
+        "reason": "insufficient_forward_corridor",
+        "detected_cones": 3,
+        "tracks": 3,
+        "boundary_source": null,
+        "capture_body_xy_yaw": [
+          17.81967206,
+          -6.24164838,
+          0.85274781
+        ],
+        "visible_cones_xy_base_m": [
+          [
+            0.76,
+            -0.7159
+          ],
+          [
+            1.9699,
+            -0.8374
+          ],
+          [
+            3.1545,
+            -0.6435
+          ]
+        ]
+      }
+    },
+    {
+      "placement": "stress",
+      "start": "approach",
+      "marked_side": "left",
+      "offset_mode": "baseline",
+      "outcome": "stopped",
+      "clean_finish": false,
+      "frames": 202,
+      "first_drive_frame": 0,
+      "first_stop_after_motion": {
+        "frame": 50,
+        "station_m": 16.802096993728394,
+        "reason": "insufficient_forward_corridor"
+      },
+      "start_station_m": 12.0,
+      "end_station_m": 22.836489584635345,
+      "maximum_station_m": 22.836489584635345,
+      "rear_axle_travel_m": 10.790949668994543,
+      "finish_gate_station_m": 85.24998476027929,
+      "reached_after_rejoin_gate": false,
+      "first_verified_bilateral_after_gap_station_m": null,
+      "verified_three_metre_bilateral_run": null,
+      "handover": {
+        "first_grounded_bilateral_station_m": null,
+        "first_grounded_change_steering_deg": null,
+        "max_step_change_steering_deg_50_to_58m": null,
+        "min_swept_cone_clearance_m_50_to_58m": null
+      },
+      "min_sampled_body_to_cone_flange_m": 0.25720548992612347,
+      "min_swept_body_to_cone_flange_lower_bound_m": 0.25507228773096297,
+      "tightest_approach": {
+        "station_m": 12.200010387582365,
+        "cone_index_zero_based": 103,
+        "physical_cone_xy": [
+          4.642944155730429,
+          10.807868630634752
+        ],
+        "survey_row": "right entry outer"
+      },
+      "min_swept_body_to_marked_row_lower_bound_m": null,
+      "min_signed_inward_rear_offset_in_gap_m": null,
+      "interior_offset_to_physical_row": null,
+      "interior_commanded_offset": null,
+      "interior_remembered_width": null,
+      "interior_absolute_offset_error": null,
+      "peak_abs_command_steering_deg": 9.346559150874064,
+      "mode_counts": {
+        "bilateral_delaunay": 75,
+        "stopped": 93,
+        "single_boundary": 34
+      },
+      "interior_mode_counts": {},
+      "interior_inferred_side_counts": {},
+      "interior_unverified_bilateral_frames": 0,
+      "correct_interior_side": false,
+      "transitions": [
+        {
+          "frame": 0,
+          "station_m": 12.0,
+          "mode": "bilateral_delaunay",
+          "reason": "supported_gate_path"
+        },
+        {
+          "frame": 50,
+          "station_m": 16.802,
+          "mode": "stopped",
+          "reason": "insufficient_forward_corridor"
+        },
+        {
+          "frame": 52,
+          "station_m": 16.942,
+          "mode": "bilateral_delaunay",
+          "reason": "supported_gate_path"
+        },
+        {
+          "frame": 77,
+          "station_m": 19.379,
+          "mode": "single_boundary",
+          "reason": "tracked_outer_boundary"
+        },
+        {
+          "frame": 85,
+          "station_m": 20.182,
+          "mode": "stopped",
+          "reason": "insufficient_forward_corridor"
+        },
+        {
+          "frame": 114,
+          "station_m": 20.35,
+          "mode": "single_boundary",
+          "reason": "tracked_outer_boundary"
+        },
+        {
+          "frame": 120,
+          "station_m": 20.756,
+          "mode": "stopped",
+          "reason": "insufficient_forward_corridor"
+        },
+        {
+          "frame": 144,
+          "station_m": 20.926,
+          "mode": "single_boundary",
+          "reason": "tracked_outer_boundary"
+        },
+        {
+          "frame": 145,
+          "station_m": 20.938,
+          "mode": "stopped",
+          "reason": "insufficient_forward_corridor"
+        },
+        {
+          "frame": 149,
+          "station_m": 20.949,
+          "mode": "single_boundary",
+          "reason": "tracked_outer_boundary"
+        },
+        {
+          "frame": 168,
+          "station_m": 22.668,
+          "mode": "stopped",
+          "reason": "insufficient_forward_corridor"
+        }
+      ],
+      "last_decision": {
+        "state": "stopped",
+        "reason": "insufficient_forward_corridor",
+        "detected_cones": 3,
+        "tracks": 3,
+        "boundary_source": null,
+        "capture_body_xy_yaw": [
+          14.08007149142537,
+          9.773595423146682,
+          -0.7253788847343406
+        ],
+        "visible_cones_xy_base_m": [
+          [
+            1.2263,
+            0.9759
+          ],
+          [
+            2.2654,
+            0.9574
+          ],
+          [
+            3.4925,
+            0.8221
+          ]
+        ]
+      }
+    },
+    {
+      "placement": "stress",
+      "start": "approach",
+      "marked_side": "right",
+      "offset_mode": "baseline",
+      "outcome": "stopped",
+      "clean_finish": false,
+      "frames": 202,
+      "first_drive_frame": 0,
+      "first_stop_after_motion": {
+        "frame": 50,
+        "station_m": 16.802096993728394,
+        "reason": "insufficient_forward_corridor"
+      },
+      "start_station_m": 12.0,
+      "end_station_m": 22.836489584635345,
+      "maximum_station_m": 22.836489584635345,
+      "rear_axle_travel_m": 10.790949668994543,
+      "finish_gate_station_m": 85.24998476027929,
+      "reached_after_rejoin_gate": false,
+      "first_verified_bilateral_after_gap_station_m": null,
+      "verified_three_metre_bilateral_run": null,
+      "handover": {
+        "first_grounded_bilateral_station_m": null,
+        "first_grounded_change_steering_deg": null,
+        "max_step_change_steering_deg_50_to_58m": null,
+        "min_swept_cone_clearance_m_50_to_58m": null
+      },
+      "min_sampled_body_to_cone_flange_m": 0.25720548992612347,
+      "min_swept_body_to_cone_flange_lower_bound_m": 0.25507228773096297,
+      "tightest_approach": {
+        "station_m": 12.200010387582365,
+        "cone_index_zero_based": 103,
+        "physical_cone_xy": [
+          4.642944155730429,
+          -10.807868630634752
+        ],
+        "survey_row": "right entry outer"
+      },
+      "min_swept_body_to_marked_row_lower_bound_m": null,
+      "min_signed_inward_rear_offset_in_gap_m": null,
+      "interior_offset_to_physical_row": null,
+      "interior_commanded_offset": null,
+      "interior_remembered_width": null,
+      "interior_absolute_offset_error": null,
+      "peak_abs_command_steering_deg": 9.346559150874064,
+      "mode_counts": {
+        "bilateral_delaunay": 75,
+        "stopped": 93,
+        "single_boundary": 34
+      },
+      "interior_mode_counts": {},
+      "interior_inferred_side_counts": {},
+      "interior_unverified_bilateral_frames": 0,
+      "correct_interior_side": false,
+      "transitions": [
+        {
+          "frame": 0,
+          "station_m": 12.0,
+          "mode": "bilateral_delaunay",
+          "reason": "supported_gate_path"
+        },
+        {
+          "frame": 50,
+          "station_m": 16.802,
+          "mode": "stopped",
+          "reason": "insufficient_forward_corridor"
+        },
+        {
+          "frame": 52,
+          "station_m": 16.942,
+          "mode": "bilateral_delaunay",
+          "reason": "supported_gate_path"
+        },
+        {
+          "frame": 77,
+          "station_m": 19.379,
+          "mode": "single_boundary",
+          "reason": "tracked_outer_boundary"
+        },
+        {
+          "frame": 85,
+          "station_m": 20.182,
+          "mode": "stopped",
+          "reason": "insufficient_forward_corridor"
+        },
+        {
+          "frame": 114,
+          "station_m": 20.35,
+          "mode": "single_boundary",
+          "reason": "tracked_outer_boundary"
+        },
+        {
+          "frame": 120,
+          "station_m": 20.756,
+          "mode": "stopped",
+          "reason": "insufficient_forward_corridor"
+        },
+        {
+          "frame": 144,
+          "station_m": 20.926,
+          "mode": "single_boundary",
+          "reason": "tracked_outer_boundary"
+        },
+        {
+          "frame": 145,
+          "station_m": 20.938,
+          "mode": "stopped",
+          "reason": "insufficient_forward_corridor"
+        },
+        {
+          "frame": 149,
+          "station_m": 20.949,
+          "mode": "single_boundary",
+          "reason": "tracked_outer_boundary"
+        },
+        {
+          "frame": 168,
+          "station_m": 22.668,
+          "mode": "stopped",
+          "reason": "insufficient_forward_corridor"
+        }
+      ],
+      "last_decision": {
+        "state": "stopped",
+        "reason": "insufficient_forward_corridor",
+        "detected_cones": 3,
+        "tracks": 3,
+        "boundary_source": null,
+        "capture_body_xy_yaw": [
+          14.08007149142537,
+          -9.773595423146682,
+          0.7253788847343406
+        ],
+        "visible_cones_xy_base_m": [
+          [
+            1.2263,
+            -0.9759
+          ],
+          [
+            2.2654,
+            -0.9574
+          ],
+          [
+            3.4925,
+            -0.8221
+          ]
+        ]
+      }
+    },
+    {
+      "placement": "stress",
+      "start": "wide_approach",
+      "marked_side": "left",
+      "offset_mode": "baseline",
+      "outcome": "stopped",
+      "clean_finish": false,
+      "frames": 141,
+      "first_drive_frame": 0,
+      "first_stop_after_motion": {
+        "frame": 24,
+        "station_m": 20.199910151857676,
+        "reason": "insufficient_forward_corridor"
+      },
+      "start_station_m": 18.0,
+      "end_station_m": 22.82308953903518,
+      "maximum_station_m": 22.82308953903518,
+      "rear_axle_travel_m": 4.7899498455577225,
+      "finish_gate_station_m": 85.24998476027929,
+      "reached_after_rejoin_gate": false,
+      "first_verified_bilateral_after_gap_station_m": null,
+      "verified_three_metre_bilateral_run": null,
+      "handover": {
+        "first_grounded_bilateral_station_m": null,
+        "first_grounded_change_steering_deg": null,
+        "max_step_change_steering_deg_50_to_58m": null,
+        "min_swept_cone_clearance_m_50_to_58m": null
+      },
+      "min_sampled_body_to_cone_flange_m": 0.3433125393306038,
+      "min_swept_body_to_cone_flange_lower_bound_m": 0.3406497966474493,
+      "tightest_approach": {
+        "station_m": 22.195702543807993,
+        "cone_index_zero_based": 123,
+        "physical_cone_xy": [
+          13.159715982705304,
+          9.83673462984198
+        ],
+        "survey_row": "right entry outer"
+      },
+      "min_swept_body_to_marked_row_lower_bound_m": null,
+      "min_signed_inward_rear_offset_in_gap_m": null,
+      "interior_offset_to_physical_row": null,
+      "interior_commanded_offset": null,
+      "interior_remembered_width": null,
+      "interior_absolute_offset_error": null,
+      "peak_abs_command_steering_deg": 9.493708361604163,
+      "mode_counts": {
+        "bilateral_delaunay": 14,
+        "single_boundary": 35,
+        "stopped": 92
+      },
+      "interior_mode_counts": {},
+      "interior_inferred_side_counts": {},
+      "interior_unverified_bilateral_frames": 0,
+      "correct_interior_side": false,
+      "transitions": [
+        {
+          "frame": 0,
+          "station_m": 18.0,
+          "mode": "bilateral_delaunay",
+          "reason": "supported_gate_path"
+        },
+        {
+          "frame": 14,
+          "station_m": 19.201,
+          "mode": "single_boundary",
+          "reason": "tracked_outer_boundary"
+        },
+        {
+          "frame": 24,
+          "station_m": 20.2,
+          "mode": "stopped",
+          "reason": "insufficient_forward_corridor"
+        },
+        {
+          "frame": 53,
+          "station_m": 20.368,
+          "mode": "single_boundary",
+          "reason": "tracked_outer_boundary"
+        },
+        {
+          "frame": 59,
+          "station_m": 20.775,
+          "mode": "stopped",
+          "reason": "insufficient_forward_corridor"
+        },
+        {
+          "frame": 83,
+          "station_m": 20.945,
+          "mode": "single_boundary",
+          "reason": "tracked_outer_boundary"
+        },
+        {
+          "frame": 84,
+          "station_m": 20.957,
+          "mode": "stopped",
+          "reason": "insufficient_forward_corridor"
+        },
+        {
+          "frame": 88,
+          "station_m": 20.968,
+          "mode": "single_boundary",
+          "reason": "tracked_outer_boundary"
+        },
+        {
+          "frame": 92,
+          "station_m": 21.172,
+          "mode": "stopped",
+          "reason": "insufficient_forward_corridor"
+        },
+        {
+          "frame": 93,
+          "station_m": 21.258,
+          "mode": "single_boundary",
+          "reason": "tracked_outer_boundary"
+        },
+        {
+          "frame": 107,
+          "station_m": 22.655,
+          "mode": "stopped",
+          "reason": "insufficient_forward_corridor"
+        }
+      ],
+      "last_decision": {
+        "state": "stopped",
+        "reason": "insufficient_forward_corridor",
+        "detected_cones": 3,
+        "tracks": 3,
+        "boundary_source": null,
+        "capture_body_xy_yaw": [
+          14.069796063593897,
+          9.781799406185113,
+          -0.7152918778478914
+        ],
+        "visible_cones_xy_base_m": [
+          [
+            1.2492,
+            0.964
+          ],
+          [
+            2.2881,
+            0.9351
+          ],
+          [
+            3.5138,
+            0.7874
+          ]
+        ]
+      }
+    },
+    {
+      "placement": "stress",
+      "start": "wide_approach",
+      "marked_side": "right",
+      "offset_mode": "baseline",
+      "outcome": "stopped",
+      "clean_finish": false,
+      "frames": 141,
+      "first_drive_frame": 0,
+      "first_stop_after_motion": {
+        "frame": 24,
+        "station_m": 20.199910151857676,
+        "reason": "insufficient_forward_corridor"
+      },
+      "start_station_m": 18.0,
+      "end_station_m": 22.82308953903518,
+      "maximum_station_m": 22.82308953903518,
+      "rear_axle_travel_m": 4.7899498455577225,
+      "finish_gate_station_m": 85.24998476027929,
+      "reached_after_rejoin_gate": false,
+      "first_verified_bilateral_after_gap_station_m": null,
+      "verified_three_metre_bilateral_run": null,
+      "handover": {
+        "first_grounded_bilateral_station_m": null,
+        "first_grounded_change_steering_deg": null,
+        "max_step_change_steering_deg_50_to_58m": null,
+        "min_swept_cone_clearance_m_50_to_58m": null
+      },
+      "min_sampled_body_to_cone_flange_m": 0.3433125393306038,
+      "min_swept_body_to_cone_flange_lower_bound_m": 0.3406497966474493,
+      "tightest_approach": {
+        "station_m": 22.195702543807993,
+        "cone_index_zero_based": 123,
+        "physical_cone_xy": [
+          13.159715982705304,
+          -9.83673462984198
+        ],
+        "survey_row": "right entry outer"
+      },
+      "min_swept_body_to_marked_row_lower_bound_m": null,
+      "min_signed_inward_rear_offset_in_gap_m": null,
+      "interior_offset_to_physical_row": null,
+      "interior_commanded_offset": null,
+      "interior_remembered_width": null,
+      "interior_absolute_offset_error": null,
+      "peak_abs_command_steering_deg": 9.493708361604163,
+      "mode_counts": {
+        "bilateral_delaunay": 14,
+        "single_boundary": 35,
+        "stopped": 92
+      },
+      "interior_mode_counts": {},
+      "interior_inferred_side_counts": {},
+      "interior_unverified_bilateral_frames": 0,
+      "correct_interior_side": false,
+      "transitions": [
+        {
+          "frame": 0,
+          "station_m": 18.0,
+          "mode": "bilateral_delaunay",
+          "reason": "supported_gate_path"
+        },
+        {
+          "frame": 14,
+          "station_m": 19.201,
+          "mode": "single_boundary",
+          "reason": "tracked_outer_boundary"
+        },
+        {
+          "frame": 24,
+          "station_m": 20.2,
+          "mode": "stopped",
+          "reason": "insufficient_forward_corridor"
+        },
+        {
+          "frame": 53,
+          "station_m": 20.368,
+          "mode": "single_boundary",
+          "reason": "tracked_outer_boundary"
+        },
+        {
+          "frame": 59,
+          "station_m": 20.775,
+          "mode": "stopped",
+          "reason": "insufficient_forward_corridor"
+        },
+        {
+          "frame": 83,
+          "station_m": 20.945,
+          "mode": "single_boundary",
+          "reason": "tracked_outer_boundary"
+        },
+        {
+          "frame": 84,
+          "station_m": 20.957,
+          "mode": "stopped",
+          "reason": "insufficient_forward_corridor"
+        },
+        {
+          "frame": 88,
+          "station_m": 20.968,
+          "mode": "single_boundary",
+          "reason": "tracked_outer_boundary"
+        },
+        {
+          "frame": 92,
+          "station_m": 21.172,
+          "mode": "stopped",
+          "reason": "insufficient_forward_corridor"
+        },
+        {
+          "frame": 93,
+          "station_m": 21.258,
+          "mode": "single_boundary",
+          "reason": "tracked_outer_boundary"
+        },
+        {
+          "frame": 107,
+          "station_m": 22.655,
+          "mode": "stopped",
+          "reason": "insufficient_forward_corridor"
+        }
+      ],
+      "last_decision": {
+        "state": "stopped",
+        "reason": "insufficient_forward_corridor",
+        "detected_cones": 3,
+        "tracks": 3,
+        "boundary_source": null,
+        "capture_body_xy_yaw": [
+          14.069796063593897,
+          -9.781799406185113,
+          0.7152918778478914
+        ],
+        "visible_cones_xy_base_m": [
+          [
+            1.2492,
+            -0.964
+          ],
+          [
+            2.2881,
+            -0.9351
+          ],
+          [
+            3.5138,
+            -0.7874
+          ]
+        ]
+      }
+    },
+    {
+      "placement": "stress",
+      "start": "entry",
+      "marked_side": "left",
+      "offset_mode": "baseline",
+      "outcome": "stopped",
+      "clean_finish": false,
+      "frames": 30,
+      "first_drive_frame": null,
+      "first_stop_after_motion": null,
+      "start_station_m": 0.0,
+      "end_station_m": 0.0,
+      "maximum_station_m": 0.0,
+      "rear_axle_travel_m": 0.0,
+      "finish_gate_station_m": 85.24998476027929,
+      "reached_after_rejoin_gate": false,
+      "first_verified_bilateral_after_gap_station_m": null,
+      "verified_three_metre_bilateral_run": null,
+      "handover": {
+        "first_grounded_bilateral_station_m": null,
+        "first_grounded_change_steering_deg": null,
+        "max_step_change_steering_deg_50_to_58m": null,
+        "min_swept_cone_clearance_m_50_to_58m": null
+      },
+      "min_sampled_body_to_cone_flange_m": 0.11336341898543167,
+      "min_swept_body_to_cone_flange_lower_bound_m": 0.11336341898543167,
+      "tightest_approach": {
+        "station_m": 0.0,
+        "cone_index_zero_based": 77,
+        "physical_cone_xy": [
+          0.43938627760680415,
+          0.19052179247942047
+        ],
+        "survey_row": "right entry outer"
+      },
+      "min_swept_body_to_marked_row_lower_bound_m": null,
+      "min_signed_inward_rear_offset_in_gap_m": null,
+      "interior_offset_to_physical_row": null,
+      "interior_commanded_offset": null,
+      "interior_remembered_width": null,
+      "interior_absolute_offset_error": null,
+      "peak_abs_command_steering_deg": 0.0,
+      "mode_counts": {
+        "stopped": 30
+      },
+      "interior_mode_counts": {},
+      "interior_inferred_side_counts": {},
+      "interior_unverified_bilateral_frames": 0,
+      "correct_interior_side": false,
+      "transitions": [
+        {
+          "frame": 0,
+          "station_m": 0.0,
+          "mode": "stopped",
+          "reason": "insufficient_forward_corridor"
+        }
+      ],
+      "last_decision": {
+        "state": "stopped",
+        "reason": "insufficient_forward_corridor",
+        "detected_cones": 12,
+        "tracks": 12,
+        "boundary_source": null,
+        "capture_body_xy_yaw": [
+          0.07422413849133051,
+          0.14174193897791784,
+          1.0884028353308253
+        ],
+        "visible_cones_xy_base_m": [
+          [
+            0.4982,
+            0.3078
+          ],
+          [
+            0.684,
+            -0.3474
+          ],
+          [
+            1.1785,
+            -0.3424
+          ],
+          [
+            1.5712,
+            0.4698
+          ],
+          [
+            1.6697,
+            -0.3767
+          ],
+          [
+            2.0315,
+            -0.0131
+          ],
+          [
+            2.5022,
+            -0.1754
+          ],
+          [
+            2.7661,
+            0.7121
+          ],
+          [
+            2.9517,
+            -0.0282
+          ],
+          [
+            3.343,
+            0.1118
+          ],
+          [
+            3.7732,
+            0.3433
+          ],
+          [
+            3.8335,
+            1.2628
+          ]
+        ]
+      }
+    },
+    {
+      "placement": "stress",
+      "start": "entry",
+      "marked_side": "right",
+      "offset_mode": "baseline",
+      "outcome": "stopped",
+      "clean_finish": false,
+      "frames": 30,
+      "first_drive_frame": null,
+      "first_stop_after_motion": null,
+      "start_station_m": 0.0,
+      "end_station_m": 0.0,
+      "maximum_station_m": 0.0,
+      "rear_axle_travel_m": 0.0,
+      "finish_gate_station_m": 85.24998476027929,
+      "reached_after_rejoin_gate": false,
+      "first_verified_bilateral_after_gap_station_m": null,
+      "verified_three_metre_bilateral_run": null,
+      "handover": {
+        "first_grounded_bilateral_station_m": null,
+        "first_grounded_change_steering_deg": null,
+        "max_step_change_steering_deg_50_to_58m": null,
+        "min_swept_cone_clearance_m_50_to_58m": null
+      },
+      "min_sampled_body_to_cone_flange_m": 0.11336341898543167,
+      "min_swept_body_to_cone_flange_lower_bound_m": 0.11336341898543167,
+      "tightest_approach": {
+        "station_m": 0.0,
+        "cone_index_zero_based": 77,
+        "physical_cone_xy": [
+          0.43938627760680415,
+          -0.19052179247942047
+        ],
+        "survey_row": "right entry outer"
+      },
+      "min_swept_body_to_marked_row_lower_bound_m": null,
+      "min_signed_inward_rear_offset_in_gap_m": null,
+      "interior_offset_to_physical_row": null,
+      "interior_commanded_offset": null,
+      "interior_remembered_width": null,
+      "interior_absolute_offset_error": null,
+      "peak_abs_command_steering_deg": 0.0,
+      "mode_counts": {
+        "stopped": 30
+      },
+      "interior_mode_counts": {},
+      "interior_inferred_side_counts": {},
+      "interior_unverified_bilateral_frames": 0,
+      "correct_interior_side": false,
+      "transitions": [
+        {
+          "frame": 0,
+          "station_m": 0.0,
+          "mode": "stopped",
+          "reason": "insufficient_forward_corridor"
+        }
+      ],
+      "last_decision": {
+        "state": "stopped",
+        "reason": "insufficient_forward_corridor",
+        "detected_cones": 12,
+        "tracks": 12,
+        "boundary_source": null,
+        "capture_body_xy_yaw": [
+          0.07422413849133051,
+          -0.14174193897791784,
+          -1.0884028353308253
+        ],
+        "visible_cones_xy_base_m": [
+          [
+            0.4982,
+            -0.3078
+          ],
+          [
+            0.684,
+            0.3474
+          ],
+          [
+            1.1785,
+            0.3424
+          ],
+          [
+            1.5712,
+            -0.4698
+          ],
+          [
+            1.6697,
+            0.3767
+          ],
+          [
+            2.0315,
+            0.0131
+          ],
+          [
+            2.5022,
+            0.1754
+          ],
+          [
+            2.7661,
+            -0.7121
+          ],
+          [
+            2.9517,
+            0.0282
+          ],
+          [
+            3.343,
+            -0.1118
+          ],
+          [
+            3.7732,
+            -0.3433
+          ],
+          [
+            3.8335,
+            -1.2628
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,679 @@
+{
+  "meaning": "Read-only investigation of selected gates rejected by the original 0.15 m endpoint and 0.05 m distinct-row criteria. Survey cone IDs are zero-based. RGB projection assumes a 0.04-m cone-center height. A single capture can use the same endpoint in several selected gates.",
+  "conclusions": {
+    "interim_j08": "Both physical divider centers project into one detector box and bracket its reported optical depth. The result is compatible with a blended depth. This capture did not retain the per-pixel depth needed to reconstruct the ROI. Track 85 had one hit and no fresh measurement at selection.",
+    "exact_stereo_clean": "A separate bottom-edge detection appeared at 1 mm inferred height. The physical cone nearest that point was separately and accurately detected in the same capture. Track 76 had one hit in two exposures, appearing in four selected gate occurrences."
+  },
+  "cases": [
+    {
+      "run": ".local/runs/autonomy-20261128T155144Z-ho7ooeoe",
+      "policy_sha256": "15d04ff70e1e939a7548ef84279f0109d80bda88dfd2147d6548f9bb18d59c18",
+      "frames_sha256": "5e0390e3cf6eef7c9cb5a4c2ac8602f599f025c9ee43519e0b5d7c8df4d3843f",
+      "course": "split-rejoin-j08",
+      "orientation": "authored",
+      "role": "interim_j08",
+      "source_observation": {
+        "sequence": 623,
+        "track_id": 85,
+        "hits": 1,
+        "observation": {
+          "xyz_m": [
+            4.194089595095731,
+            0.12191008262622795,
+            0.041100616692392844
+          ],
+          "score": 0.8311417698860168,
+          "flat_floor": false,
+          "bbox_xywh": [
+            627.2255859375,
+            184.5482883453369,
+            11.97735595703125,
+            17.598037719726562
+          ],
+          "optical_depth_m": 4.1235
+        },
+        "nearest_survey_id": 170,
+        "nearest_distance_m": 0.22434276509306234,
+        "delivered_source": "native",
+        "native_delta": [
+          0.033961677858888345,
+          0.0003760269848651708,
+          0.0019114200145750088
+        ],
+        "truth_delta": [
+          0.03333298611992259,
+          0.0003558522535003564,
+          0.002014708467237447
+        ],
+        "delivered_delta": [
+          0.033961677858888345,
+          0.0003760269848651708,
+          0.0019114200145750088
+        ],
+        "delivered_translation_error_m": 0.0006290153594543064
+      },
+      "survey_projection_at_birth": [
+        {
+          "survey_id": 169,
+          "physical_row": "shared divider",
+          "survey_xy_m": [
+            22.253591657404087,
+            12.973615050634217
+          ],
+          "cone_center_uv": [
+            626.6111855843528,
+            187.84933822772626
+          ],
+          "true_optical_depth_m": 3.8814094646550807
+        },
+        {
+          "survey_id": 170,
+          "physical_row": "shared divider",
+          "survey_xy_m": [
+            22.69916717819928,
+            13.156672312951276
+          ],
+          "cone_center_uv": [
+            630.2056780023754,
+            182.3068946180278
+          ],
+          "true_optical_depth_m": 4.334584869759215
+        }
+      ],
+      "selected_unmatched_by_capture": [
+        {
+          "sequence": 627,
+          "rear_station_m": 23.073380382269615,
+          "selected_gates": [
+            [
+              85,
+              86
+            ]
+          ],
+          "nearest_id": 169,
+          "survey_distance_m": 0.22696811501639355,
+          "next_cone_id": 170,
+          "next_cone_distance_m": 0.25475310247151056,
+          "next_row_advantage_m": 0.7218193841275127,
+          "hits": 1,
+          "seconds_since_last_hit": 0.13333333333333333
+        },
+        {
+          "sequence": 628,
+          "rear_station_m": 23.107233790564607,
+          "selected_gates": [
+            [
+              85,
+              86
+            ]
+          ],
+          "nearest_id": 169,
+          "survey_distance_m": 0.22299838276355985,
+          "next_cone_id": 170,
+          "next_cone_distance_m": 0.25871493887401265,
+          "next_row_advantage_m": 0.7224847947170396,
+          "hits": 1,
+          "seconds_since_last_hit": 0.16666666666666666
+        },
+        {
+          "sequence": 629,
+          "rear_station_m": 23.14163795412774,
+          "selected_gates": [
+            [
+              85,
+              86
+            ]
+          ],
+          "nearest_id": 170,
+          "survey_distance_m": 0.23185410456963443,
+          "next_cone_id": 169,
+          "next_cone_distance_m": 0.250600831699731,
+          "next_row_advantage_m": 0.738585435978536,
+          "hits": 1,
+          "seconds_since_last_hit": 0.19999999999999998
+        },
+        {
+          "sequence": 630,
+          "rear_station_m": 23.175507853149814,
+          "selected_gates": [
+            [
+              85,
+              86
+            ]
+          ],
+          "nearest_id": 170,
+          "survey_distance_m": 0.23020544328667786,
+          "next_cone_id": 169,
+          "next_cone_distance_m": 0.2525349831938013,
+          "next_row_advantage_m": 0.7431713526561645,
+          "hits": 1,
+          "seconds_since_last_hit": 0.2333333333333333
+        },
+        {
+          "sequence": 631,
+          "rear_station_m": 23.209936423760784,
+          "selected_gates": [
+            [
+              85,
+              86
+            ]
+          ],
+          "nearest_id": 170,
+          "survey_distance_m": 0.2307697106732522,
+          "next_cone_id": 169,
+          "next_cone_distance_m": 0.252062112621591,
+          "next_row_advantage_m": 0.7429561817192882,
+          "hits": 1,
+          "seconds_since_last_hit": 0.26666666666666666
+        },
+        {
+          "sequence": 632,
+          "rear_station_m": 23.243820704665982,
+          "selected_gates": [
+            [
+              85,
+              86
+            ]
+          ],
+          "nearest_id": 170,
+          "survey_distance_m": 0.2310510254752487,
+          "next_cone_id": 169,
+          "next_cone_distance_m": 0.25174138753518477,
+          "next_row_advantage_m": 0.742273570721975,
+          "hits": 1,
+          "seconds_since_last_hit": 0.3
+        },
+        {
+          "sequence": 634,
+          "rear_station_m": 23.31216467290983,
+          "selected_gates": [
+            [
+              85,
+              89
+            ]
+          ],
+          "nearest_id": 170,
+          "survey_distance_m": 0.230596563152352,
+          "next_cone_id": 169,
+          "next_cone_distance_m": 0.25164775001178363,
+          "next_row_advantage_m": 0.7386035988413373,
+          "hits": 1,
+          "seconds_since_last_hit": 0.36666666666666664
+        },
+        {
+          "sequence": 635,
+          "rear_station_m": 23.346630501465768,
+          "selected_gates": [
+            [
+              85,
+              89
+            ]
+          ],
+          "nearest_id": 170,
+          "survey_distance_m": 0.23063487736602467,
+          "next_cone_id": 169,
+          "next_cone_distance_m": 0.25144995658332897,
+          "next_row_advantage_m": 0.7368922834329716,
+          "hits": 1,
+          "seconds_since_last_hit": 0.39999999999999997
+        },
+        {
+          "sequence": 636,
+          "rear_station_m": 23.3811067885123,
+          "selected_gates": [
+            [
+              85,
+              89
+            ]
+          ],
+          "nearest_id": 170,
+          "survey_distance_m": 0.2305723115347689,
+          "next_cone_id": 169,
+          "next_cone_distance_m": 0.25137347442109065,
+          "next_row_advantage_m": 0.7352265564169129,
+          "hits": 1,
+          "seconds_since_last_hit": 0.4333333333333333
+        }
+      ],
+      "strict_run_violations": {
+        "unmatched_divided_gate": 9
+      },
+      "comparison_raw_observations": {
+        "sequences": [
+          610,
+          645
+        ],
+        "nearest_survey_indices": [
+          169,
+          170
+        ],
+        "count": 32,
+        "median_distance_m": 0.019502573076986773,
+        "p95_distance_m": 0.022482515361050903,
+        "largest_m": 0.22434276509306234,
+        "second_largest_m": 0.022990052581010088
+      }
+    },
+    {
+      "run": ".local/runs/autonomy-20261128T154600Z-d6nlfc_1",
+      "policy_sha256": "5314ddd0425bb9496bf924760a0812e0d262e7e3a45951e8625955bdfaaf4f75",
+      "frames_sha256": "36b21bbdee0fbad85f7777c227277bef556a5ff43b6eca280d4fc1798421e004",
+      "course": "split-rejoin-j08",
+      "orientation": "authored",
+      "role": "frozen_same_j08_setup",
+      "source_observation": null,
+      "survey_projection_at_birth": [],
+      "selected_unmatched_by_capture": [],
+      "strict_run_violations": {},
+      "comparison_raw_observations": {
+        "sequences": [
+          610,
+          645
+        ],
+        "nearest_survey_indices": [
+          169,
+          170
+        ],
+        "count": 35,
+        "median_distance_m": 0.014931952722426646,
+        "p95_distance_m": 0.0209515036178624,
+        "largest_m": 0.02499236877682057,
+        "second_largest_m": 0.021505820380895633
+      }
+    },
+    {
+      "run": ".local/runs/autonomy-20261128T160034Z-ayhk9x22",
+      "policy_sha256": "7582aacec78aa15908219966983ebafb39a6deaf13db8d75515f7a01f13580aa",
+      "frames_sha256": "b8792281c6611de6e3d8808e7cfd9f051952bb26153a473a396105e77878e307",
+      "course": "split-rejoin-clean",
+      "orientation": "mirrored",
+      "role": "exact_stereo_clean",
+      "source_observation": {
+        "sequence": 405,
+        "track_id": 76,
+        "hits": 1,
+        "observation": {
+          "xyz_m": [
+            0.23282584278436264,
+            0.2789144517803339,
+            0.0010734911872115338
+          ],
+          "score": 0.501953125,
+          "flat_floor": false,
+          "bbox_xywh": [
+            187.31961059570312,
+            701.3651275634766,
+            54.16502380371094,
+            36.715965270996094
+          ],
+          "optical_depth_m": 0.41000000000000003
+        },
+        "nearest_survey_id": 168,
+        "nearest_distance_m": 0.34630793023335615,
+        "delivered_source": "native",
+        "native_delta": [
+          0.015710138900199417,
+          0.001055752236494573,
+          0.00358696125433383
+        ],
+        "truth_delta": [
+          0.03333142236815989,
+          0.0008349911619379684,
+          0.0047259127914729415
+        ],
+        "delivered_delta": [
+          0.015710138900199417,
+          0.001055752236494573,
+          0.00358696125433383
+        ],
+        "delivered_translation_error_m": 0.01762266627131821,
+        "separate_accurate_detection_of_nearest_cone": {
+          "observation": {
+            "xyz_m": [
+              0.46080596863310225,
+              0.5106492834293536,
+              0.036425500958491785
+            ],
+            "score": 0.9401357173919678,
+            "flat_floor": false,
+            "bbox_xywh": [
+              95.54776763916016,
+              473.1987648010254,
+              106.75010681152344,
+              98.77738952636719
+            ],
+            "optical_depth_m": 0.613
+          },
+          "survey_distance_m": 0.02138997109623085
+        }
+      },
+      "survey_projection_at_birth": [
+        {
+          "survey_id": 168,
+          "physical_row": "shared divider",
+          "survey_xy_m": [
+            28.04009151995181,
+            -11.608966183285458
+          ],
+          "cone_center_uv": [
+            87.67454091166962,
+            463.2236653452743
+          ],
+          "true_optical_depth_m": 0.624014889568921
+        }
+      ],
+      "selected_unmatched_by_capture": [
+        {
+          "sequence": 405,
+          "rear_station_m": 32.6405613504286,
+          "selected_gates": [
+            [
+              55,
+              76
+            ],
+            [
+              76,
+              58
+            ]
+          ],
+          "nearest_id": 168,
+          "survey_distance_m": 0.34630793023335615,
+          "next_cone_id": 167,
+          "next_cone_distance_m": 0.5132262220199665,
+          "next_row_advantage_m": 0.44690193439779324,
+          "hits": 1,
+          "seconds_since_last_hit": 0.0
+        },
+        {
+          "sequence": 406,
+          "rear_station_m": 32.67122300513015,
+          "selected_gates": [
+            [
+              55,
+              76
+            ],
+            [
+              76,
+              58
+            ]
+          ],
+          "nearest_id": 168,
+          "survey_distance_m": 0.3302193918701216,
+          "next_cone_id": 167,
+          "next_cone_distance_m": 0.5324043426647997,
+          "next_row_advantage_m": 0.45822410094029375,
+          "hits": 1,
+          "seconds_since_last_hit": 0.03333333333333333
+        }
+      ],
+      "strict_run_violations": {
+        "unmatched_divided_gate": 4
+      },
+      "comparison_raw_observations": {
+        "sequences": [
+          395,
+          414
+        ],
+        "nearest_survey_indices": [
+          168
+        ],
+        "count": 17,
+        "median_distance_m": 0.02160581353624317,
+        "p95_distance_m": 0.1060177951868484,
+        "largest_m": 0.34630793023335615,
+        "second_largest_m": 0.04594526142522172
+      }
+    }
+  ],
+  "current_j08_v8": {
+    "run": ".local/runs/autonomy-20261128T165148Z-1ve11s9o",
+    "course": "split-rejoin-j08",
+    "orientation": "authored",
+    "policy_sha256": "498f3590266f1867681a257644858feb37cc237f17925efc168649b250db63b7",
+    "source_sha256": {
+      "frames_jsonl": "35dcde1a7b3cfdf58ff17fc333c34e38677ae64b11f8b3e27801cf0a7bf08800",
+      "setup_json": "3fef43b7d49213eaf061114c512f9c643220b7c86d68713376da0f19d5b912aa",
+      "live_verification_json": "486d7cfa1c1fe5a7f41e0e2b6e05bf66cf71547d075464cab81feee43a25f2ac",
+      "surveys.json.gz": "a581eb3a9caf013fd027d3ea8defaeadaae5b01ddf60c0ccbd0815fd15de282e",
+      "stress_series/fixtures.py": "f9c0fdaa61d1cf4fbee9532af35e482ca1107f1828fa5f24ab39c907f7360726",
+      "stress_series/split-rejoin-j08.usda": "66e27259516868c8c712b8eb73cdcd38cf0eca70fb535f7d345b31190c83672b",
+      "split_score.py": "5ddf20640f6d929afb72ca3bd7229f2abde3ea1161afbac24aee14e667e69ff2"
+    },
+    "findings": "Both rejected endpoints belonged to previously well-observed tracks. During the right turn, the last raw measurement for each endpoint lay mostly to the right of its corresponding surveyed cone at the declared exposure pose. At the preceding exposure pose, each projected center fell inside its detector box and each raw point lay within 2 cm of its cone. Median residuals across the other detections and these endpoints also fell at the earlier pose. This pattern is consistent with a one-exposure visual/pose offset. The logs do not identify the responsible component or show the dual-center depth bracketing observed in the earlier j08 run.",
+    "comparison_method": "Replayed each policy from exposure one using identical motion_used.delta/valid, logged observations, control period and settings. Ground truth and the matched physical survey enter only after the decision. For each lag diagnostic, retain each raw observation's nearest cone at its declared pose, then project that same ID at the previous pose. Cone-center projection uses the logged RGB calibration and 0.04 m survey height. Forward and left residuals are measured in the corresponding base axes.",
+    "fixed_input_replay": {
+      "frames": 1590,
+      "v7_policy_sha256": "25366060b7d3b63611d11fb69eee00fd17c697af1b39583ec5636aa48f779fb9",
+      "v8_policy_sha256": "498f3590266f1867681a257644858feb37cc237f17925efc168649b250db63b7",
+      "live_v8_vs_replayed_v8_differing_frames": 0,
+      "v7_vs_v8_differing_frames": 0,
+      "compared_fields": [
+        "state",
+        "path_mode",
+        "tracks",
+        "gate_track_ids",
+        "speed_m_s",
+        "steering_rad"
+      ],
+      "unmatched_divided_gate_occurrences": {
+        "v8": 2,
+        "v7": 2
+      }
+    },
+    "strict_run_violations": {
+      "unmatched_divided_gate": 2
+    },
+    "events": [
+      {
+        "selected_at_sequence": 544,
+        "selected_track_id": 67,
+        "selected_gate": {
+          "pair": [
+            67,
+            63
+          ],
+          "kind": "unmatched",
+          "gate_station_m": 24.452784839184876,
+          "gate_reach_m": 4.0811086679748305
+        },
+        "nearest_survey_id": 164,
+        "nearest_row": "shared divider",
+        "track_to_cone_center_m": 0.15758057417074825,
+        "distance_advantage_over_nearest_distinct_row_m": 0.7838834619554111,
+        "first_observation_sequence": 518,
+        "hits": 9,
+        "seconds_since_latest_observation": 0.03333333333333333,
+        "earlier_hits": {
+          "count": 8,
+          "all_nearest_to_same_survey_cone": true,
+          "max_raw_to_cone_center_m": 0.055949975272888475
+        },
+        "latest_hit": {
+          "sequence": 543,
+          "accepted_raw_detection": {
+            "xyz_m": [
+              4.236704723858639,
+              -0.9316904707644169,
+              0.04273596688002135
+            ],
+            "score": 0.8568100929260254,
+            "flat_floor": false,
+            "bbox_xywh": [
+              791.278564453125,
+              184.4483127593994,
+              9.15447998046875,
+              11.981620788574219
+            ],
+            "optical_depth_m": 4.1610000000000005
+          },
+          "raw_three_nearest": [
+            {
+              "survey_id": 164,
+              "row": "shared divider",
+              "distance_m": 0.1231135967972934
+            },
+            {
+              "survey_id": 165,
+              "row": "shared divider",
+              "distance_m": 0.4105263102480346
+            },
+            {
+              "survey_id": 163,
+              "row": "shared divider",
+              "distance_m": 0.5165915059937032
+            }
+          ],
+          "projected_centers_inside_box_at_declared_pose": [
+            {
+              "id": 165,
+              "row": "shared divider",
+              "depth_m": 4.541213615582989,
+              "uv": [
+                790.2812762789482,
+                180.7458260124748
+              ]
+            }
+          ],
+          "track_residual_after_update_m": 0.11755168723850741,
+          "capture_yaw_change_rad": -0.02685708214026461,
+          "delivered_yaw_change_rad": -0.01653644252394836,
+          "projection_by_exposure": [
+            {
+              "exposures_from_selected_image": -1,
+              "raw_to_survey_forward_m": -0.01922125147444394,
+              "raw_to_survey_left_m": -0.0043279027316445624,
+              "residual_m": 0.019702468127074584,
+              "cone_center_uv": [
+                789.9563617576165,
+                184.6694426964365
+              ],
+              "inside_bbox": true,
+              "expected_optical_depth_m": 4.180020884198493,
+              "median_capture_raw_to_same_survey_ids_m": 0.019702468127074584,
+              "raw_detections": 15
+            },
+            {
+              "exposures_from_selected_image": 0,
+              "raw_to_survey_forward_m": -0.00920309158737282,
+              "raw_to_survey_left_m": -0.12276913627455785,
+              "residual_m": 0.1231135967972934,
+              "cone_center_uv": [
+                771.891341501352,
+                184.71006977967738
+              ],
+              "inside_bbox": false,
+              "expected_optical_depth_m": 4.170824189942343,
+              "median_capture_raw_to_same_survey_ids_m": 0.07049087174106884,
+              "raw_detections": 15
+            }
+          ]
+        },
+        "delivered_motion_at_selection": {
+          "source": "native",
+          "residual_m": 0.0016478900290993904,
+          "yaw_error_rad": 0.009068145264881644
+        }
+      },
+      {
+        "selected_at_sequence": 545,
+        "selected_track_id": 68,
+        "selected_gate": {
+          "pair": [
+            68,
+            72
+          ],
+          "kind": "unmatched",
+          "gate_station_m": 24.329292902545323,
+          "gate_reach_m": 4.006374556740102
+        },
+        "nearest_survey_id": 21,
+        "nearest_row": "left outer",
+        "track_to_cone_center_m": 0.17108174259908088,
+        "distance_advantage_over_nearest_distinct_row_m": 0.5358593247463486,
+        "first_observation_sequence": 522,
+        "hits": 13,
+        "seconds_since_latest_observation": 0.0,
+        "earlier_hits": {
+          "count": 12,
+          "all_nearest_to_same_survey_cone": true,
+          "max_raw_to_cone_center_m": 0.05698096072889196
+        },
+        "latest_hit": {
+          "sequence": 545,
+          "accepted_raw_detection": {
+            "xyz_m": [
+              4.346545919020395,
+              0.2028362109578015,
+              0.044382466302160806
+            ],
+            "score": 0.9026106595993042,
+            "flat_floor": false,
+            "bbox_xywh": [
+              615.6590576171875,
+              182.31133460998535,
+              11.28399658203125,
+              13.835563659667969
+            ],
+            "optical_depth_m": 4.266
+          },
+          "raw_three_nearest": [
+            {
+              "survey_id": 21,
+              "row": "left outer",
+              "distance_m": 0.17053176235198833
+            },
+            {
+              "survey_id": 164,
+              "row": "shared divider",
+              "distance_m": 0.7039847115982367
+            },
+            {
+              "survey_id": 163,
+              "row": "shared divider",
+              "distance_m": 0.8373092000914725
+            }
+          ],
+          "projected_centers_inside_box_at_declared_pose": [],
+          "track_residual_after_update_m": 0.17108174259908088,
+          "capture_yaw_change_rad": -0.03640988051312988,
+          "delivered_yaw_change_rad": -0.032878236065257256,
+          "projection_by_exposure": [
+            {
+              "exposures_from_selected_image": -1,
+              "raw_to_survey_forward_m": -0.01685244188142042,
+              "raw_to_survey_left_m": -0.004461720319300864,
+              "residual_m": 0.017433064721222004,
+              "cone_center_uv": [
+                615.1144405438475,
+                182.8191452006939
+              ],
+              "inside_bbox": true,
+              "expected_optical_depth_m": 4.283349610945798,
+              "median_capture_raw_to_same_survey_ids_m": 0.019579856088536046,
+              "raw_detections": 14
+            },
+            {
+              "exposures_from_selected_image": 0,
+              "raw_to_survey_forward_m": 0.02701751783662122,
+              "raw_to_survey_left_m": -0.16837795491341162,
+              "residual_m": 0.17053176235198833,
+              "cone_center_uv": [
+                589.7890969318531,
+                183.18851875628133
+              ],
+              "inside_bbox": false,
+              "expected_optical_depth_m": 4.242388299658029,
+              "median_capture_raw_to_same_survey_ids_m": 0.08850271505946432,
+              "raw_detections": 14
+            }
+          ]
+        },
+        "delivered_motion_at_selection": {
+          "source": "native",
+          "residual_m": 0.00416957421745342,
+          "yaw_error_rad": 0.003531644447872573
+        }
+      }
+    ]
+  }
+}

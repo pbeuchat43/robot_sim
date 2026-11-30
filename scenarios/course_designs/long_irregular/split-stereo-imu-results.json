@@ -1,0 +1,3864 @@
+{
+  "format_version": 1,
+  "scope": "Clean/regular closed-loop split/rejoin survey in Isaac Sim, full D455 RGB-D cone detector and native stereo-inertial cuVSLAM.",
+  "final_policy_sha256": "5314ddd0425bb9496bf924760a0812e0d262e7e3a45951e8625955bdfaaf4f75",
+  "baseline_policy_sha256": "a232df41c084def72a5421bd9afca04621deac6e0b59e9c4470e26e3ef56e3a1",
+  "score_definition": {
+    "physical_rows": "Actual as-placed cone center polylines, divider rear station 22 to 36 m; positive offset is vehicle-left. Mirrored geometry reflects world Y leaving the complete sensor rig right handed.",
+    "track_match": "Nearest physical cone no more than 0.15 m away and nearest distinct row at least 0.05 m farther away.",
+    "steering": "Peak inter-command jump at s17\u201325 and s34\u201342. Paired steering sums compare reflected commands in degrees on each 0.25 m forward rear-axle crossing at s22\u201336.",
+    "passage_width": "Physical chosen outside-to-divider width along cross-course normals at s24\u201334; independent measured and remembered estimates must represent a single passage.",
+    "rejoin": "All gates on the selected path must match the two real outer rows continuously over 2 m after s41.5. The driving finish gate is at s48.7; clearance is checked throughout each recording.",
+    "footprint": "All plant integration subarcs replayed from the capture and issued commands. Body is 0.560 \u00d7 0.290 m with 0.0425-m flange radius. Lower bounds subtract half the maximum body-point travel for each substep."
+  },
+  "verifier_sha256": {
+    "autonomy/split_sensor.py": "211877c59f3002b22a9339af5726e594b9318b481a5b311c15e3ce34c13cc5d4",
+    "autonomy/evaluate.py": "1a2cf04b180512c79db4d45c1fcd9cc3279988412e75e055f69ae37f9531d806",
+    "autonomy/verify_policy.py": "778df1706b9d75315d09592abae40237486f3b44dcb97d1c9b3345ff3d86097d",
+    "scenarios/course_designs/long_irregular/split_score.py": "68d467dee1eecd704457d25d621561b39681792516f10a4c753d31c2fca9270a",
+    "scenarios/course_designs/long_irregular/closed_loop.py": "8a6c704448ff882ad7664d41c8e7575450303d285555c035d30b5ececbd2b89e"
+  },
+  "totals": {
+    "completed_trials": 14,
+    "passed": 12,
+    "frames": 15420,
+    "exact_detector_results": 15420,
+    "fresh_results": 15420,
+    "valid_motion_increments": 15406,
+    "imu_registered_samples": 105502
+  },
+  "mirrored_pairs": [
+    {
+      "authored_case": "clean_authored_fork_-0.15",
+      "mirrored_case": "clean_mirror_fork_+0.15",
+      "authored_choice": "right",
+      "mirrored_choice": "left",
+      "same_passage_under_reflection": true,
+      "matched_stations": 57,
+      "median_abs_steering_sum_deg": 0.02062011731351321,
+      "p95_abs_steering_sum_deg": 0.1186605655444802
+    },
+    {
+      "authored_case": "clean_authored_fork_+0.00",
+      "mirrored_case": "clean_mirror_fork_+0.00",
+      "authored_choice": "left",
+      "mirrored_choice": "right",
+      "same_passage_under_reflection": true,
+      "matched_stations": 57,
+      "median_abs_steering_sum_deg": 0.02567217125274679,
+      "p95_abs_steering_sum_deg": 0.3944565859797288
+    },
+    {
+      "authored_case": "clean_authored_fork_+0.15",
+      "mirrored_case": "clean_mirror_fork_-0.15",
+      "authored_choice": "left",
+      "mirrored_choice": "right",
+      "same_passage_under_reflection": true,
+      "matched_stations": 57,
+      "median_abs_steering_sum_deg": 0.03640181258901798,
+      "p95_abs_steering_sum_deg": 0.7063568459802012
+    },
+    {
+      "authored_case": "regular_authored_fork_-0.15",
+      "mirrored_case": "regular_mirror_fork_+0.15",
+      "authored_choice": "right",
+      "mirrored_choice": "left",
+      "same_passage_under_reflection": true,
+      "matched_stations": 57,
+      "median_abs_steering_sum_deg": 0.022229133229089815,
+      "p95_abs_steering_sum_deg": 0.34129900681482944
+    },
+    {
+      "authored_case": "regular_authored_fork_+0.00",
+      "mirrored_case": "regular_mirror_fork_+0.00",
+      "authored_choice": "right",
+      "mirrored_choice": "right",
+      "same_passage_under_reflection": false,
+      "matched_stations": 57,
+      "median_abs_steering_sum_deg": 0.5161228567973799,
+      "p95_abs_steering_sum_deg": 4.5791785657554165
+    },
+    {
+      "authored_case": "regular_authored_fork_+0.15",
+      "mirrored_case": "regular_mirror_fork_-0.15",
+      "authored_choice": "left",
+      "mirrored_choice": "right",
+      "same_passage_under_reflection": true,
+      "matched_stations": 57,
+      "median_abs_steering_sum_deg": 0.1002385582020966,
+      "p95_abs_steering_sum_deg": 1.8371073706070369
+    }
+  ],
+  "final_trials": {
+    "clean_authored_fork_-0.15": {
+      "run": ".local/runs/autonomy-20261128T143902Z-b1t8mpdo",
+      "reproduce": "./autonomy/run.py --course split-rejoin-clean --camera-model d455 --odometry vio --plant limited --fps 30 --speed-m-s 1.0 --offset-mode remembered --initial-y-m -0.15 --frames 1020 --timeout 300 --start-station-m 20.0 --record-camera",
+      "raw_capture_log_sha256": "1c33adba7eb42aece368fc1d90e8727eba7aba270e456a40675d8ab4434c219f",
+      "run_setup_sha256": "20e244182f2d07d6543413633910741eb5e115e668110b893cd5add1b7ba188a",
+      "measured_capture_timestamp_hz": 11.774855633219756,
+      "isaac_version": "6.2.0-rc.14+release.52805.02189a84.gl",
+      "cone_engine_sha256": "b7658ced65d5dcbe74177e466da8a17567e8fb8e46c9ebffbbe3f938a477d52d",
+      "capture_source_sha256": {
+        "autonomy/cone_geometry.py": "c934be225908c6e1bdf1e78b760f502e543d696cbde049bb04f029d687a6cd5e",
+        "autonomy/plant.py": "fb28a2b79dec264f737401d213ece09272540532a0369b57872f662bf0fde850",
+        "autonomy/drive.py": "0a42b5eeb208d4e8ac975b44a923902229a10342a335d30b820d37f79dcd0c42",
+        "autonomy/render_drive.py": "d919360fa133ebfafa36d288bf8405538ca81dee22ba55274efede945baefcd8",
+        "autonomy/variable_s.py": "0c3f131e978bf1cdcd527db764de47aa217af4a1787f5fdc0d3233e75fd1d725",
+        "autonomy/odometry.py": "e2d1372ddee4ec69560176e7c8977014c6b1da67a2a6632b80314366680d1cfe",
+        "autonomy/run.py": "2c281bc23be6b92658b3bd8e20824e4a72daf95280866904d38bce9240441730",
+        "autonomy/imu.py": "a26b6e1b8998399f7ef295f32fbb609f9e8adaf83f41d7b5705a1e88e634e7e7",
+        "autonomy/policy.py": "5314ddd0425bb9496bf924760a0812e0d262e7e3a45951e8625955bdfaaf4f75",
+        "scenarios/course_designs/long_irregular/split_rejoin_clean.usda": "5ee6a114fe981c2ed53e9eb33e5ac3acc954bb3468af78d504e3d846f43ed196",
+        "models/slash_campus.usda": "7fa05340a0e5c8d572ad0b934564b58a43f6d9e90e3f311fa425bc150b6a3c45",
+        "models/blue_cone.usda": "ab54acc2e2ff3db744a42eb41cbde42b9db69b04a0931846975afac8a60df75e",
+        "scenarios/course_designs/long_irregular/surveys.json.gz": "a581eb3a9caf013fd027d3ea8defaeadaae5b01ddf60c0ccbd0815fd15de282e",
+        "scenarios/technical_scaled_course_floor.usdc": "48879a09d1a48517f953fb71aba6355be9ae7b3b33ea798a528fee61a7f32610",
+        "models/camera_profiles.py": "e9a15fd6fab5d0f893ffa28e5816b00ca7c141fe50672c652a6f4b56bafca172",
+        "models/camera_rig.py": "82c78f50587a52e4def06dfc270868d54ebff22876643f1153af6b3a757acb2c",
+        "models/cameras/rigs.json": "8412ac8d140142bef000f0526aacefeddee8608bb6cfb6ab799cfaf34588d85a",
+        "models/cameras/d455/sensor.usda": "efc5936a30f17f748d0624a461f6ff97f896f0e5bf69ca2ead82ef260217ef0b",
+        "models/cameras/housings/d455.usdc": "a0546dc67490b52fcae88633fcb95215f1b9d812fc07a7be3efede8a4b606bb0"
+      },
+      "frames": 1020,
+      "result": {
+        "passed": true,
+        "checks": {
+          "complete": true,
+          "fresh_exact_detections": true,
+          "odometry_inputs": true,
+          "valid_motion": true,
+          "command_timing": true,
+          "independent_steering": true,
+          "boundary_history": true,
+          "actuator_replay": true,
+          "reached_finish_gate": true,
+          "one_branch": true,
+          "near_plan_matches_driven_branch": true,
+          "valid_gate_geometry": true,
+          "passage_width": true,
+          "real_two_row_rejoin": true,
+          "positive_swept_flange_margin": true,
+          "positive_swept_outer_margin": true,
+          "positive_swept_divider_margin": true
+        },
+        "course": "split-rejoin-clean",
+        "orientation": "authored",
+        "frames": 1020,
+        "camera_model": "d455",
+        "odometry_mode": "vio",
+        "offset_mode": "remembered",
+        "initial_lateral_offset_m": -0.15,
+        "start_station_m": 19.999994986447437,
+        "minimum_swept_body_to_cone_flange_m": 0.1954181349631335,
+        "minimum_swept_outer_row_margin_m": 0.22579493116047566,
+        "minimum_swept_divider_margin_m": 0.3016992745967665,
+        "occupancy": [
+          {
+            "station_m": 22.5033,
+            "value": "lower"
+          }
+        ],
+        "max_station_m": 51.80827512568509,
+        "end_station_m": 51.80827512568509,
+        "exact_detector_results": 1020,
+        "fresh_results": 1020,
+        "valid_motion_increments": 1019,
+        "imu_registered_samples": 6993,
+        "odometry_input_evidence": {
+          "scope": "entire_recording",
+          "recorded_frames": 1020,
+          "expected_backend": "nvidia_cuvslam_stereo_inertial",
+          "imu_registered_samples": 6993,
+          "unchanged_unobserved_track_updates": 0,
+          "checked_through_sequence": 1020,
+          "camera_calibration_verified": true,
+          "imu_calibration_verified": true,
+          "imu_rate_hz": 200,
+          "accel_rate_hz": 100,
+          "native_mode": "Multisensor",
+          "stereo_anchor_available": true,
+          "stereo_anchors": 1,
+          "supported_visual_deltas": 1019,
+          "native_gravity_frames": 806,
+          "first_native_gravity_sequence": 215,
+          "native_warming_up_frames": 0,
+          "native_warmup_status_frames": 1020,
+          "first_stereo_timestamp_ns": 2000000000,
+          "last_accel_timestamp_ns": 35960000000,
+          "last_accel_measurement_m_s2": [
+            -0.02158387837052224,
+            -9.210776487453918,
+            -3.3448810752195515
+          ],
+          "first_imu_timestamp_ns": 1005000000,
+          "last_imu_timestamp_ns": 35965000000,
+          "last_stereo_timestamp_ns": 35966666667
+        },
+        "branch_authored": "lower",
+        "branch_driver_relative": "right",
+        "near_planned_branches": [
+          {
+            "station_m": 20.5673,
+            "value": "lower"
+          }
+        ],
+        "supported_outer_merge": {
+          "first_station_m": 41.50103126194183,
+          "last_station_m": 43.50227100362132
+        },
+        "first_drive_sequence": 2,
+        "first_stop_after_motion": {
+          "sequence": 933,
+          "station_m": 51.64163500476152,
+          "reason": "insufficient_forward_corridor"
+        },
+        "last_reason": "insufficient_forward_corridor",
+        "policy_modes": {
+          "stopped": 89,
+          "bilateral_delaunay": 920,
+          "single_boundary": 11
+        },
+        "peak_fork_command_step_deg": 7.758624222698037,
+        "peak_merge_command_step_deg": 4.534704798071431,
+        "divided_zone_gate_types": {
+          "lower": 4214
+        },
+        "gate_or_path_violations": {},
+        "first_violation_station_m": {},
+        "midsection_measured_width": {
+          "samples": 282,
+          "median_m": 0.9879419073585043,
+          "min_m": 0.9766476198410834,
+          "max_m": 0.9925210568182721,
+          "p95_absolute_error_from_1m_m": 0.019673198132870662
+        },
+        "midsection_remembered_width": {
+          "samples": 282,
+          "median_m": 0.9883169288076414,
+          "min_m": 0.9798179744068823,
+          "max_m": 0.9902032070073351,
+          "p95_absolute_error_from_1m_m": 0.017167430047164308
+        },
+        "midsection_actual_passage_width": {
+          "samples": 282,
+          "median_m": 1.000718225044319,
+          "min_m": 0.9910510307541098,
+          "max_m": 1.009514367565977,
+          "p95_absolute_error_from_1m_m": 0.008031832101919312
+        },
+        "midsection_measured_minus_physical_width": {
+          "samples": 282,
+          "median_signed_m": -0.014025056696909233,
+          "p95_absolute_m": 0.021687326524066672
+        },
+        "midsection_frames_width_at_least_1_5m": 0,
+        "wide_gate_recovery_frames": 0,
+        "invalid_decision_sequences": [],
+        "policy_sha256": "5314ddd0425bb9496bf924760a0812e0d262e7e3a45951e8625955bdfaaf4f75"
+      }
+    },
+    "clean_authored_entry_+0.00": {
+      "run": ".local/runs/autonomy-20261128T143901Z-0yuiq1hv",
+      "reproduce": "./autonomy/run.py --course split-rejoin-clean --camera-model d455 --odometry vio --plant limited --fps 30 --speed-m-s 1.0 --offset-mode fixed --initial-y-m 0.0 --frames 1590 --timeout 300 --record-camera",
+      "raw_capture_log_sha256": "fe370788500332492325344174b814451e2d85f56b4e48dc957dc76413fc68d4",
+      "run_setup_sha256": "14f7face927c5e319e9ae0f90f3ff48940e6dff3d24182cdc70c91699dd46299",
+      "measured_capture_timestamp_hz": 14.094601197375738,
+      "isaac_version": "6.2.0-rc.14+release.52805.02189a84.gl",
+      "cone_engine_sha256": "b7658ced65d5dcbe74177e466da8a17567e8fb8e46c9ebffbbe3f938a477d52d",
+      "capture_source_sha256": {
+        "autonomy/cone_geometry.py": "c934be225908c6e1bdf1e78b760f502e543d696cbde049bb04f029d687a6cd5e",
+        "autonomy/plant.py": "fb28a2b79dec264f737401d213ece09272540532a0369b57872f662bf0fde850",
+        "autonomy/drive.py": "0a42b5eeb208d4e8ac975b44a923902229a10342a335d30b820d37f79dcd0c42",
+        "autonomy/render_drive.py": "d919360fa133ebfafa36d288bf8405538ca81dee22ba55274efede945baefcd8",
+        "autonomy/variable_s.py": "0c3f131e978bf1cdcd527db764de47aa217af4a1787f5fdc0d3233e75fd1d725",
+        "autonomy/odometry.py": "e2d1372ddee4ec69560176e7c8977014c6b1da67a2a6632b80314366680d1cfe",
+        "autonomy/run.py": "2c281bc23be6b92658b3bd8e20824e4a72daf95280866904d38bce9240441730",
+        "autonomy/imu.py": "a26b6e1b8998399f7ef295f32fbb609f9e8adaf83f41d7b5705a1e88e634e7e7",
+        "autonomy/policy.py": "5314ddd0425bb9496bf924760a0812e0d262e7e3a45951e8625955bdfaaf4f75",
+        "scenarios/course_designs/long_irregular/split_rejoin_clean.usda": "5ee6a114fe981c2ed53e9eb33e5ac3acc954bb3468af78d504e3d846f43ed196",
+        "models/slash_campus.usda": "7fa05340a0e5c8d572ad0b934564b58a43f6d9e90e3f311fa425bc150b6a3c45",
+        "models/blue_cone.usda": "ab54acc2e2ff3db744a42eb41cbde42b9db69b04a0931846975afac8a60df75e",
+        "scenarios/course_designs/long_irregular/surveys.json.gz": "a581eb3a9caf013fd027d3ea8defaeadaae5b01ddf60c0ccbd0815fd15de282e",
+        "scenarios/technical_scaled_course_floor.usdc": "48879a09d1a48517f953fb71aba6355be9ae7b3b33ea798a528fee61a7f32610",
+        "models/camera_profiles.py": "e9a15fd6fab5d0f893ffa28e5816b00ca7c141fe50672c652a6f4b56bafca172",
+        "models/camera_rig.py": "82c78f50587a52e4def06dfc270868d54ebff22876643f1153af6b3a757acb2c",
+        "models/cameras/rigs.json": "8412ac8d140142bef000f0526aacefeddee8608bb6cfb6ab799cfaf34588d85a",
+        "models/cameras/d455/sensor.usda": "efc5936a30f17f748d0624a461f6ff97f896f0e5bf69ca2ead82ef260217ef0b",
+        "models/cameras/housings/d455.usdc": "a0546dc67490b52fcae88633fcb95215f1b9d812fc07a7be3efede8a4b606bb0"
+      },
+      "frames": 1590,
+      "result": {
+        "passed": true,
+        "checks": {
+          "complete": true,
+          "fresh_exact_detections": true,
+          "odometry_inputs": true,
+          "valid_motion": true,
+          "command_timing": true,
+          "independent_steering": true,
+          "boundary_history": true,
+          "actuator_replay": true,
+          "reached_finish_gate": true,
+          "one_branch": true,
+          "near_plan_matches_driven_branch": true,
+          "valid_gate_geometry": true,
+          "passage_width": true,
+          "real_two_row_rejoin": true,
+          "positive_swept_flange_margin": true,
+          "positive_swept_outer_margin": true,
+          "positive_swept_divider_margin": true
+        },
+        "course": "split-rejoin-clean",
+        "orientation": "authored",
+        "frames": 1590,
+        "camera_model": "d455",
+        "odometry_mode": "vio",
+        "offset_mode": "fixed",
+        "initial_lateral_offset_m": 0.0,
+        "start_station_m": 2.4999983230719383,
+        "minimum_swept_body_to_cone_flange_m": 0.19386696651734822,
+        "minimum_swept_outer_row_margin_m": 0.2244585784398573,
+        "minimum_swept_divider_margin_m": 0.3209705524161253,
+        "occupancy": [
+          {
+            "station_m": 22.5001,
+            "value": "upper"
+          }
+        ],
+        "max_station_m": 51.64389713981671,
+        "end_station_m": 51.64389713981671,
+        "exact_detector_results": 1590,
+        "fresh_results": 1590,
+        "valid_motion_increments": 1589,
+        "imu_registered_samples": 10793,
+        "odometry_input_evidence": {
+          "scope": "entire_recording",
+          "recorded_frames": 1590,
+          "expected_backend": "nvidia_cuvslam_stereo_inertial",
+          "imu_registered_samples": 10793,
+          "unchanged_unobserved_track_updates": 0,
+          "checked_through_sequence": 1590,
+          "camera_calibration_verified": true,
+          "imu_calibration_verified": true,
+          "imu_rate_hz": 200,
+          "accel_rate_hz": 100,
+          "native_mode": "Multisensor",
+          "stereo_anchor_available": true,
+          "stereo_anchors": 1,
+          "supported_visual_deltas": 1589,
+          "native_gravity_frames": 1416,
+          "first_native_gravity_sequence": 175,
+          "native_warming_up_frames": 0,
+          "native_warmup_status_frames": 1590,
+          "first_stereo_timestamp_ns": 2000000000,
+          "last_accel_timestamp_ns": 54960000000,
+          "last_accel_measurement_m_s2": [
+            -0.011799101309852704,
+            -9.20716717090544,
+            -3.3446431469639624
+          ],
+          "first_imu_timestamp_ns": 1005000000,
+          "last_imu_timestamp_ns": 54965000000,
+          "last_stereo_timestamp_ns": 54966666667
+        },
+        "branch_authored": "upper",
+        "branch_driver_relative": "left",
+        "near_planned_branches": [
+          {
+            "station_m": 20.7073,
+            "value": "upper"
+          }
+        ],
+        "supported_outer_merge": {
+          "first_station_m": 41.5031580807674,
+          "last_station_m": 43.50386602134025
+        },
+        "first_drive_sequence": 2,
+        "first_stop_after_motion": {
+          "sequence": 1505,
+          "station_m": 51.47726615913326,
+          "reason": "insufficient_forward_corridor"
+        },
+        "last_reason": "insufficient_forward_corridor",
+        "policy_modes": {
+          "stopped": 87,
+          "bilateral_delaunay": 1484,
+          "single_boundary": 19
+        },
+        "peak_fork_command_step_deg": 16.365166139325492,
+        "peak_merge_command_step_deg": 4.3118875859407755,
+        "divided_zone_gate_types": {
+          "lower": 18,
+          "upper": 4842
+        },
+        "gate_or_path_violations": {},
+        "first_violation_station_m": {},
+        "midsection_measured_width": {
+          "samples": 318,
+          "median_m": 0.9880984403494949,
+          "min_m": 0.9818506797012042,
+          "max_m": 0.9913179439809596,
+          "p95_absolute_error_from_1m_m": 0.015060328420595164
+        },
+        "midsection_remembered_width": {
+          "samples": 318,
+          "median_m": 0.9880594717973821,
+          "min_m": 0.9842724400388754,
+          "max_m": 0.9902094183654349,
+          "p95_absolute_error_from_1m_m": 0.013901083597406804
+        },
+        "midsection_actual_passage_width": {
+          "samples": 318,
+          "median_m": 1.000686693344249,
+          "min_m": 0.9934823706834128,
+          "max_m": 1.0091814150950882,
+          "p95_absolute_error_from_1m_m": 0.0056372306954211165
+        },
+        "midsection_measured_minus_physical_width": {
+          "samples": 318,
+          "median_signed_m": -0.012826457385799572,
+          "p95_absolute_m": 0.018277425044567495
+        },
+        "midsection_frames_width_at_least_1_5m": 0,
+        "wide_gate_recovery_frames": 9,
+        "invalid_decision_sequences": [],
+        "policy_sha256": "5314ddd0425bb9496bf924760a0812e0d262e7e3a45951e8625955bdfaaf4f75"
+      }
+    },
+    "regular_authored_entry_+0.00": {
+      "run": ".local/runs/autonomy-20261128T144103Z-9u2rbds_",
+      "reproduce": "./autonomy/run.py --course split-rejoin-regular --camera-model d455 --odometry vio --plant limited --fps 30 --speed-m-s 1.0 --offset-mode fixed --initial-y-m 0.0 --frames 1590 --timeout 300 --record-camera",
+      "raw_capture_log_sha256": "5b89ef97d67f22f38e7e179d8d559f01b9a2b834cc22d9196ec62957cf84d880",
+      "run_setup_sha256": "9e22db7dcedef09fcec3fff163ffb90694dbe82443f9766048eae60334ee4db1",
+      "measured_capture_timestamp_hz": 15.495662024571578,
+      "isaac_version": "6.2.0-rc.14+release.52805.02189a84.gl",
+      "cone_engine_sha256": "b7658ced65d5dcbe74177e466da8a17567e8fb8e46c9ebffbbe3f938a477d52d",
+      "capture_source_sha256": {
+        "autonomy/cone_geometry.py": "c934be225908c6e1bdf1e78b760f502e543d696cbde049bb04f029d687a6cd5e",
+        "autonomy/plant.py": "fb28a2b79dec264f737401d213ece09272540532a0369b57872f662bf0fde850",
+        "autonomy/drive.py": "0a42b5eeb208d4e8ac975b44a923902229a10342a335d30b820d37f79dcd0c42",
+        "autonomy/render_drive.py": "d919360fa133ebfafa36d288bf8405538ca81dee22ba55274efede945baefcd8",
+        "autonomy/variable_s.py": "0c3f131e978bf1cdcd527db764de47aa217af4a1787f5fdc0d3233e75fd1d725",
+        "autonomy/odometry.py": "e2d1372ddee4ec69560176e7c8977014c6b1da67a2a6632b80314366680d1cfe",
+        "autonomy/run.py": "2c281bc23be6b92658b3bd8e20824e4a72daf95280866904d38bce9240441730",
+        "autonomy/imu.py": "a26b6e1b8998399f7ef295f32fbb609f9e8adaf83f41d7b5705a1e88e634e7e7",
+        "autonomy/policy.py": "5314ddd0425bb9496bf924760a0812e0d262e7e3a45951e8625955bdfaaf4f75",
+        "scenarios/course_designs/long_irregular/split_rejoin_regular.usda": "296590e2cb0f6f23882c655f9c89616570edf6740e32247cad6c9f1393bdeb3b",
+        "models/slash_campus.usda": "7fa05340a0e5c8d572ad0b934564b58a43f6d9e90e3f311fa425bc150b6a3c45",
+        "models/blue_cone.usda": "ab54acc2e2ff3db744a42eb41cbde42b9db69b04a0931846975afac8a60df75e",
+        "scenarios/course_designs/long_irregular/surveys.json.gz": "a581eb3a9caf013fd027d3ea8defaeadaae5b01ddf60c0ccbd0815fd15de282e",
+        "scenarios/technical_scaled_course_floor.usdc": "48879a09d1a48517f953fb71aba6355be9ae7b3b33ea798a528fee61a7f32610",
+        "models/camera_profiles.py": "e9a15fd6fab5d0f893ffa28e5816b00ca7c141fe50672c652a6f4b56bafca172",
+        "models/camera_rig.py": "82c78f50587a52e4def06dfc270868d54ebff22876643f1153af6b3a757acb2c",
+        "models/cameras/rigs.json": "8412ac8d140142bef000f0526aacefeddee8608bb6cfb6ab799cfaf34588d85a",
+        "models/cameras/d455/sensor.usda": "efc5936a30f17f748d0624a461f6ff97f896f0e5bf69ca2ead82ef260217ef0b",
+        "models/cameras/housings/d455.usdc": "a0546dc67490b52fcae88633fcb95215f1b9d812fc07a7be3efede8a4b606bb0"
+      },
+      "frames": 1590,
+      "result": {
+        "passed": true,
+        "checks": {
+          "complete": true,
+          "fresh_exact_detections": true,
+          "odometry_inputs": true,
+          "valid_motion": true,
+          "command_timing": true,
+          "independent_steering": true,
+          "boundary_history": true,
+          "actuator_replay": true,
+          "reached_finish_gate": true,
+          "one_branch": true,
+          "near_plan_matches_driven_branch": true,
+          "valid_gate_geometry": true,
+          "passage_width": true,
+          "real_two_row_rejoin": true,
+          "positive_swept_flange_margin": true,
+          "positive_swept_outer_margin": true,
+          "positive_swept_divider_margin": true
+        },
+        "course": "split-rejoin-regular",
+        "orientation": "authored",
+        "frames": 1590,
+        "camera_model": "d455",
+        "odometry_mode": "vio",
+        "offset_mode": "fixed",
+        "initial_lateral_offset_m": 0.0,
+        "start_station_m": 2.4999983230719383,
+        "minimum_swept_body_to_cone_flange_m": 0.11681157475611978,
+        "minimum_swept_outer_row_margin_m": 0.1593115747561198,
+        "minimum_swept_divider_margin_m": 0.3076934140626907,
+        "occupancy": [
+          {
+            "station_m": 22.5029,
+            "value": "upper"
+          }
+        ],
+        "max_station_m": 51.55943785541225,
+        "end_station_m": 51.55943785541225,
+        "exact_detector_results": 1590,
+        "fresh_results": 1590,
+        "valid_motion_increments": 1589,
+        "imu_registered_samples": 10793,
+        "odometry_input_evidence": {
+          "scope": "entire_recording",
+          "recorded_frames": 1590,
+          "expected_backend": "nvidia_cuvslam_stereo_inertial",
+          "imu_registered_samples": 10793,
+          "unchanged_unobserved_track_updates": 0,
+          "checked_through_sequence": 1590,
+          "camera_calibration_verified": true,
+          "imu_calibration_verified": true,
+          "imu_rate_hz": 200,
+          "accel_rate_hz": 100,
+          "native_mode": "Multisensor",
+          "stereo_anchor_available": true,
+          "stereo_anchors": 1,
+          "supported_visual_deltas": 1589,
+          "native_gravity_frames": 1296,
+          "first_native_gravity_sequence": 295,
+          "native_warming_up_frames": 0,
+          "native_warmup_status_frames": 1590,
+          "first_stereo_timestamp_ns": 2000000000,
+          "last_accel_timestamp_ns": 54960000000,
+          "last_accel_measurement_m_s2": [
+            -0.011799101309852704,
+            -9.20716717090544,
+            -3.3446431469639624
+          ],
+          "first_imu_timestamp_ns": 1005000000,
+          "last_imu_timestamp_ns": 54965000000,
+          "last_stereo_timestamp_ns": 54966666667
+        },
+        "branch_authored": "upper",
+        "branch_driver_relative": "left",
+        "near_planned_branches": [
+          {
+            "station_m": 20.5494,
+            "value": "upper"
+          }
+        ],
+        "supported_outer_merge": {
+          "first_station_m": 41.52502024270119,
+          "last_station_m": 43.52628742089201
+        },
+        "first_drive_sequence": 2,
+        "first_stop_after_motion": {
+          "sequence": 1502,
+          "station_m": 51.39283836826033,
+          "reason": "insufficient_forward_corridor"
+        },
+        "last_reason": "insufficient_forward_corridor",
+        "policy_modes": {
+          "stopped": 90,
+          "bilateral_delaunay": 1468,
+          "single_boundary": 32
+        },
+        "peak_fork_command_step_deg": 11.276959713064429,
+        "peak_merge_command_step_deg": 3.739112273814003,
+        "divided_zone_gate_types": {
+          "upper": 5026
+        },
+        "gate_or_path_violations": {},
+        "first_violation_station_m": {},
+        "midsection_measured_width": {
+          "samples": 318,
+          "median_m": 0.9787351672573377,
+          "min_m": 0.9182040283084354,
+          "max_m": 1.006552836420716,
+          "p95_absolute_error_from_1m_m": 0.05046072425544925
+        },
+        "midsection_remembered_width": {
+          "samples": 318,
+          "median_m": 0.9803058656163279,
+          "min_m": 0.9299294044068911,
+          "max_m": 0.9937204084308632,
+          "p95_absolute_error_from_1m_m": 0.05936462549979787
+        },
+        "midsection_actual_passage_width": {
+          "samples": 318,
+          "median_m": 0.9762735068249864,
+          "min_m": 0.9171908972425423,
+          "max_m": 1.065402557684386,
+          "p95_absolute_error_from_1m_m": 0.07396090308315773
+        },
+        "midsection_measured_minus_physical_width": {
+          "samples": 318,
+          "median_signed_m": -0.0005037046510318333,
+          "p95_absolute_m": 0.07526645634099129
+        },
+        "midsection_frames_width_at_least_1_5m": 0,
+        "wide_gate_recovery_frames": 0,
+        "invalid_decision_sequences": [],
+        "policy_sha256": "5314ddd0425bb9496bf924760a0812e0d262e7e3a45951e8625955bdfaaf4f75"
+      }
+    },
+    "regular_mirror_fork_-0.15": {
+      "run": ".local/runs/autonomy-20261128T144134Z-xg1gaufg",
+      "reproduce": "./autonomy/run.py --course split-rejoin-regular --camera-model d455 --odometry vio --plant limited --fps 30 --speed-m-s 1.0 --offset-mode remembered --initial-y-m -0.15 --frames 1020 --timeout 300 --start-station-m 20.0 --mirror-course --record-camera",
+      "raw_capture_log_sha256": "957d15aae43b8ebcdf037d12c5ba0bec1b4126508198526ccf2eeb3ee5f7dd1b",
+      "run_setup_sha256": "5a7be4d810d882d8023679563e7c0ecab13947d073d7f88934cfdcd3d84a3431",
+      "measured_capture_timestamp_hz": 13.226908013593532,
+      "isaac_version": "6.2.0-rc.14+release.52805.02189a84.gl",
+      "cone_engine_sha256": "b7658ced65d5dcbe74177e466da8a17567e8fb8e46c9ebffbbe3f938a477d52d",
+      "capture_source_sha256": {
+        "autonomy/cone_geometry.py": "c934be225908c6e1bdf1e78b760f502e543d696cbde049bb04f029d687a6cd5e",
+        "autonomy/plant.py": "fb28a2b79dec264f737401d213ece09272540532a0369b57872f662bf0fde850",
+        "autonomy/drive.py": "0a42b5eeb208d4e8ac975b44a923902229a10342a335d30b820d37f79dcd0c42",
+        "autonomy/render_drive.py": "d919360fa133ebfafa36d288bf8405538ca81dee22ba55274efede945baefcd8",
+        "autonomy/variable_s.py": "0c3f131e978bf1cdcd527db764de47aa217af4a1787f5fdc0d3233e75fd1d725",
+        "autonomy/odometry.py": "e2d1372ddee4ec69560176e7c8977014c6b1da67a2a6632b80314366680d1cfe",
+        "autonomy/run.py": "2c281bc23be6b92658b3bd8e20824e4a72daf95280866904d38bce9240441730",
+        "autonomy/imu.py": "a26b6e1b8998399f7ef295f32fbb609f9e8adaf83f41d7b5705a1e88e634e7e7",
+        "autonomy/policy.py": "5314ddd0425bb9496bf924760a0812e0d262e7e3a45951e8625955bdfaaf4f75",
+        "scenarios/course_designs/long_irregular/split_rejoin_regular.usda": "296590e2cb0f6f23882c655f9c89616570edf6740e32247cad6c9f1393bdeb3b",
+        "models/slash_campus.usda": "7fa05340a0e5c8d572ad0b934564b58a43f6d9e90e3f311fa425bc150b6a3c45",
+        "models/blue_cone.usda": "ab54acc2e2ff3db744a42eb41cbde42b9db69b04a0931846975afac8a60df75e",
+        "scenarios/course_designs/long_irregular/surveys.json.gz": "a581eb3a9caf013fd027d3ea8defaeadaae5b01ddf60c0ccbd0815fd15de282e",
+        "scenarios/technical_scaled_course_floor.usdc": "48879a09d1a48517f953fb71aba6355be9ae7b3b33ea798a528fee61a7f32610",
+        "models/camera_profiles.py": "e9a15fd6fab5d0f893ffa28e5816b00ca7c141fe50672c652a6f4b56bafca172",
+        "models/camera_rig.py": "82c78f50587a52e4def06dfc270868d54ebff22876643f1153af6b3a757acb2c",
+        "models/cameras/rigs.json": "8412ac8d140142bef000f0526aacefeddee8608bb6cfb6ab799cfaf34588d85a",
+        "models/cameras/d455/sensor.usda": "efc5936a30f17f748d0624a461f6ff97f896f0e5bf69ca2ead82ef260217ef0b",
+        "models/cameras/housings/d455.usdc": "a0546dc67490b52fcae88633fcb95215f1b9d812fc07a7be3efede8a4b606bb0"
+      },
+      "frames": 1020,
+      "result": {
+        "passed": false,
+        "checks": {
+          "complete": true,
+          "fresh_exact_detections": true,
+          "odometry_inputs": true,
+          "valid_motion": true,
+          "command_timing": true,
+          "independent_steering": true,
+          "boundary_history": true,
+          "actuator_replay": true,
+          "reached_finish_gate": true,
+          "one_branch": true,
+          "near_plan_matches_driven_branch": true,
+          "valid_gate_geometry": false,
+          "passage_width": true,
+          "real_two_row_rejoin": true,
+          "positive_swept_flange_margin": true,
+          "positive_swept_outer_margin": true,
+          "positive_swept_divider_margin": true
+        },
+        "course": "split-rejoin-regular",
+        "orientation": "mirrored",
+        "frames": 1020,
+        "camera_model": "d455",
+        "odometry_mode": "vio",
+        "offset_mode": "remembered",
+        "initial_lateral_offset_m": -0.15,
+        "start_station_m": 19.999994986447437,
+        "minimum_swept_body_to_cone_flange_m": 0.11958377402566348,
+        "minimum_swept_outer_row_margin_m": 0.16208377402566349,
+        "minimum_swept_divider_margin_m": 0.3088271194678315,
+        "occupancy": [
+          {
+            "station_m": 22.504,
+            "value": "upper"
+          }
+        ],
+        "max_station_m": 51.82620279128787,
+        "end_station_m": 51.82620279128787,
+        "exact_detector_results": 1020,
+        "fresh_results": 1020,
+        "valid_motion_increments": 1019,
+        "imu_registered_samples": 6993,
+        "odometry_input_evidence": {
+          "scope": "entire_recording",
+          "recorded_frames": 1020,
+          "expected_backend": "nvidia_cuvslam_stereo_inertial",
+          "imu_registered_samples": 6993,
+          "unchanged_unobserved_track_updates": 0,
+          "checked_through_sequence": 1020,
+          "camera_calibration_verified": true,
+          "imu_calibration_verified": true,
+          "imu_rate_hz": 200,
+          "accel_rate_hz": 100,
+          "native_mode": "Multisensor",
+          "stereo_anchor_available": true,
+          "stereo_anchors": 1,
+          "supported_visual_deltas": 1019,
+          "native_gravity_frames": 771,
+          "first_native_gravity_sequence": 250,
+          "native_warming_up_frames": 0,
+          "native_warmup_status_frames": 1020,
+          "first_stereo_timestamp_ns": 2000000000,
+          "last_accel_timestamp_ns": 35960000000,
+          "last_accel_measurement_m_s2": [
+            -0.02158387837052224,
+            -9.210776487453918,
+            -3.3448810752195515
+          ],
+          "first_imu_timestamp_ns": 1005000000,
+          "last_imu_timestamp_ns": 35965000000,
+          "last_stereo_timestamp_ns": 35966666667
+        },
+        "branch_authored": "upper",
+        "branch_driver_relative": "right",
+        "near_planned_branches": [
+          {
+            "station_m": 20.5601,
+            "value": "upper"
+          }
+        ],
+        "supported_outer_merge": {
+          "first_station_m": 41.525127513477756,
+          "last_station_m": 43.52652932752773
+        },
+        "first_drive_sequence": 2,
+        "first_stop_after_motion": {
+          "sequence": 985,
+          "station_m": 51.65977251476348,
+          "reason": "insufficient_forward_corridor"
+        },
+        "last_reason": "insufficient_forward_corridor",
+        "policy_modes": {
+          "stopped": 37,
+          "bilateral_delaunay": 910,
+          "single_boundary": 73
+        },
+        "peak_fork_command_step_deg": 6.81840371298742,
+        "peak_merge_command_step_deg": 4.082226852279404,
+        "divided_zone_gate_types": {
+          "upper": 4349,
+          "unmatched": 220
+        },
+        "gate_or_path_violations": {
+          "unmatched_divided_gate": 220
+        },
+        "first_violation_station_m": {
+          "unmatched_divided_gate": 27.8393
+        },
+        "midsection_measured_width": {
+          "samples": 290,
+          "median_m": 0.9845473124540585,
+          "min_m": 0.9138746016426201,
+          "max_m": 1.0001895246704429,
+          "p95_absolute_error_from_1m_m": 0.05495251386281368
+        },
+        "midsection_remembered_width": {
+          "samples": 319,
+          "median_m": 0.9793636426407792,
+          "min_m": 0.9318907035459396,
+          "max_m": 0.9946722388522004,
+          "p95_absolute_error_from_1m_m": 0.059887176151394175
+        },
+        "midsection_actual_passage_width": {
+          "samples": 319,
+          "median_m": 0.9761190490613267,
+          "min_m": 0.9169762125563355,
+          "max_m": 1.0662751084572728,
+          "p95_absolute_error_from_1m_m": 0.07473955578171453
+        },
+        "midsection_measured_minus_physical_width": {
+          "samples": 290,
+          "median_signed_m": 0.005767337221201763,
+          "p95_absolute_m": 0.06750812898706181
+        },
+        "midsection_frames_width_at_least_1_5m": 0,
+        "wide_gate_recovery_frames": 0,
+        "invalid_decision_sequences": [],
+        "policy_sha256": "5314ddd0425bb9496bf924760a0812e0d262e7e3a45951e8625955bdfaaf4f75"
+      }
+    },
+    "regular_authored_fork_+0.15": {
+      "run": ".local/runs/autonomy-20261128T144255Z-jmgj86pr",
+      "reproduce": "./autonomy/run.py --course split-rejoin-regular --camera-model d455 --odometry vio --plant limited --fps 30 --speed-m-s 1.0 --offset-mode remembered --initial-y-m 0.15 --frames 1020 --timeout 300 --start-station-m 20.0 --record-camera",
+      "raw_capture_log_sha256": "bd4020f1f234811d1bbcc63468aaaf2df797d16d3892d1c6be23bf8347a20fbe",
+      "run_setup_sha256": "59f9f075178ed1b2271b7da55f6b8aab7adbb0945dbce831932c2b53e280a9b1",
+      "measured_capture_timestamp_hz": 12.980259146575472,
+      "isaac_version": "6.2.0-rc.14+release.52805.02189a84.gl",
+      "cone_engine_sha256": "b7658ced65d5dcbe74177e466da8a17567e8fb8e46c9ebffbbe3f938a477d52d",
+      "capture_source_sha256": {
+        "autonomy/cone_geometry.py": "c934be225908c6e1bdf1e78b760f502e543d696cbde049bb04f029d687a6cd5e",
+        "autonomy/plant.py": "fb28a2b79dec264f737401d213ece09272540532a0369b57872f662bf0fde850",
+        "autonomy/drive.py": "0a42b5eeb208d4e8ac975b44a923902229a10342a335d30b820d37f79dcd0c42",
+        "autonomy/render_drive.py": "d919360fa133ebfafa36d288bf8405538ca81dee22ba55274efede945baefcd8",
+        "autonomy/variable_s.py": "0c3f131e978bf1cdcd527db764de47aa217af4a1787f5fdc0d3233e75fd1d725",
+        "autonomy/odometry.py": "e2d1372ddee4ec69560176e7c8977014c6b1da67a2a6632b80314366680d1cfe",
+        "autonomy/run.py": "2c281bc23be6b92658b3bd8e20824e4a72daf95280866904d38bce9240441730",
+        "autonomy/imu.py": "a26b6e1b8998399f7ef295f32fbb609f9e8adaf83f41d7b5705a1e88e634e7e7",
+        "autonomy/policy.py": "5314ddd0425bb9496bf924760a0812e0d262e7e3a45951e8625955bdfaaf4f75",
+        "scenarios/course_designs/long_irregular/split_rejoin_regular.usda": "296590e2cb0f6f23882c655f9c89616570edf6740e32247cad6c9f1393bdeb3b",
+        "models/slash_campus.usda": "7fa05340a0e5c8d572ad0b934564b58a43f6d9e90e3f311fa425bc150b6a3c45",
+        "models/blue_cone.usda": "ab54acc2e2ff3db744a42eb41cbde42b9db69b04a0931846975afac8a60df75e",
+        "scenarios/course_designs/long_irregular/surveys.json.gz": "a581eb3a9caf013fd027d3ea8defaeadaae5b01ddf60c0ccbd0815fd15de282e",
+        "scenarios/technical_scaled_course_floor.usdc": "48879a09d1a48517f953fb71aba6355be9ae7b3b33ea798a528fee61a7f32610",
+        "models/camera_profiles.py": "e9a15fd6fab5d0f893ffa28e5816b00ca7c141fe50672c652a6f4b56bafca172",
+        "models/camera_rig.py": "82c78f50587a52e4def06dfc270868d54ebff22876643f1153af6b3a757acb2c",
+        "models/cameras/rigs.json": "8412ac8d140142bef000f0526aacefeddee8608bb6cfb6ab799cfaf34588d85a",
+        "models/cameras/d455/sensor.usda": "efc5936a30f17f748d0624a461f6ff97f896f0e5bf69ca2ead82ef260217ef0b",
+        "models/cameras/housings/d455.usdc": "a0546dc67490b52fcae88633fcb95215f1b9d812fc07a7be3efede8a4b606bb0"
+      },
+      "frames": 1020,
+      "result": {
+        "passed": true,
+        "checks": {
+          "complete": true,
+          "fresh_exact_detections": true,
+          "odometry_inputs": true,
+          "valid_motion": true,
+          "command_timing": true,
+          "independent_steering": true,
+          "boundary_history": true,
+          "actuator_replay": true,
+          "reached_finish_gate": true,
+          "one_branch": true,
+          "near_plan_matches_driven_branch": true,
+          "valid_gate_geometry": true,
+          "passage_width": true,
+          "real_two_row_rejoin": true,
+          "positive_swept_flange_margin": true,
+          "positive_swept_outer_margin": true,
+          "positive_swept_divider_margin": true
+        },
+        "course": "split-rejoin-regular",
+        "orientation": "authored",
+        "frames": 1020,
+        "camera_model": "d455",
+        "odometry_mode": "vio",
+        "offset_mode": "remembered",
+        "initial_lateral_offset_m": 0.15,
+        "start_station_m": 19.999994986447437,
+        "minimum_swept_body_to_cone_flange_m": 0.11366241188929938,
+        "minimum_swept_outer_row_margin_m": 0.15616241188929939,
+        "minimum_swept_divider_margin_m": 0.3081986696298453,
+        "occupancy": [
+          {
+            "station_m": 22.5008,
+            "value": "upper"
+          }
+        ],
+        "max_station_m": 51.84350543019601,
+        "end_station_m": 51.84350543019599,
+        "exact_detector_results": 1020,
+        "fresh_results": 1020,
+        "valid_motion_increments": 1019,
+        "imu_registered_samples": 6993,
+        "odometry_input_evidence": {
+          "scope": "entire_recording",
+          "recorded_frames": 1020,
+          "expected_backend": "nvidia_cuvslam_stereo_inertial",
+          "imu_registered_samples": 6993,
+          "unchanged_unobserved_track_updates": 0,
+          "checked_through_sequence": 1020,
+          "camera_calibration_verified": true,
+          "imu_calibration_verified": true,
+          "imu_rate_hz": 200,
+          "accel_rate_hz": 100,
+          "native_mode": "Multisensor",
+          "stereo_anchor_available": true,
+          "stereo_anchors": 1,
+          "supported_visual_deltas": 1019,
+          "native_gravity_frames": 598,
+          "first_native_gravity_sequence": 423,
+          "native_warming_up_frames": 0,
+          "native_warmup_status_frames": 1020,
+          "first_stereo_timestamp_ns": 2000000000,
+          "last_accel_timestamp_ns": 35960000000,
+          "last_accel_measurement_m_s2": [
+            -0.02158387837052224,
+            -9.210776487453918,
+            -3.3448810752195515
+          ],
+          "first_imu_timestamp_ns": 1005000000,
+          "last_imu_timestamp_ns": 35965000000,
+          "last_stereo_timestamp_ns": 35966666667
+        },
+        "branch_authored": "upper",
+        "branch_driver_relative": "left",
+        "near_planned_branches": [
+          {
+            "station_m": 20.5275,
+            "value": "upper"
+          }
+        ],
+        "supported_outer_merge": {
+          "first_station_m": 41.50935381084146,
+          "last_station_m": 43.5104339442761
+        },
+        "first_drive_sequence": 2,
+        "first_stop_after_motion": {
+          "sequence": 985,
+          "station_m": 51.677092153950895,
+          "reason": "insufficient_forward_corridor"
+        },
+        "last_reason": "insufficient_forward_corridor",
+        "policy_modes": {
+          "stopped": 37,
+          "bilateral_delaunay": 937,
+          "single_boundary": 46
+        },
+        "peak_fork_command_step_deg": 6.774720915082315,
+        "peak_merge_command_step_deg": 4.112298292474718,
+        "divided_zone_gate_types": {
+          "upper": 4946
+        },
+        "gate_or_path_violations": {},
+        "first_violation_station_m": {},
+        "midsection_measured_width": {
+          "samples": 318,
+          "median_m": 0.9787346695714314,
+          "min_m": 0.9138530469382293,
+          "max_m": 1.006636777696021,
+          "p95_absolute_error_from_1m_m": 0.048500026304758435
+        },
+        "midsection_remembered_width": {
+          "samples": 318,
+          "median_m": 0.9813868554774128,
+          "min_m": 0.9271101630516638,
+          "max_m": 0.9940859442273228,
+          "p95_absolute_error_from_1m_m": 0.059989509038662
+        },
+        "midsection_actual_passage_width": {
+          "samples": 318,
+          "median_m": 0.9760075403173193,
+          "min_m": 0.9169959619305103,
+          "max_m": 1.0661513181432047,
+          "p95_absolute_error_from_1m_m": 0.07485386166136371
+        },
+        "midsection_measured_minus_physical_width": {
+          "samples": 318,
+          "median_signed_m": 0.000799287695974038,
+          "p95_absolute_m": 0.0748548080547768
+        },
+        "midsection_frames_width_at_least_1_5m": 0,
+        "wide_gate_recovery_frames": 0,
+        "invalid_decision_sequences": [],
+        "policy_sha256": "5314ddd0425bb9496bf924760a0812e0d262e7e3a45951e8625955bdfaaf4f75"
+      }
+    },
+    "clean_mirror_fork_+0.15": {
+      "run": ".local/runs/autonomy-20261128T144300Z-ez78bbov",
+      "reproduce": "./autonomy/run.py --course split-rejoin-clean --camera-model d455 --odometry vio --plant limited --fps 30 --speed-m-s 1.0 --offset-mode remembered --initial-y-m 0.15 --frames 1020 --timeout 300 --start-station-m 20.0 --mirror-course --record-camera",
+      "raw_capture_log_sha256": "c1a4cba43031643e7f4e9331388654bf500a2a9cda430aec9d91937d79c16526",
+      "run_setup_sha256": "f1a728cd364c7b16478926cb9963bb86511c6f1e266e0e207ca0b9e35eb452b8",
+      "measured_capture_timestamp_hz": 13.083523217593708,
+      "isaac_version": "6.2.0-rc.14+release.52805.02189a84.gl",
+      "cone_engine_sha256": "b7658ced65d5dcbe74177e466da8a17567e8fb8e46c9ebffbbe3f938a477d52d",
+      "capture_source_sha256": {
+        "autonomy/cone_geometry.py": "c934be225908c6e1bdf1e78b760f502e543d696cbde049bb04f029d687a6cd5e",
+        "autonomy/plant.py": "fb28a2b79dec264f737401d213ece09272540532a0369b57872f662bf0fde850",
+        "autonomy/drive.py": "0a42b5eeb208d4e8ac975b44a923902229a10342a335d30b820d37f79dcd0c42",
+        "autonomy/render_drive.py": "d919360fa133ebfafa36d288bf8405538ca81dee22ba55274efede945baefcd8",
+        "autonomy/variable_s.py": "0c3f131e978bf1cdcd527db764de47aa217af4a1787f5fdc0d3233e75fd1d725",
+        "autonomy/odometry.py": "e2d1372ddee4ec69560176e7c8977014c6b1da67a2a6632b80314366680d1cfe",
+        "autonomy/run.py": "2c281bc23be6b92658b3bd8e20824e4a72daf95280866904d38bce9240441730",
+        "autonomy/imu.py": "a26b6e1b8998399f7ef295f32fbb609f9e8adaf83f41d7b5705a1e88e634e7e7",
+        "autonomy/policy.py": "5314ddd0425bb9496bf924760a0812e0d262e7e3a45951e8625955bdfaaf4f75",
+        "scenarios/course_designs/long_irregular/split_rejoin_clean.usda": "5ee6a114fe981c2ed53e9eb33e5ac3acc954bb3468af78d504e3d846f43ed196",
+        "models/slash_campus.usda": "7fa05340a0e5c8d572ad0b934564b58a43f6d9e90e3f311fa425bc150b6a3c45",
+        "models/blue_cone.usda": "ab54acc2e2ff3db744a42eb41cbde42b9db69b04a0931846975afac8a60df75e",
+        "scenarios/course_designs/long_irregular/surveys.json.gz": "a581eb3a9caf013fd027d3ea8defaeadaae5b01ddf60c0ccbd0815fd15de282e",
+        "scenarios/technical_scaled_course_floor.usdc": "48879a09d1a48517f953fb71aba6355be9ae7b3b33ea798a528fee61a7f32610",
+        "models/camera_profiles.py": "e9a15fd6fab5d0f893ffa28e5816b00ca7c141fe50672c652a6f4b56bafca172",
+        "models/camera_rig.py": "82c78f50587a52e4def06dfc270868d54ebff22876643f1153af6b3a757acb2c",
+        "models/cameras/rigs.json": "8412ac8d140142bef000f0526aacefeddee8608bb6cfb6ab799cfaf34588d85a",
+        "models/cameras/d455/sensor.usda": "efc5936a30f17f748d0624a461f6ff97f896f0e5bf69ca2ead82ef260217ef0b",
+        "models/cameras/housings/d455.usdc": "a0546dc67490b52fcae88633fcb95215f1b9d812fc07a7be3efede8a4b606bb0"
+      },
+      "frames": 1020,
+      "result": {
+        "passed": true,
+        "checks": {
+          "complete": true,
+          "fresh_exact_detections": true,
+          "odometry_inputs": true,
+          "valid_motion": true,
+          "command_timing": true,
+          "independent_steering": true,
+          "boundary_history": true,
+          "actuator_replay": true,
+          "reached_finish_gate": true,
+          "one_branch": true,
+          "near_plan_matches_driven_branch": true,
+          "valid_gate_geometry": true,
+          "passage_width": true,
+          "real_two_row_rejoin": true,
+          "positive_swept_flange_margin": true,
+          "positive_swept_outer_margin": true,
+          "positive_swept_divider_margin": true
+        },
+        "course": "split-rejoin-clean",
+        "orientation": "mirrored",
+        "frames": 1020,
+        "camera_model": "d455",
+        "odometry_mode": "vio",
+        "offset_mode": "remembered",
+        "initial_lateral_offset_m": 0.15,
+        "start_station_m": 19.999994986447437,
+        "minimum_swept_body_to_cone_flange_m": 0.19688862841310717,
+        "minimum_swept_outer_row_margin_m": 0.2264480240603101,
+        "minimum_swept_divider_margin_m": 0.3016588458787158,
+        "occupancy": [
+          {
+            "station_m": 22.5034,
+            "value": "lower"
+          }
+        ],
+        "max_station_m": 51.774673627934924,
+        "end_station_m": 51.774673627934924,
+        "exact_detector_results": 1020,
+        "fresh_results": 1020,
+        "valid_motion_increments": 1019,
+        "imu_registered_samples": 6993,
+        "odometry_input_evidence": {
+          "scope": "entire_recording",
+          "recorded_frames": 1020,
+          "expected_backend": "nvidia_cuvslam_stereo_inertial",
+          "imu_registered_samples": 6993,
+          "unchanged_unobserved_track_updates": 0,
+          "checked_through_sequence": 1020,
+          "camera_calibration_verified": true,
+          "imu_calibration_verified": true,
+          "imu_rate_hz": 200,
+          "accel_rate_hz": 100,
+          "native_mode": "Multisensor",
+          "stereo_anchor_available": true,
+          "stereo_anchors": 1,
+          "supported_visual_deltas": 1019,
+          "native_gravity_frames": 624,
+          "first_native_gravity_sequence": 397,
+          "native_warming_up_frames": 0,
+          "native_warmup_status_frames": 1020,
+          "first_stereo_timestamp_ns": 2000000000,
+          "last_accel_timestamp_ns": 35960000000,
+          "last_accel_measurement_m_s2": [
+            -0.02158387837052224,
+            -9.210776487453918,
+            -3.3448810752195515
+          ],
+          "first_imu_timestamp_ns": 1005000000,
+          "last_imu_timestamp_ns": 35965000000,
+          "last_stereo_timestamp_ns": 35966666667
+        },
+        "branch_authored": "lower",
+        "branch_driver_relative": "left",
+        "near_planned_branches": [
+          {
+            "station_m": 20.5673,
+            "value": "lower"
+          }
+        ],
+        "supported_outer_merge": {
+          "first_station_m": 41.53315180200912,
+          "last_station_m": 43.53440382002798
+        },
+        "first_drive_sequence": 2,
+        "first_stop_after_motion": {
+          "sequence": 932,
+          "station_m": 51.60801217030404,
+          "reason": "insufficient_forward_corridor"
+        },
+        "last_reason": "insufficient_forward_corridor",
+        "policy_modes": {
+          "stopped": 90,
+          "bilateral_delaunay": 919,
+          "single_boundary": 11
+        },
+        "peak_fork_command_step_deg": 7.752005463815132,
+        "peak_merge_command_step_deg": 6.42718406991733,
+        "divided_zone_gate_types": {
+          "lower": 4232
+        },
+        "gate_or_path_violations": {},
+        "first_violation_station_m": {},
+        "midsection_measured_width": {
+          "samples": 282,
+          "median_m": 0.9877277322365776,
+          "min_m": 0.9788568451817576,
+          "max_m": 0.9922997330662896,
+          "p95_absolute_error_from_1m_m": 0.01876658795680644
+        },
+        "midsection_remembered_width": {
+          "samples": 282,
+          "median_m": 0.9875096028774418,
+          "min_m": 0.9809809451508166,
+          "max_m": 0.9904288049349809,
+          "p95_absolute_error_from_1m_m": 0.017089231638494632
+        },
+        "midsection_actual_passage_width": {
+          "samples": 282,
+          "median_m": 1.0007168951487793,
+          "min_m": 0.9910348325114,
+          "max_m": 1.0095214163610997,
+          "p95_absolute_error_from_1m_m": 0.00802867021157172
+        },
+        "midsection_measured_minus_physical_width": {
+          "samples": 282,
+          "median_signed_m": -0.01394375261703068,
+          "p95_absolute_m": 0.021146185182495992
+        },
+        "midsection_frames_width_at_least_1_5m": 0,
+        "wide_gate_recovery_frames": 0,
+        "invalid_decision_sequences": [],
+        "policy_sha256": "5314ddd0425bb9496bf924760a0812e0d262e7e3a45951e8625955bdfaaf4f75"
+      }
+    },
+    "regular_authored_fork_-0.15": {
+      "run": ".local/runs/autonomy-20261128T144423Z-s56xkcad",
+      "reproduce": "./autonomy/run.py --course split-rejoin-regular --camera-model d455 --odometry vio --plant limited --fps 30 --speed-m-s 1.0 --offset-mode remembered --initial-y-m -0.15 --frames 1020 --timeout 300 --start-station-m 20.0 --record-camera",
+      "raw_capture_log_sha256": "e6d59348b4fb894ff5170413fca035a876dca68c4e4c2ea46bcc3ceec79c6539",
+      "run_setup_sha256": "6d482835d8ebefe77240d50858c7893e7d23a71269ecd795351eaf9545381d4a",
+      "measured_capture_timestamp_hz": 13.071144245735685,
+      "isaac_version": "6.2.0-rc.14+release.52805.02189a84.gl",
+      "cone_engine_sha256": "b7658ced65d5dcbe74177e466da8a17567e8fb8e46c9ebffbbe3f938a477d52d",
+      "capture_source_sha256": {
+        "autonomy/cone_geometry.py": "c934be225908c6e1bdf1e78b760f502e543d696cbde049bb04f029d687a6cd5e",
+        "autonomy/plant.py": "fb28a2b79dec264f737401d213ece09272540532a0369b57872f662bf0fde850",
+        "autonomy/drive.py": "0a42b5eeb208d4e8ac975b44a923902229a10342a335d30b820d37f79dcd0c42",
+        "autonomy/render_drive.py": "d919360fa133ebfafa36d288bf8405538ca81dee22ba55274efede945baefcd8",
+        "autonomy/variable_s.py": "0c3f131e978bf1cdcd527db764de47aa217af4a1787f5fdc0d3233e75fd1d725",
+        "autonomy/odometry.py": "e2d1372ddee4ec69560176e7c8977014c6b1da67a2a6632b80314366680d1cfe",
+        "autonomy/run.py": "2c281bc23be6b92658b3bd8e20824e4a72daf95280866904d38bce9240441730",
+        "autonomy/imu.py": "a26b6e1b8998399f7ef295f32fbb609f9e8adaf83f41d7b5705a1e88e634e7e7",
+        "autonomy/policy.py": "5314ddd0425bb9496bf924760a0812e0d262e7e3a45951e8625955bdfaaf4f75",
+        "scenarios/course_designs/long_irregular/split_rejoin_regular.usda": "296590e2cb0f6f23882c655f9c89616570edf6740e32247cad6c9f1393bdeb3b",
+        "models/slash_campus.usda": "7fa05340a0e5c8d572ad0b934564b58a43f6d9e90e3f311fa425bc150b6a3c45",
+        "models/blue_cone.usda": "ab54acc2e2ff3db744a42eb41cbde42b9db69b04a0931846975afac8a60df75e",
+        "scenarios/course_designs/long_irregular/surveys.json.gz": "a581eb3a9caf013fd027d3ea8defaeadaae5b01ddf60c0ccbd0815fd15de282e",
+        "scenarios/technical_scaled_course_floor.usdc": "48879a09d1a48517f953fb71aba6355be9ae7b3b33ea798a528fee61a7f32610",
+        "models/camera_profiles.py": "e9a15fd6fab5d0f893ffa28e5816b00ca7c141fe50672c652a6f4b56bafca172",
+        "models/camera_rig.py": "82c78f50587a52e4def06dfc270868d54ebff22876643f1153af6b3a757acb2c",
+        "models/cameras/rigs.json": "8412ac8d140142bef000f0526aacefeddee8608bb6cfb6ab799cfaf34588d85a",
+        "models/cameras/d455/sensor.usda": "efc5936a30f17f748d0624a461f6ff97f896f0e5bf69ca2ead82ef260217ef0b",
+        "models/cameras/housings/d455.usdc": "a0546dc67490b52fcae88633fcb95215f1b9d812fc07a7be3efede8a4b606bb0"
+      },
+      "frames": 1020,
+      "result": {
+        "passed": true,
+        "checks": {
+          "complete": true,
+          "fresh_exact_detections": true,
+          "odometry_inputs": true,
+          "valid_motion": true,
+          "command_timing": true,
+          "independent_steering": true,
+          "boundary_history": true,
+          "actuator_replay": true,
+          "reached_finish_gate": true,
+          "one_branch": true,
+          "near_plan_matches_driven_branch": true,
+          "valid_gate_geometry": true,
+          "passage_width": true,
+          "real_two_row_rejoin": true,
+          "positive_swept_flange_margin": true,
+          "positive_swept_outer_margin": true,
+          "positive_swept_divider_margin": true
+        },
+        "course": "split-rejoin-regular",
+        "orientation": "authored",
+        "frames": 1020,
+        "camera_model": "d455",
+        "odometry_mode": "vio",
+        "offset_mode": "remembered",
+        "initial_lateral_offset_m": -0.15,
+        "start_station_m": 19.999994986447437,
+        "minimum_swept_body_to_cone_flange_m": 0.11780823371405001,
+        "minimum_swept_outer_row_margin_m": 0.16030823371405,
+        "minimum_swept_divider_margin_m": 0.2887900461116712,
+        "occupancy": [
+          {
+            "station_m": 22.5049,
+            "value": "lower"
+          }
+        ],
+        "max_station_m": 51.87035742609074,
+        "end_station_m": 51.87035742609074,
+        "exact_detector_results": 1020,
+        "fresh_results": 1020,
+        "valid_motion_increments": 1019,
+        "imu_registered_samples": 6993,
+        "odometry_input_evidence": {
+          "scope": "entire_recording",
+          "recorded_frames": 1020,
+          "expected_backend": "nvidia_cuvslam_stereo_inertial",
+          "imu_registered_samples": 6993,
+          "unchanged_unobserved_track_updates": 0,
+          "checked_through_sequence": 1020,
+          "camera_calibration_verified": true,
+          "imu_calibration_verified": true,
+          "imu_rate_hz": 200,
+          "accel_rate_hz": 100,
+          "native_mode": "Multisensor",
+          "stereo_anchor_available": true,
+          "stereo_anchors": 1,
+          "supported_visual_deltas": 1019,
+          "native_gravity_frames": 717,
+          "first_native_gravity_sequence": 304,
+          "native_warming_up_frames": 0,
+          "native_warmup_status_frames": 1020,
+          "first_stereo_timestamp_ns": 2000000000,
+          "last_accel_timestamp_ns": 35960000000,
+          "last_accel_measurement_m_s2": [
+            -0.02158387837052224,
+            -9.210776487453918,
+            -3.3448810752195515
+          ],
+          "first_imu_timestamp_ns": 1005000000,
+          "last_imu_timestamp_ns": 35965000000,
+          "last_stereo_timestamp_ns": 35966666667
+        },
+        "branch_authored": "lower",
+        "branch_driver_relative": "right",
+        "near_planned_branches": [
+          {
+            "station_m": 20.7003,
+            "value": "lower"
+          }
+        ],
+        "supported_outer_merge": {
+          "first_station_m": 41.501683987906716,
+          "last_station_m": 43.50360848767168
+        },
+        "first_drive_sequence": 2,
+        "first_stop_after_motion": {
+          "sequence": 934,
+          "station_m": 51.70397231430216,
+          "reason": "insufficient_forward_corridor"
+        },
+        "last_reason": "insufficient_forward_corridor",
+        "policy_modes": {
+          "stopped": 88,
+          "bilateral_delaunay": 911,
+          "single_boundary": 21
+        },
+        "peak_fork_command_step_deg": 7.512503962456888,
+        "peak_merge_command_step_deg": 8.73048712889916,
+        "divided_zone_gate_types": {
+          "lower": 5250
+        },
+        "gate_or_path_violations": {},
+        "first_violation_station_m": {},
+        "midsection_measured_width": {
+          "samples": 282,
+          "median_m": 0.9725753514992862,
+          "min_m": 0.962194702067525,
+          "max_m": 1.0172764590864236,
+          "p95_absolute_error_from_1m_m": 0.03621349242226538
+        },
+        "midsection_remembered_width": {
+          "samples": 282,
+          "median_m": 0.9743557861088501,
+          "min_m": 0.964547656379848,
+          "max_m": 1.0174699312617672,
+          "p95_absolute_error_from_1m_m": 0.03448465046292637
+        },
+        "midsection_actual_passage_width": {
+          "samples": 282,
+          "median_m": 1.0019827977124383,
+          "min_m": 0.9428957623534883,
+          "max_m": 1.0678224349694794,
+          "p95_absolute_error_from_1m_m": 0.05890580258161552
+        },
+        "midsection_measured_minus_physical_width": {
+          "samples": 282,
+          "median_signed_m": -0.024050885128341637,
+          "p95_absolute_m": 0.07850173769954949
+        },
+        "midsection_frames_width_at_least_1_5m": 0,
+        "wide_gate_recovery_frames": 0,
+        "invalid_decision_sequences": [],
+        "policy_sha256": "5314ddd0425bb9496bf924760a0812e0d262e7e3a45951e8625955bdfaaf4f75"
+      }
+    },
+    "clean_mirror_fork_-0.15": {
+      "run": ".local/runs/autonomy-20261128T144427Z-4hl0q4cm",
+      "reproduce": "./autonomy/run.py --course split-rejoin-clean --camera-model d455 --odometry vio --plant limited --fps 30 --speed-m-s 1.0 --offset-mode remembered --initial-y-m -0.15 --frames 1020 --timeout 300 --start-station-m 20.0 --mirror-course --record-camera",
+      "raw_capture_log_sha256": "a9d8edeb6d1619032dc6a59025656b880dee26635c2a4cffe9dbd72690986d22",
+      "run_setup_sha256": "29e4c6d2cbe36375fdddabcea9193ded0dac409d215025e0d3ff53529ff28a9b",
+      "measured_capture_timestamp_hz": 13.064630843170406,
+      "isaac_version": "6.2.0-rc.14+release.52805.02189a84.gl",
+      "cone_engine_sha256": "b7658ced65d5dcbe74177e466da8a17567e8fb8e46c9ebffbbe3f938a477d52d",
+      "capture_source_sha256": {
+        "autonomy/cone_geometry.py": "c934be225908c6e1bdf1e78b760f502e543d696cbde049bb04f029d687a6cd5e",
+        "autonomy/plant.py": "fb28a2b79dec264f737401d213ece09272540532a0369b57872f662bf0fde850",
+        "autonomy/drive.py": "0a42b5eeb208d4e8ac975b44a923902229a10342a335d30b820d37f79dcd0c42",
+        "autonomy/render_drive.py": "d919360fa133ebfafa36d288bf8405538ca81dee22ba55274efede945baefcd8",
+        "autonomy/variable_s.py": "0c3f131e978bf1cdcd527db764de47aa217af4a1787f5fdc0d3233e75fd1d725",
+        "autonomy/odometry.py": "e2d1372ddee4ec69560176e7c8977014c6b1da67a2a6632b80314366680d1cfe",
+        "autonomy/run.py": "2c281bc23be6b92658b3bd8e20824e4a72daf95280866904d38bce9240441730",
+        "autonomy/imu.py": "a26b6e1b8998399f7ef295f32fbb609f9e8adaf83f41d7b5705a1e88e634e7e7",
+        "autonomy/policy.py": "5314ddd0425bb9496bf924760a0812e0d262e7e3a45951e8625955bdfaaf4f75",
+        "scenarios/course_designs/long_irregular/split_rejoin_clean.usda": "5ee6a114fe981c2ed53e9eb33e5ac3acc954bb3468af78d504e3d846f43ed196",
+        "models/slash_campus.usda": "7fa05340a0e5c8d572ad0b934564b58a43f6d9e90e3f311fa425bc150b6a3c45",
+        "models/blue_cone.usda": "ab54acc2e2ff3db744a42eb41cbde42b9db69b04a0931846975afac8a60df75e",
+        "scenarios/course_designs/long_irregular/surveys.json.gz": "a581eb3a9caf013fd027d3ea8defaeadaae5b01ddf60c0ccbd0815fd15de282e",
+        "scenarios/technical_scaled_course_floor.usdc": "48879a09d1a48517f953fb71aba6355be9ae7b3b33ea798a528fee61a7f32610",
+        "models/camera_profiles.py": "e9a15fd6fab5d0f893ffa28e5816b00ca7c141fe50672c652a6f4b56bafca172",
+        "models/camera_rig.py": "82c78f50587a52e4def06dfc270868d54ebff22876643f1153af6b3a757acb2c",
+        "models/cameras/rigs.json": "8412ac8d140142bef000f0526aacefeddee8608bb6cfb6ab799cfaf34588d85a",
+        "models/cameras/d455/sensor.usda": "efc5936a30f17f748d0624a461f6ff97f896f0e5bf69ca2ead82ef260217ef0b",
+        "models/cameras/housings/d455.usdc": "a0546dc67490b52fcae88633fcb95215f1b9d812fc07a7be3efede8a4b606bb0"
+      },
+      "frames": 1020,
+      "result": {
+        "passed": false,
+        "checks": {
+          "complete": true,
+          "fresh_exact_detections": true,
+          "odometry_inputs": true,
+          "valid_motion": true,
+          "command_timing": true,
+          "independent_steering": true,
+          "boundary_history": true,
+          "actuator_replay": true,
+          "reached_finish_gate": true,
+          "one_branch": true,
+          "near_plan_matches_driven_branch": true,
+          "valid_gate_geometry": false,
+          "passage_width": true,
+          "real_two_row_rejoin": true,
+          "positive_swept_flange_margin": true,
+          "positive_swept_outer_margin": true,
+          "positive_swept_divider_margin": true
+        },
+        "course": "split-rejoin-clean",
+        "orientation": "mirrored",
+        "frames": 1020,
+        "camera_model": "d455",
+        "odometry_mode": "vio",
+        "offset_mode": "remembered",
+        "initial_lateral_offset_m": -0.15,
+        "start_station_m": 19.999994986447437,
+        "minimum_swept_body_to_cone_flange_m": 0.19611241946336705,
+        "minimum_swept_outer_row_margin_m": 0.2256323529650272,
+        "minimum_swept_divider_margin_m": 0.28360708533141804,
+        "occupancy": [
+          {
+            "station_m": 22.5025,
+            "value": "upper"
+          }
+        ],
+        "max_station_m": 51.7619674832733,
+        "end_station_m": 51.7619674832733,
+        "exact_detector_results": 1020,
+        "fresh_results": 1020,
+        "valid_motion_increments": 1019,
+        "imu_registered_samples": 6993,
+        "odometry_input_evidence": {
+          "scope": "entire_recording",
+          "recorded_frames": 1020,
+          "expected_backend": "nvidia_cuvslam_stereo_inertial",
+          "imu_registered_samples": 6993,
+          "unchanged_unobserved_track_updates": 0,
+          "checked_through_sequence": 1020,
+          "camera_calibration_verified": true,
+          "imu_calibration_verified": true,
+          "imu_rate_hz": 200,
+          "accel_rate_hz": 100,
+          "native_mode": "Multisensor",
+          "stereo_anchor_available": true,
+          "stereo_anchors": 1,
+          "supported_visual_deltas": 1019,
+          "native_gravity_frames": 725,
+          "first_native_gravity_sequence": 296,
+          "native_warming_up_frames": 0,
+          "native_warmup_status_frames": 1020,
+          "first_stereo_timestamp_ns": 2000000000,
+          "last_accel_timestamp_ns": 35960000000,
+          "last_accel_measurement_m_s2": [
+            -0.02158387837052224,
+            -9.210776487453918,
+            -3.3448810752195515
+          ],
+          "first_imu_timestamp_ns": 1005000000,
+          "last_imu_timestamp_ns": 35965000000,
+          "last_stereo_timestamp_ns": 35966666667
+        },
+        "branch_authored": "upper",
+        "branch_driver_relative": "right",
+        "near_planned_branches": [
+          {
+            "station_m": 20.7258,
+            "value": "upper"
+          }
+        ],
+        "supported_outer_merge": {
+          "first_station_m": 41.52172665381706,
+          "last_station_m": 43.52207838666176
+        },
+        "first_drive_sequence": 2,
+        "first_stop_after_motion": {
+          "sequence": 983,
+          "station_m": 51.59533033989416,
+          "reason": "insufficient_forward_corridor"
+        },
+        "last_reason": "insufficient_forward_corridor",
+        "policy_modes": {
+          "stopped": 39,
+          "bilateral_delaunay": 961,
+          "single_boundary": 20
+        },
+        "peak_fork_command_step_deg": 4.740985060216348,
+        "peak_merge_command_step_deg": 4.2573794135283025,
+        "divided_zone_gate_types": {
+          "upper": 4592,
+          "unmatched": 64
+        },
+        "gate_or_path_violations": {
+          "unmatched_divided_gate": 64
+        },
+        "first_violation_station_m": {
+          "unmatched_divided_gate": 29.321
+        },
+        "midsection_measured_width": {
+          "samples": 318,
+          "median_m": 0.9892048573730678,
+          "min_m": 0.9130743364051905,
+          "max_m": 0.9977971070451438,
+          "p95_absolute_error_from_1m_m": 0.016000207071198185
+        },
+        "midsection_remembered_width": {
+          "samples": 318,
+          "median_m": 0.9888966727151565,
+          "min_m": 0.9617468425872916,
+          "max_m": 0.9906742935539671,
+          "p95_absolute_error_from_1m_m": 0.01726249292581878
+        },
+        "midsection_actual_passage_width": {
+          "samples": 318,
+          "median_m": 1.0007059113545096,
+          "min_m": 0.9929260292028089,
+          "max_m": 1.0087320757532625,
+          "p95_absolute_error_from_1m_m": 0.0055993899910404986
+        },
+        "midsection_measured_minus_physical_width": {
+          "samples": 318,
+          "median_signed_m": -0.01214808859183103,
+          "p95_absolute_m": 0.01881339662727458
+        },
+        "midsection_frames_width_at_least_1_5m": 0,
+        "wide_gate_recovery_frames": 0,
+        "invalid_decision_sequences": [],
+        "policy_sha256": "5314ddd0425bb9496bf924760a0812e0d262e7e3a45951e8625955bdfaaf4f75"
+      }
+    },
+    "clean_mirror_fork_+0.00": {
+      "run": ".local/runs/autonomy-20261128T144550Z-qw5n94qx",
+      "reproduce": "./autonomy/run.py --course split-rejoin-clean --camera-model d455 --odometry vio --plant limited --fps 30 --speed-m-s 1.0 --offset-mode remembered --initial-y-m 0.0 --frames 1020 --timeout 300 --start-station-m 20.0 --mirror-course --record-camera",
+      "raw_capture_log_sha256": "35fabd4edc619229937af4fdb2655fb6da9d57ff5bf12d706ec8e5199872388a",
+      "run_setup_sha256": "35de07171513164a80f71ff620ab82412b8873f31f8f6defe9bafcabb94b32f1",
+      "measured_capture_timestamp_hz": 12.99454227717043,
+      "isaac_version": "6.2.0-rc.14+release.52805.02189a84.gl",
+      "cone_engine_sha256": "b7658ced65d5dcbe74177e466da8a17567e8fb8e46c9ebffbbe3f938a477d52d",
+      "capture_source_sha256": {
+        "autonomy/cone_geometry.py": "c934be225908c6e1bdf1e78b760f502e543d696cbde049bb04f029d687a6cd5e",
+        "autonomy/plant.py": "fb28a2b79dec264f737401d213ece09272540532a0369b57872f662bf0fde850",
+        "autonomy/drive.py": "0a42b5eeb208d4e8ac975b44a923902229a10342a335d30b820d37f79dcd0c42",
+        "autonomy/render_drive.py": "d919360fa133ebfafa36d288bf8405538ca81dee22ba55274efede945baefcd8",
+        "autonomy/variable_s.py": "0c3f131e978bf1cdcd527db764de47aa217af4a1787f5fdc0d3233e75fd1d725",
+        "autonomy/odometry.py": "e2d1372ddee4ec69560176e7c8977014c6b1da67a2a6632b80314366680d1cfe",
+        "autonomy/run.py": "2c281bc23be6b92658b3bd8e20824e4a72daf95280866904d38bce9240441730",
+        "autonomy/imu.py": "a26b6e1b8998399f7ef295f32fbb609f9e8adaf83f41d7b5705a1e88e634e7e7",
+        "autonomy/policy.py": "5314ddd0425bb9496bf924760a0812e0d262e7e3a45951e8625955bdfaaf4f75",
+        "scenarios/course_designs/long_irregular/split_rejoin_clean.usda": "5ee6a114fe981c2ed53e9eb33e5ac3acc954bb3468af78d504e3d846f43ed196",
+        "models/slash_campus.usda": "7fa05340a0e5c8d572ad0b934564b58a43f6d9e90e3f311fa425bc150b6a3c45",
+        "models/blue_cone.usda": "ab54acc2e2ff3db744a42eb41cbde42b9db69b04a0931846975afac8a60df75e",
+        "scenarios/course_designs/long_irregular/surveys.json.gz": "a581eb3a9caf013fd027d3ea8defaeadaae5b01ddf60c0ccbd0815fd15de282e",
+        "scenarios/technical_scaled_course_floor.usdc": "48879a09d1a48517f953fb71aba6355be9ae7b3b33ea798a528fee61a7f32610",
+        "models/camera_profiles.py": "e9a15fd6fab5d0f893ffa28e5816b00ca7c141fe50672c652a6f4b56bafca172",
+        "models/camera_rig.py": "82c78f50587a52e4def06dfc270868d54ebff22876643f1153af6b3a757acb2c",
+        "models/cameras/rigs.json": "8412ac8d140142bef000f0526aacefeddee8608bb6cfb6ab799cfaf34588d85a",
+        "models/cameras/d455/sensor.usda": "efc5936a30f17f748d0624a461f6ff97f896f0e5bf69ca2ead82ef260217ef0b",
+        "models/cameras/housings/d455.usdc": "a0546dc67490b52fcae88633fcb95215f1b9d812fc07a7be3efede8a4b606bb0"
+      },
+      "frames": 1020,
+      "result": {
+        "passed": true,
+        "checks": {
+          "complete": true,
+          "fresh_exact_detections": true,
+          "odometry_inputs": true,
+          "valid_motion": true,
+          "command_timing": true,
+          "independent_steering": true,
+          "boundary_history": true,
+          "actuator_replay": true,
+          "reached_finish_gate": true,
+          "one_branch": true,
+          "near_plan_matches_driven_branch": true,
+          "valid_gate_geometry": true,
+          "passage_width": true,
+          "real_two_row_rejoin": true,
+          "positive_swept_flange_margin": true,
+          "positive_swept_outer_margin": true,
+          "positive_swept_divider_margin": true
+        },
+        "course": "split-rejoin-clean",
+        "orientation": "mirrored",
+        "frames": 1020,
+        "camera_model": "d455",
+        "odometry_mode": "vio",
+        "offset_mode": "remembered",
+        "initial_lateral_offset_m": 0.0,
+        "start_station_m": 19.999994986447437,
+        "minimum_swept_body_to_cone_flange_m": 0.1956433675619964,
+        "minimum_swept_outer_row_margin_m": 0.22509459372706597,
+        "minimum_swept_divider_margin_m": 0.25084305163799825,
+        "occupancy": [
+          {
+            "station_m": 22.5034,
+            "value": "upper"
+          }
+        ],
+        "max_station_m": 51.779555828595605,
+        "end_station_m": 51.779555828595605,
+        "exact_detector_results": 1020,
+        "fresh_results": 1020,
+        "valid_motion_increments": 1019,
+        "imu_registered_samples": 6993,
+        "odometry_input_evidence": {
+          "scope": "entire_recording",
+          "recorded_frames": 1020,
+          "expected_backend": "nvidia_cuvslam_stereo_inertial",
+          "imu_registered_samples": 6993,
+          "unchanged_unobserved_track_updates": 0,
+          "checked_through_sequence": 1020,
+          "camera_calibration_verified": true,
+          "imu_calibration_verified": true,
+          "imu_rate_hz": 200,
+          "accel_rate_hz": 100,
+          "native_mode": "Multisensor",
+          "stereo_anchor_available": true,
+          "stereo_anchors": 1,
+          "supported_visual_deltas": 1019,
+          "native_gravity_frames": 688,
+          "first_native_gravity_sequence": 333,
+          "native_warming_up_frames": 0,
+          "native_warmup_status_frames": 1020,
+          "first_stereo_timestamp_ns": 2000000000,
+          "last_accel_timestamp_ns": 35960000000,
+          "last_accel_measurement_m_s2": [
+            -0.02158387837052224,
+            -9.210776487453918,
+            -3.3448810752195515
+          ],
+          "first_imu_timestamp_ns": 1005000000,
+          "last_imu_timestamp_ns": 35965000000,
+          "last_stereo_timestamp_ns": 35966666667
+        },
+        "branch_authored": "upper",
+        "branch_driver_relative": "right",
+        "near_planned_branches": [
+          {
+            "station_m": 20.726,
+            "value": "upper"
+          }
+        ],
+        "supported_outer_merge": {
+          "first_station_m": 41.5052637115444,
+          "last_station_m": 43.505962219735515
+        },
+        "first_drive_sequence": 2,
+        "first_stop_after_motion": {
+          "sequence": 984,
+          "station_m": 51.61288668811645,
+          "reason": "insufficient_forward_corridor"
+        },
+        "last_reason": "insufficient_forward_corridor",
+        "policy_modes": {
+          "stopped": 38,
+          "bilateral_delaunay": 962,
+          "single_boundary": 20
+        },
+        "peak_fork_command_step_deg": 8.973018191144977,
+        "peak_merge_command_step_deg": 4.242470288066951,
+        "divided_zone_gate_types": {
+          "upper": 4748
+        },
+        "gate_or_path_violations": {},
+        "first_violation_station_m": {},
+        "midsection_measured_width": {
+          "samples": 318,
+          "median_m": 0.9884911898101051,
+          "min_m": 0.9847602120072778,
+          "max_m": 0.991473832995826,
+          "p95_absolute_error_from_1m_m": 0.014205857734347736
+        },
+        "midsection_remembered_width": {
+          "samples": 318,
+          "median_m": 0.9887112679447347,
+          "min_m": 0.9861729519134705,
+          "max_m": 0.9905200275851924,
+          "p95_absolute_error_from_1m_m": 0.013544169609312711
+        },
+        "midsection_actual_passage_width": {
+          "samples": 318,
+          "median_m": 1.0006985545250249,
+          "min_m": 0.9936057248865768,
+          "max_m": 1.0092150077539839,
+          "p95_absolute_error_from_1m_m": 0.005619142176026225
+        },
+        "midsection_measured_minus_physical_width": {
+          "samples": 318,
+          "median_signed_m": -0.012485705170572903,
+          "p95_absolute_m": 0.017428099162898985
+        },
+        "midsection_frames_width_at_least_1_5m": 0,
+        "wide_gate_recovery_frames": 0,
+        "invalid_decision_sequences": [],
+        "policy_sha256": "5314ddd0425bb9496bf924760a0812e0d262e7e3a45951e8625955bdfaaf4f75"
+      }
+    },
+    "regular_mirror_fork_+0.00": {
+      "run": ".local/runs/autonomy-20261128T144554Z-fvry6_t4",
+      "reproduce": "./autonomy/run.py --course split-rejoin-regular --camera-model d455 --odometry vio --plant limited --fps 30 --speed-m-s 1.0 --offset-mode remembered --initial-y-m 0.0 --frames 1020 --timeout 300 --start-station-m 20.0 --mirror-course --record-camera",
+      "raw_capture_log_sha256": "e7405218aefd8ac69f880be8ee954a436a0095717c9ff645c502dd9cd0c0d184",
+      "run_setup_sha256": "0ccc3c385b0eff0276ed8143013c85752c081c94e2cc5fbc158659e14919f1d2",
+      "measured_capture_timestamp_hz": 13.015173646343287,
+      "isaac_version": "6.2.0-rc.14+release.52805.02189a84.gl",
+      "cone_engine_sha256": "b7658ced65d5dcbe74177e466da8a17567e8fb8e46c9ebffbbe3f938a477d52d",
+      "capture_source_sha256": {
+        "autonomy/cone_geometry.py": "c934be225908c6e1bdf1e78b760f502e543d696cbde049bb04f029d687a6cd5e",
+        "autonomy/plant.py": "fb28a2b79dec264f737401d213ece09272540532a0369b57872f662bf0fde850",
+        "autonomy/drive.py": "0a42b5eeb208d4e8ac975b44a923902229a10342a335d30b820d37f79dcd0c42",
+        "autonomy/render_drive.py": "d919360fa133ebfafa36d288bf8405538ca81dee22ba55274efede945baefcd8",
+        "autonomy/variable_s.py": "0c3f131e978bf1cdcd527db764de47aa217af4a1787f5fdc0d3233e75fd1d725",
+        "autonomy/odometry.py": "e2d1372ddee4ec69560176e7c8977014c6b1da67a2a6632b80314366680d1cfe",
+        "autonomy/run.py": "2c281bc23be6b92658b3bd8e20824e4a72daf95280866904d38bce9240441730",
+        "autonomy/imu.py": "a26b6e1b8998399f7ef295f32fbb609f9e8adaf83f41d7b5705a1e88e634e7e7",
+        "autonomy/policy.py": "5314ddd0425bb9496bf924760a0812e0d262e7e3a45951e8625955bdfaaf4f75",
+        "scenarios/course_designs/long_irregular/split_rejoin_regular.usda": "296590e2cb0f6f23882c655f9c89616570edf6740e32247cad6c9f1393bdeb3b",
+        "models/slash_campus.usda": "7fa05340a0e5c8d572ad0b934564b58a43f6d9e90e3f311fa425bc150b6a3c45",
+        "models/blue_cone.usda": "ab54acc2e2ff3db744a42eb41cbde42b9db69b04a0931846975afac8a60df75e",
+        "scenarios/course_designs/long_irregular/surveys.json.gz": "a581eb3a9caf013fd027d3ea8defaeadaae5b01ddf60c0ccbd0815fd15de282e",
+        "scenarios/technical_scaled_course_floor.usdc": "48879a09d1a48517f953fb71aba6355be9ae7b3b33ea798a528fee61a7f32610",
+        "models/camera_profiles.py": "e9a15fd6fab5d0f893ffa28e5816b00ca7c141fe50672c652a6f4b56bafca172",
+        "models/camera_rig.py": "82c78f50587a52e4def06dfc270868d54ebff22876643f1153af6b3a757acb2c",
+        "models/cameras/rigs.json": "8412ac8d140142bef000f0526aacefeddee8608bb6cfb6ab799cfaf34588d85a",
+        "models/cameras/d455/sensor.usda": "efc5936a30f17f748d0624a461f6ff97f896f0e5bf69ca2ead82ef260217ef0b",
+        "models/cameras/housings/d455.usdc": "a0546dc67490b52fcae88633fcb95215f1b9d812fc07a7be3efede8a4b606bb0"
+      },
+      "frames": 1020,
+      "result": {
+        "passed": true,
+        "checks": {
+          "complete": true,
+          "fresh_exact_detections": true,
+          "odometry_inputs": true,
+          "valid_motion": true,
+          "command_timing": true,
+          "independent_steering": true,
+          "boundary_history": true,
+          "actuator_replay": true,
+          "reached_finish_gate": true,
+          "one_branch": true,
+          "near_plan_matches_driven_branch": true,
+          "valid_gate_geometry": true,
+          "passage_width": true,
+          "real_two_row_rejoin": true,
+          "positive_swept_flange_margin": true,
+          "positive_swept_outer_margin": true,
+          "positive_swept_divider_margin": true
+        },
+        "course": "split-rejoin-regular",
+        "orientation": "mirrored",
+        "frames": 1020,
+        "camera_model": "d455",
+        "odometry_mode": "vio",
+        "offset_mode": "remembered",
+        "initial_lateral_offset_m": 0.0,
+        "start_station_m": 19.999994986447437,
+        "minimum_swept_body_to_cone_flange_m": 0.1209165619608465,
+        "minimum_swept_outer_row_margin_m": 0.16341656196084653,
+        "minimum_swept_divider_margin_m": 0.3061258339373633,
+        "occupancy": [
+          {
+            "station_m": 22.5032,
+            "value": "upper"
+          }
+        ],
+        "max_station_m": 51.81339243667081,
+        "end_station_m": 51.81339243667081,
+        "exact_detector_results": 1020,
+        "fresh_results": 1020,
+        "valid_motion_increments": 1019,
+        "imu_registered_samples": 6993,
+        "odometry_input_evidence": {
+          "scope": "entire_recording",
+          "recorded_frames": 1020,
+          "expected_backend": "nvidia_cuvslam_stereo_inertial",
+          "imu_registered_samples": 6993,
+          "unchanged_unobserved_track_updates": 0,
+          "checked_through_sequence": 1020,
+          "camera_calibration_verified": true,
+          "imu_calibration_verified": true,
+          "imu_rate_hz": 200,
+          "accel_rate_hz": 100,
+          "native_mode": "Multisensor",
+          "stereo_anchor_available": true,
+          "stereo_anchors": 1,
+          "supported_visual_deltas": 1019,
+          "native_gravity_frames": 690,
+          "first_native_gravity_sequence": 331,
+          "native_warming_up_frames": 0,
+          "native_warmup_status_frames": 1020,
+          "first_stereo_timestamp_ns": 2000000000,
+          "last_accel_timestamp_ns": 35960000000,
+          "last_accel_measurement_m_s2": [
+            -0.02158387837052224,
+            -9.210776487453918,
+            -3.3448810752195515
+          ],
+          "first_imu_timestamp_ns": 1005000000,
+          "last_imu_timestamp_ns": 35965000000,
+          "last_stereo_timestamp_ns": 35966666667
+        },
+        "branch_authored": "upper",
+        "branch_driver_relative": "right",
+        "near_planned_branches": [
+          {
+            "station_m": 20.5915,
+            "value": "upper"
+          }
+        ],
+        "supported_outer_merge": {
+          "first_station_m": 41.514809314007636,
+          "last_station_m": 43.516042443015685
+        },
+        "first_drive_sequence": 2,
+        "first_stop_after_motion": {
+          "sequence": 985,
+          "station_m": 51.6469379353778,
+          "reason": "insufficient_forward_corridor"
+        },
+        "last_reason": "insufficient_forward_corridor",
+        "policy_modes": {
+          "stopped": 37,
+          "bilateral_delaunay": 939,
+          "single_boundary": 44
+        },
+        "peak_fork_command_step_deg": 9.931263548309943,
+        "peak_merge_command_step_deg": 5.670642987398723,
+        "divided_zone_gate_types": {
+          "upper": 4961
+        },
+        "gate_or_path_violations": {},
+        "first_violation_station_m": {},
+        "midsection_measured_width": {
+          "samples": 318,
+          "median_m": 0.9840698170200538,
+          "min_m": 0.9150030890203165,
+          "max_m": 1.0075508082135678,
+          "p95_absolute_error_from_1m_m": 0.049570525021957246
+        },
+        "midsection_remembered_width": {
+          "samples": 318,
+          "median_m": 0.9833543107223786,
+          "min_m": 0.9286912192476731,
+          "max_m": 0.9967616066322478,
+          "p95_absolute_error_from_1m_m": 0.06056581548065021
+        },
+        "midsection_actual_passage_width": {
+          "samples": 318,
+          "median_m": 0.9763581641775789,
+          "min_m": 0.9171074268568686,
+          "max_m": 1.0652517529447985,
+          "p95_absolute_error_from_1m_m": 0.07461183117078324
+        },
+        "midsection_measured_minus_physical_width": {
+          "samples": 318,
+          "median_signed_m": 0.001919854366153051,
+          "p95_absolute_m": 0.07385741588950921
+        },
+        "midsection_frames_width_at_least_1_5m": 0,
+        "wide_gate_recovery_frames": 0,
+        "invalid_decision_sequences": [],
+        "policy_sha256": "5314ddd0425bb9496bf924760a0812e0d262e7e3a45951e8625955bdfaaf4f75"
+      }
+    },
+    "clean_authored_fork_+0.15": {
+      "run": ".local/runs/autonomy-20261128T144718Z-wt3eb4t2",
+      "reproduce": "./autonomy/run.py --course split-rejoin-clean --camera-model d455 --odometry vio --plant limited --fps 30 --speed-m-s 1.0 --offset-mode remembered --initial-y-m 0.15 --frames 1020 --timeout 300 --start-station-m 20.0 --record-camera",
+      "raw_capture_log_sha256": "f0b8c6313f42e2560d0892ea4c0cb481bb5533e1672d1b2056f7eba59db7b9ef",
+      "run_setup_sha256": "5e196353abe0b53971f43bab0ce97282c8bcca3edd64e1d65d5710c776c25195",
+      "measured_capture_timestamp_hz": 12.955500474495873,
+      "isaac_version": "6.2.0-rc.14+release.52805.02189a84.gl",
+      "cone_engine_sha256": "b7658ced65d5dcbe74177e466da8a17567e8fb8e46c9ebffbbe3f938a477d52d",
+      "capture_source_sha256": {
+        "autonomy/cone_geometry.py": "c934be225908c6e1bdf1e78b760f502e543d696cbde049bb04f029d687a6cd5e",
+        "autonomy/plant.py": "fb28a2b79dec264f737401d213ece09272540532a0369b57872f662bf0fde850",
+        "autonomy/drive.py": "0a42b5eeb208d4e8ac975b44a923902229a10342a335d30b820d37f79dcd0c42",
+        "autonomy/render_drive.py": "d919360fa133ebfafa36d288bf8405538ca81dee22ba55274efede945baefcd8",
+        "autonomy/variable_s.py": "0c3f131e978bf1cdcd527db764de47aa217af4a1787f5fdc0d3233e75fd1d725",
+        "autonomy/odometry.py": "e2d1372ddee4ec69560176e7c8977014c6b1da67a2a6632b80314366680d1cfe",
+        "autonomy/run.py": "2c281bc23be6b92658b3bd8e20824e4a72daf95280866904d38bce9240441730",
+        "autonomy/imu.py": "a26b6e1b8998399f7ef295f32fbb609f9e8adaf83f41d7b5705a1e88e634e7e7",
+        "autonomy/policy.py": "5314ddd0425bb9496bf924760a0812e0d262e7e3a45951e8625955bdfaaf4f75",
+        "scenarios/course_designs/long_irregular/split_rejoin_clean.usda": "5ee6a114fe981c2ed53e9eb33e5ac3acc954bb3468af78d504e3d846f43ed196",
+        "models/slash_campus.usda": "7fa05340a0e5c8d572ad0b934564b58a43f6d9e90e3f311fa425bc150b6a3c45",
+        "models/blue_cone.usda": "ab54acc2e2ff3db744a42eb41cbde42b9db69b04a0931846975afac8a60df75e",
+        "scenarios/course_designs/long_irregular/surveys.json.gz": "a581eb3a9caf013fd027d3ea8defaeadaae5b01ddf60c0ccbd0815fd15de282e",
+        "scenarios/technical_scaled_course_floor.usdc": "48879a09d1a48517f953fb71aba6355be9ae7b3b33ea798a528fee61a7f32610",
+        "models/camera_profiles.py": "e9a15fd6fab5d0f893ffa28e5816b00ca7c141fe50672c652a6f4b56bafca172",
+        "models/camera_rig.py": "82c78f50587a52e4def06dfc270868d54ebff22876643f1153af6b3a757acb2c",
+        "models/cameras/rigs.json": "8412ac8d140142bef000f0526aacefeddee8608bb6cfb6ab799cfaf34588d85a",
+        "models/cameras/d455/sensor.usda": "efc5936a30f17f748d0624a461f6ff97f896f0e5bf69ca2ead82ef260217ef0b",
+        "models/cameras/housings/d455.usdc": "a0546dc67490b52fcae88633fcb95215f1b9d812fc07a7be3efede8a4b606bb0"
+      },
+      "frames": 1020,
+      "result": {
+        "passed": true,
+        "checks": {
+          "complete": true,
+          "fresh_exact_detections": true,
+          "odometry_inputs": true,
+          "valid_motion": true,
+          "command_timing": true,
+          "independent_steering": true,
+          "boundary_history": true,
+          "actuator_replay": true,
+          "reached_finish_gate": true,
+          "one_branch": true,
+          "near_plan_matches_driven_branch": true,
+          "valid_gate_geometry": true,
+          "passage_width": true,
+          "real_two_row_rejoin": true,
+          "positive_swept_flange_margin": true,
+          "positive_swept_outer_margin": true,
+          "positive_swept_divider_margin": true
+        },
+        "course": "split-rejoin-clean",
+        "orientation": "authored",
+        "frames": 1020,
+        "camera_model": "d455",
+        "odometry_mode": "vio",
+        "offset_mode": "remembered",
+        "initial_lateral_offset_m": 0.15,
+        "start_station_m": 19.999994986447437,
+        "minimum_swept_body_to_cone_flange_m": 0.19486131185248481,
+        "minimum_swept_outer_row_margin_m": 0.22524161835752238,
+        "minimum_swept_divider_margin_m": 0.27977531151261337,
+        "occupancy": [
+          {
+            "station_m": 22.5032,
+            "value": "upper"
+          }
+        ],
+        "max_station_m": 51.7947943211492,
+        "end_station_m": 51.7947943211492,
+        "exact_detector_results": 1020,
+        "fresh_results": 1020,
+        "valid_motion_increments": 1019,
+        "imu_registered_samples": 6993,
+        "odometry_input_evidence": {
+          "scope": "entire_recording",
+          "recorded_frames": 1020,
+          "expected_backend": "nvidia_cuvslam_stereo_inertial",
+          "imu_registered_samples": 6993,
+          "unchanged_unobserved_track_updates": 0,
+          "checked_through_sequence": 1020,
+          "camera_calibration_verified": true,
+          "imu_calibration_verified": true,
+          "imu_rate_hz": 200,
+          "accel_rate_hz": 100,
+          "native_mode": "Multisensor",
+          "stereo_anchor_available": true,
+          "stereo_anchors": 1,
+          "supported_visual_deltas": 1019,
+          "native_gravity_frames": 681,
+          "first_native_gravity_sequence": 340,
+          "native_warming_up_frames": 0,
+          "native_warmup_status_frames": 1020,
+          "first_stereo_timestamp_ns": 2000000000,
+          "last_accel_timestamp_ns": 35960000000,
+          "last_accel_measurement_m_s2": [
+            -0.02158387837052224,
+            -9.210776487453918,
+            -3.3448810752195515
+          ],
+          "first_imu_timestamp_ns": 1005000000,
+          "last_imu_timestamp_ns": 35965000000,
+          "last_stereo_timestamp_ns": 35966666667
+        },
+        "branch_authored": "upper",
+        "branch_driver_relative": "left",
+        "near_planned_branches": [
+          {
+            "station_m": 20.6932,
+            "value": "upper"
+          }
+        ],
+        "supported_outer_merge": {
+          "first_station_m": 41.521758178666175,
+          "last_station_m": 43.52228122171535
+        },
+        "first_drive_sequence": 2,
+        "first_stop_after_motion": {
+          "sequence": 984,
+          "station_m": 51.62816282024991,
+          "reason": "insufficient_forward_corridor"
+        },
+        "last_reason": "insufficient_forward_corridor",
+        "policy_modes": {
+          "stopped": 38,
+          "bilateral_delaunay": 950,
+          "single_boundary": 32
+        },
+        "peak_fork_command_step_deg": 4.727003620425449,
+        "peak_merge_command_step_deg": 4.490232275350888,
+        "divided_zone_gate_types": {
+          "upper": 4706
+        },
+        "gate_or_path_violations": {},
+        "first_violation_station_m": {},
+        "midsection_measured_width": {
+          "samples": 318,
+          "median_m": 0.9883248756204859,
+          "min_m": 0.9818465577671782,
+          "max_m": 0.9916921838318448,
+          "p95_absolute_error_from_1m_m": 0.01487591858006019
+        },
+        "midsection_remembered_width": {
+          "samples": 318,
+          "median_m": 0.9882159572679767,
+          "min_m": 0.984102769295638,
+          "max_m": 0.9902785206019258,
+          "p95_absolute_error_from_1m_m": 0.013444661733190602
+        },
+        "midsection_actual_passage_width": {
+          "samples": 318,
+          "median_m": 1.0006956461619958,
+          "min_m": 0.9928258653180734,
+          "max_m": 1.0086102544732607,
+          "p95_absolute_error_from_1m_m": 0.005641293240303773
+        },
+        "midsection_measured_minus_physical_width": {
+          "samples": 318,
+          "median_signed_m": -0.012400921191555059,
+          "p95_absolute_m": 0.017578995685486223
+        },
+        "midsection_frames_width_at_least_1_5m": 0,
+        "wide_gate_recovery_frames": 0,
+        "invalid_decision_sequences": [],
+        "policy_sha256": "5314ddd0425bb9496bf924760a0812e0d262e7e3a45951e8625955bdfaaf4f75"
+      }
+    },
+    "clean_authored_fork_+0.00": {
+      "run": ".local/runs/autonomy-20261128T144722Z-dsrw85gl",
+      "reproduce": "./autonomy/run.py --course split-rejoin-clean --camera-model d455 --odometry vio --plant limited --fps 30 --speed-m-s 1.0 --offset-mode remembered --initial-y-m 0.0 --frames 1020 --timeout 300 --start-station-m 20.0 --record-camera",
+      "raw_capture_log_sha256": "45d077bed23e5cdc11ec79b19e1a06580328b0a14af3763fbf9dbd752d061156",
+      "run_setup_sha256": "ba12c5b652d824327228a03d69ddffa585c121a8f63667fd02f138c8f979828a",
+      "measured_capture_timestamp_hz": 13.005567999533811,
+      "isaac_version": "6.2.0-rc.14+release.52805.02189a84.gl",
+      "cone_engine_sha256": "b7658ced65d5dcbe74177e466da8a17567e8fb8e46c9ebffbbe3f938a477d52d",
+      "capture_source_sha256": {
+        "autonomy/cone_geometry.py": "c934be225908c6e1bdf1e78b760f502e543d696cbde049bb04f029d687a6cd5e",
+        "autonomy/plant.py": "fb28a2b79dec264f737401d213ece09272540532a0369b57872f662bf0fde850",
+        "autonomy/drive.py": "0a42b5eeb208d4e8ac975b44a923902229a10342a335d30b820d37f79dcd0c42",
+        "autonomy/render_drive.py": "d919360fa133ebfafa36d288bf8405538ca81dee22ba55274efede945baefcd8",
+        "autonomy/variable_s.py": "0c3f131e978bf1cdcd527db764de47aa217af4a1787f5fdc0d3233e75fd1d725",
+        "autonomy/odometry.py": "e2d1372ddee4ec69560176e7c8977014c6b1da67a2a6632b80314366680d1cfe",
+        "autonomy/run.py": "2c281bc23be6b92658b3bd8e20824e4a72daf95280866904d38bce9240441730",
+        "autonomy/imu.py": "a26b6e1b8998399f7ef295f32fbb609f9e8adaf83f41d7b5705a1e88e634e7e7",
+        "autonomy/policy.py": "5314ddd0425bb9496bf924760a0812e0d262e7e3a45951e8625955bdfaaf4f75",
+        "scenarios/course_designs/long_irregular/split_rejoin_clean.usda": "5ee6a114fe981c2ed53e9eb33e5ac3acc954bb3468af78d504e3d846f43ed196",
+        "models/slash_campus.usda": "7fa05340a0e5c8d572ad0b934564b58a43f6d9e90e3f311fa425bc150b6a3c45",
+        "models/blue_cone.usda": "ab54acc2e2ff3db744a42eb41cbde42b9db69b04a0931846975afac8a60df75e",
+        "scenarios/course_designs/long_irregular/surveys.json.gz": "a581eb3a9caf013fd027d3ea8defaeadaae5b01ddf60c0ccbd0815fd15de282e",
+        "scenarios/technical_scaled_course_floor.usdc": "48879a09d1a48517f953fb71aba6355be9ae7b3b33ea798a528fee61a7f32610",
+        "models/camera_profiles.py": "e9a15fd6fab5d0f893ffa28e5816b00ca7c141fe50672c652a6f4b56bafca172",
+        "models/camera_rig.py": "82c78f50587a52e4def06dfc270868d54ebff22876643f1153af6b3a757acb2c",
+        "models/cameras/rigs.json": "8412ac8d140142bef000f0526aacefeddee8608bb6cfb6ab799cfaf34588d85a",
+        "models/cameras/d455/sensor.usda": "efc5936a30f17f748d0624a461f6ff97f896f0e5bf69ca2ead82ef260217ef0b",
+        "models/cameras/housings/d455.usdc": "a0546dc67490b52fcae88633fcb95215f1b9d812fc07a7be3efede8a4b606bb0"
+      },
+      "frames": 1020,
+      "result": {
+        "passed": true,
+        "checks": {
+          "complete": true,
+          "fresh_exact_detections": true,
+          "odometry_inputs": true,
+          "valid_motion": true,
+          "command_timing": true,
+          "independent_steering": true,
+          "boundary_history": true,
+          "actuator_replay": true,
+          "reached_finish_gate": true,
+          "one_branch": true,
+          "near_plan_matches_driven_branch": true,
+          "valid_gate_geometry": true,
+          "passage_width": true,
+          "real_two_row_rejoin": true,
+          "positive_swept_flange_margin": true,
+          "positive_swept_outer_margin": true,
+          "positive_swept_divider_margin": true
+        },
+        "course": "split-rejoin-clean",
+        "orientation": "authored",
+        "frames": 1020,
+        "camera_model": "d455",
+        "odometry_mode": "vio",
+        "offset_mode": "remembered",
+        "initial_lateral_offset_m": 0.0,
+        "start_station_m": 19.999994986447437,
+        "minimum_swept_body_to_cone_flange_m": 0.19534377882980772,
+        "minimum_swept_outer_row_margin_m": 0.22539699956979253,
+        "minimum_swept_divider_margin_m": 0.2552977991189838,
+        "occupancy": [
+          {
+            "station_m": 22.5025,
+            "value": "upper"
+          }
+        ],
+        "max_station_m": 51.77713968898393,
+        "end_station_m": 51.77713968898393,
+        "exact_detector_results": 1020,
+        "fresh_results": 1020,
+        "valid_motion_increments": 1019,
+        "imu_registered_samples": 6993,
+        "odometry_input_evidence": {
+          "scope": "entire_recording",
+          "recorded_frames": 1020,
+          "expected_backend": "nvidia_cuvslam_stereo_inertial",
+          "imu_registered_samples": 6993,
+          "unchanged_unobserved_track_updates": 0,
+          "checked_through_sequence": 1020,
+          "camera_calibration_verified": true,
+          "imu_calibration_verified": true,
+          "imu_rate_hz": 200,
+          "accel_rate_hz": 100,
+          "native_mode": "Multisensor",
+          "stereo_anchor_available": true,
+          "stereo_anchors": 1,
+          "supported_visual_deltas": 1019,
+          "native_gravity_frames": 691,
+          "first_native_gravity_sequence": 330,
+          "native_warming_up_frames": 0,
+          "native_warmup_status_frames": 1020,
+          "first_stereo_timestamp_ns": 2000000000,
+          "last_accel_timestamp_ns": 35960000000,
+          "last_accel_measurement_m_s2": [
+            -0.02158387837052224,
+            -9.210776487453918,
+            -3.3448810752195515
+          ],
+          "first_imu_timestamp_ns": 1005000000,
+          "last_imu_timestamp_ns": 35965000000,
+          "last_stereo_timestamp_ns": 35966666667
+        },
+        "branch_authored": "upper",
+        "branch_driver_relative": "left",
+        "near_planned_branches": [
+          {
+            "station_m": 20.7581,
+            "value": "upper"
+          }
+        ],
+        "supported_outer_merge": {
+          "first_station_m": 41.970735308932646,
+          "last_station_m": 43.971017499539926
+        },
+        "first_drive_sequence": 2,
+        "first_stop_after_motion": {
+          "sequence": 984,
+          "station_m": 51.61050659364302,
+          "reason": "insufficient_forward_corridor"
+        },
+        "last_reason": "insufficient_forward_corridor",
+        "policy_modes": {
+          "stopped": 38,
+          "bilateral_delaunay": 960,
+          "single_boundary": 22
+        },
+        "peak_fork_command_step_deg": 8.976212471756696,
+        "peak_merge_command_step_deg": 4.358557008644756,
+        "divided_zone_gate_types": {
+          "upper": 4732
+        },
+        "gate_or_path_violations": {},
+        "first_violation_station_m": {},
+        "midsection_measured_width": {
+          "samples": 318,
+          "median_m": 0.9885528943425445,
+          "min_m": 0.9810375897967794,
+          "max_m": 0.9932152408005401,
+          "p95_absolute_error_from_1m_m": 0.014954765987239577
+        },
+        "midsection_remembered_width": {
+          "samples": 318,
+          "median_m": 0.9887227551191757,
+          "min_m": 0.9840263627105776,
+          "max_m": 0.9907003151603525,
+          "p95_absolute_error_from_1m_m": 0.01312954686943143
+        },
+        "midsection_actual_passage_width": {
+          "samples": 318,
+          "median_m": 1.0006910769431643,
+          "min_m": 0.993596678672398,
+          "max_m": 1.009222743621889,
+          "p95_absolute_error_from_1m_m": 0.005652084666787627
+        },
+        "midsection_measured_minus_physical_width": {
+          "samples": 318,
+          "median_signed_m": -0.012233596333967367,
+          "p95_absolute_m": 0.017942169735780684
+        },
+        "midsection_frames_width_at_least_1_5m": 0,
+        "wide_gate_recovery_frames": 0,
+        "invalid_decision_sequences": [],
+        "policy_sha256": "5314ddd0425bb9496bf924760a0812e0d262e7e3a45951e8625955bdfaaf4f75"
+      }
+    },
+    "regular_mirror_fork_+0.15": {
+      "run": ".local/runs/autonomy-20261128T144845Z-sqoscaw9",
+      "reproduce": "./autonomy/run.py --course split-rejoin-regular --camera-model d455 --odometry vio --plant limited --fps 30 --speed-m-s 1.0 --offset-mode remembered --initial-y-m 0.15 --frames 1020 --timeout 300 --start-station-m 20.0 --mirror-course --record-camera",
+      "raw_capture_log_sha256": "a9c764b85a940d83cc85562196cc89adf4ef7d3e593554282363522bcc7b174c",
+      "run_setup_sha256": "dbd82f427d2bc25e0a529107cf03f94c0d3d330e0649f0aa9b3f7a239c3de8e7",
+      "measured_capture_timestamp_hz": 12.944090726951039,
+      "isaac_version": "6.2.0-rc.14+release.52805.02189a84.gl",
+      "cone_engine_sha256": "b7658ced65d5dcbe74177e466da8a17567e8fb8e46c9ebffbbe3f938a477d52d",
+      "capture_source_sha256": {
+        "autonomy/cone_geometry.py": "c934be225908c6e1bdf1e78b760f502e543d696cbde049bb04f029d687a6cd5e",
+        "autonomy/plant.py": "fb28a2b79dec264f737401d213ece09272540532a0369b57872f662bf0fde850",
+        "autonomy/drive.py": "0a42b5eeb208d4e8ac975b44a923902229a10342a335d30b820d37f79dcd0c42",
+        "autonomy/render_drive.py": "d919360fa133ebfafa36d288bf8405538ca81dee22ba55274efede945baefcd8",
+        "autonomy/variable_s.py": "0c3f131e978bf1cdcd527db764de47aa217af4a1787f5fdc0d3233e75fd1d725",
+        "autonomy/odometry.py": "e2d1372ddee4ec69560176e7c8977014c6b1da67a2a6632b80314366680d1cfe",
+        "autonomy/run.py": "2c281bc23be6b92658b3bd8e20824e4a72daf95280866904d38bce9240441730",
+        "autonomy/imu.py": "a26b6e1b8998399f7ef295f32fbb609f9e8adaf83f41d7b5705a1e88e634e7e7",
+        "autonomy/policy.py": "5314ddd0425bb9496bf924760a0812e0d262e7e3a45951e8625955bdfaaf4f75",
+        "scenarios/course_designs/long_irregular/split_rejoin_regular.usda": "296590e2cb0f6f23882c655f9c89616570edf6740e32247cad6c9f1393bdeb3b",
+        "models/slash_campus.usda": "7fa05340a0e5c8d572ad0b934564b58a43f6d9e90e3f311fa425bc150b6a3c45",
+        "models/blue_cone.usda": "ab54acc2e2ff3db744a42eb41cbde42b9db69b04a0931846975afac8a60df75e",
+        "scenarios/course_designs/long_irregular/surveys.json.gz": "a581eb3a9caf013fd027d3ea8defaeadaae5b01ddf60c0ccbd0815fd15de282e",
+        "scenarios/technical_scaled_course_floor.usdc": "48879a09d1a48517f953fb71aba6355be9ae7b3b33ea798a528fee61a7f32610",
+        "models/camera_profiles.py": "e9a15fd6fab5d0f893ffa28e5816b00ca7c141fe50672c652a6f4b56bafca172",
+        "models/camera_rig.py": "82c78f50587a52e4def06dfc270868d54ebff22876643f1153af6b3a757acb2c",
+        "models/cameras/rigs.json": "8412ac8d140142bef000f0526aacefeddee8608bb6cfb6ab799cfaf34588d85a",
+        "models/cameras/d455/sensor.usda": "efc5936a30f17f748d0624a461f6ff97f896f0e5bf69ca2ead82ef260217ef0b",
+        "models/cameras/housings/d455.usdc": "a0546dc67490b52fcae88633fcb95215f1b9d812fc07a7be3efede8a4b606bb0"
+      },
+      "frames": 1020,
+      "result": {
+        "passed": true,
+        "checks": {
+          "complete": true,
+          "fresh_exact_detections": true,
+          "odometry_inputs": true,
+          "valid_motion": true,
+          "command_timing": true,
+          "independent_steering": true,
+          "boundary_history": true,
+          "actuator_replay": true,
+          "reached_finish_gate": true,
+          "one_branch": true,
+          "near_plan_matches_driven_branch": true,
+          "valid_gate_geometry": true,
+          "passage_width": true,
+          "real_two_row_rejoin": true,
+          "positive_swept_flange_margin": true,
+          "positive_swept_outer_margin": true,
+          "positive_swept_divider_margin": true
+        },
+        "course": "split-rejoin-regular",
+        "orientation": "mirrored",
+        "frames": 1020,
+        "camera_model": "d455",
+        "odometry_mode": "vio",
+        "offset_mode": "remembered",
+        "initial_lateral_offset_m": 0.15,
+        "start_station_m": 19.999994986447437,
+        "minimum_swept_body_to_cone_flange_m": 0.12134510119324944,
+        "minimum_swept_outer_row_margin_m": 0.16384510119324946,
+        "minimum_swept_divider_margin_m": 0.2880995491181112,
+        "occupancy": [
+          {
+            "station_m": 22.505,
+            "value": "lower"
+          }
+        ],
+        "max_station_m": 51.869655056050505,
+        "end_station_m": 51.869655056050505,
+        "exact_detector_results": 1020,
+        "fresh_results": 1020,
+        "valid_motion_increments": 1019,
+        "imu_registered_samples": 6993,
+        "odometry_input_evidence": {
+          "scope": "entire_recording",
+          "recorded_frames": 1020,
+          "expected_backend": "nvidia_cuvslam_stereo_inertial",
+          "imu_registered_samples": 6993,
+          "unchanged_unobserved_track_updates": 0,
+          "checked_through_sequence": 1020,
+          "camera_calibration_verified": true,
+          "imu_calibration_verified": true,
+          "imu_rate_hz": 200,
+          "accel_rate_hz": 100,
+          "native_mode": "Multisensor",
+          "stereo_anchor_available": true,
+          "stereo_anchors": 1,
+          "supported_visual_deltas": 1019,
+          "native_gravity_frames": 623,
+          "first_native_gravity_sequence": 398,
+          "native_warming_up_frames": 0,
+          "native_warmup_status_frames": 1020,
+          "first_stereo_timestamp_ns": 2000000000,
+          "last_accel_timestamp_ns": 35960000000,
+          "last_accel_measurement_m_s2": [
+            -0.02158387837052224,
+            -9.210776487453918,
+            -3.3448810752195515
+          ],
+          "first_imu_timestamp_ns": 1005000000,
+          "last_imu_timestamp_ns": 35965000000,
+          "last_stereo_timestamp_ns": 35966666667
+        },
+        "branch_authored": "lower",
+        "branch_driver_relative": "left",
+        "near_planned_branches": [
+          {
+            "station_m": 20.7003,
+            "value": "lower"
+          }
+        ],
+        "supported_outer_merge": {
+          "first_station_m": 41.50182641328025,
+          "last_station_m": 43.503730480492905
+        },
+        "first_drive_sequence": 2,
+        "first_stop_after_motion": {
+          "sequence": 934,
+          "station_m": 51.70326806153704,
+          "reason": "insufficient_forward_corridor"
+        },
+        "last_reason": "insufficient_forward_corridor",
+        "policy_modes": {
+          "stopped": 88,
+          "bilateral_delaunay": 910,
+          "single_boundary": 22
+        },
+        "peak_fork_command_step_deg": 7.505572475288664,
+        "peak_merge_command_step_deg": 8.811062812206195,
+        "divided_zone_gate_types": {
+          "lower": 5261
+        },
+        "gate_or_path_violations": {},
+        "first_violation_station_m": {},
+        "midsection_measured_width": {
+          "samples": 282,
+          "median_m": 0.9735944257532682,
+          "min_m": 0.9558066503407158,
+          "max_m": 1.024142300904928,
+          "p95_absolute_error_from_1m_m": 0.03608506134136882
+        },
+        "midsection_remembered_width": {
+          "samples": 282,
+          "median_m": 0.9731752379922181,
+          "min_m": 0.9649537149234484,
+          "max_m": 1.0217667902022884,
+          "p95_absolute_error_from_1m_m": 0.034312744315048604
+        },
+        "midsection_actual_passage_width": {
+          "samples": 282,
+          "median_m": 1.0019524645371387,
+          "min_m": 0.9428866858905399,
+          "max_m": 1.0677332681611986,
+          "p95_absolute_error_from_1m_m": 0.05890845967771515
+        },
+        "midsection_measured_minus_physical_width": {
+          "samples": 282,
+          "median_signed_m": -0.0249664996330215,
+          "p95_absolute_m": 0.07793936913516503
+        },
+        "midsection_frames_width_at_least_1_5m": 0,
+        "wide_gate_recovery_frames": 0,
+        "invalid_decision_sequences": [],
+        "policy_sha256": "5314ddd0425bb9496bf924760a0812e0d262e7e3a45951e8625955bdfaaf4f75"
+      }
+    },
+    "regular_authored_fork_+0.00": {
+      "run": ".local/runs/autonomy-20261128T144849Z-pv86bqxk",
+      "reproduce": "./autonomy/run.py --course split-rejoin-regular --camera-model d455 --odometry vio --plant limited --fps 30 --speed-m-s 1.0 --offset-mode remembered --initial-y-m 0.0 --frames 1020 --timeout 300 --start-station-m 20.0 --record-camera",
+      "raw_capture_log_sha256": "0a06365192a9f027449184fd7bd8d5d0c5758b580fb9895e9b54d15ec796d170",
+      "run_setup_sha256": "ebee68ea96fe417028757a70f3fd60488b5eaf0888e4f0ab58ffb8d60e5abe81",
+      "measured_capture_timestamp_hz": 13.021544541559651,
+      "isaac_version": "6.2.0-rc.14+release.52805.02189a84.gl",
+      "cone_engine_sha256": "b7658ced65d5dcbe74177e466da8a17567e8fb8e46c9ebffbbe3f938a477d52d",
+      "capture_source_sha256": {
+        "autonomy/cone_geometry.py": "c934be225908c6e1bdf1e78b760f502e543d696cbde049bb04f029d687a6cd5e",
+        "autonomy/plant.py": "fb28a2b79dec264f737401d213ece09272540532a0369b57872f662bf0fde850",
+        "autonomy/drive.py": "0a42b5eeb208d4e8ac975b44a923902229a10342a335d30b820d37f79dcd0c42",
+        "autonomy/render_drive.py": "d919360fa133ebfafa36d288bf8405538ca81dee22ba55274efede945baefcd8",
+        "autonomy/variable_s.py": "0c3f131e978bf1cdcd527db764de47aa217af4a1787f5fdc0d3233e75fd1d725",
+        "autonomy/odometry.py": "e2d1372ddee4ec69560176e7c8977014c6b1da67a2a6632b80314366680d1cfe",
+        "autonomy/run.py": "2c281bc23be6b92658b3bd8e20824e4a72daf95280866904d38bce9240441730",
+        "autonomy/imu.py": "a26b6e1b8998399f7ef295f32fbb609f9e8adaf83f41d7b5705a1e88e634e7e7",
+        "autonomy/policy.py": "5314ddd0425bb9496bf924760a0812e0d262e7e3a45951e8625955bdfaaf4f75",
+        "scenarios/course_designs/long_irregular/split_rejoin_regular.usda": "296590e2cb0f6f23882c655f9c89616570edf6740e32247cad6c9f1393bdeb3b",
+        "models/slash_campus.usda": "7fa05340a0e5c8d572ad0b934564b58a43f6d9e90e3f311fa425bc150b6a3c45",
+        "models/blue_cone.usda": "ab54acc2e2ff3db744a42eb41cbde42b9db69b04a0931846975afac8a60df75e",
+        "scenarios/course_designs/long_irregular/surveys.json.gz": "a581eb3a9caf013fd027d3ea8defaeadaae5b01ddf60c0ccbd0815fd15de282e",
+        "scenarios/technical_scaled_course_floor.usdc": "48879a09d1a48517f953fb71aba6355be9ae7b3b33ea798a528fee61a7f32610",
+        "models/camera_profiles.py": "e9a15fd6fab5d0f893ffa28e5816b00ca7c141fe50672c652a6f4b56bafca172",
+        "models/camera_rig.py": "82c78f50587a52e4def06dfc270868d54ebff22876643f1153af6b3a757acb2c",
+        "models/cameras/rigs.json": "8412ac8d140142bef000f0526aacefeddee8608bb6cfb6ab799cfaf34588d85a",
+        "models/cameras/d455/sensor.usda": "efc5936a30f17f748d0624a461f6ff97f896f0e5bf69ca2ead82ef260217ef0b",
+        "models/cameras/housings/d455.usdc": "a0546dc67490b52fcae88633fcb95215f1b9d812fc07a7be3efede8a4b606bb0"
+      },
+      "frames": 1020,
+      "result": {
+        "passed": true,
+        "checks": {
+          "complete": true,
+          "fresh_exact_detections": true,
+          "odometry_inputs": true,
+          "valid_motion": true,
+          "command_timing": true,
+          "independent_steering": true,
+          "boundary_history": true,
+          "actuator_replay": true,
+          "reached_finish_gate": true,
+          "one_branch": true,
+          "near_plan_matches_driven_branch": true,
+          "valid_gate_geometry": true,
+          "passage_width": true,
+          "real_two_row_rejoin": true,
+          "positive_swept_flange_margin": true,
+          "positive_swept_outer_margin": true,
+          "positive_swept_divider_margin": true
+        },
+        "course": "split-rejoin-regular",
+        "orientation": "authored",
+        "frames": 1020,
+        "camera_model": "d455",
+        "odometry_mode": "vio",
+        "offset_mode": "remembered",
+        "initial_lateral_offset_m": 0.0,
+        "start_station_m": 19.999994986447437,
+        "minimum_swept_body_to_cone_flange_m": 0.11867316190178219,
+        "minimum_swept_outer_row_margin_m": 0.1611731619017822,
+        "minimum_swept_divider_margin_m": 0.2709800886882347,
+        "occupancy": [
+          {
+            "station_m": 22.5036,
+            "value": "lower"
+          }
+        ],
+        "max_station_m": 51.86863200545688,
+        "end_station_m": 51.86863200545688,
+        "exact_detector_results": 1020,
+        "fresh_results": 1020,
+        "valid_motion_increments": 1019,
+        "imu_registered_samples": 6993,
+        "odometry_input_evidence": {
+          "scope": "entire_recording",
+          "recorded_frames": 1020,
+          "expected_backend": "nvidia_cuvslam_stereo_inertial",
+          "imu_registered_samples": 6993,
+          "unchanged_unobserved_track_updates": 0,
+          "checked_through_sequence": 1020,
+          "camera_calibration_verified": true,
+          "imu_calibration_verified": true,
+          "imu_rate_hz": 200,
+          "accel_rate_hz": 100,
+          "native_mode": "Multisensor",
+          "stereo_anchor_available": true,
+          "stereo_anchors": 1,
+          "supported_visual_deltas": 1019,
+          "native_gravity_frames": 614,
+          "first_native_gravity_sequence": 407,
+          "native_warming_up_frames": 0,
+          "native_warmup_status_frames": 1020,
+          "first_stereo_timestamp_ns": 2000000000,
+          "last_accel_timestamp_ns": 35960000000,
+          "last_accel_measurement_m_s2": [
+            -0.02158387837052224,
+            -9.210776487453918,
+            -3.3448810752195515
+          ],
+          "first_imu_timestamp_ns": 1005000000,
+          "last_imu_timestamp_ns": 35965000000,
+          "last_stereo_timestamp_ns": 35966666667
+        },
+        "branch_authored": "lower",
+        "branch_driver_relative": "right",
+        "near_planned_branches": [
+          {
+            "station_m": 20.7575,
+            "value": "lower"
+          }
+        ],
+        "supported_outer_merge": {
+          "first_station_m": 41.501208007856214,
+          "last_station_m": 43.5027557562366
+        },
+        "first_drive_sequence": 2,
+        "first_stop_after_motion": {
+          "sequence": 935,
+          "station_m": 51.70226076393662,
+          "reason": "insufficient_forward_corridor"
+        },
+        "last_reason": "insufficient_forward_corridor",
+        "policy_modes": {
+          "stopped": 87,
+          "bilateral_delaunay": 913,
+          "single_boundary": 20
+        },
+        "peak_fork_command_step_deg": 10.169651210565803,
+        "peak_merge_command_step_deg": 8.726289186748797,
+        "divided_zone_gate_types": {
+          "lower": 5242
+        },
+        "gate_or_path_violations": {},
+        "first_violation_station_m": {},
+        "midsection_measured_width": {
+          "samples": 282,
+          "median_m": 0.9721697110036951,
+          "min_m": 0.9616426340677029,
+          "max_m": 1.0211229367280819,
+          "p95_absolute_error_from_1m_m": 0.03636614154481173
+        },
+        "midsection_remembered_width": {
+          "samples": 282,
+          "median_m": 0.9735982070875735,
+          "min_m": 0.9645263770460499,
+          "max_m": 1.019985588690944,
+          "p95_absolute_error_from_1m_m": 0.03433350274888687
+        },
+        "midsection_actual_passage_width": {
+          "samples": 282,
+          "median_m": 1.0019497524329948,
+          "min_m": 0.9428786985501411,
+          "max_m": 1.0675901138787711,
+          "p95_absolute_error_from_1m_m": 0.05900904883648932
+        },
+        "midsection_measured_minus_physical_width": {
+          "samples": 282,
+          "median_signed_m": -0.023667762736855724,
+          "p95_absolute_m": 0.07835697165909862
+        },
+        "midsection_frames_width_at_least_1_5m": 0,
+        "wide_gate_recovery_frames": 0,
+        "invalid_decision_sequences": [],
+        "policy_sha256": "5314ddd0425bb9496bf924760a0812e0d262e7e3a45951e8625955bdfaaf4f75"
+      }
+    }
+  },
+  "frozen_baselines": {
+    "clean_authored_entry_+0.00": {
+      "run": ".local/runs/autonomy-20261128T141328Z-fxfda7db",
+      "reproduce": "./autonomy/run.py --course split-rejoin-clean --camera-model d455 --odometry vio --plant limited --fps 30 --speed-m-s 1.0 --offset-mode fixed --initial-y-m 0.0 --frames 1590 --timeout 300 --record-camera --policy-version before-split",
+      "raw_capture_log_sha256": "caf8277b47e7fc2fbb742e03bc097db8b918d4b708bd5ea5f8812d382679b751",
+      "run_setup_sha256": "1600dde23090b1e3c0bcdd7086ad22750f9bf6b6130be5ef84fbdbc5c2d3d2eb",
+      "measured_capture_timestamp_hz": 21.802655517693527,
+      "isaac_version": "6.2.0-rc.14+release.52805.02189a84.gl",
+      "cone_engine_sha256": "b7658ced65d5dcbe74177e466da8a17567e8fb8e46c9ebffbbe3f938a477d52d",
+      "capture_source_sha256": {
+        "autonomy/cone_geometry.py": "c934be225908c6e1bdf1e78b760f502e543d696cbde049bb04f029d687a6cd5e",
+        "autonomy/plant.py": "fb28a2b79dec264f737401d213ece09272540532a0369b57872f662bf0fde850",
+        "autonomy/drive.py": "0a42b5eeb208d4e8ac975b44a923902229a10342a335d30b820d37f79dcd0c42",
+        "autonomy/render_drive.py": "d919360fa133ebfafa36d288bf8405538ca81dee22ba55274efede945baefcd8",
+        "autonomy/variable_s.py": "0c3f131e978bf1cdcd527db764de47aa217af4a1787f5fdc0d3233e75fd1d725",
+        "autonomy/odometry.py": "e2d1372ddee4ec69560176e7c8977014c6b1da67a2a6632b80314366680d1cfe",
+        "autonomy/run.py": "2c281bc23be6b92658b3bd8e20824e4a72daf95280866904d38bce9240441730",
+        "autonomy/imu.py": "a26b6e1b8998399f7ef295f32fbb609f9e8adaf83f41d7b5705a1e88e634e7e7",
+        "autonomy/policy.py": "a232df41c084def72a5421bd9afca04621deac6e0b59e9c4470e26e3ef56e3a1",
+        "scenarios/course_designs/long_irregular/split_rejoin_clean.usda": "5ee6a114fe981c2ed53e9eb33e5ac3acc954bb3468af78d504e3d846f43ed196",
+        "models/slash_campus.usda": "7fa05340a0e5c8d572ad0b934564b58a43f6d9e90e3f311fa425bc150b6a3c45",
+        "models/blue_cone.usda": "ab54acc2e2ff3db744a42eb41cbde42b9db69b04a0931846975afac8a60df75e",
+        "scenarios/course_designs/long_irregular/surveys.json.gz": "a581eb3a9caf013fd027d3ea8defaeadaae5b01ddf60c0ccbd0815fd15de282e",
+        "scenarios/technical_scaled_course_floor.usdc": "48879a09d1a48517f953fb71aba6355be9ae7b3b33ea798a528fee61a7f32610",
+        "models/camera_profiles.py": "e9a15fd6fab5d0f893ffa28e5816b00ca7c141fe50672c652a6f4b56bafca172",
+        "models/camera_rig.py": "82c78f50587a52e4def06dfc270868d54ebff22876643f1153af6b3a757acb2c",
+        "models/cameras/rigs.json": "8412ac8d140142bef000f0526aacefeddee8608bb6cfb6ab799cfaf34588d85a",
+        "models/cameras/d455/sensor.usda": "efc5936a30f17f748d0624a461f6ff97f896f0e5bf69ca2ead82ef260217ef0b",
+        "models/cameras/housings/d455.usdc": "a0546dc67490b52fcae88633fcb95215f1b9d812fc07a7be3efede8a4b606bb0"
+      },
+      "frames": 1590,
+      "result": {
+        "passed": false,
+        "checks": {
+          "complete": true,
+          "fresh_exact_detections": true,
+          "odometry_inputs": true,
+          "valid_motion": true,
+          "command_timing": true,
+          "independent_steering": true,
+          "boundary_history": true,
+          "actuator_replay": true,
+          "reached_finish_gate": false,
+          "one_branch": false,
+          "near_plan_matches_driven_branch": false,
+          "valid_gate_geometry": true,
+          "passage_width": false,
+          "real_two_row_rejoin": false,
+          "positive_swept_flange_margin": true,
+          "positive_swept_outer_margin": true,
+          "positive_swept_divider_margin": false
+        },
+        "course": "split-rejoin-clean",
+        "orientation": "authored",
+        "frames": 1590,
+        "camera_model": "d455",
+        "odometry_mode": "vio",
+        "offset_mode": "fixed",
+        "initial_lateral_offset_m": 0.0,
+        "start_station_m": 2.4999983230719383,
+        "minimum_swept_body_to_cone_flange_m": 0.19373093391775287,
+        "minimum_swept_outer_row_margin_m": 0.2244614007346312,
+        "minimum_swept_divider_margin_m": null,
+        "occupancy": [],
+        "max_station_m": 18.63490877765307,
+        "end_station_m": 18.63490877765307,
+        "exact_detector_results": 1590,
+        "fresh_results": 1590,
+        "valid_motion_increments": 1589,
+        "imu_registered_samples": 10793,
+        "odometry_input_evidence": {
+          "scope": "entire_recording",
+          "recorded_frames": 1590,
+          "expected_backend": "nvidia_cuvslam_stereo_inertial",
+          "imu_registered_samples": 10793,
+          "unchanged_unobserved_track_updates": 0,
+          "checked_through_sequence": 1590,
+          "camera_calibration_verified": true,
+          "imu_calibration_verified": true,
+          "imu_rate_hz": 200,
+          "accel_rate_hz": 100,
+          "native_mode": "Multisensor",
+          "stereo_anchor_available": true,
+          "stereo_anchors": 1,
+          "supported_visual_deltas": 1589,
+          "native_gravity_frames": 1276,
+          "first_native_gravity_sequence": 315,
+          "native_warming_up_frames": 0,
+          "native_warmup_status_frames": 1590,
+          "first_stereo_timestamp_ns": 2000000000,
+          "last_accel_timestamp_ns": 54960000000,
+          "last_accel_measurement_m_s2": [
+            -0.011799101309852704,
+            -9.20716717090544,
+            -3.3446431469639624
+          ],
+          "first_imu_timestamp_ns": 1005000000,
+          "last_imu_timestamp_ns": 54965000000,
+          "last_stereo_timestamp_ns": 54966666667
+        },
+        "branch_authored": null,
+        "branch_driver_relative": null,
+        "near_planned_branches": [],
+        "supported_outer_merge": null,
+        "first_drive_sequence": 2,
+        "first_stop_after_motion": {
+          "sequence": 487,
+          "station_m": 18.468275822827188,
+          "reason": "insufficient_forward_corridor"
+        },
+        "last_reason": "insufficient_forward_corridor",
+        "policy_modes": {
+          "stopped": 1105,
+          "bilateral_delaunay": 485
+        },
+        "peak_fork_command_step_deg": 1.2504021728911954,
+        "peak_merge_command_step_deg": 0.0,
+        "divided_zone_gate_types": {},
+        "gate_or_path_violations": {},
+        "first_violation_station_m": {},
+        "midsection_measured_width": null,
+        "midsection_remembered_width": null,
+        "midsection_actual_passage_width": null,
+        "midsection_measured_minus_physical_width": null,
+        "midsection_frames_width_at_least_1_5m": 0,
+        "wide_gate_recovery_frames": 0,
+        "invalid_decision_sequences": [],
+        "policy_sha256": "a232df41c084def72a5421bd9afca04621deac6e0b59e9c4470e26e3ef56e3a1"
+      }
+    },
+    "clean_authored_fork_+0.15": {
+      "run": ".local/runs/autonomy-20261128T141835Z-rm78hxh5",
+      "reproduce": "./autonomy/run.py --course split-rejoin-clean --camera-model d455 --odometry vio --plant limited --fps 30 --speed-m-s 1.0 --offset-mode fixed --initial-y-m 0.15 --frames 1020 --timeout 240 --start-station-m 20.0 --record-camera --policy-version before-split",
+      "raw_capture_log_sha256": "b688ee63ac530491091d0dd3eebf47e235744c6ca182d5907b409bd13579af5d",
+      "run_setup_sha256": "11fa0a0f97eb53e6f06f7ce31473ea92be3fe5a46cd9c64ec66b60d90aa45c99",
+      "measured_capture_timestamp_hz": 21.32165377258825,
+      "isaac_version": "6.2.0-rc.14+release.52805.02189a84.gl",
+      "cone_engine_sha256": "b7658ced65d5dcbe74177e466da8a17567e8fb8e46c9ebffbbe3f938a477d52d",
+      "capture_source_sha256": {
+        "autonomy/cone_geometry.py": "c934be225908c6e1bdf1e78b760f502e543d696cbde049bb04f029d687a6cd5e",
+        "autonomy/plant.py": "fb28a2b79dec264f737401d213ece09272540532a0369b57872f662bf0fde850",
+        "autonomy/drive.py": "0a42b5eeb208d4e8ac975b44a923902229a10342a335d30b820d37f79dcd0c42",
+        "autonomy/render_drive.py": "d919360fa133ebfafa36d288bf8405538ca81dee22ba55274efede945baefcd8",
+        "autonomy/variable_s.py": "0c3f131e978bf1cdcd527db764de47aa217af4a1787f5fdc0d3233e75fd1d725",
+        "autonomy/odometry.py": "e2d1372ddee4ec69560176e7c8977014c6b1da67a2a6632b80314366680d1cfe",
+        "autonomy/run.py": "2c281bc23be6b92658b3bd8e20824e4a72daf95280866904d38bce9240441730",
+        "autonomy/imu.py": "a26b6e1b8998399f7ef295f32fbb609f9e8adaf83f41d7b5705a1e88e634e7e7",
+        "autonomy/policy.py": "a232df41c084def72a5421bd9afca04621deac6e0b59e9c4470e26e3ef56e3a1",
+        "scenarios/course_designs/long_irregular/split_rejoin_clean.usda": "5ee6a114fe981c2ed53e9eb33e5ac3acc954bb3468af78d504e3d846f43ed196",
+        "models/slash_campus.usda": "7fa05340a0e5c8d572ad0b934564b58a43f6d9e90e3f311fa425bc150b6a3c45",
+        "models/blue_cone.usda": "ab54acc2e2ff3db744a42eb41cbde42b9db69b04a0931846975afac8a60df75e",
+        "scenarios/course_designs/long_irregular/surveys.json.gz": "a581eb3a9caf013fd027d3ea8defaeadaae5b01ddf60c0ccbd0815fd15de282e",
+        "scenarios/technical_scaled_course_floor.usdc": "48879a09d1a48517f953fb71aba6355be9ae7b3b33ea798a528fee61a7f32610",
+        "models/camera_profiles.py": "e9a15fd6fab5d0f893ffa28e5816b00ca7c141fe50672c652a6f4b56bafca172",
+        "models/camera_rig.py": "82c78f50587a52e4def06dfc270868d54ebff22876643f1153af6b3a757acb2c",
+        "models/cameras/rigs.json": "8412ac8d140142bef000f0526aacefeddee8608bb6cfb6ab799cfaf34588d85a",
+        "models/cameras/d455/sensor.usda": "efc5936a30f17f748d0624a461f6ff97f896f0e5bf69ca2ead82ef260217ef0b",
+        "models/cameras/housings/d455.usdc": "a0546dc67490b52fcae88633fcb95215f1b9d812fc07a7be3efede8a4b606bb0"
+      },
+      "frames": 1020,
+      "result": {
+        "passed": true,
+        "checks": {
+          "complete": true,
+          "fresh_exact_detections": true,
+          "odometry_inputs": true,
+          "valid_motion": true,
+          "command_timing": true,
+          "independent_steering": true,
+          "boundary_history": true,
+          "actuator_replay": true,
+          "reached_finish_gate": true,
+          "one_branch": true,
+          "near_plan_matches_driven_branch": true,
+          "valid_gate_geometry": true,
+          "passage_width": true,
+          "real_two_row_rejoin": true,
+          "positive_swept_flange_margin": true,
+          "positive_swept_outer_margin": true,
+          "positive_swept_divider_margin": true
+        },
+        "course": "split-rejoin-clean",
+        "orientation": "authored",
+        "frames": 1020,
+        "camera_model": "d455",
+        "odometry_mode": "vio",
+        "offset_mode": "fixed",
+        "initial_lateral_offset_m": 0.15,
+        "start_station_m": 19.999994986447437,
+        "minimum_swept_body_to_cone_flange_m": 0.19440727439351677,
+        "minimum_swept_outer_row_margin_m": 0.2272623724405125,
+        "minimum_swept_divider_margin_m": 0.27974777408206064,
+        "occupancy": [
+          {
+            "station_m": 22.5032,
+            "value": "upper"
+          }
+        ],
+        "max_station_m": 51.634605786401195,
+        "end_station_m": 51.634605786401195,
+        "exact_detector_results": 1020,
+        "fresh_results": 1020,
+        "valid_motion_increments": 1019,
+        "imu_registered_samples": 6993,
+        "odometry_input_evidence": {
+          "scope": "entire_recording",
+          "recorded_frames": 1020,
+          "expected_backend": "nvidia_cuvslam_stereo_inertial",
+          "imu_registered_samples": 6993,
+          "unchanged_unobserved_track_updates": 0,
+          "checked_through_sequence": 1020,
+          "camera_calibration_verified": true,
+          "imu_calibration_verified": true,
+          "imu_rate_hz": 200,
+          "accel_rate_hz": 100,
+          "native_mode": "Multisensor",
+          "stereo_anchor_available": true,
+          "stereo_anchors": 1,
+          "supported_visual_deltas": 1019,
+          "native_gravity_frames": 706,
+          "first_native_gravity_sequence": 315,
+          "native_warming_up_frames": 0,
+          "native_warmup_status_frames": 1020,
+          "first_stereo_timestamp_ns": 2000000000,
+          "last_accel_timestamp_ns": 35960000000,
+          "last_accel_measurement_m_s2": [
+            -0.02158387837052224,
+            -9.210776487453918,
+            -3.3448810752195515
+          ],
+          "first_imu_timestamp_ns": 1005000000,
+          "last_imu_timestamp_ns": 35965000000,
+          "last_stereo_timestamp_ns": 35966666667
+        },
+        "branch_authored": "upper",
+        "branch_driver_relative": "left",
+        "near_planned_branches": [
+          {
+            "station_m": 20.6932,
+            "value": "upper"
+          }
+        ],
+        "supported_outer_merge": {
+          "first_station_m": 41.52730780111029,
+          "last_station_m": 43.527958470512814
+        },
+        "first_drive_sequence": 2,
+        "first_stop_after_motion": {
+          "sequence": 979,
+          "station_m": 51.46796453179005,
+          "reason": "insufficient_forward_corridor"
+        },
+        "last_reason": "insufficient_forward_corridor",
+        "policy_modes": {
+          "stopped": 43,
+          "bilateral_delaunay": 960,
+          "single_boundary": 17
+        },
+        "peak_fork_command_step_deg": 4.726872485533184,
+        "peak_merge_command_step_deg": 4.353791084883615,
+        "divided_zone_gate_types": {
+          "upper": 4692
+        },
+        "gate_or_path_violations": {},
+        "first_violation_station_m": {},
+        "midsection_measured_width": {
+          "samples": 318,
+          "median_m": 0.9879725058491831,
+          "min_m": 0.9816947801404509,
+          "max_m": 0.9914340457522117,
+          "p95_absolute_error_from_1m_m": 0.01506991222390304
+        },
+        "midsection_remembered_width": {
+          "samples": 318,
+          "median_m": 0.9878513679823511,
+          "min_m": 0.9839697300899735,
+          "max_m": 0.9900636115198299,
+          "p95_absolute_error_from_1m_m": 0.013366810141918197
+        },
+        "midsection_actual_passage_width": {
+          "samples": 318,
+          "median_m": 1.0006913880076915,
+          "min_m": 0.9928528660167317,
+          "max_m": 1.0085912703789641,
+          "p95_absolute_error_from_1m_m": 0.005665462029923483
+        },
+        "midsection_measured_minus_physical_width": {
+          "samples": 318,
+          "median_signed_m": -0.012876487636883427,
+          "p95_absolute_m": 0.01858053284553446
+        },
+        "midsection_frames_width_at_least_1_5m": 0,
+        "wide_gate_recovery_frames": 0,
+        "invalid_decision_sequences": [],
+        "policy_sha256": "a232df41c084def72a5421bd9afca04621deac6e0b59e9c4470e26e3ef56e3a1"
+      }
+    },
+    "regular_mirror_fork_-0.15": {
+      "run": ".local/runs/autonomy-20261128T141931Z-xu038mjl",
+      "reproduce": "./autonomy/run.py --course split-rejoin-regular --camera-model d455 --odometry vio --plant limited --fps 30 --speed-m-s 1.0 --offset-mode fixed --initial-y-m -0.15 --frames 1020 --timeout 240 --start-station-m 20.0 --mirror-course --record-camera --policy-version before-split",
+      "raw_capture_log_sha256": "07fdf83f6b3f5e574943fcf4f1dde2511d312efe72b453c430cba56d3ff2a1ef",
+      "run_setup_sha256": "cfaf1663c894888f588240d32a2de52f9cad46e6d319e2e034fefd038ac9f04e",
+      "measured_capture_timestamp_hz": 21.849090474631968,
+      "isaac_version": "6.2.0-rc.14+release.52805.02189a84.gl",
+      "cone_engine_sha256": "b7658ced65d5dcbe74177e466da8a17567e8fb8e46c9ebffbbe3f938a477d52d",
+      "capture_source_sha256": {
+        "autonomy/cone_geometry.py": "c934be225908c6e1bdf1e78b760f502e543d696cbde049bb04f029d687a6cd5e",
+        "autonomy/plant.py": "fb28a2b79dec264f737401d213ece09272540532a0369b57872f662bf0fde850",
+        "autonomy/drive.py": "0a42b5eeb208d4e8ac975b44a923902229a10342a335d30b820d37f79dcd0c42",
+        "autonomy/render_drive.py": "d919360fa133ebfafa36d288bf8405538ca81dee22ba55274efede945baefcd8",
+        "autonomy/variable_s.py": "0c3f131e978bf1cdcd527db764de47aa217af4a1787f5fdc0d3233e75fd1d725",
+        "autonomy/odometry.py": "e2d1372ddee4ec69560176e7c8977014c6b1da67a2a6632b80314366680d1cfe",
+        "autonomy/run.py": "2c281bc23be6b92658b3bd8e20824e4a72daf95280866904d38bce9240441730",
+        "autonomy/imu.py": "a26b6e1b8998399f7ef295f32fbb609f9e8adaf83f41d7b5705a1e88e634e7e7",
+        "autonomy/policy.py": "a232df41c084def72a5421bd9afca04621deac6e0b59e9c4470e26e3ef56e3a1",
+        "scenarios/course_designs/long_irregular/split_rejoin_regular.usda": "296590e2cb0f6f23882c655f9c89616570edf6740e32247cad6c9f1393bdeb3b",
+        "models/slash_campus.usda": "7fa05340a0e5c8d572ad0b934564b58a43f6d9e90e3f311fa425bc150b6a3c45",
+        "models/blue_cone.usda": "ab54acc2e2ff3db744a42eb41cbde42b9db69b04a0931846975afac8a60df75e",
+        "scenarios/course_designs/long_irregular/surveys.json.gz": "a581eb3a9caf013fd027d3ea8defaeadaae5b01ddf60c0ccbd0815fd15de282e",
+        "scenarios/technical_scaled_course_floor.usdc": "48879a09d1a48517f953fb71aba6355be9ae7b3b33ea798a528fee61a7f32610",
+        "models/camera_profiles.py": "e9a15fd6fab5d0f893ffa28e5816b00ca7c141fe50672c652a6f4b56bafca172",
+        "models/camera_rig.py": "82c78f50587a52e4def06dfc270868d54ebff22876643f1153af6b3a757acb2c",
+        "models/cameras/rigs.json": "8412ac8d140142bef000f0526aacefeddee8608bb6cfb6ab799cfaf34588d85a",
+        "models/cameras/d455/sensor.usda": "efc5936a30f17f748d0624a461f6ff97f896f0e5bf69ca2ead82ef260217ef0b",
+        "models/cameras/housings/d455.usdc": "a0546dc67490b52fcae88633fcb95215f1b9d812fc07a7be3efede8a4b606bb0"
+      },
+      "frames": 1020,
+      "result": {
+        "passed": true,
+        "checks": {
+          "complete": true,
+          "fresh_exact_detections": true,
+          "odometry_inputs": true,
+          "valid_motion": true,
+          "command_timing": true,
+          "independent_steering": true,
+          "boundary_history": true,
+          "actuator_replay": true,
+          "reached_finish_gate": true,
+          "one_branch": true,
+          "near_plan_matches_driven_branch": true,
+          "valid_gate_geometry": true,
+          "passage_width": true,
+          "real_two_row_rejoin": true,
+          "positive_swept_flange_margin": true,
+          "positive_swept_outer_margin": true,
+          "positive_swept_divider_margin": true
+        },
+        "course": "split-rejoin-regular",
+        "orientation": "mirrored",
+        "frames": 1020,
+        "camera_model": "d455",
+        "odometry_mode": "vio",
+        "offset_mode": "fixed",
+        "initial_lateral_offset_m": -0.15,
+        "start_station_m": 19.999994986447437,
+        "minimum_swept_body_to_cone_flange_m": 0.11739055605013433,
+        "minimum_swept_outer_row_margin_m": 0.15989055605013433,
+        "minimum_swept_divider_margin_m": 0.30869565136810445,
+        "occupancy": [
+          {
+            "station_m": 22.5007,
+            "value": "upper"
+          }
+        ],
+        "max_station_m": 51.51772461909033,
+        "end_station_m": 51.51772461909033,
+        "exact_detector_results": 1020,
+        "fresh_results": 1020,
+        "valid_motion_increments": 1019,
+        "imu_registered_samples": 6993,
+        "odometry_input_evidence": {
+          "scope": "entire_recording",
+          "recorded_frames": 1020,
+          "expected_backend": "nvidia_cuvslam_stereo_inertial",
+          "imu_registered_samples": 6993,
+          "unchanged_unobserved_track_updates": 0,
+          "checked_through_sequence": 1020,
+          "camera_calibration_verified": true,
+          "imu_calibration_verified": true,
+          "imu_rate_hz": 200,
+          "accel_rate_hz": 100,
+          "native_mode": "Multisensor",
+          "stereo_anchor_available": true,
+          "stereo_anchors": 1,
+          "supported_visual_deltas": 1019,
+          "native_gravity_frames": 728,
+          "first_native_gravity_sequence": 293,
+          "native_warming_up_frames": 0,
+          "native_warmup_status_frames": 1020,
+          "first_stereo_timestamp_ns": 2000000000,
+          "last_accel_timestamp_ns": 35960000000,
+          "last_accel_measurement_m_s2": [
+            -0.02158387837052224,
+            -9.210776487453918,
+            -3.3448810752195515
+          ],
+          "first_imu_timestamp_ns": 1005000000,
+          "last_imu_timestamp_ns": 35965000000,
+          "last_stereo_timestamp_ns": 35966666667
+        },
+        "branch_authored": "upper",
+        "branch_driver_relative": "right",
+        "near_planned_branches": [
+          {
+            "station_m": 20.5275,
+            "value": "upper"
+          }
+        ],
+        "supported_outer_merge": {
+          "first_station_m": 41.51478154865564,
+          "last_station_m": 43.516124643498536
+        },
+        "first_drive_sequence": 2,
+        "first_stop_after_motion": {
+          "sequence": 975,
+          "station_m": 51.35108274928771,
+          "reason": "insufficient_forward_corridor"
+        },
+        "last_reason": "insufficient_forward_corridor",
+        "policy_modes": {
+          "stopped": 47,
+          "bilateral_delaunay": 947,
+          "single_boundary": 26
+        },
+        "peak_fork_command_step_deg": 6.8214645854588065,
+        "peak_merge_command_step_deg": 4.640769061054064,
+        "divided_zone_gate_types": {
+          "upper": 4934
+        },
+        "gate_or_path_violations": {},
+        "first_violation_station_m": {},
+        "midsection_measured_width": {
+          "samples": 318,
+          "median_m": 0.9795837846030135,
+          "min_m": 0.9127335070541682,
+          "max_m": 1.0027543508522643,
+          "p95_absolute_error_from_1m_m": 0.05013021408918089
+        },
+        "midsection_remembered_width": {
+          "samples": 318,
+          "median_m": 0.98238898026079,
+          "min_m": 0.9347962302792413,
+          "max_m": 0.9957615996420226,
+          "p95_absolute_error_from_1m_m": 0.05694574483046934
+        },
+        "midsection_actual_passage_width": {
+          "samples": 318,
+          "median_m": 0.9759565291146469,
+          "min_m": 0.9169917169926438,
+          "max_m": 1.0662156443810102,
+          "p95_absolute_error_from_1m_m": 0.07483552532857912
+        },
+        "midsection_measured_minus_physical_width": {
+          "samples": 318,
+          "median_signed_m": 0.00028660806076163947,
+          "p95_absolute_m": 0.07342972465772823
+        },
+        "midsection_frames_width_at_least_1_5m": 0,
+        "wide_gate_recovery_frames": 0,
+        "invalid_decision_sequences": [],
+        "policy_sha256": "a232df41c084def72a5421bd9afca04621deac6e0b59e9c4470e26e3ef56e3a1"
+      }
+    },
+    "regular_authored_entry_+0.00": {
+      "run": ".local/runs/autonomy-20261128T142147Z-eupe7nnv",
+      "reproduce": "./autonomy/run.py --course split-rejoin-regular --camera-model d455 --odometry vio --plant limited --fps 30 --speed-m-s 1.0 --offset-mode fixed --initial-y-m 0.0 --frames 1590 --timeout 300 --record-camera --policy-version before-split",
+      "raw_capture_log_sha256": "5e4e5b4249d2638bb1ad6d9736f1cb0af9213b013165646d86be6dd62c7cd6dc",
+      "run_setup_sha256": "bfb68d56be20ac0a0c616ecaa88e2a26c9fc910698cb5e5145c07b3323969252",
+      "measured_capture_timestamp_hz": 22.448367451401346,
+      "isaac_version": "6.2.0-rc.14+release.52805.02189a84.gl",
+      "cone_engine_sha256": "b7658ced65d5dcbe74177e466da8a17567e8fb8e46c9ebffbbe3f938a477d52d",
+      "capture_source_sha256": {
+        "autonomy/cone_geometry.py": "c934be225908c6e1bdf1e78b760f502e543d696cbde049bb04f029d687a6cd5e",
+        "autonomy/plant.py": "fb28a2b79dec264f737401d213ece09272540532a0369b57872f662bf0fde850",
+        "autonomy/drive.py": "0a42b5eeb208d4e8ac975b44a923902229a10342a335d30b820d37f79dcd0c42",
+        "autonomy/render_drive.py": "d919360fa133ebfafa36d288bf8405538ca81dee22ba55274efede945baefcd8",
+        "autonomy/variable_s.py": "0c3f131e978bf1cdcd527db764de47aa217af4a1787f5fdc0d3233e75fd1d725",
+        "autonomy/odometry.py": "e2d1372ddee4ec69560176e7c8977014c6b1da67a2a6632b80314366680d1cfe",
+        "autonomy/run.py": "2c281bc23be6b92658b3bd8e20824e4a72daf95280866904d38bce9240441730",
+        "autonomy/imu.py": "a26b6e1b8998399f7ef295f32fbb609f9e8adaf83f41d7b5705a1e88e634e7e7",
+        "autonomy/policy.py": "a232df41c084def72a5421bd9afca04621deac6e0b59e9c4470e26e3ef56e3a1",
+        "scenarios/course_designs/long_irregular/split_rejoin_regular.usda": "296590e2cb0f6f23882c655f9c89616570edf6740e32247cad6c9f1393bdeb3b",
+        "models/slash_campus.usda": "7fa05340a0e5c8d572ad0b934564b58a43f6d9e90e3f311fa425bc150b6a3c45",
+        "models/blue_cone.usda": "ab54acc2e2ff3db744a42eb41cbde42b9db69b04a0931846975afac8a60df75e",
+        "scenarios/course_designs/long_irregular/surveys.json.gz": "a581eb3a9caf013fd027d3ea8defaeadaae5b01ddf60c0ccbd0815fd15de282e",
+        "scenarios/technical_scaled_course_floor.usdc": "48879a09d1a48517f953fb71aba6355be9ae7b3b33ea798a528fee61a7f32610",
+        "models/camera_profiles.py": "e9a15fd6fab5d0f893ffa28e5816b00ca7c141fe50672c652a6f4b56bafca172",
+        "models/camera_rig.py": "82c78f50587a52e4def06dfc270868d54ebff22876643f1153af6b3a757acb2c",
+        "models/cameras/rigs.json": "8412ac8d140142bef000f0526aacefeddee8608bb6cfb6ab799cfaf34588d85a",
+        "models/cameras/d455/sensor.usda": "efc5936a30f17f748d0624a461f6ff97f896f0e5bf69ca2ead82ef260217ef0b",
+        "models/cameras/housings/d455.usdc": "a0546dc67490b52fcae88633fcb95215f1b9d812fc07a7be3efede8a4b606bb0"
+      },
+      "frames": 1590,
+      "result": {
+        "passed": true,
+        "checks": {
+          "complete": true,
+          "fresh_exact_detections": true,
+          "odometry_inputs": true,
+          "valid_motion": true,
+          "command_timing": true,
+          "independent_steering": true,
+          "boundary_history": true,
+          "actuator_replay": true,
+          "reached_finish_gate": true,
+          "one_branch": true,
+          "near_plan_matches_driven_branch": true,
+          "valid_gate_geometry": true,
+          "passage_width": true,
+          "real_two_row_rejoin": true,
+          "positive_swept_flange_margin": true,
+          "positive_swept_outer_margin": true,
+          "positive_swept_divider_margin": true
+        },
+        "course": "split-rejoin-regular",
+        "orientation": "authored",
+        "frames": 1590,
+        "camera_model": "d455",
+        "odometry_mode": "vio",
+        "offset_mode": "fixed",
+        "initial_lateral_offset_m": 0.0,
+        "start_station_m": 2.4999983230719383,
+        "minimum_swept_body_to_cone_flange_m": 0.11973168400994054,
+        "minimum_swept_outer_row_margin_m": 0.16223168400994054,
+        "minimum_swept_divider_margin_m": 0.307685725500822,
+        "occupancy": [
+          {
+            "station_m": 22.503,
+            "value": "upper"
+          }
+        ],
+        "max_station_m": 51.5280982579636,
+        "end_station_m": 51.5280982579636,
+        "exact_detector_results": 1590,
+        "fresh_results": 1590,
+        "valid_motion_increments": 1589,
+        "imu_registered_samples": 10793,
+        "odometry_input_evidence": {
+          "scope": "entire_recording",
+          "recorded_frames": 1590,
+          "expected_backend": "nvidia_cuvslam_stereo_inertial",
+          "imu_registered_samples": 10793,
+          "unchanged_unobserved_track_updates": 0,
+          "checked_through_sequence": 1590,
+          "camera_calibration_verified": true,
+          "imu_calibration_verified": true,
+          "imu_rate_hz": 200,
+          "accel_rate_hz": 100,
+          "native_mode": "Multisensor",
+          "stereo_anchor_available": true,
+          "stereo_anchors": 1,
+          "supported_visual_deltas": 1589,
+          "native_gravity_frames": 1296,
+          "first_native_gravity_sequence": 295,
+          "native_warming_up_frames": 0,
+          "native_warmup_status_frames": 1590,
+          "first_stereo_timestamp_ns": 2000000000,
+          "last_accel_timestamp_ns": 54960000000,
+          "last_accel_measurement_m_s2": [
+            -0.011799101309852704,
+            -9.20716717090544,
+            -3.3446431469639624
+          ],
+          "first_imu_timestamp_ns": 1005000000,
+          "last_imu_timestamp_ns": 54965000000,
+          "last_stereo_timestamp_ns": 54966666667
+        },
+        "branch_authored": "upper",
+        "branch_driver_relative": "left",
+        "near_planned_branches": [
+          {
+            "station_m": 20.5495,
+            "value": "upper"
+          }
+        ],
+        "supported_outer_merge": {
+          "first_station_m": 41.52736934846968,
+          "last_station_m": 43.52860778132842
+        },
+        "first_drive_sequence": 2,
+        "first_stop_after_motion": {
+          "sequence": 1501,
+          "station_m": 51.36149217438962,
+          "reason": "insufficient_forward_corridor"
+        },
+        "last_reason": "insufficient_forward_corridor",
+        "policy_modes": {
+          "stopped": 91,
+          "bilateral_delaunay": 1465,
+          "single_boundary": 34
+        },
+        "peak_fork_command_step_deg": 11.187920488448817,
+        "peak_merge_command_step_deg": 3.9417158045323193,
+        "divided_zone_gate_types": {
+          "upper": 5038
+        },
+        "gate_or_path_violations": {},
+        "first_violation_station_m": {},
+        "midsection_measured_width": {
+          "samples": 318,
+          "median_m": 0.9791977769960907,
+          "min_m": 0.9184217070771443,
+          "max_m": 1.002029944971698,
+          "p95_absolute_error_from_1m_m": 0.0504624466782312
+        },
+        "midsection_remembered_width": {
+          "samples": 318,
+          "median_m": 0.980364220659691,
+          "min_m": 0.9296011709595469,
+          "max_m": 0.9939328850284274,
+          "p95_absolute_error_from_1m_m": 0.05891479483652938
+        },
+        "midsection_actual_passage_width": {
+          "samples": 318,
+          "median_m": 0.9762835237399099,
+          "min_m": 0.9171918824371008,
+          "max_m": 1.065404008189854,
+          "p95_absolute_error_from_1m_m": 0.07396450010075958
+        },
+        "midsection_measured_minus_physical_width": {
+          "samples": 318,
+          "median_signed_m": 8.85620534663567e-05,
+          "p95_absolute_m": 0.07518135573129242
+        },
+        "midsection_frames_width_at_least_1_5m": 0,
+        "wide_gate_recovery_frames": 0,
+        "invalid_decision_sequences": [],
+        "policy_sha256": "a232df41c084def72a5421bd9afca04621deac6e0b59e9c4470e26e3ef56e3a1"
+      }
+    }
+  },
+  "diagnostic_serial_repeats": {
+    "regular_mirror_fork_-0.15": {
+      "run": ".local/runs/autonomy-20261128T145049Z-pl2e5nok",
+      "reproduce": "./autonomy/run.py --course split-rejoin-regular --camera-model d455 --odometry vio --plant limited --fps 30 --speed-m-s 1.0 --offset-mode remembered --initial-y-m -0.15 --frames 1020 --timeout 300 --start-station-m 20.0 --mirror-course --record-camera",
+      "raw_capture_log_sha256": "8dd4896c388599b5ccede5938259435d870840464608bc148134b7180c7c5cbd",
+      "run_setup_sha256": "eaa89684917b566d70ff05b4f164909c3b21aa510fd399edb5be163f3b5887f6",
+      "measured_capture_timestamp_hz": 22.280329626051973,
+      "isaac_version": "6.2.0-rc.14+release.52805.02189a84.gl",
+      "cone_engine_sha256": "b7658ced65d5dcbe74177e466da8a17567e8fb8e46c9ebffbbe3f938a477d52d",
+      "capture_source_sha256": {
+        "autonomy/cone_geometry.py": "c934be225908c6e1bdf1e78b760f502e543d696cbde049bb04f029d687a6cd5e",
+        "autonomy/plant.py": "fb28a2b79dec264f737401d213ece09272540532a0369b57872f662bf0fde850",
+        "autonomy/drive.py": "0a42b5eeb208d4e8ac975b44a923902229a10342a335d30b820d37f79dcd0c42",
+        "autonomy/render_drive.py": "d919360fa133ebfafa36d288bf8405538ca81dee22ba55274efede945baefcd8",
+        "autonomy/variable_s.py": "0c3f131e978bf1cdcd527db764de47aa217af4a1787f5fdc0d3233e75fd1d725",
+        "autonomy/odometry.py": "e2d1372ddee4ec69560176e7c8977014c6b1da67a2a6632b80314366680d1cfe",
+        "autonomy/run.py": "2c281bc23be6b92658b3bd8e20824e4a72daf95280866904d38bce9240441730",
+        "autonomy/imu.py": "a26b6e1b8998399f7ef295f32fbb609f9e8adaf83f41d7b5705a1e88e634e7e7",
+        "autonomy/policy.py": "5314ddd0425bb9496bf924760a0812e0d262e7e3a45951e8625955bdfaaf4f75",
+        "scenarios/course_designs/long_irregular/split_rejoin_regular.usda": "296590e2cb0f6f23882c655f9c89616570edf6740e32247cad6c9f1393bdeb3b",
+        "models/slash_campus.usda": "7fa05340a0e5c8d572ad0b934564b58a43f6d9e90e3f311fa425bc150b6a3c45",
+        "models/blue_cone.usda": "ab54acc2e2ff3db744a42eb41cbde42b9db69b04a0931846975afac8a60df75e",
+        "scenarios/course_designs/long_irregular/surveys.json.gz": "a581eb3a9caf013fd027d3ea8defaeadaae5b01ddf60c0ccbd0815fd15de282e",
+        "scenarios/technical_scaled_course_floor.usdc": "48879a09d1a48517f953fb71aba6355be9ae7b3b33ea798a528fee61a7f32610",
+        "models/camera_profiles.py": "e9a15fd6fab5d0f893ffa28e5816b00ca7c141fe50672c652a6f4b56bafca172",
+        "models/camera_rig.py": "82c78f50587a52e4def06dfc270868d54ebff22876643f1153af6b3a757acb2c",
+        "models/cameras/rigs.json": "8412ac8d140142bef000f0526aacefeddee8608bb6cfb6ab799cfaf34588d85a",
+        "models/cameras/d455/sensor.usda": "efc5936a30f17f748d0624a461f6ff97f896f0e5bf69ca2ead82ef260217ef0b",
+        "models/cameras/housings/d455.usdc": "a0546dc67490b52fcae88633fcb95215f1b9d812fc07a7be3efede8a4b606bb0"
+      },
+      "frames": 1020,
+      "result": {
+        "passed": true,
+        "checks": {
+          "complete": true,
+          "fresh_exact_detections": true,
+          "odometry_inputs": true,
+          "valid_motion": true,
+          "command_timing": true,
+          "independent_steering": true,
+          "boundary_history": true,
+          "actuator_replay": true,
+          "reached_finish_gate": true,
+          "one_branch": true,
+          "near_plan_matches_driven_branch": true,
+          "valid_gate_geometry": true,
+          "passage_width": true,
+          "real_two_row_rejoin": true,
+          "positive_swept_flange_margin": true,
+          "positive_swept_outer_margin": true,
+          "positive_swept_divider_margin": true
+        },
+        "course": "split-rejoin-regular",
+        "orientation": "mirrored",
+        "frames": 1020,
+        "camera_model": "d455",
+        "odometry_mode": "vio",
+        "offset_mode": "remembered",
+        "initial_lateral_offset_m": -0.15,
+        "start_station_m": 19.999994986447437,
+        "minimum_swept_body_to_cone_flange_m": 0.11700207985871104,
+        "minimum_swept_outer_row_margin_m": 0.15950207985871104,
+        "minimum_swept_divider_margin_m": 0.3089001978745396,
+        "occupancy": [
+          {
+            "station_m": 22.5007,
+            "value": "upper"
+          }
+        ],
+        "max_station_m": 51.81624862177756,
+        "end_station_m": 51.81624862177756,
+        "exact_detector_results": 1020,
+        "fresh_results": 1020,
+        "valid_motion_increments": 1019,
+        "imu_registered_samples": 6993,
+        "odometry_input_evidence": {
+          "scope": "entire_recording",
+          "recorded_frames": 1020,
+          "expected_backend": "nvidia_cuvslam_stereo_inertial",
+          "imu_registered_samples": 6993,
+          "unchanged_unobserved_track_updates": 0,
+          "checked_through_sequence": 1020,
+          "camera_calibration_verified": true,
+          "imu_calibration_verified": true,
+          "imu_rate_hz": 200,
+          "accel_rate_hz": 100,
+          "native_mode": "Multisensor",
+          "stereo_anchor_available": true,
+          "stereo_anchors": 1,
+          "supported_visual_deltas": 1019,
+          "native_gravity_frames": 707,
+          "first_native_gravity_sequence": 314,
+          "native_warming_up_frames": 0,
+          "native_warmup_status_frames": 1020,
+          "first_stereo_timestamp_ns": 2000000000,
+          "last_accel_timestamp_ns": 35960000000,
+          "last_accel_measurement_m_s2": [
+            -0.02158387837052224,
+            -9.210776487453918,
+            -3.3448810752195515
+          ],
+          "first_imu_timestamp_ns": 1005000000,
+          "last_imu_timestamp_ns": 35965000000,
+          "last_stereo_timestamp_ns": 35966666667
+        },
+        "branch_authored": "upper",
+        "branch_driver_relative": "right",
+        "near_planned_branches": [
+          {
+            "station_m": 20.5275,
+            "value": "upper"
+          }
+        ],
+        "supported_outer_merge": {
+          "first_station_m": 41.51361331696297,
+          "last_station_m": 43.51492632733751
+        },
+        "first_drive_sequence": 2,
+        "first_stop_after_motion": {
+          "sequence": 984,
+          "station_m": 51.649796008701365,
+          "reason": "insufficient_forward_corridor"
+        },
+        "last_reason": "insufficient_forward_corridor",
+        "policy_modes": {
+          "stopped": 38,
+          "bilateral_delaunay": 946,
+          "single_boundary": 36
+        },
+        "peak_fork_command_step_deg": 6.820977984960587,
+        "peak_merge_command_step_deg": 4.887596481280126,
+        "divided_zone_gate_types": {
+          "upper": 4943
+        },
+        "gate_or_path_violations": {},
+        "first_violation_station_m": {},
+        "midsection_measured_width": {
+          "samples": 318,
+          "median_m": 0.9794914097280203,
+          "min_m": 0.9129194673062904,
+          "max_m": 1.0028772662606402,
+          "p95_absolute_error_from_1m_m": 0.05369769731005307
+        },
+        "midsection_remembered_width": {
+          "samples": 318,
+          "median_m": 0.9825577738859214,
+          "min_m": 0.9356395537440766,
+          "max_m": 0.9958394516280952,
+          "p95_absolute_error_from_1m_m": 0.056667561250025034
+        },
+        "midsection_actual_passage_width": {
+          "samples": 318,
+          "median_m": 0.9759530711827047,
+          "min_m": 0.9169915182647593,
+          "max_m": 1.066224582271558,
+          "p95_absolute_error_from_1m_m": 0.07483350215714116
+        },
+        "midsection_measured_minus_physical_width": {
+          "samples": 318,
+          "median_signed_m": 0.001230552333377155,
+          "p95_absolute_m": 0.07340639524218788
+        },
+        "midsection_frames_width_at_least_1_5m": 0,
+        "wide_gate_recovery_frames": 0,
+        "invalid_decision_sequences": [],
+        "policy_sha256": "5314ddd0425bb9496bf924760a0812e0d262e7e3a45951e8625955bdfaaf4f75"
+      }
+    },
+    "clean_mirror_fork_-0.15": {
+      "run": ".local/runs/autonomy-20261128T145143Z-_j1_swis",
+      "reproduce": "./autonomy/run.py --course split-rejoin-clean --camera-model d455 --odometry vio --plant limited --fps 30 --speed-m-s 1.0 --offset-mode remembered --initial-y-m -0.15 --frames 1020 --timeout 300 --start-station-m 20.0 --mirror-course --record-camera",
+      "raw_capture_log_sha256": "d41d05954bd360d5a75108175b0e02ac209add36138aae3691442bfdc89e80fd",
+      "run_setup_sha256": "c6fbba448f37376c3d4b7198e434bbca12b024f7c3147a6fe52ff5be760fdd1a",
+      "measured_capture_timestamp_hz": 22.299661509533866,
+      "isaac_version": "6.2.0-rc.14+release.52805.02189a84.gl",
+      "cone_engine_sha256": "b7658ced65d5dcbe74177e466da8a17567e8fb8e46c9ebffbbe3f938a477d52d",
+      "capture_source_sha256": {
+        "autonomy/cone_geometry.py": "c934be225908c6e1bdf1e78b760f502e543d696cbde049bb04f029d687a6cd5e",
+        "autonomy/plant.py": "fb28a2b79dec264f737401d213ece09272540532a0369b57872f662bf0fde850",
+        "autonomy/drive.py": "0a42b5eeb208d4e8ac975b44a923902229a10342a335d30b820d37f79dcd0c42",
+        "autonomy/render_drive.py": "d919360fa133ebfafa36d288bf8405538ca81dee22ba55274efede945baefcd8",
+        "autonomy/variable_s.py": "0c3f131e978bf1cdcd527db764de47aa217af4a1787f5fdc0d3233e75fd1d725",
+        "autonomy/odometry.py": "e2d1372ddee4ec69560176e7c8977014c6b1da67a2a6632b80314366680d1cfe",
+        "autonomy/run.py": "2c281bc23be6b92658b3bd8e20824e4a72daf95280866904d38bce9240441730",
+        "autonomy/imu.py": "a26b6e1b8998399f7ef295f32fbb609f9e8adaf83f41d7b5705a1e88e634e7e7",
+        "autonomy/policy.py": "5314ddd0425bb9496bf924760a0812e0d262e7e3a45951e8625955bdfaaf4f75",
+        "scenarios/course_designs/long_irregular/split_rejoin_clean.usda": "5ee6a114fe981c2ed53e9eb33e5ac3acc954bb3468af78d504e3d846f43ed196",
+        "models/slash_campus.usda": "7fa05340a0e5c8d572ad0b934564b58a43f6d9e90e3f311fa425bc150b6a3c45",
+        "models/blue_cone.usda": "ab54acc2e2ff3db744a42eb41cbde42b9db69b04a0931846975afac8a60df75e",
+        "scenarios/course_designs/long_irregular/surveys.json.gz": "a581eb3a9caf013fd027d3ea8defaeadaae5b01ddf60c0ccbd0815fd15de282e",
+        "scenarios/technical_scaled_course_floor.usdc": "48879a09d1a48517f953fb71aba6355be9ae7b3b33ea798a528fee61a7f32610",
+        "models/camera_profiles.py": "e9a15fd6fab5d0f893ffa28e5816b00ca7c141fe50672c652a6f4b56bafca172",
+        "models/camera_rig.py": "82c78f50587a52e4def06dfc270868d54ebff22876643f1153af6b3a757acb2c",
+        "models/cameras/rigs.json": "8412ac8d140142bef000f0526aacefeddee8608bb6cfb6ab799cfaf34588d85a",
+        "models/cameras/d455/sensor.usda": "efc5936a30f17f748d0624a461f6ff97f896f0e5bf69ca2ead82ef260217ef0b",
+        "models/cameras/housings/d455.usdc": "a0546dc67490b52fcae88633fcb95215f1b9d812fc07a7be3efede8a4b606bb0"
+      },
+      "frames": 1020,
+      "result": {
+        "passed": true,
+        "checks": {
+          "complete": true,
+          "fresh_exact_detections": true,
+          "odometry_inputs": true,
+          "valid_motion": true,
+          "command_timing": true,
+          "independent_steering": true,
+          "boundary_history": true,
+          "actuator_replay": true,
+          "reached_finish_gate": true,
+          "one_branch": true,
+          "near_plan_matches_driven_branch": true,
+          "valid_gate_geometry": true,
+          "passage_width": true,
+          "real_two_row_rejoin": true,
+          "positive_swept_flange_margin": true,
+          "positive_swept_outer_margin": true,
+          "positive_swept_divider_margin": true
+        },
+        "course": "split-rejoin-clean",
+        "orientation": "mirrored",
+        "frames": 1020,
+        "camera_model": "d455",
+        "odometry_mode": "vio",
+        "offset_mode": "remembered",
+        "initial_lateral_offset_m": -0.15,
+        "start_station_m": 19.999994986447437,
+        "minimum_swept_body_to_cone_flange_m": 0.196826666572066,
+        "minimum_swept_outer_row_margin_m": 0.22679302474254526,
+        "minimum_swept_divider_margin_m": 0.2801578288723087,
+        "occupancy": [
+          {
+            "station_m": 22.5031,
+            "value": "upper"
+          }
+        ],
+        "max_station_m": 51.76931682089341,
+        "end_station_m": 51.76931682089341,
+        "exact_detector_results": 1020,
+        "fresh_results": 1020,
+        "valid_motion_increments": 1019,
+        "imu_registered_samples": 6993,
+        "odometry_input_evidence": {
+          "scope": "entire_recording",
+          "recorded_frames": 1020,
+          "expected_backend": "nvidia_cuvslam_stereo_inertial",
+          "imu_registered_samples": 6993,
+          "unchanged_unobserved_track_updates": 0,
+          "checked_through_sequence": 1020,
+          "camera_calibration_verified": true,
+          "imu_calibration_verified": true,
+          "imu_rate_hz": 200,
+          "accel_rate_hz": 100,
+          "native_mode": "Multisensor",
+          "stereo_anchor_available": true,
+          "stereo_anchors": 1,
+          "supported_visual_deltas": 1019,
+          "native_gravity_frames": 698,
+          "first_native_gravity_sequence": 323,
+          "native_warming_up_frames": 0,
+          "native_warmup_status_frames": 1020,
+          "first_stereo_timestamp_ns": 2000000000,
+          "last_accel_timestamp_ns": 35960000000,
+          "last_accel_measurement_m_s2": [
+            -0.02158387837052224,
+            -9.210776487453918,
+            -3.3448810752195515
+          ],
+          "first_imu_timestamp_ns": 1005000000,
+          "last_imu_timestamp_ns": 35965000000,
+          "last_stereo_timestamp_ns": 35966666667
+        },
+        "branch_authored": "upper",
+        "branch_driver_relative": "right",
+        "near_planned_branches": [
+          {
+            "station_m": 20.6932,
+            "value": "upper"
+          }
+        ],
+        "supported_outer_merge": {
+          "first_station_m": 41.527197421059896,
+          "last_station_m": 43.52812849994228
+        },
+        "first_drive_sequence": 2,
+        "first_stop_after_motion": {
+          "sequence": 983,
+          "station_m": 51.60265259682022,
+          "reason": "insufficient_forward_corridor"
+        },
+        "last_reason": "insufficient_forward_corridor",
+        "policy_modes": {
+          "stopped": 39,
+          "bilateral_delaunay": 961,
+          "single_boundary": 20
+        },
+        "peak_fork_command_step_deg": 4.741100344190728,
+        "peak_merge_command_step_deg": 4.27928678924113,
+        "divided_zone_gate_types": {
+          "upper": 4716
+        },
+        "gate_or_path_violations": {},
+        "first_violation_station_m": {},
+        "midsection_measured_width": {
+          "samples": 318,
+          "median_m": 0.988414956030436,
+          "min_m": 0.983836662322766,
+          "max_m": 0.9919158085097941,
+          "p95_absolute_error_from_1m_m": 0.014688184696369904
+        },
+        "midsection_remembered_width": {
+          "samples": 318,
+          "median_m": 0.9885625186493018,
+          "min_m": 0.985617452530156,
+          "max_m": 0.9909157051388257,
+          "p95_absolute_error_from_1m_m": 0.013892542319578044
+        },
+        "midsection_actual_passage_width": {
+          "samples": 318,
+          "median_m": 1.0006987615404168,
+          "min_m": 0.9928128855540621,
+          "max_m": 1.008626952692599,
+          "p95_absolute_error_from_1m_m": 0.005630734808852083
+        },
+        "midsection_measured_minus_physical_width": {
+          "samples": 318,
+          "median_signed_m": -0.012665715918030673,
+          "p95_absolute_m": 0.01786234234723389
+        },
+        "midsection_frames_width_at_least_1_5m": 0,
+        "wide_gate_recovery_frames": 0,
+        "invalid_decision_sequences": [],
+        "policy_sha256": "5314ddd0425bb9496bf924760a0812e0d262e7e3a45951e8625955bdfaaf4f75"
+      }
+    }
+  },
+  "mirrored_negative_offset_diagnosis": {
+    "strict_match_radius_m": 0.15,
+    "minimum_distinct_row_advantage_m": 0.05,
+    "indexed_cones": "Zero-based indices in the as-placed course survey; raw depth comparison collects observations whose nearest as-placed cone is in the listed indices during the indicated sequences.",
+    "pose_residual": "Native increments 251 through 305 integrated from the truth pose at capture 250; Euclidean XY translation difference at capture 305. Simulator truth used only for offline scoring.",
+    "interpretation": "Both initial mirrored negative-offset trials physically completed their selected right passage and rejoined. In each, a valid native stereo-inertial increment reported reverse travel during forward simulator motion. Several previously observed tracks shifted forward together. The clear row alternatives and the short-range depth evidence support incorrect motion compensation in those captures. In the regular case the exact nearest cone changes for one divider track. Neither failure is waived or attributed to host concurrency.",
+    "comparisons": {
+      "regular_primary": {
+        "run": "autonomy-20261128T144134Z-xg1gaufg",
+        "gate_occurrences": 220,
+        "captures_with_unmatched": 61,
+        "sequences_with_unmatched": [
+          251,
+          252,
+          253,
+          254,
+          255,
+          256,
+          257,
+          258,
+          259,
+          260,
+          261,
+          262,
+          263,
+          293,
+          294,
+          295,
+          296,
+          297,
+          298,
+          299,
+          300,
+          301,
+          302,
+          303,
+          304,
+          305,
+          306,
+          307,
+          308,
+          309,
+          310,
+          311,
+          312,
+          313,
+          314,
+          315,
+          316,
+          317,
+          318,
+          319,
+          320,
+          321,
+          322,
+          323,
+          324,
+          325,
+          326,
+          327,
+          328,
+          329,
+          330,
+          331,
+          332,
+          333,
+          334,
+          335,
+          336,
+          337,
+          338,
+          339,
+          341
+        ],
+        "rear_station_range_m": [
+          27.839250516554852,
+          30.642806937954166
+        ],
+        "worst": {
+          "seq": 307,
+          "station_m": 29.590581124441517,
+          "nearest_m": 0.2969324441171786,
+          "next_nearest_cone_m": 0.6259423686673772,
+          "nearest_index": 35,
+          "nearest_row": "left outer",
+          "advantage_over_next_row_m": 0.8547913164891288,
+          "forward_error_m": 0.2852043490655129,
+          "lateral_error_m": -0.08262781398245062,
+          "seconds_since_observed": 1.9000000000000026,
+          "reach_from_rear_m": 0.5677166562499738
+        },
+        "minimum_clearance_to_distinct_row_in_excess_of_nearest_m": 0.5565310509166723,
+        "rejected_tracks": {
+          "34": {
+            "cone_indices": [
+              167
+            ],
+            "max_endpoint_error_m": 0.2207390824842696,
+            "seq_min": 251,
+            "seq_max": 257
+          },
+          "36": {
+            "cone_indices": [
+              33
+            ],
+            "max_endpoint_error_m": 0.21991712824336623,
+            "seq_min": 251,
+            "seq_max": 263
+          },
+          "45": {
+            "cone_indices": [
+              34
+            ],
+            "max_endpoint_error_m": 0.21351297467730454,
+            "seq_min": 258,
+            "seq_max": 263
+          },
+          "42": {
+            "cone_indices": [
+              168
+            ],
+            "max_endpoint_error_m": 0.21089493872934265,
+            "seq_min": 258,
+            "seq_max": 263
+          },
+          "39": {
+            "cone_indices": [
+              169
+            ],
+            "max_endpoint_error_m": 0.2717575064615458,
+            "seq_min": 258,
+            "seq_max": 302
+          },
+          "41": {
+            "cone_indices": [
+              170,
+              171
+            ],
+            "max_endpoint_error_m": 0.2700510989145488,
+            "seq_min": 258,
+            "seq_max": 307
+          },
+          "43": {
+            "cone_indices": [
+              35
+            ],
+            "max_endpoint_error_m": 0.2969324441171786,
+            "seq_min": 258,
+            "seq_max": 307
+          },
+          "46": {
+            "cone_indices": [
+              171
+            ],
+            "max_endpoint_error_m": 0.2839524509589673,
+            "seq_min": 293,
+            "seq_max": 341
+          },
+          "50": {
+            "cone_indices": [
+              36
+            ],
+            "max_endpoint_error_m": 0.2964229050634352,
+            "seq_min": 293,
+            "seq_max": 339
+          }
+        },
+        "native_motion_sample": {
+          "sequence": 251,
+          "native_valid": true,
+          "native_camera_imu_dx_dy_yaw": [
+            -0.15173716621217323,
+            0.04084937635451161,
+            -0.003261945884000856
+          ],
+          "simulator_dx_dy_yaw": [
+            0.033332322605581645,
+            0.0006070649093008296,
+            0.003437678435618291
+          ]
+        },
+        "vio_translation_residual_seq250_through305_m": 0.2688393306064614,
+        "comparison_capture_range": [
+          251,
+          341
+        ],
+        "comparison_survey_indices": [
+          33,
+          34,
+          35,
+          36,
+          167,
+          168,
+          169,
+          170,
+          171
+        ],
+        "raw_depth_points_nearest_these_cones": {
+          "n": 329,
+          "median_m": 0.020466122184556953,
+          "p95_m": 0.028263713295701716
+        },
+        "max_selected_endpoint_error_in_entire_divided_zone_m": 0.2969324441171786
+      },
+      "clean_primary": {
+        "run": "autonomy-20261128T144427Z-4hl0q4cm",
+        "gate_occurrences": 64,
+        "captures_with_unmatched": 33,
+        "sequences_with_unmatched": [
+          298,
+          299,
+          300,
+          301,
+          302,
+          303,
+          304,
+          305,
+          306,
+          307,
+          308,
+          309,
+          310,
+          311,
+          312,
+          313,
+          314,
+          315,
+          316,
+          317,
+          318,
+          319,
+          320,
+          321,
+          322,
+          323,
+          324,
+          325,
+          326,
+          327,
+          328,
+          331,
+          332
+        ],
+        "rear_station_range_m": [
+          29.321031705475086,
+          30.37832404237829
+        ],
+        "worst": {
+          "seq": 332,
+          "station_m": 30.37832404237829,
+          "nearest_m": 0.18198907219361038,
+          "next_nearest_cone_m": 0.5841367600560227,
+          "nearest_index": 164,
+          "nearest_row": "shared divider",
+          "advantage_over_next_row_m": 0.7317229513744923,
+          "forward_error_m": 0.1596194989339187,
+          "lateral_error_m": -0.08741646274001169,
+          "seconds_since_observed": 1.2000000000000004,
+          "reach_from_rear_m": 0.41574300246174906
+        },
+        "minimum_clearance_to_distinct_row_in_excess_of_nearest_m": 0.7317229513744923,
+        "rejected_tracks": {
+          "39": {
+            "cone_indices": [
+              43
+            ],
+            "max_endpoint_error_m": 0.1791869479821898,
+            "seq_min": 298,
+            "seq_max": 301
+          },
+          "37": {
+            "cone_indices": [
+              163
+            ],
+            "max_endpoint_error_m": 0.17967684153451455,
+            "seq_min": 298,
+            "seq_max": 301
+          },
+          "43": {
+            "cone_indices": [
+              164
+            ],
+            "max_endpoint_error_m": 0.18198907219361038,
+            "seq_min": 302,
+            "seq_max": 332
+          }
+        },
+        "native_motion_sample": {
+          "sequence": 297,
+          "native_valid": true,
+          "native_camera_imu_dx_dy_yaw": [
+            -0.09876401529033366,
+            0.05942787214800339,
+            -0.00040120709927555484
+          ],
+          "simulator_dx_dy_yaw": [
+            0.033331738743508574,
+            0.0007626892094062766,
+            0.004317227044778674
+          ]
+        },
+        "vio_translation_residual_seq250_through305_m": 0.15463317104186275,
+        "comparison_capture_range": [
+          298,
+          332
+        ],
+        "comparison_survey_indices": [
+          43,
+          163,
+          164
+        ],
+        "raw_depth_points_nearest_these_cones": {
+          "n": 26,
+          "median_m": 0.02310177746504874,
+          "p95_m": 0.047727528650988935
+        },
+        "max_selected_endpoint_error_in_entire_divided_zone_m": 0.18198907219361038
+      },
+      "regular_before_split": {
+        "run": "autonomy-20261128T141931Z-xu038mjl",
+        "gate_occurrences": 0,
+        "captures_with_unmatched": 0,
+        "sequences_with_unmatched": [],
+        "rear_station_range_m": null,
+        "worst": null,
+        "minimum_clearance_to_distinct_row_in_excess_of_nearest_m": null,
+        "rejected_tracks": {},
+        "native_motion_sample": {
+          "sequence": 251,
+          "native_valid": true,
+          "native_camera_imu_dx_dy_yaw": [
+            0.03306120448630228,
+            0.000770594813898492,
+            0.0033835571936638785
+          ],
+          "simulator_dx_dy_yaw": [
+            0.03333231368364618,
+            0.0006098291697015671,
+            0.003452487479308583
+          ]
+        },
+        "vio_translation_residual_seq250_through305_m": 0.012150492113925325,
+        "comparison_capture_range": [
+          251,
+          341
+        ],
+        "comparison_survey_indices": [
+          33,
+          34,
+          35,
+          36,
+          167,
+          168,
+          169,
+          170,
+          171
+        ],
+        "raw_depth_points_nearest_these_cones": {
+          "n": 324,
+          "median_m": 0.020700872640649414,
+          "p95_m": 0.022968277798613764
+        },
+        "max_selected_endpoint_error_in_entire_divided_zone_m": 0.029584237792943
+      },
+      "regular_repeat": {
+        "run": "autonomy-20261128T145049Z-pl2e5nok",
+        "gate_occurrences": 0,
+        "captures_with_unmatched": 0,
+        "sequences_with_unmatched": [],
+        "rear_station_range_m": null,
+        "worst": null,
+        "minimum_clearance_to_distinct_row_in_excess_of_nearest_m": null,
+        "rejected_tracks": {},
+        "native_motion_sample": {
+          "sequence": 251,
+          "native_valid": true,
+          "native_camera_imu_dx_dy_yaw": [
+            0.03346079047237623,
+            0.000651707405047823,
+            0.0034126173449718204
+          ],
+          "simulator_dx_dy_yaw": [
+            0.033332307281181126,
+            0.0006117303044920444,
+            0.003463347856428989
+          ]
+        },
+        "vio_translation_residual_seq250_through305_m": 0.0037360977240437584,
+        "comparison_capture_range": [
+          251,
+          341
+        ],
+        "comparison_survey_indices": [
+          33,
+          34,
+          35,
+          36,
+          167,
+          168,
+          169,
+          170,
+          171
+        ],
+        "raw_depth_points_nearest_these_cones": {
+          "n": 325,
+          "median_m": 0.020746765613033954,
+          "p95_m": 0.02319704066279518
+        },
+        "max_selected_endpoint_error_in_entire_divided_zone_m": 0.03190758158721899
+      },
+      "clean_repeat": {
+        "run": "autonomy-20261128T145143Z-_j1_swis",
+        "gate_occurrences": 0,
+        "captures_with_unmatched": 0,
+        "sequences_with_unmatched": [],
+        "rear_station_range_m": null,
+        "worst": null,
+        "minimum_clearance_to_distinct_row_in_excess_of_nearest_m": null,
+        "rejected_tracks": {},
+        "native_motion_sample": {
+          "sequence": 297,
+          "native_valid": true,
+          "native_camera_imu_dx_dy_yaw": [
+            0.03285479231424124,
+            0.0008571310153315355,
+            0.00437076638399025
+          ],
+          "simulator_dx_dy_yaw": [
+            0.033331735604911546,
+            0.0007634519625162551,
+            0.0043214277305667625
+          ]
+        },
+        "vio_translation_residual_seq250_through305_m": 0.0020476204461377973,
+        "comparison_capture_range": [
+          298,
+          332
+        ],
+        "comparison_survey_indices": [
+          43,
+          163,
+          164
+        ],
+        "raw_depth_points_nearest_these_cones": {
+          "n": 25,
+          "median_m": 0.02177708184926643,
+          "p95_m": 0.030720625614692108
+        },
+        "max_selected_endpoint_error_in_entire_divided_zone_m": 0.037664251473397345
+      }
+    }
+  },
+  "superseded_or_failed_launches": []
+}

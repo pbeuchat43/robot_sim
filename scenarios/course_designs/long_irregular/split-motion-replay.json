@@ -1,0 +1,1603 @@
+{
+  "method": "Replay of recorded raw inputs and previous issued commands on a fixed trajectory; no steering feedback into the recorded poses. Ground truth is read only by the endpoint and maneuver evaluators.",
+  "turn": "absolute true yaw rate > 0.25 rad/s",
+  "braking": "realized speed derivative < -0.5 m/s^2",
+  "source_manifest_sha256": "ca562e23f68c0668f76a4aae4ba1e30a634e33314c2118f0c23413b4323b1af6",
+  "policy_sha256": "5314ddd0425bb9496bf924760a0812e0d262e7e3a45951e8625955bdfaaf4f75",
+  "filter_sha256": "f0ea77757e92e0a5a44dbb920e058e0dcb5386a249986ee80a1e3ae69b1aa5c2",
+  "replay_sha256": "3f7075a10dea51baea478419e42267984e2668e5b88634ca0f7af597b5a475aa",
+  "cases": {
+    "final_trials/clean_authored_fork_-0.15": {
+      "source_run": ".local/runs/autonomy-20261128T143902Z-b1t8mpdo",
+      "before": {
+        "unmatched_gates": 0,
+        "captures_with_unmatched": 0,
+        "selected_endpoints": 8428,
+        "max_error_m": 0.0510387201683825,
+        "p95_error_m": 0.030800379039538726
+      },
+      "after": {
+        "unmatched_gates": 0,
+        "captures_with_unmatched": 0,
+        "selected_endpoints": 8428,
+        "max_error_m": 0.0510387201683825,
+        "p95_error_m": 0.030800379039538726
+      },
+      "motion_reasons": {
+        "awaiting_anchor": 1,
+        "consistent_native": 1019
+      },
+      "bridge_events": [],
+      "maneuvers": {
+        "all": {
+          "frames": 1019,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.05576508151986172,
+            0.05576508151986172,
+            0.010999735400830699,
+            0.010999735400830699
+          ],
+          "rms": [
+            0.014059101278133132,
+            0.014059101278133132,
+            0.0015448932239123343,
+            0.0015448932239123343
+          ]
+        },
+        "turn": {
+          "frames": 19,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.03442025190477181,
+            0.03442025190477181,
+            0.010999735400830699,
+            0.010999735400830699
+          ],
+          "rms": [
+            0.017865915344400442,
+            0.017865915344400442,
+            0.004423946168472467,
+            0.004423946168472467
+          ]
+        },
+        "braking": {
+          "frames": 10,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.031317289537262524,
+            0.031317289537262524,
+            0.001965773983541001,
+            0.001965773983541001
+          ],
+          "rms": [
+            0.013086297949213333,
+            0.013086297949213333,
+            0.0008089315924189642,
+            0.0008089315924189642
+          ]
+        }
+      }
+    },
+    "final_trials/clean_authored_entry_+0.00": {
+      "source_run": ".local/runs/autonomy-20261128T143901Z-0yuiq1hv",
+      "before": {
+        "unmatched_gates": 0,
+        "captures_with_unmatched": 0,
+        "selected_endpoints": 9720,
+        "max_error_m": 0.09179164411932556,
+        "p95_error_m": 0.04119686953556958
+      },
+      "after": {
+        "unmatched_gates": 0,
+        "captures_with_unmatched": 0,
+        "selected_endpoints": 9720,
+        "max_error_m": 0.09179164411932879,
+        "p95_error_m": 0.04119686953556958
+      },
+      "motion_reasons": {
+        "awaiting_anchor": 1,
+        "consistent_native": 1587,
+        "native_inconsistent": 1,
+        "confirming_native": 1
+      },
+      "bridge_events": [
+        {
+          "sequence": 176,
+          "reason": "native_inconsistent",
+          "gyro_yaw": 0.0011896376836937471,
+          "pairs": 13,
+          "raw_error_m": 0.15348623186938903,
+          "delivered_error_m": 0.0006368243754437652
+        },
+        {
+          "sequence": 177,
+          "reason": "confirming_native",
+          "gyro_yaw": -0.00021620401067388106,
+          "pairs": 13,
+          "raw_error_m": 0.011190653722918963,
+          "delivered_error_m": 0.0032857005041819227
+        }
+      ],
+      "maneuvers": {
+        "all": {
+          "frames": 1589,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.15348623186938903,
+            0.04685816090214851,
+            0.010960932098169934,
+            0.010960932098169934
+          ],
+          "rms": [
+            0.012406950466769049,
+            0.011791308957825935,
+            0.0010800201314106349,
+            0.0010787218752848417
+          ]
+        },
+        "turn": {
+          "frames": 27,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.03845678213173818,
+            0.03845678213173818,
+            0.010236895951508805,
+            0.010236895951508805
+          ],
+          "rms": [
+            0.014290464652462172,
+            0.014290464652462172,
+            0.0035818417453478387,
+            0.0035818417453478387
+          ]
+        },
+        "braking": {
+          "frames": 10,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.0011659684801056602,
+            0.0011659684801056602,
+            0.0003195282654733105,
+            0.0003195282654733105
+          ],
+          "rms": [
+            0.00048115681117257914,
+            0.00048115681117257914,
+            0.00014638788022288917,
+            0.00014638788022288917
+          ]
+        }
+      }
+    },
+    "final_trials/regular_authored_entry_+0.00": {
+      "source_run": ".local/runs/autonomy-20261128T144103Z-9u2rbds_",
+      "before": {
+        "unmatched_gates": 0,
+        "captures_with_unmatched": 0,
+        "selected_endpoints": 10052,
+        "max_error_m": 0.06347887190048128,
+        "p95_error_m": 0.028302210778987973
+      },
+      "after": {
+        "unmatched_gates": 0,
+        "captures_with_unmatched": 0,
+        "selected_endpoints": 10052,
+        "max_error_m": 0.06347887190048128,
+        "p95_error_m": 0.028302210778987973
+      },
+      "motion_reasons": {
+        "awaiting_anchor": 1,
+        "consistent_native": 1589
+      },
+      "bridge_events": [],
+      "maneuvers": {
+        "all": {
+          "frames": 1589,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.054308889029166536,
+            0.054308889029166536,
+            0.005097440017776708,
+            0.005097440017776708
+          ],
+          "rms": [
+            0.010655538945387153,
+            0.010655538945387153,
+            0.000739310408809744,
+            0.000739310408809744
+          ]
+        },
+        "turn": {
+          "frames": 47,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.039971359791138944,
+            0.039971359791138944,
+            0.005097440017776708,
+            0.005097440017776708
+          ],
+          "rms": [
+            0.01728225171084245,
+            0.01728225171084245,
+            0.0018829658989684538,
+            0.0018829658989684538
+          ]
+        },
+        "braking": {
+          "frames": 10,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.028859972658500474,
+            0.028859972658500474,
+            0.0014976134382407298,
+            0.0014976134382407298
+          ],
+          "rms": [
+            0.012608415085985212,
+            0.012608415085985212,
+            0.0006382104591345458,
+            0.0006382104591345458
+          ]
+        }
+      }
+    },
+    "final_trials/regular_mirror_fork_-0.15": {
+      "source_run": ".local/runs/autonomy-20261128T144134Z-xg1gaufg",
+      "before": {
+        "unmatched_gates": 220,
+        "captures_with_unmatched": 61,
+        "selected_endpoints": 9138,
+        "max_error_m": 0.2969324441171786,
+        "p95_error_m": 0.04137490953336609
+      },
+      "after": {
+        "unmatched_gates": 0,
+        "captures_with_unmatched": 0,
+        "selected_endpoints": 9948,
+        "max_error_m": 0.06383612859598847,
+        "p95_error_m": 0.034657719165024865
+      },
+      "motion_reasons": {
+        "awaiting_anchor": 1,
+        "consistent_native": 1017,
+        "native_inconsistent": 1,
+        "confirming_native": 1
+      },
+      "bridge_events": [
+        {
+          "sequence": 251,
+          "reason": "native_inconsistent",
+          "gyro_yaw": 0.003480607938330229,
+          "pairs": 16,
+          "raw_error_m": 0.18939419030614016,
+          "delivered_error_m": 0.0006125876970332636
+        },
+        {
+          "sequence": 252,
+          "reason": "confirming_native",
+          "gyro_yaw": 0.0025016816071624036,
+          "pairs": 15,
+          "raw_error_m": 0.011863426484025533,
+          "delivered_error_m": 0.00016273583806024244
+        }
+      ],
+      "maneuvers": {
+        "all": {
+          "frames": 1019,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.18939419030614016,
+            0.05031894078543394,
+            0.009424571144001755,
+            0.009424571144001755
+          ],
+          "rms": [
+            0.01467682981985273,
+            0.01341902668487314,
+            0.001573705660892187,
+            0.0015591904648735863
+          ]
+        },
+        "turn": {
+          "frames": 46,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.0334408031609408,
+            0.0334408031609408,
+            0.009424571144001755,
+            0.009424571144001755
+          ],
+          "rms": [
+            0.006425720883514598,
+            0.006425720883514598,
+            0.002266848752970079,
+            0.002266848752970079
+          ]
+        },
+        "braking": {
+          "frames": 10,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.0005084547581621211,
+            0.0005084547581621211,
+            0.00010867195126121733,
+            0.00010867195126121733
+          ],
+          "rms": [
+            0.0002242653189778888,
+            0.0002242653189778888,
+            6.289886669550728e-05,
+            6.289886669550728e-05
+          ]
+        }
+      }
+    },
+    "final_trials/regular_authored_fork_+0.15": {
+      "source_run": ".local/runs/autonomy-20261128T144255Z-jmgj86pr",
+      "before": {
+        "unmatched_gates": 0,
+        "captures_with_unmatched": 0,
+        "selected_endpoints": 9892,
+        "max_error_m": 0.08213761455116578,
+        "p95_error_m": 0.02951996146386195
+      },
+      "after": {
+        "unmatched_gates": 0,
+        "captures_with_unmatched": 0,
+        "selected_endpoints": 9892,
+        "max_error_m": 0.08213761455116578,
+        "p95_error_m": 0.02951996146386195
+      },
+      "motion_reasons": {
+        "awaiting_anchor": 1,
+        "consistent_native": 1019
+      },
+      "bridge_events": [],
+      "maneuvers": {
+        "all": {
+          "frames": 1019,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.04934297716437195,
+            0.04934297716437195,
+            0.01697503634915783,
+            0.01697503634915783
+          ],
+          "rms": [
+            0.011662045157641795,
+            0.011662045157641795,
+            0.0013616770630855669,
+            0.0013616770630855669
+          ]
+        },
+        "turn": {
+          "frames": 44,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.03524899468316709,
+            0.03524899468316709,
+            0.010520941217432722,
+            0.010520941217432722
+          ],
+          "rms": [
+            0.013968645943942684,
+            0.013968645943942684,
+            0.0032186991979452754,
+            0.0032186991979452754
+          ]
+        },
+        "braking": {
+          "frames": 10,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.028272335575433485,
+            0.028272335575433485,
+            0.0009799863629898,
+            0.0009799863629898
+          ],
+          "rms": [
+            0.010666676657145144,
+            0.010666676657145144,
+            0.0004743681593827754,
+            0.0004743681593827754
+          ]
+        }
+      }
+    },
+    "final_trials/clean_mirror_fork_+0.15": {
+      "source_run": ".local/runs/autonomy-20261128T144300Z-ez78bbov",
+      "before": {
+        "unmatched_gates": 0,
+        "captures_with_unmatched": 0,
+        "selected_endpoints": 8464,
+        "max_error_m": 0.09310364740082547,
+        "p95_error_m": 0.029182060397139883
+      },
+      "after": {
+        "unmatched_gates": 0,
+        "captures_with_unmatched": 0,
+        "selected_endpoints": 8464,
+        "max_error_m": 0.09310364740082547,
+        "p95_error_m": 0.029182060397139883
+      },
+      "motion_reasons": {
+        "awaiting_anchor": 1,
+        "consistent_native": 1019
+      },
+      "bridge_events": [],
+      "maneuvers": {
+        "all": {
+          "frames": 1019,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.045541103135818266,
+            0.045541103135818266,
+            0.008728746191986563,
+            0.008728746191986563
+          ],
+          "rms": [
+            0.011520125087435523,
+            0.011520125087435523,
+            0.0012361410830932517,
+            0.0012361410830932517
+          ]
+        },
+        "turn": {
+          "frames": 18,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.0323871000213889,
+            0.0323871000213889,
+            0.008728746191986563,
+            0.008728746191986563
+          ],
+          "rms": [
+            0.007780874290720992,
+            0.007780874290720992,
+            0.0021812325366794283,
+            0.0021812325366794283
+          ]
+        },
+        "braking": {
+          "frames": 10,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.0013171463855193818,
+            0.0013171463855193818,
+            0.0007787518185427809,
+            0.0007787518185427809
+          ],
+          "rms": [
+            0.00046242900538010564,
+            0.00046242900538010564,
+            0.0002655235272296354,
+            0.0002655235272296354
+          ]
+        }
+      }
+    },
+    "final_trials/regular_authored_fork_-0.15": {
+      "source_run": ".local/runs/autonomy-20261128T144423Z-s56xkcad",
+      "before": {
+        "unmatched_gates": 0,
+        "captures_with_unmatched": 0,
+        "selected_endpoints": 10500,
+        "max_error_m": 0.09742184744120239,
+        "p95_error_m": 0.03265782197375592
+      },
+      "after": {
+        "unmatched_gates": 0,
+        "captures_with_unmatched": 0,
+        "selected_endpoints": 10500,
+        "max_error_m": 0.09742184744120565,
+        "p95_error_m": 0.03265782197375592
+      },
+      "motion_reasons": {
+        "awaiting_anchor": 1,
+        "consistent_native": 1019
+      },
+      "bridge_events": [],
+      "maneuvers": {
+        "all": {
+          "frames": 1019,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.04819812005245516,
+            0.04819812005245516,
+            0.009488850071724883,
+            0.009488850071724883
+          ],
+          "rms": [
+            0.012890882348654306,
+            0.012890882348654306,
+            0.001295609051372613,
+            0.001295609051372613
+          ]
+        },
+        "turn": {
+          "frames": 41,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.03854681805035553,
+            0.03854681805035553,
+            0.009488850071724883,
+            0.009488850071724883
+          ],
+          "rms": [
+            0.01609198514156433,
+            0.01609198514156433,
+            0.003074512951819874,
+            0.003074512951819874
+          ]
+        },
+        "braking": {
+          "frames": 10,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.015102754482638661,
+            0.015102754482638661,
+            0.0008861290752031085,
+            0.0008861290752031085
+          ],
+          "rms": [
+            0.006223760909351179,
+            0.006223760909351179,
+            0.0003565056585031282,
+            0.0003565056585031282
+          ]
+        }
+      }
+    },
+    "final_trials/clean_mirror_fork_-0.15": {
+      "source_run": ".local/runs/autonomy-20261128T144427Z-4hl0q4cm",
+      "before": {
+        "unmatched_gates": 64,
+        "captures_with_unmatched": 33,
+        "selected_endpoints": 9312,
+        "max_error_m": 0.18198907219361038,
+        "p95_error_m": 0.04326551038006176
+      },
+      "after": {
+        "unmatched_gates": 0,
+        "captures_with_unmatched": 0,
+        "selected_endpoints": 9440,
+        "max_error_m": 0.07917047255667846,
+        "p95_error_m": 0.02873630181610385
+      },
+      "motion_reasons": {
+        "awaiting_anchor": 1,
+        "consistent_native": 1017,
+        "native_inconsistent": 1,
+        "confirming_native": 1
+      },
+      "bridge_events": [
+        {
+          "sequence": 297,
+          "reason": "native_inconsistent",
+          "gyro_yaw": 0.004238145426440486,
+          "pairs": 17,
+          "raw_error_m": 0.1445368185722531,
+          "delivered_error_m": 0.0002518366828632481
+        },
+        {
+          "sequence": 298,
+          "reason": "confirming_native",
+          "gyro_yaw": 0.0034672912989428717,
+          "pairs": 17,
+          "raw_error_m": 0.04296936986046624,
+          "delivered_error_m": 0.011489248880160048
+        }
+      ],
+      "maneuvers": {
+        "all": {
+          "frames": 1019,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.1445368185722531,
+            0.05351997049162351,
+            0.010602294087956352,
+            0.010602294087956352
+          ],
+          "rms": [
+            0.013352045760009142,
+            0.012493735386545845,
+            0.0014006039671963298,
+            0.0013833903847449097
+          ]
+        },
+        "turn": {
+          "frames": 17,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.038928740274440495,
+            0.038928740274440495,
+            0.010602294087956352,
+            0.010602294087956352
+          ],
+          "rms": [
+            0.014475177762011899,
+            0.014475177762011899,
+            0.003587208975965153,
+            0.003587208975965153
+          ]
+        },
+        "braking": {
+          "frames": 10,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.003816603021809435,
+            0.003816603021809435,
+            0.0004273942567594724,
+            0.0004273942567594724
+          ],
+          "rms": [
+            0.0012179874889404806,
+            0.0012179874889404806,
+            0.0001496445716438411,
+            0.0001496445716438411
+          ]
+        }
+      }
+    },
+    "final_trials/clean_mirror_fork_+0.00": {
+      "source_run": ".local/runs/autonomy-20261128T144550Z-qw5n94qx",
+      "before": {
+        "unmatched_gates": 0,
+        "captures_with_unmatched": 0,
+        "selected_endpoints": 9496,
+        "max_error_m": 0.08049165489024669,
+        "p95_error_m": 0.03012777243558236
+      },
+      "after": {
+        "unmatched_gates": 0,
+        "captures_with_unmatched": 0,
+        "selected_endpoints": 9496,
+        "max_error_m": 0.08049165489024669,
+        "p95_error_m": 0.03012777243558236
+      },
+      "motion_reasons": {
+        "awaiting_anchor": 1,
+        "consistent_native": 1019
+      },
+      "bridge_events": [],
+      "maneuvers": {
+        "all": {
+          "frames": 1019,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.055407321569827056,
+            0.055407321569827056,
+            0.011972882919942043,
+            0.011972882919942043
+          ],
+          "rms": [
+            0.012995034250128434,
+            0.012995034250128434,
+            0.001368087427228394,
+            0.001368087427228394
+          ]
+        },
+        "turn": {
+          "frames": 22,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.036180208350951794,
+            0.036180208350951794,
+            0.007722165656812954,
+            0.007722165656812954
+          ],
+          "rms": [
+            0.01029439787796147,
+            0.01029439787796147,
+            0.002440893906681935,
+            0.002440893906681935
+          ]
+        },
+        "braking": {
+          "frames": 10,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.025158412644399296,
+            0.025158412644399296,
+            0.0019502210302811233,
+            0.0019502210302811233
+          ],
+          "rms": [
+            0.01028743344842885,
+            0.01028743344842885,
+            0.0008069507562793004,
+            0.0008069507562793004
+          ]
+        }
+      }
+    },
+    "final_trials/regular_mirror_fork_+0.00": {
+      "source_run": ".local/runs/autonomy-20261128T144554Z-fvry6_t4",
+      "before": {
+        "unmatched_gates": 0,
+        "captures_with_unmatched": 0,
+        "selected_endpoints": 9922,
+        "max_error_m": 0.13342344790681004,
+        "p95_error_m": 0.04196772052040383
+      },
+      "after": {
+        "unmatched_gates": 0,
+        "captures_with_unmatched": 0,
+        "selected_endpoints": 9920,
+        "max_error_m": 0.06412021016688152,
+        "p95_error_m": 0.032719101963292606
+      },
+      "motion_reasons": {
+        "awaiting_anchor": 1,
+        "consistent_native": 1015,
+        "native_inconsistent": 2,
+        "confirming_native": 2
+      },
+      "bridge_events": [
+        {
+          "sequence": 332,
+          "reason": "native_inconsistent",
+          "gyro_yaw": 0.0032499833862524117,
+          "pairs": 17,
+          "raw_error_m": 0.08997832755551456,
+          "delivered_error_m": 8.133211592225332e-05
+        },
+        {
+          "sequence": 333,
+          "reason": "confirming_native",
+          "gyro_yaw": 0.0009235784267992105,
+          "pairs": 17,
+          "raw_error_m": 0.0038552582164949403,
+          "delivered_error_m": 0.007638707600102488
+        },
+        {
+          "sequence": 886,
+          "reason": "native_inconsistent",
+          "gyro_yaw": -0.008305547031017308,
+          "pairs": 12,
+          "raw_error_m": 0.07654715419478908,
+          "delivered_error_m": 0.00036307984742939205
+        },
+        {
+          "sequence": 887,
+          "reason": "confirming_native",
+          "gyro_yaw": -0.006999574223126732,
+          "pairs": 12,
+          "raw_error_m": 0.03930358841988718,
+          "delivered_error_m": 0.011669616481109575
+        }
+      ],
+      "maneuvers": {
+        "all": {
+          "frames": 1019,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.08997832755551456,
+            0.04374026503228762,
+            0.008981404563671577,
+            0.008981404563671577
+          ],
+          "rms": [
+            0.013869326803708646,
+            0.01331628159244202,
+            0.0015888569576655734,
+            0.0015766323729074698
+          ]
+        },
+        "turn": {
+          "frames": 71,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.03528100691353576,
+            0.03528100691353576,
+            0.008981404563671577,
+            0.008981404563671577
+          ],
+          "rms": [
+            0.011054485590067255,
+            0.011054485590067255,
+            0.0027554430552929237,
+            0.0027554430552929237
+          ]
+        },
+        "braking": {
+          "frames": 10,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.0002047375105749388,
+            0.0002047375105749388,
+            0.00012462221083924045,
+            0.00012462221083924045
+          ],
+          "rms": [
+            0.00013140206033236145,
+            0.00013140206033236145,
+            7.57080325204464e-05,
+            7.57080325204464e-05
+          ]
+        }
+      }
+    },
+    "final_trials/clean_authored_fork_+0.15": {
+      "source_run": ".local/runs/autonomy-20261128T144718Z-wt3eb4t2",
+      "before": {
+        "unmatched_gates": 0,
+        "captures_with_unmatched": 0,
+        "selected_endpoints": 9412,
+        "max_error_m": 0.07356407391909926,
+        "p95_error_m": 0.031181933156789923
+      },
+      "after": {
+        "unmatched_gates": 0,
+        "captures_with_unmatched": 0,
+        "selected_endpoints": 9408,
+        "max_error_m": 0.07356407391909926,
+        "p95_error_m": 0.03109389052422339
+      },
+      "motion_reasons": {
+        "awaiting_anchor": 1,
+        "consistent_native": 1017,
+        "native_inconsistent": 1,
+        "confirming_native": 1
+      },
+      "bridge_events": [
+        {
+          "sequence": 485,
+          "reason": "native_inconsistent",
+          "gyro_yaw": -0.0038084083584368758,
+          "pairs": 12,
+          "raw_error_m": 0.05617455774293803,
+          "delivered_error_m": 0.00037775109199028655
+        },
+        {
+          "sequence": 486,
+          "reason": "confirming_native",
+          "gyro_yaw": -0.003268872768585209,
+          "pairs": 13,
+          "raw_error_m": 0.013997124818366874,
+          "delivered_error_m": 0.0009137588039117236
+        }
+      ],
+      "maneuvers": {
+        "all": {
+          "frames": 1019,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.05617455774293803,
+            0.04148317758237539,
+            0.008834608110799724,
+            0.008834608110799724
+          ],
+          "rms": [
+            0.012428584449062658,
+            0.012295595209860231,
+            0.0012595661721053562,
+            0.0012546888999362472
+          ]
+        },
+        "turn": {
+          "frames": 8,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.03481892499738558,
+            0.03481892499738558,
+            0.008834608110799724,
+            0.008834608110799724
+          ],
+          "rms": [
+            0.020746703106754975,
+            0.020746703106754975,
+            0.004701314685643963,
+            0.004701314685643963
+          ]
+        },
+        "braking": {
+          "frames": 10,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.024471742622964858,
+            0.024471742622964858,
+            0.0017123017509434618,
+            0.0017123017509434618
+          ],
+          "rms": [
+            0.00950620862914551,
+            0.00950620862914551,
+            0.0006520903569494241,
+            0.0006520903569494241
+          ]
+        }
+      }
+    },
+    "final_trials/clean_authored_fork_+0.00": {
+      "source_run": ".local/runs/autonomy-20261128T144722Z-dsrw85gl",
+      "before": {
+        "unmatched_gates": 0,
+        "captures_with_unmatched": 0,
+        "selected_endpoints": 9464,
+        "max_error_m": 0.092180852274831,
+        "p95_error_m": 0.03450669441914949
+      },
+      "after": {
+        "unmatched_gates": 0,
+        "captures_with_unmatched": 0,
+        "selected_endpoints": 9470,
+        "max_error_m": 0.053175462365075137,
+        "p95_error_m": 0.029417151328246446
+      },
+      "motion_reasons": {
+        "awaiting_anchor": 1,
+        "consistent_native": 1017,
+        "native_inconsistent": 1,
+        "confirming_native": 1
+      },
+      "bridge_events": [
+        {
+          "sequence": 331,
+          "reason": "native_inconsistent",
+          "gyro_yaw": -0.004455661247726744,
+          "pairs": 16,
+          "raw_error_m": 0.06283430402354868,
+          "delivered_error_m": 0.0007019812821698237
+        },
+        {
+          "sequence": 332,
+          "reason": "confirming_native",
+          "gyro_yaw": -0.002369077584540147,
+          "pairs": 15,
+          "raw_error_m": 0.0021060689415948255,
+          "delivered_error_m": 0.005229176633426046
+        }
+      ],
+      "maneuvers": {
+        "all": {
+          "frames": 1019,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.06283430402354868,
+            0.050842748671311534,
+            0.009039252618714324,
+            0.009039252618714324
+          ],
+          "rms": [
+            0.014185782164612087,
+            0.014049371772407743,
+            0.0015364855074303913,
+            0.0015355273288896855
+          ]
+        },
+        "turn": {
+          "frames": 22,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.03445344569796977,
+            0.03445344569796977,
+            0.009039252618714324,
+            0.009039252618714324
+          ],
+          "rms": [
+            0.017925290991604073,
+            0.017925290991604073,
+            0.0038596738751461948,
+            0.0038596738751461948
+          ]
+        },
+        "braking": {
+          "frames": 10,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.000601229428767328,
+            0.000601229428767328,
+            0.00013653317382378858,
+            0.00013653317382378858
+          ],
+          "rms": [
+            0.000274860280276678,
+            0.000274860280276678,
+            8.47099512001565e-05,
+            8.47099512001565e-05
+          ]
+        }
+      }
+    },
+    "final_trials/regular_mirror_fork_+0.15": {
+      "source_run": ".local/runs/autonomy-20261128T144845Z-sqoscaw9",
+      "before": {
+        "unmatched_gates": 0,
+        "captures_with_unmatched": 0,
+        "selected_endpoints": 10522,
+        "max_error_m": 0.09451369523073337,
+        "p95_error_m": 0.028742761437044496
+      },
+      "after": {
+        "unmatched_gates": 0,
+        "captures_with_unmatched": 0,
+        "selected_endpoints": 10522,
+        "max_error_m": 0.09451369523073337,
+        "p95_error_m": 0.028742761437044496
+      },
+      "motion_reasons": {
+        "awaiting_anchor": 1,
+        "consistent_native": 1017,
+        "native_inconsistent": 1,
+        "confirming_native": 1
+      },
+      "bridge_events": [
+        {
+          "sequence": 878,
+          "reason": "native_inconsistent",
+          "gyro_yaw": -0.00601955279726942,
+          "pairs": 8,
+          "raw_error_m": 0.056366239301148244,
+          "delivered_error_m": 0.0110592613582391
+        },
+        {
+          "sequence": 879,
+          "reason": "confirming_native",
+          "gyro_yaw": -0.0061032057758158955,
+          "pairs": 8,
+          "raw_error_m": 0.006086924097708251,
+          "delivered_error_m": 0.00043873516129549545
+        }
+      ],
+      "maneuvers": {
+        "all": {
+          "frames": 1019,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.056366239301148244,
+            0.055732571956429514,
+            0.013003205054591365,
+            0.013003205054591365
+          ],
+          "rms": [
+            0.012352966499236204,
+            0.012229543106015685,
+            0.0012746308302225113,
+            0.0012653411680728496
+          ]
+        },
+        "turn": {
+          "frames": 41,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.036667704723624614,
+            0.036667704723624614,
+            0.009681201458934911,
+            0.009681201458934911
+          ],
+          "rms": [
+            0.011923111641032148,
+            0.011923111641032148,
+            0.0025310905219424885,
+            0.0025310905219424885
+          ]
+        },
+        "braking": {
+          "frames": 10,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.033390013645571585,
+            0.033390013645571585,
+            0.0015011296679911755,
+            0.0015011296679911755
+          ],
+          "rms": [
+            0.01785389017694249,
+            0.01785389017694249,
+            0.0006564572043882686,
+            0.0006564572043882686
+          ]
+        }
+      }
+    },
+    "final_trials/regular_authored_fork_+0.00": {
+      "source_run": ".local/runs/autonomy-20261128T144849Z-pv86bqxk",
+      "before": {
+        "unmatched_gates": 0,
+        "captures_with_unmatched": 0,
+        "selected_endpoints": 10484,
+        "max_error_m": 0.10056834335822343,
+        "p95_error_m": 0.032554186769788926
+      },
+      "after": {
+        "unmatched_gates": 0,
+        "captures_with_unmatched": 0,
+        "selected_endpoints": 10474,
+        "max_error_m": 0.0748056936314438,
+        "p95_error_m": 0.030590201250493308
+      },
+      "motion_reasons": {
+        "awaiting_anchor": 1,
+        "consistent_native": 1013,
+        "native_inconsistent": 3,
+        "confirming_native": 3
+      },
+      "bridge_events": [
+        {
+          "sequence": 408,
+          "reason": "native_inconsistent",
+          "gyro_yaw": -0.007300965069417565,
+          "pairs": 15,
+          "raw_error_m": 0.1027881990022705,
+          "delivered_error_m": 0.010792724926439403
+        },
+        {
+          "sequence": 409,
+          "reason": "confirming_native",
+          "gyro_yaw": -0.006305164079171716,
+          "pairs": 13,
+          "raw_error_m": 0.03182395938852596,
+          "delivered_error_m": 0.012180961806611915
+        },
+        {
+          "sequence": 724,
+          "reason": "native_inconsistent",
+          "gyro_yaw": 0.005944920421722311,
+          "pairs": 17,
+          "raw_error_m": 0.05596728887523322,
+          "delivered_error_m": 0.009682310806361302
+        },
+        {
+          "sequence": 725,
+          "reason": "confirming_native",
+          "gyro_yaw": 0.006440072884496773,
+          "pairs": 15,
+          "raw_error_m": 0.016737060702696635,
+          "delivered_error_m": 0.0011066639733546618
+        },
+        {
+          "sequence": 817,
+          "reason": "native_inconsistent",
+          "gyro_yaw": 0.007629620665391482,
+          "pairs": 13,
+          "raw_error_m": 0.08471113012724087,
+          "delivered_error_m": 0.012462533674043479
+        },
+        {
+          "sequence": 818,
+          "reason": "confirming_native",
+          "gyro_yaw": 0.008112741811320759,
+          "pairs": 12,
+          "raw_error_m": 0.009676384859593466,
+          "delivered_error_m": 0.00023553478958744943
+        }
+      ],
+      "maneuvers": {
+        "all": {
+          "frames": 1019,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.1027881990022705,
+            0.04483410077420835,
+            0.013690422418589815,
+            0.010087165599907386
+          ],
+          "rms": [
+            0.013547065864645531,
+            0.012735124415749345,
+            0.0015275089142685377,
+            0.0014341072269185165
+          ]
+        },
+        "turn": {
+          "frames": 54,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.03552868743786084,
+            0.03552868743786084,
+            0.010087165599907386,
+            0.010087165599907386
+          ],
+          "rms": [
+            0.015514080240339536,
+            0.015514080240339536,
+            0.0032903241574758378,
+            0.0032903241574758378
+          ]
+        },
+        "braking": {
+          "frames": 10,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.0013991278802557511,
+            0.0013991278802557511,
+            0.0003614773720895239,
+            0.0003614773720895239
+          ],
+          "rms": [
+            0.0005147136385771915,
+            0.0005147136385771915,
+            0.00020305507991252733,
+            0.00020305507991252733
+          ]
+        }
+      }
+    },
+    "diagnostic_serial_repeats/regular_mirror_fork_-0.15": {
+      "source_run": ".local/runs/autonomy-20261128T145049Z-pl2e5nok",
+      "before": {
+        "unmatched_gates": 0,
+        "captures_with_unmatched": 0,
+        "selected_endpoints": 9886,
+        "max_error_m": 0.03190758158721899,
+        "p95_error_m": 0.02325721953057366
+      },
+      "after": {
+        "unmatched_gates": 0,
+        "captures_with_unmatched": 0,
+        "selected_endpoints": 9886,
+        "max_error_m": 0.03190758158721899,
+        "p95_error_m": 0.02325721953057366
+      },
+      "motion_reasons": {
+        "awaiting_anchor": 1,
+        "consistent_native": 1019
+      },
+      "bridge_events": [],
+      "maneuvers": {
+        "all": {
+          "frames": 1019,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.009548974718813273,
+            0.009548974718813273,
+            0.001837812269836433,
+            0.001837812269836433
+          ],
+          "rms": [
+            0.0006757255689989949,
+            0.0006757255689989949,
+            0.00019556199758344813,
+            0.00019556199758344813
+          ]
+        },
+        "turn": {
+          "frames": 41,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.0019988334974476683,
+            0.0019988334974476683,
+            0.0006408776618207716,
+            0.0006408776618207716
+          ],
+          "rms": [
+            0.0005255017267697863,
+            0.0005255017267697863,
+            0.0003222951242251663,
+            0.0003222951242251663
+          ]
+        },
+        "braking": {
+          "frames": 10,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.0004819636513964455,
+            0.0004819636513964455,
+            0.00018670206175435384,
+            0.00018670206175435384
+          ],
+          "rms": [
+            0.0003092480233161248,
+            0.0003092480233161248,
+            9.525232090246399e-05,
+            9.525232090246399e-05
+          ]
+        }
+      }
+    },
+    "diagnostic_serial_repeats/clean_mirror_fork_-0.15": {
+      "source_run": ".local/runs/autonomy-20261128T145143Z-_j1_swis",
+      "before": {
+        "unmatched_gates": 0,
+        "captures_with_unmatched": 0,
+        "selected_endpoints": 9432,
+        "max_error_m": 0.037664251473397345,
+        "p95_error_m": 0.023619446771651394
+      },
+      "after": {
+        "unmatched_gates": 0,
+        "captures_with_unmatched": 0,
+        "selected_endpoints": 9432,
+        "max_error_m": 0.037664251473397345,
+        "p95_error_m": 0.023619446771651394
+      },
+      "motion_reasons": {
+        "awaiting_anchor": 1,
+        "consistent_native": 1019
+      },
+      "bridge_events": [],
+      "maneuvers": {
+        "all": {
+          "frames": 1019,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.01860369488225397,
+            0.01860369488225397,
+            0.0014478273911611413,
+            0.0014478273911611413
+          ],
+          "rms": [
+            0.000882494235258945,
+            0.000882494235258945,
+            0.00020134969616470168,
+            0.00020134969616470168
+          ]
+        },
+        "turn": {
+          "frames": 15,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.0015982189648192074,
+            0.0015982189648192074,
+            0.00040845227847280223,
+            0.00040845227847280223
+          ],
+          "rms": [
+            0.0005370963419707803,
+            0.0005370963419707803,
+            0.0002510520411039643,
+            0.0002510520411039643
+          ]
+        },
+        "braking": {
+          "frames": 10,
+          "columns": [
+            "raw_translation_m",
+            "used_translation_m",
+            "raw_yaw_rad",
+            "used_yaw_rad"
+          ],
+          "max": [
+            0.000722367631370189,
+            0.000722367631370189,
+            0.00024174237182416117,
+            0.00024174237182416117
+          ],
+          "rms": [
+            0.00037747201105141456,
+            0.00037747201105141456,
+            0.00010124216292069994,
+            0.00010124216292069994
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,10 +1,12 @@
 # Copyright (c) 2026 Paul N. Beuchat. SPDX-License-Identifier: MIT
+from copy import deepcopy
+import json
 import math
 import unittest
 
 import numpy as np
 
-from policy import Policy, Track, associate, delaunay, predict, select_path, single_boundary
+from policy import Policy, Track, associate, delaunay, predict, pursuit, select_path, single_boundary
 from verify_policy import validate_boundary_history, validate_decision
 
 
@@ -80,6 +82,51 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(p.step((0.,0.,0.),[(x,.6) for x in (1.,1.5,2.,2.5)])["speed_m_s"],0.)
         self.assertEqual(p.step((0.,0.,0.),[])["speed_m_s"],0.)
 
+    def test_stationary_restart_on_either_side_of_an_irregular_row(self):
+        # Signed offsets are measured from the row. An offset on the far side
+        # would send the car through the line of cones.
+        for sign in (-1, 1):
+            policy = Policy()
+            observations = [(x, sign*y) for x, y in
+                            ((.45,.78), (1.,.79), (1.55,.98), (2.11,.80), (2.70,.81), (3.28,.79))]
+            for _ in range(6):
+                result = policy.step((0.,0.,0.), observations)
+            self.assertEqual(result["path_mode"], "single_boundary")
+            self.assertEqual(result["boundary_side"], "left" if sign>0 else "right")
+            self.assertAlmostEqual(sign*result["target"][1], .20, delta=.08)
+            for _ in range(10):
+                result = policy.step((0.,0.,0.), [])
+            self.assertEqual(result["speed_m_s"], 0.)
+
+    def test_width_modes_and_manual_restart(self):
+        left = [(x,.8) for x in np.arange(.40,4.,.55)]
+        right = [(x,-.8) for x in np.arange(.52,4.,.86)]
+        for mode, expected_y in (("fixed",.20), ("remembered",0.)):
+            def observe(policy, points, frames):
+                for _ in range(frames):
+                    result = policy.step((0.,0.,0.),points)
+                return result
+            policy = Policy(offset_mode=mode)
+            self.assertEqual(observe(policy, left+right, 15)["path_mode"], "bilateral_delaunay")
+            one_row = observe(policy, left, 40)
+            self.assertEqual(one_row["path_mode"], "single_boundary")
+            self.assertAlmostEqual(one_row["target"][1], expected_y, delta=.065)
+            reacquired = observe(policy, left+right, 5)
+            self.assertEqual(reacquired["path_mode"], "bilateral_delaunay")
+            self.assertAlmostEqual(reacquired["target"][1], 0., delta=.065)
+            fresh_start = observe(Policy(offset_mode=mode), left, 6)
+            self.assertAlmostEqual(fresh_start["target"][1], .20, delta=.065)
+
+    def test_single_row_restart_requires_observed_boundary_support(self):
+        # A pair can be a gate or part of either boundary. Seeing the same
+        # pair repeatedly does not resolve its geometry.
+        for observations in ([(.6,.8), (1.45,.8)], [(.6, .8)], []):
+            policy = Policy()
+            for _ in range(7):
+                result = policy.step((0.,0.,0.), observations)
+                self.assertIsNone(result["target"])
+                self.assertEqual(result["speed_m_s"], 0.)
+
     def test_isolated_near_root_does_not_hide_supported_corridor(self):
         # Rounded ego estimates from the stopped frame, independent of its
         # surveyed course or global pose. A new near return breaks the first
@@ -90,14 +137,17 @@ class PolicyTests(unittest.TestCase):
         tracks = [Track(i,np.array(pos),np.eye(2)*.001) for i,pos in enumerate(points,1)]
         path, gates, _ = select_path(tracks,np.empty((0,2)))
         self.assertGreaterEqual(len(gates),3)
-        self.assertGreater(path[1][0],.8)
+        # Width is continuously scored, so a supported nearer gate may now
+        # connect to the same distant series. Check forward reach and target.
+        self.assertGreater(path[-1][0],2.)
+        self.assertGreater(pursuit(path)[1][0],.75)
         # The same turn cannot be entered by jumping past a cone directly
         # between the rear axle and the distant gate.
         tracks.append(Track(16,np.array([.55,.04]),np.eye(2)*.001))
         self.assertFalse(select_path(tracks,np.empty((0,2)))[0])
 
 
-    def test_outer_boundary_requires_real_anchors_and_expires(self):
+    def test_visible_boundary_persists_beyond_thirty_seconds_and_commands_verify(self):
         for radius in (2.8,-2.8):
             def boundary(side):
                 result = []
@@ -120,14 +170,21 @@ class PolicyTests(unittest.TestCase):
             self.assertEqual(rows[0]["policy"]["path_mode"],"bilateral_delaunay")
             self.assertEqual(rows[16]["policy"]["path_mode"],"single_boundary")
             self.assertEqual(rows[16]["policy"]["boundary_side"],"right" if side<0 else "left")
-            self.assertEqual(rows[-1]["policy"]["state"],"stopped")
+            self.assertEqual(rows[-1]["policy"]["path_mode"],"single_boundary")
             self.assertTrue(validate_boundary_history(rows))
-            self.assertFalse(validate_boundary_history(rows[15:]))
-            r = rows[16]
-            r["policy"]["inferred_centers"][0][0] += .08
-            self.assertFalse(validate_decision(r))
-            r["policy"]["since_bilateral_m"] = .10
-            self.assertFalse(validate_boundary_history(rows))
+            json.dumps(rows,allow_nan=False)
+            changed = deepcopy(rows[16])
+            changed["policy"]["inferred_centers"][0][0] += .08
+            self.assertFalse(validate_decision(changed))
+            changed = deepcopy(rows[16])
+            changed["policy"]["boundary_tangents_rad"][0] += .10
+            self.assertFalse(validate_decision(changed))
+            tampered = deepcopy(rows)
+            tampered[16]["policy"]["side_anchor_ids"] = []
+            self.assertFalse(validate_boundary_history(tampered))
+            tampered = deepcopy(rows)
+            tampered[16]["policy"]["remembered_width_m"] += .20
+            self.assertFalse(validate_boundary_history(tampered))
 
     def test_no_ambiguous_or_sparse_one_sided_continuation(self):
         tracks = []

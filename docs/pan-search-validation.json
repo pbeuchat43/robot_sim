@@ -1,0 +1,326 @@
+{
+  "protocol": "Closed-loop Isaac D455 on the authored bend at 8 Hz with a limited plant and odometry off. Empty cases start 30 m left of the centerline. The zero control uses preview with search_cycles=0. The on-course reacquisition cases temporarily suspend only their ROS detector process after 12 captures and resume it after six or twelve more. Exposure angles come from the renderer's independent shaft history.",
+  "reproduction": "python3 autonomy/validate_pan_search.py --output .local/pan-search-validation-repeat",
+  "passed": true,
+  "cases": [
+    {
+      "case": "empty-fixed",
+      "run": ".local/runs/autonomy-20261130T032120Z-0or66d1a",
+      "pan_rule": "fixed",
+      "frames": 128,
+      "fresh_detector_frames": 128,
+      "observations": 0,
+      "max_angle_error_deg": 0.0,
+      "first_search_s": 0.5,
+      "physical_stop_visits": [
+        {
+          "angle_deg": 60,
+          "arrival_s": 1.375,
+          "dwell_s": 1.0
+        },
+        {
+          "angle_deg": -60,
+          "arrival_s": 4.0,
+          "dwell_s": 1.0
+        },
+        {
+          "angle_deg": 60,
+          "arrival_s": 6.625,
+          "dwell_s": 1.0
+        },
+        {
+          "angle_deg": -60,
+          "arrival_s": 9.25,
+          "dwell_s": 1.0
+        }
+      ],
+      "parked_s": 11.125,
+      "checks": {
+        "captures": true,
+        "command_received": true,
+        "fresh_path_support": true,
+        "wheels_stopped_without_support": true,
+        "exposure_angle": true,
+        "bounded_slew": true,
+        "empty_fresh_view": true,
+        "stationary_chassis": true,
+        "trigger": true,
+        "stop_order": true,
+        "dwell": true,
+        "centered_through_end": true
+      },
+      "passed": true
+    },
+    {
+      "case": "empty-preview",
+      "run": ".local/runs/autonomy-20261130T032226Z-vaker5zp",
+      "pan_rule": "preview",
+      "frames": 128,
+      "fresh_detector_frames": 128,
+      "observations": 0,
+      "max_angle_error_deg": 0.0,
+      "first_search_s": 0.5,
+      "physical_stop_visits": [
+        {
+          "angle_deg": 60,
+          "arrival_s": 1.375,
+          "dwell_s": 1.0
+        },
+        {
+          "angle_deg": -60,
+          "arrival_s": 4.0,
+          "dwell_s": 1.0
+        },
+        {
+          "angle_deg": 60,
+          "arrival_s": 6.625,
+          "dwell_s": 1.0
+        },
+        {
+          "angle_deg": -60,
+          "arrival_s": 9.25,
+          "dwell_s": 1.0
+        }
+      ],
+      "parked_s": 11.125,
+      "checks": {
+        "captures": true,
+        "command_received": true,
+        "fresh_path_support": true,
+        "wheels_stopped_without_support": true,
+        "exposure_angle": true,
+        "bounded_slew": true,
+        "empty_fresh_view": true,
+        "stationary_chassis": true,
+        "trigger": true,
+        "stop_order": true,
+        "dwell": true,
+        "centered_through_end": true
+      },
+      "passed": true
+    },
+    {
+      "case": "empty-coverage",
+      "run": ".local/runs/autonomy-20261130T032250Z-932zqjam",
+      "pan_rule": "coverage",
+      "frames": 128,
+      "fresh_detector_frames": 128,
+      "observations": 0,
+      "max_angle_error_deg": 0.0,
+      "first_search_s": 0.5,
+      "physical_stop_visits": [
+        {
+          "angle_deg": 60,
+          "arrival_s": 1.375,
+          "dwell_s": 1.0
+        },
+        {
+          "angle_deg": -60,
+          "arrival_s": 4.0,
+          "dwell_s": 1.0
+        },
+        {
+          "angle_deg": 60,
+          "arrival_s": 6.625,
+          "dwell_s": 1.0
+        },
+        {
+          "angle_deg": -60,
+          "arrival_s": 9.25,
+          "dwell_s": 1.0
+        }
+      ],
+      "parked_s": 11.125,
+      "checks": {
+        "captures": true,
+        "command_received": true,
+        "fresh_path_support": true,
+        "wheels_stopped_without_support": true,
+        "exposure_angle": true,
+        "bounded_slew": true,
+        "empty_fresh_view": true,
+        "stationary_chassis": true,
+        "trigger": true,
+        "stop_order": true,
+        "dwell": true,
+        "centered_through_end": true
+      },
+      "passed": true
+    },
+    {
+      "case": "empty-hybrid",
+      "run": ".local/runs/autonomy-20261130T032315Z-s8z3a9k6",
+      "pan_rule": "hybrid",
+      "frames": 128,
+      "fresh_detector_frames": 128,
+      "observations": 0,
+      "max_angle_error_deg": 0.0,
+      "first_search_s": 0.5,
+      "physical_stop_visits": [
+        {
+          "angle_deg": 60,
+          "arrival_s": 1.375,
+          "dwell_s": 1.0
+        },
+        {
+          "angle_deg": -60,
+          "arrival_s": 4.0,
+          "dwell_s": 1.0
+        },
+        {
+          "angle_deg": 60,
+          "arrival_s": 6.625,
+          "dwell_s": 1.0
+        },
+        {
+          "angle_deg": -60,
+          "arrival_s": 9.25,
+          "dwell_s": 1.0
+        }
+      ],
+      "parked_s": 11.125,
+      "checks": {
+        "captures": true,
+        "command_received": true,
+        "fresh_path_support": true,
+        "wheels_stopped_without_support": true,
+        "exposure_angle": true,
+        "bounded_slew": true,
+        "empty_fresh_view": true,
+        "stationary_chassis": true,
+        "trigger": true,
+        "stop_order": true,
+        "dwell": true,
+        "centered_through_end": true
+      },
+      "passed": true
+    },
+    {
+      "case": "empty-pursuit-preview",
+      "run": ".local/runs/autonomy-20261130T032340Z-x7s8dk6k",
+      "pan_rule": "pursuit-preview",
+      "frames": 128,
+      "fresh_detector_frames": 128,
+      "observations": 0,
+      "max_angle_error_deg": 0.0,
+      "first_search_s": 0.5,
+      "physical_stop_visits": [
+        {
+          "angle_deg": 60,
+          "arrival_s": 1.375,
+          "dwell_s": 1.0
+        },
+        {
+          "angle_deg": -60,
+          "arrival_s": 4.0,
+          "dwell_s": 1.0
+        },
+        {
+          "angle_deg": 60,
+          "arrival_s": 6.625,
+          "dwell_s": 1.0
+        },
+        {
+          "angle_deg": -60,
+          "arrival_s": 9.25,
+          "dwell_s": 1.0
+        }
+      ],
+      "parked_s": 11.125,
+      "checks": {
+        "captures": true,
+        "command_received": true,
+        "fresh_path_support": true,
+        "wheels_stopped_without_support": true,
+        "exposure_angle": true,
+        "bounded_slew": true,
+        "empty_fresh_view": true,
+        "stationary_chassis": true,
+        "trigger": true,
+        "stop_order": true,
+        "dwell": true,
+        "centered_through_end": true
+      },
+      "passed": true
+    },
+    {
+      "case": "empty-zero",
+      "run": ".local/runs/autonomy-20261130T032404Z-hq6c6j7n",
+      "pan_rule": "preview",
+      "frames": 128,
+      "fresh_detector_frames": 128,
+      "observations": 0,
+      "max_angle_error_deg": 0.0,
+      "first_search_s": null,
+      "checks": {
+        "captures": true,
+        "command_received": true,
+        "fresh_path_support": true,
+        "wheels_stopped_without_support": true,
+        "exposure_angle": true,
+        "bounded_slew": true,
+        "empty_fresh_view": true,
+        "stationary_chassis": true,
+        "disabled": true
+      },
+      "passed": true
+    },
+    {
+      "case": "reacquire",
+      "run": ".local/runs/autonomy-20261130T032450Z-zggzvvio",
+      "pan_rule": "pursuit-preview",
+      "frames": 64,
+      "fresh_detector_frames": 58,
+      "observations": 960,
+      "max_angle_error_deg": 0.0,
+      "first_search_s": 1.875,
+      "paused_after_capture": 12,
+      "resumed_after_capture": 18,
+      "reacquisition_capture": 20,
+      "phase_before_reacquisition": "move",
+      "angle_at_reacquisition_deg": 42.20661731913455,
+      "stale_frames": 6,
+      "checks": {
+        "captures": true,
+        "command_received": true,
+        "fresh_path_support": true,
+        "wheels_stopped_without_support": true,
+        "exposure_angle": true,
+        "bounded_slew": true,
+        "supported_before_dropout": true,
+        "search_on_stale_evidence": true,
+        "immediate_reacquisition": true
+      },
+      "passed": true
+    },
+    {
+      "case": "reacquire-hold",
+      "run": ".local/runs/autonomy-20261130T032603Z-zhu9p5t_",
+      "pan_rule": "preview",
+      "frames": 64,
+      "fresh_detector_frames": 52,
+      "observations": 851,
+      "max_angle_error_deg": 0.0,
+      "first_search_s": 1.875,
+      "paused_after_capture": 12,
+      "resumed_after_capture": 24,
+      "reacquisition_capture": 26,
+      "phase_before_reacquisition": "hold",
+      "angle_at_reacquisition_deg": 59.99999999999999,
+      "stale_frames": 12,
+      "checks": {
+        "captures": true,
+        "command_received": true,
+        "fresh_path_support": true,
+        "wheels_stopped_without_support": true,
+        "exposure_angle": true,
+        "bounded_slew": true,
+        "supported_before_dropout": true,
+        "search_on_stale_evidence": true,
+        "immediate_reacquisition": true,
+        "interrupted_extreme_hold": true
+      },
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+# Copyright (c) 2026 Paul N. Beuchat. SPDX-License-Identifier: MIT
+import unittest
+
+from compare_camera_preview import InstalledCones, bilateral_return, cross_row_gates, track_statistics
+import compare_uturn_lookaheads as turns
+
+
+class CameraPreviewEvidenceTest(unittest.TestCase):
+    def test_study_checks_requested_radius_with_short_target_or_speed_adaptation(self):
+        parameters = dict(lookahead_m=1.,adaptive_min_lookahead_m=.75,adaptive_max_lookahead_m=1.6,
+                          adaptive_lookahead_time_s=.38)
+        decision = dict(lookahead_m=.6,preferred_lookahead_m=1.,adaptive=False,speed_reference_m_s=1.)
+        self.assertTrue(turns.lookahead_matches(decision,parameters,False))
+        self.assertFalse(turns.lookahead_matches(decision,parameters,True))
+        decision.update(adaptive=True,preferred_lookahead_m=1.13)
+        self.assertTrue(turns.lookahead_matches(decision,parameters,True))
+        decision['preferred_lookahead_m'] = 1.
+        self.assertFalse(turns.lookahead_matches(decision,parameters,True))
+        self.assertTrue(turns.lookahead_matches(dict(lookahead_m=1.,adaptive=False),parameters,False))
+    def test_three_metres_must_be_continuous_and_physically_cross_row(self):
+        rows = [dict(sequence=i+1, simulation_time_s=i/2) for i in range(8)]
+        stations = [51., 52., 53., 54., 55., 56., 57., 58.]
+        # The fourth frame's bilateral decision used two tracks on the same row.
+        crosses = [0, 2, 1, 0, 2, 1, 1, 1]
+        result = bilateral_return(rows, stations, crosses, 0)
+        self.assertEqual(result['first_cross_row']['capture'], 2)
+        self.assertEqual(result['first_sustained_start']['capture'], 5)
+        self.assertEqual(result['sustained_confirmed']['capture'], 8)
+        self.assertEqual(result['cross_row_frames'], 6)
+
+    def test_stale_memory_and_duplicate_gate_endpoints(self):
+        plan = dict(path_mode='bilateral_delaunay', tracks=[
+            dict(id=4, xy=[.2, .2], unseen_s=0.), dict(id=5, xy=[1., -.3], unseen_s=.6),
+            dict(id=6, xy=[3., .2], unseen_s=.2)],
+            gate_track_ids=[(4, 5), (5, 6)])
+        rows = [dict(command=dict(speed_m_s=1.), input_fresh=True, policy=plan)]
+        stats = track_statistics(rows, -.16, 1.75, .36)
+        self.assertEqual(stats['all']['track_selections'], 3)
+        self.assertEqual(stats['near']['track_selections'], 2)
+        self.assertEqual(stats['near']['updated_this_capture'], 1)
+        self.assertEqual(stats['near']['fresh_within_age_limit'], 1)
+
+
+    def test_cross_row_gate_needs_two_installed_rows_and_motion(self):
+        cones = [dict(row='left',xy=[0.,.6]), dict(row='left',xy=[1.,.6]), dict(row='right',xy=[1.,-.6])]
+        survey = InstalledCones(cones)
+        tracks = [dict(id=i,xy=c['xy'],unseen_s=0.) for i,c in enumerate(cones)]
+        tracks[-1]['unseen_s'] = .4
+        row = dict(truth_xy_yaw=[0.,0.,0.], command=dict(speed_m_s=1.), policy=dict(
+            path_mode='bilateral_delaunay', tracks=tracks, gate_track_ids=[(0,1),(1,2)]))
+        self.assertEqual(cross_row_gates(row,survey,{'left'},{'right'}),(1,0))
+        tracks[-1]['unseen_s'] = 0.
+        self.assertEqual(cross_row_gates(row,survey,{'left'},{'right'}),(1,1))
+        row['command']['speed_m_s'] = 0.
+        self.assertEqual(cross_row_gates(row,survey,{'left'},{'right'}),(0,0))

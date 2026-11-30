@@ -1,0 +1,938 @@
+{
+  "capture_directory": ".local/runs/d455-usb3-20261125T231126Z/guided-motion-6GUFJaRN",
+  "cuvslam_version": [
+    "17.0.1+51631ba",
+    17,
+    0,
+    1
+  ],
+  "source_sha256": {
+    "packet.json": "2294e435962b4092604f219c15271cd53158bdef0de70b17a5e51cc087e928be",
+    "ir_left.y8": "869af0888e8180fe04d90ec406bca4b26ffe3f0ea210250b817f291132004959",
+    "ir_right.y8": "4f0574fbe7d310a8a74e0eaf1b7ce847976a53bd336270ba71af0deb6046be66",
+    "tracking-hardware/motion-summary.json": "467e0a0dd8f36e87bd9b99cd8766392589f3b8c2a18ec31f2c7e0982c5f58dd7",
+    "tracking-hardware/vo-poses.jsonl": "c6e15bb15b1c0c9de52047776af5ff19f84db5024ece601cb6dc5d9dc30020a6",
+    "tracking-hardware/vio-poses.jsonl": "08af3d7d908efa10c63c1f36469d85f3d7d45a4dd6d886378fc70e603495ef45"
+  },
+  "analysis_sha256": "559702400fce82359032be7b27ab67feb7fa3cb0bd500f2145900ceba2e3dd5b",
+  "opencv_version": "4.10.0",
+  "numpy_version": "1.26.4",
+  "first_gravity_frame_number": 680,
+  "event_frame_number": 681,
+  "scope": "Existing hand-guided physical D455 recording in the move cue interval. The 3D reference is the preceding left infrared optical frame: x right, y down, z forward. Native VO and VIO are separate runs on the same saved stereo images, with IMU in VIO. Two calibrated image-only PnP fits check the increments against independent computations. Both share the exposures, lens calibration and possible image artifacts. The infrared projector was active. No external motion truth or vehicle commands were recorded. The PnP reprojection residual describes inliers and is not a bound on metric pose error.",
+  "calibration": {
+    "left_intrinsics": {
+      "width": 640,
+      "height": 480,
+      "fx": 391.8973388671875,
+      "fy": 391.8973388671875,
+      "cx": 320.7451171875,
+      "cy": 234.37997436523438,
+      "model": "distortion.brown_conrady",
+      "coeffs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "baseline_m": 0.09505131840705872
+  },
+  "comparisons": [
+    {
+      "frame_number": 677,
+      "relative_to_first_gravity": -3,
+      "timestamp_ns": 5089433277000,
+      "dt_ms": 33.376,
+      "imu_samples": 7,
+      "native_warming_up": false,
+      "native_gravity_rig_m_s2": null,
+      "gyro_rotation_deg": 0.7560966190787588,
+      "emitter_mode": 1,
+      "exposure_us": 31979,
+      "vo": {
+        "translation_in_previous_left_optical_m": [
+          -0.008970453933080666,
+          -0.004842643079218831,
+          -0.006649610951395483
+        ],
+        "translation_norm_m": 0.012171177492878296,
+        "rotation_vector_in_previous_left_optical_rad": [
+          -0.0019044844386657506,
+          0.012595035721639548,
+          0.0019407608864510956
+        ],
+        "rotation_angle_deg": 0.7382679329897165
+      },
+      "vio": {
+        "translation_in_previous_left_optical_m": [
+          -0.024704465829293545,
+          0.0006752652252160173,
+          0.004045909491371186
+        ],
+        "translation_norm_m": 0.02504268353526606,
+        "rotation_vector_in_previous_left_optical_rad": [
+          -0.0015462301748311578,
+          0.022723128952998363,
+          -0.002933520445989721
+        ],
+        "rotation_angle_deg": 1.315729880649049
+      },
+      "pnp_raw": {
+        "translation_in_previous_left_optical_m": [
+          -0.011380854444466636,
+          -0.0019138686513850338,
+          -0.00585686550132763
+        ],
+        "translation_norm_m": 0.012941777876378967,
+        "rotation_vector_in_previous_left_optical_rad": [
+          -0.0017743893240200828,
+          0.015499160659133081,
+          -0.0011658570343403875
+        ],
+        "rotation_angle_deg": 0.8963295440585923,
+        "flow_matches": 711,
+        "inliers": 361,
+        "median_inlier_reprojection_px": 0.2833132231407919,
+        "native_reprojection_px": {
+          "vo": {
+            "median_all_flow_matches": 2.0578581252107053,
+            "median_pnp_inliers": 1.0599353516204777
+          },
+          "vio": {
+            "median_all_flow_matches": 2.3115113605386113,
+            "median_pnp_inliers": 1.329354961797152
+          }
+        }
+      },
+      "pnp_dot_suppressed": {
+        "translation_in_previous_left_optical_m": [
+          -0.00024208374581815477,
+          -0.0004424725735897132,
+          0.0002667785744313646
+        ],
+        "translation_norm_m": 0.000570576310535308,
+        "rotation_vector_in_previous_left_optical_rad": [
+          -0.00048723338099878987,
+          0.012126447409201643,
+          -0.0007647478892504192
+        ],
+        "rotation_angle_deg": 0.6967340239940394,
+        "flow_matches": 451,
+        "inliers": 409,
+        "median_inlier_reprojection_px": 0.17261192806191908,
+        "native_reprojection_px": {
+          "vo": {
+            "median_all_flow_matches": 0.7641799185050273,
+            "median_pnp_inliers": 0.7114502809052673
+          },
+          "vio": {
+            "median_all_flow_matches": 1.37158589684937,
+            "median_pnp_inliers": 1.3558078045640358
+          }
+        }
+      }
+    },
+    {
+      "frame_number": 678,
+      "relative_to_first_gravity": -2,
+      "timestamp_ns": 5089466653000,
+      "dt_ms": 33.376,
+      "imu_samples": 6,
+      "native_warming_up": false,
+      "native_gravity_rig_m_s2": null,
+      "gyro_rotation_deg": 0.6248271897243212,
+      "emitter_mode": 1,
+      "exposure_us": 31979,
+      "vo": {
+        "translation_in_previous_left_optical_m": [
+          -0.021473359523574063,
+          -0.00027978978392594186,
+          0.009522572070930563
+        ],
+        "translation_norm_m": 0.023491760904579398,
+        "rotation_vector_in_previous_left_optical_rad": [
+          -0.0004077621952905418,
+          0.019242602972498787,
+          0.000651277379343709
+        ],
+        "rotation_angle_deg": 1.1033986072768236
+      },
+      "vio": {
+        "translation_in_previous_left_optical_m": [
+          -0.02009214389904191,
+          -0.0007332221004588409,
+          0.006989250249218423
+        ],
+        "translation_norm_m": 0.021285710703535556,
+        "rotation_vector_in_previous_left_optical_rad": [
+          -0.00116649050240493,
+          0.018999436414354656,
+          -0.001579100449379772
+        ],
+        "rotation_angle_deg": 1.0943836492166699
+      },
+      "pnp_raw": {
+        "translation_in_previous_left_optical_m": [
+          0.00021419558547979605,
+          -0.00022379810098005707,
+          -8.906678443900532e-05
+        ],
+        "translation_norm_m": 0.0003223324850703334,
+        "rotation_vector_in_previous_left_optical_rad": [
+          -8.785426027773233e-05,
+          -0.00021992598251174117,
+          -0.00026177255128862707
+        ],
+        "rotation_angle_deg": 0.020225546301203275,
+        "flow_matches": 735,
+        "inliers": 365,
+        "median_inlier_reprojection_px": 0.11693043979167327,
+        "native_reprojection_px": {
+          "vo": {
+            "median_all_flow_matches": 1.6609916605207047,
+            "median_pnp_inliers": 1.9165797962524476
+          },
+          "vio": {
+            "median_all_flow_matches": 1.2687098736283529,
+            "median_pnp_inliers": 1.4589648803725794
+          }
+        }
+      },
+      "pnp_dot_suppressed": {
+        "translation_in_previous_left_optical_m": [
+          -2.262322247267233e-05,
+          -8.763199571317859e-05,
+          0.00015506756613294258
+        ],
+        "translation_norm_m": 0.00017954700480408216,
+        "rotation_vector_in_previous_left_optical_rad": [
+          -0.0005650822822047666,
+          0.011291000946597206,
+          0.0009871906013379154
+        ],
+        "rotation_angle_deg": 0.6502012447372028,
+        "flow_matches": 433,
+        "inliers": 378,
+        "median_inlier_reprojection_px": 0.24258191413486802,
+        "native_reprojection_px": {
+          "vo": {
+            "median_all_flow_matches": 0.7996959805242124,
+            "median_pnp_inliers": 0.7188828396859791
+          },
+          "vio": {
+            "median_all_flow_matches": 0.9486993785501501,
+            "median_pnp_inliers": 0.85479868630632
+          }
+        }
+      }
+    },
+    {
+      "frame_number": 679,
+      "relative_to_first_gravity": -1,
+      "timestamp_ns": 5089500029000,
+      "dt_ms": 33.376,
+      "imu_samples": 7,
+      "native_warming_up": false,
+      "native_gravity_rig_m_s2": null,
+      "gyro_rotation_deg": 0.8134437916311035,
+      "emitter_mode": 1,
+      "exposure_us": 31979,
+      "vo": {
+        "translation_in_previous_left_optical_m": [
+          -0.011506402429317114,
+          0.002819389072724852,
+          0.003916166337678045
+        ],
+        "translation_norm_m": 0.012477283774650546,
+        "rotation_vector_in_previous_left_optical_rad": [
+          0.0015671719641097836,
+          0.020701407967444116,
+          -0.0009700030441053309
+        ],
+        "rotation_angle_deg": 1.1907949150892296
+      },
+      "vio": {
+        "translation_in_previous_left_optical_m": [
+          -0.019192454773320086,
+          0.0008584706408991368,
+          0.001389384747351349
+        ],
+        "translation_norm_m": 0.019261819281765555,
+        "rotation_vector_in_previous_left_optical_rad": [
+          0.0016877160340525593,
+          0.020444330828552126,
+          0.0023493289311867414
+        ],
+        "rotation_angle_deg": 1.183041161549018
+      },
+      "pnp_raw": {
+        "translation_in_previous_left_optical_m": [
+          -0.013871639686587639,
+          0.001489195643350375,
+          -0.006432794663534959
+        ],
+        "translation_norm_m": 0.01536297296885895,
+        "rotation_vector_in_previous_left_optical_rad": [
+          0.0009583520749622386,
+          0.0187898143118117,
+          0.0027647573899867214
+        ],
+        "rotation_angle_deg": 1.0895533979766636,
+        "flow_matches": 641,
+        "inliers": 277,
+        "median_inlier_reprojection_px": 0.29846357860515926,
+        "native_reprojection_px": {
+          "vo": {
+            "median_all_flow_matches": 3.1595361595516556,
+            "median_pnp_inliers": 0.8848851123828428
+          },
+          "vio": {
+            "median_all_flow_matches": 2.0650975540991756,
+            "median_pnp_inliers": 0.571361138968499
+          }
+        }
+      },
+      "pnp_dot_suppressed": {
+        "translation_in_previous_left_optical_m": [
+          -0.00015750871662434664,
+          -0.00020109989676377006,
+          0.0010329753667654973
+        ],
+        "translation_norm_m": 0.00106409034984599,
+        "rotation_vector_in_previous_left_optical_rad": [
+          0.0014508321669790152,
+          0.014754256795808723,
+          0.002341148164382604
+        ],
+        "rotation_angle_deg": 0.8599598011477974,
+        "flow_matches": 418,
+        "inliers": 366,
+        "median_inlier_reprojection_px": 0.20042125315675088,
+        "native_reprojection_px": {
+          "vo": {
+            "median_all_flow_matches": 0.8849954541555596,
+            "median_pnp_inliers": 0.8368335965898109
+          },
+          "vio": {
+            "median_all_flow_matches": 0.6169006054620132,
+            "median_pnp_inliers": 0.5100824072163173
+          }
+        }
+      }
+    },
+    {
+      "frame_number": 680,
+      "relative_to_first_gravity": 0,
+      "timestamp_ns": 5089533405000,
+      "dt_ms": 33.376,
+      "imu_samples": 7,
+      "native_warming_up": false,
+      "native_gravity_rig_m_s2": [
+        -0.486318975687027,
+        9.614596366882324,
+        1.8865717649459839
+      ],
+      "gyro_rotation_deg": 1.0068744739076587,
+      "emitter_mode": 1,
+      "exposure_us": 31979,
+      "vo": {
+        "translation_in_previous_left_optical_m": [
+          0.0014449580007645034,
+          0.0010528761954680748,
+          0.003848771276881726
+        ],
+        "translation_norm_m": 0.004243759211914181,
+        "rotation_vector_in_previous_left_optical_rad": [
+          0.0036471405129012437,
+          0.015444658569624146,
+          0.003987906819714384
+        ],
+        "rotation_angle_deg": 0.9375216381651124
+      },
+      "vio": {
+        "translation_in_previous_left_optical_m": [
+          -0.026518468249648652,
+          0.009022442733730401,
+          0.010811399514067722
+        ],
+        "translation_norm_m": 0.030025322490255652,
+        "rotation_vector_in_previous_left_optical_rad": [
+          0.006254512281466494,
+          0.023708660338510924,
+          0.006515729697870134
+        ],
+        "rotation_angle_deg": 1.453636081532298
+      },
+      "pnp_raw": {
+        "translation_in_previous_left_optical_m": [
+          0.0012197828910472364,
+          -0.000465347418609347,
+          0.000312212293580866
+        ],
+        "translation_norm_m": 0.0013423468395168821,
+        "rotation_vector_in_previous_left_optical_rad": [
+          0.0023866117149459964,
+          0.01685361223379775,
+          0.001961270586832531
+        ],
+        "rotation_angle_deg": 0.9817272658907381,
+        "flow_matches": 594,
+        "inliers": 273,
+        "median_inlier_reprojection_px": 0.26250655985450216,
+        "native_reprojection_px": {
+          "vo": {
+            "median_all_flow_matches": 1.8637554861235324,
+            "median_pnp_inliers": 0.49026781819075743
+          },
+          "vio": {
+            "median_all_flow_matches": 2.384871158506697,
+            "median_pnp_inliers": 0.739498339092532
+          }
+        }
+      },
+      "pnp_dot_suppressed": {
+        "translation_in_previous_left_optical_m": [
+          2.9826834367757494e-05,
+          -0.0006495341941339407,
+          -0.0002787380603989583
+        ],
+        "translation_norm_m": 0.000707445556712743,
+        "rotation_vector_in_previous_left_optical_rad": [
+          0.002199376099227391,
+          0.0171531163098694,
+          0.0018199732224971961
+        ],
+        "rotation_angle_deg": 0.9963190050427231,
+        "flow_matches": 471,
+        "inliers": 433,
+        "median_inlier_reprojection_px": 0.20969510427818502,
+        "native_reprojection_px": {
+          "vo": {
+            "median_all_flow_matches": 0.5025369073910253,
+            "median_pnp_inliers": 0.47714221058831946
+          },
+          "vio": {
+            "median_all_flow_matches": 0.712273215121473,
+            "median_pnp_inliers": 0.6388499570748881
+          }
+        }
+      }
+    },
+    {
+      "frame_number": 681,
+      "relative_to_first_gravity": 1,
+      "timestamp_ns": 5089566781000,
+      "dt_ms": 33.376,
+      "imu_samples": 6,
+      "native_warming_up": false,
+      "native_gravity_rig_m_s2": [
+        -0.6302295327186584,
+        9.63205623626709,
+        1.7499797344207764
+      ],
+      "gyro_rotation_deg": 1.1308005355916289,
+      "emitter_mode": 1,
+      "exposure_us": 31979,
+      "vo": {
+        "translation_in_previous_left_optical_m": [
+          -0.004038823059745193,
+          -0.0006506302243150367,
+          0.0012796758488305084
+        ],
+        "translation_norm_m": 0.004286371621173535,
+        "rotation_vector_in_previous_left_optical_rad": [
+          -0.0004548961399173188,
+          0.021000847740168176,
+          0.001591982521327693
+        ],
+        "rotation_angle_deg": 1.206993691736856
+      },
+      "vio": {
+        "translation_in_previous_left_optical_m": [
+          0.04635437951309116,
+          0.022112190019226048,
+          -0.04694573418186967
+        ],
+        "translation_norm_m": 0.06958145877577454,
+        "rotation_vector_in_previous_left_optical_rad": [
+          0.012554309784579179,
+          0.028240763800128934,
+          -0.009617122211130084
+        ],
+        "rotation_angle_deg": 1.8545082366866288
+      },
+      "pnp_raw": {
+        "translation_in_previous_left_optical_m": [
+          -0.0021576132900958307,
+          -0.0013507519336834126,
+          -0.00047505151322053155
+        ],
+        "translation_norm_m": 0.00258949798921736,
+        "rotation_vector_in_previous_left_optical_rad": [
+          -0.0006587905471368994,
+          0.020954503827083557,
+          -0.0002830754332158781
+        ],
+        "rotation_angle_deg": 1.2013073259388027,
+        "flow_matches": 566,
+        "inliers": 308,
+        "median_inlier_reprojection_px": 0.31132225085153276,
+        "native_reprojection_px": {
+          "vo": {
+            "median_all_flow_matches": 1.084871917577714,
+            "median_pnp_inliers": 0.4476919077346422
+          },
+          "vio": {
+            "median_all_flow_matches": 14.535899364835117,
+            "median_pnp_inliers": 11.57047330455812
+          }
+        }
+      },
+      "pnp_dot_suppressed": {
+        "translation_in_previous_left_optical_m": [
+          -0.00024527435609706207,
+          -0.0007366393508460793,
+          0.00029933181200740187
+        ],
+        "translation_norm_m": 0.0008321037054678918,
+        "rotation_vector_in_previous_left_optical_rad": [
+          -0.000310965719795254,
+          0.020013269120893726,
+          0.00021746293302485993
+        ],
+        "rotation_angle_deg": 1.146881949823106,
+        "flow_matches": 485,
+        "inliers": 435,
+        "median_inlier_reprojection_px": 0.2744593558650577,
+        "native_reprojection_px": {
+          "vo": {
+            "median_all_flow_matches": 0.5193104114862747,
+            "median_pnp_inliers": 0.47337889926684784
+          },
+          "vio": {
+            "median_all_flow_matches": 11.379700636662436,
+            "median_pnp_inliers": 11.070949924253641
+          }
+        }
+      }
+    },
+    {
+      "frame_number": 682,
+      "relative_to_first_gravity": 2,
+      "timestamp_ns": 5089600157000,
+      "dt_ms": 33.376,
+      "imu_samples": 7,
+      "native_warming_up": false,
+      "native_gravity_rig_m_s2": [
+        -0.6636785268783569,
+        9.620467185974121,
+        1.8006311655044556
+      ],
+      "gyro_rotation_deg": 1.2183229951909795,
+      "emitter_mode": 1,
+      "exposure_us": 31979,
+      "vo": {
+        "translation_in_previous_left_optical_m": [
+          -0.0015853633520169165,
+          -0.0027121357464918163,
+          0.0013793206474124312
+        ],
+        "translation_norm_m": 0.0034309740182192116,
+        "rotation_vector_in_previous_left_optical_rad": [
+          -0.004532981108024895,
+          0.02076341065817965,
+          0.00048632394796010656
+        ],
+        "rotation_angle_deg": 1.2179951455830493
+      },
+      "vio": {
+        "translation_in_previous_left_optical_m": [
+          0.023539978806503967,
+          -0.006492275591309081,
+          -0.016465261793342782
+        ],
+        "translation_norm_m": 0.02945140218202653,
+        "rotation_vector_in_previous_left_optical_rad": [
+          -0.006308945716074948,
+          0.015582532009922717,
+          -0.00060095172764364
+        ],
+        "rotation_angle_deg": 0.9638288517196851
+      },
+      "pnp_raw": {
+        "translation_in_previous_left_optical_m": [
+          -0.0013138608256951655,
+          -0.0008589152197853921,
+          0.0035314823077718578
+        ],
+        "translation_norm_m": 0.003864625844008837,
+        "rotation_vector_in_previous_left_optical_rad": [
+          -0.0039258156906193005,
+          0.021124797620795582,
+          -0.00025250351970575635
+        ],
+        "rotation_angle_deg": 1.2311700001866754,
+        "flow_matches": 594,
+        "inliers": 319,
+        "median_inlier_reprojection_px": 0.2805987506803644,
+        "native_reprojection_px": {
+          "vo": {
+            "median_all_flow_matches": 0.8183382431388497,
+            "median_pnp_inliers": 0.31045031725766636
+          },
+          "vio": {
+            "median_all_flow_matches": 4.739854867560675,
+            "median_pnp_inliers": 1.6164306469876415
+          }
+        }
+      },
+      "pnp_dot_suppressed": {
+        "translation_in_previous_left_optical_m": [
+          -0.0011595880184589195,
+          -0.00043935256757397025,
+          0.003086188531376376
+        ],
+        "translation_norm_m": 0.003325993791693905,
+        "rotation_vector_in_previous_left_optical_rad": [
+          -0.003777114117518165,
+          0.02092095468747712,
+          -9.217076770154034e-05
+        ],
+        "rotation_angle_deg": 1.2180730098925072,
+        "flow_matches": 494,
+        "inliers": 432,
+        "median_inlier_reprojection_px": 0.29907079866251385,
+        "native_reprojection_px": {
+          "vo": {
+            "median_all_flow_matches": 0.37227827352898374,
+            "median_pnp_inliers": 0.3301990703283748
+          },
+          "vio": {
+            "median_all_flow_matches": 1.70406244617743,
+            "median_pnp_inliers": 1.5554908366631808
+          }
+        }
+      }
+    },
+    {
+      "frame_number": 683,
+      "relative_to_first_gravity": 3,
+      "timestamp_ns": 5089633533000,
+      "dt_ms": 33.376,
+      "imu_samples": 7,
+      "native_warming_up": false,
+      "native_gravity_rig_m_s2": [
+        -0.7150391340255737,
+        9.612595558166504,
+        1.8228681087493896
+      ],
+      "gyro_rotation_deg": 1.0539920553742246,
+      "emitter_mode": 1,
+      "exposure_us": 31979,
+      "vo": {
+        "translation_in_previous_left_optical_m": [
+          0.0006241138780695841,
+          0.004551555860293994,
+          0.012732218870692756
+        ],
+        "translation_norm_m": 0.01353571484087192,
+        "rotation_vector_in_previous_left_optical_rad": [
+          -0.001118656290638649,
+          0.018176780293596317,
+          -0.0025444991202841793
+        ],
+        "rotation_angle_deg": 1.053558946456069
+      },
+      "vio": {
+        "translation_in_previous_left_optical_m": [
+          0.00031566687718366797,
+          -0.0015809460809375108,
+          0.007848558462947568
+        ],
+        "translation_norm_m": 0.008012421983051595,
+        "rotation_vector_in_previous_left_optical_rad": [
+          -0.003656691424348711,
+          0.018756743589262163,
+          -0.0018069212749657333
+        ],
+        "rotation_angle_deg": 1.0997981020095269
+      },
+      "pnp_raw": {
+        "translation_in_previous_left_optical_m": [
+          0.0003927112686367318,
+          -0.0008791108927487683,
+          -0.0004135770838645221
+        ],
+        "translation_norm_m": 0.001047904626653442,
+        "rotation_vector_in_previous_left_optical_rad": [
+          -0.003840064780516685,
+          0.017179509608537327,
+          -0.0005120931795070249
+        ],
+        "rotation_angle_deg": 1.009030387428314,
+        "flow_matches": 611,
+        "inliers": 316,
+        "median_inlier_reprojection_px": 0.2365666499590247,
+        "native_reprojection_px": {
+          "vo": {
+            "median_all_flow_matches": 1.5627547618827207,
+            "median_pnp_inliers": 0.5165491926429229
+          },
+          "vio": {
+            "median_all_flow_matches": 1.3912426479399298,
+            "median_pnp_inliers": 0.5865022750082887
+          }
+        }
+      },
+      "pnp_dot_suppressed": {
+        "translation_in_previous_left_optical_m": [
+          -0.0006606921274162121,
+          -0.0007275637040151951,
+          0.00140835285153641
+        ],
+        "translation_norm_m": 0.001717358665235893,
+        "rotation_vector_in_previous_left_optical_rad": [
+          -0.003692670961948959,
+          0.01743693460015174,
+          -0.0006503003832405973
+        ],
+        "rotation_angle_deg": 1.0218994174817047,
+        "flow_matches": 507,
+        "inliers": 441,
+        "median_inlier_reprojection_px": 0.17414518370453605,
+        "native_reprojection_px": {
+          "vo": {
+            "median_all_flow_matches": 0.5587369869722586,
+            "median_pnp_inliers": 0.47253825686598694
+          },
+          "vio": {
+            "median_all_flow_matches": 0.6618806077949454,
+            "median_pnp_inliers": 0.6126384032535603
+          }
+        }
+      }
+    },
+    {
+      "frame_number": 684,
+      "relative_to_first_gravity": 4,
+      "timestamp_ns": 5089666909000,
+      "dt_ms": 33.376,
+      "imu_samples": 6,
+      "native_warming_up": false,
+      "native_gravity_rig_m_s2": [
+        -0.7050266265869141,
+        9.6143798828125,
+        1.8173573017120361
+      ],
+      "gyro_rotation_deg": 0.9895553759563104,
+      "emitter_mode": 1,
+      "exposure_us": 31979,
+      "vo": {
+        "translation_in_previous_left_optical_m": [
+          -0.016865493505502507,
+          -0.0022078293539762894,
+          0.011523308092676482
+        ],
+        "translation_norm_m": 0.02054521869046835,
+        "rotation_vector_in_previous_left_optical_rad": [
+          -0.0013876369103666209,
+          0.0214742573162771,
+          0.002573450146376618
+        ],
+        "rotation_angle_deg": 1.241735713371689
+      },
+      "vio": {
+        "translation_in_previous_left_optical_m": [
+          0.002158297662301327,
+          0.007319141173029972,
+          -0.0008851362642825094
+        ],
+        "translation_norm_m": 0.007681897064930375,
+        "rotation_vector_in_previous_left_optical_rad": [
+          -0.00040528037157296017,
+          0.013249432922146906,
+          0.0035500158489311408
+        ],
+        "rotation_angle_deg": 0.7862566392919701
+      },
+      "pnp_raw": {
+        "translation_in_previous_left_optical_m": [
+          0.0012183848713529972,
+          -0.0013006675190694586,
+          0.0001702380620312742
+        ],
+        "translation_norm_m": 0.0017903012840492305,
+        "rotation_vector_in_previous_left_optical_rad": [
+          -0.0028634745882205772,
+          0.01669119485832643,
+          0.000820248825935489
+        ],
+        "rotation_angle_deg": 0.9714436150147069,
+        "flow_matches": 637,
+        "inliers": 307,
+        "median_inlier_reprojection_px": 0.25274833566556265,
+        "native_reprojection_px": {
+          "vo": {
+            "median_all_flow_matches": 3.6820107628319483,
+            "median_pnp_inliers": 0.7377170865897944
+          },
+          "vio": {
+            "median_all_flow_matches": 2.5684571755245433,
+            "median_pnp_inliers": 1.262159829409559
+          }
+        }
+      },
+      "pnp_dot_suppressed": {
+        "translation_in_previous_left_optical_m": [
+          0.00047040088145205403,
+          -0.0007340744961513548,
+          0.0005650449267474678
+        ],
+        "translation_norm_m": 0.0010389504918011186,
+        "rotation_vector_in_previous_left_optical_rad": [
+          -0.002547698175364713,
+          0.01655327323257293,
+          0.001197988478706836
+        ],
+        "rotation_angle_deg": 0.9620519257410883,
+        "flow_matches": 499,
+        "inliers": 435,
+        "median_inlier_reprojection_px": 0.22600865367096667,
+        "native_reprojection_px": {
+          "vo": {
+            "median_all_flow_matches": 0.7040289466147257,
+            "median_pnp_inliers": 0.6299224174110019
+          },
+          "vio": {
+            "median_all_flow_matches": 1.1840021913741627,
+            "median_pnp_inliers": 1.080082722111579
+          }
+        }
+      }
+    }
+  ],
+  "device_clock_physical_replays": [
+    {
+      "path": ".local/runs/d455-usb3-20261125T231126Z/guided-motion-6GUFJaRN/tracking-hardware/vio-poses.jsonl",
+      "poses_sha256": "08af3d7d908efa10c63c1f36469d85f3d7d45a4dd6d886378fc70e603495ef45",
+      "frames": 1016,
+      "frames_with_gravity": 337,
+      "first_gravity_frame_number": 680,
+      "max_relative_step_m": 0.08482589205109893
+    },
+    {
+      "path": ".local/runs/d455-usb3-20261125T231126Z/passive-marked-nasU5pz8/tracking-hardware/vio-poses.jsonl",
+      "poses_sha256": "aa73edebc3e522d3cd91b5103b1b7c1ffb396fe408d7425b9ea7e5b5be3aee4a",
+      "frames": 1172,
+      "frames_with_gravity": 0,
+      "first_gravity_frame_number": null,
+      "max_relative_step_m": 0.00562794777181634
+    },
+    {
+      "path": ".local/runs/d455-usb3-20261125T231126Z/passive-startup-check-20261125T233839Z/full-duration/tracking-hardware/vio-poses.jsonl",
+      "poses_sha256": "31be509f5212328a016d0e6fed0614c6729d9bc4bee3136e14bc42bdba1a6ba7",
+      "frames": 1171,
+      "frames_with_gravity": 0,
+      "first_gravity_frame_number": null,
+      "max_relative_step_m": 0.0004003106301663988
+    },
+    {
+      "path": ".local/runs/d455-usb3-20261125T231126Z/stationary-imu/tracking-hardware/vio-poses.jsonl",
+      "poses_sha256": "47de835aedab3b89bf6ec49bed2af81015c2f5e13e3d4f5d4420692b8c024dae",
+      "frames": 1321,
+      "frames_with_gravity": 0,
+      "first_gravity_frame_number": null,
+      "max_relative_step_m": 0.0006298196305482887
+    },
+    {
+      "path": ".local/runs/oak-ff-20261125T234916Z/exposure-retest/10ms-iso100/tracking-hardware/vio-poses.jsonl",
+      "poses_sha256": "390ae17302f374d0381896f735905c5e4001d7f034dad1917c1a9a0410a15dfe",
+      "frames": 483,
+      "frames_with_gravity": 0,
+      "first_gravity_frame_number": null,
+      "max_relative_step_m": 0.00028357548595991494
+    },
+    {
+      "path": ".local/runs/oak-ff-20261125T234916Z/exposure-retest/5ms-iso200/tracking-hardware/vio-poses.jsonl",
+      "poses_sha256": "ebd59990e8e5189a8e8ccdc540e08b2d3525f71b7b30acd4631cc5c7aae081f7",
+      "frames": 403,
+      "frames_with_gravity": 0,
+      "first_gravity_frame_number": null,
+      "max_relative_step_m": 0.0005325029869532441
+    },
+    {
+      "path": ".local/runs/oak-ff-20261125T234916Z/guided-motion-adjusted-E4x3dJuT/tracking-hardware/vio-poses.jsonl",
+      "poses_sha256": "1343db0f885cd790a13c3fbbb9779771391746e35284945d294e40e6b55ee419",
+      "frames": 1233,
+      "frames_with_gravity": 0,
+      "first_gravity_frame_number": null,
+      "max_relative_step_m": 0.008210157421789844
+    },
+    {
+      "path": ".local/runs/oak-ff-20261125T234916Z/guided-motion-vcHkdNAm/tracking-hardware/vio-poses.jsonl",
+      "poses_sha256": "e27076c8b154c54419fd95181c3595203243757f939f95a903a437267a95cbbc",
+      "frames": 1215,
+      "frames_with_gravity": 0,
+      "first_gravity_frame_number": null,
+      "max_relative_step_m": 0.00708124218657112
+    },
+    {
+      "path": ".local/runs/oak-ff-20261125T234916Z/stationary/tracking-hardware/vio-poses.jsonl",
+      "poses_sha256": "2da5ea1519f10fce9a3e3e87265447833a22e6fa259eb31b844d01e4510d5e4a",
+      "frames": 1242,
+      "frames_with_gravity": 0,
+      "first_gravity_frame_number": null,
+      "max_relative_step_m": 0.0007507473939081708
+    },
+    {
+      "path": ".local/runs/oak-ff97-20261126T003835Z/guided-motion-bn2iRtRk/tracking-hardware/vio-poses.jsonl",
+      "poses_sha256": "6ec7cc2f1b3b1ca3a24a52ef181dfb9d1131df7fedeb8c7d8fa534858451555f",
+      "frames": 1200,
+      "frames_with_gravity": 0,
+      "first_gravity_frame_number": null,
+      "max_relative_step_m": 0.011001593693666694
+    },
+    {
+      "path": ".local/runs/oak-ff97-20261126T003835Z/guided-motion-wsB4BjX4/tracking-hardware/vio-poses.jsonl",
+      "poses_sha256": "ef7ee57f2b0b331f0c7aaadbfad0b919542bdeb5a0783038c9bbaa1163212c68",
+      "frames": 760,
+      "frames_with_gravity": 0,
+      "first_gravity_frame_number": null,
+      "max_relative_step_m": 0.006310554313239373
+    },
+    {
+      "path": ".local/runs/oak-ff97-20261126T003835Z/stationary-auto-fsync/tracking-hardware/vio-poses.jsonl",
+      "poses_sha256": "c28e65a8a978d1d646b38ee70ab8a7e99daa0aab363e41e4642569ca634a9781",
+      "frames": 900,
+      "frames_with_gravity": 0,
+      "first_gravity_frame_number": null,
+      "max_relative_step_m": 0.0015249317494333708
+    },
+    {
+      "path": ".local/runs/zed2i-20261126T033411Z/guided-motion-Ch3BfLm1/tracking-hardware/vio-poses.jsonl",
+      "poses_sha256": "4d3dd240a3e997ed145028d2c8e262cf22dd86d505ab009fb5ec718bf96e04b5",
+      "frames": 1201,
+      "frames_with_gravity": 0,
+      "first_gravity_frame_number": null,
+      "max_relative_step_m": 0.011201195145329596
+    },
+    {
+      "path": ".local/runs/zed2i-20261126T033411Z/native-stationary/tracking-hardware/vio-poses.jsonl",
+      "poses_sha256": "dfd1fec4b8a7fce47bb3d54ff19e6aafa29616d755caa9330073a5bd0ca4b4b9",
+      "frames": 121,
+      "frames_with_gravity": 0,
+      "first_gravity_frame_number": null,
+      "max_relative_step_m": 0.000280485031791846
+    },
+    {
+      "path": ".local/runs/zed2i-20261126T033411Z/native-stationary-40s/tracking-hardware/vio-poses.jsonl",
+      "poses_sha256": "f37c666daa64b548e20805ef32da9572f43d8ed07a374a17130384965c7a57d3",
+      "frames": 1200,
+      "frames_with_gravity": 0,
+      "first_gravity_frame_number": null,
+      "max_relative_step_m": 0.0005156503986239115
+    }
+  ]
+}

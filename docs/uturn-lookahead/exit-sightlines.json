@@ -1,0 +1,187 @@
+{
+  "method": "Calibrated RGB projection of surveyed half-height cone centers at recorded poses, with 0.15\u20134.5 m optical depth and positive chassis X. The two exit markers are the first two outer cones after the outgoing tangent. From first tangent crossing through the nose (0.5 m) or first zero speed request (1.0 m). Counts are geometric and do not model cone occlusion, detection or steering responses.",
+  "runs": [
+    {
+      "end": "east",
+      "lookahead_m": 0.5,
+      "run": ".local/runs/autonomy-20261130T121315Z-78djk7yn",
+      "exit_cones": [
+        {
+          "row": "left outer",
+          "index": 48,
+          "xy": [
+            32.8826677694075,
+            0.6864872076909647
+          ],
+          "endpoint_chassis_x_m": 0.9427254106179633
+        },
+        {
+          "row": "left outer",
+          "index": 49,
+          "xy": [
+            33.92691387857135,
+            1.0907049942043407
+          ],
+          "endpoint_chassis_x_m": 0.9566652944182583
+        }
+      ],
+      "endpoint": "nose",
+      "capture": 375,
+      "progress_deg": 89.52728008197224,
+      "views": {
+        "recorded": {
+          "pan_deg": 58.959820598771856,
+          "outer_after_tangent": 2,
+          "far_half_outer_arc": 2
+        },
+        "full_inward": {
+          "pan_deg": 59.99999999999999,
+          "outer_after_tangent": 2,
+          "far_half_outer_arc": 2
+        }
+      },
+      "first_exit_marker": {
+        "recorded": {
+          "capture": 360,
+          "progress_deg": 54.372183366417495
+        },
+        "full_inward": {
+          "capture": 360,
+          "progress_deg": 54.372183366417495
+        }
+      }
+    },
+    {
+      "end": "east",
+      "lookahead_m": 1.0,
+      "run": ".local/runs/autonomy-20261130T122632Z-1p0xu3e4",
+      "exit_cones": [
+        {
+          "row": "left outer",
+          "index": 48,
+          "xy": [
+            32.8826677694075,
+            0.6864872076909647
+          ],
+          "endpoint_chassis_x_m": -1.6194347274885041
+        },
+        {
+          "row": "left outer",
+          "index": 49,
+          "xy": [
+            33.92691387857135,
+            1.0907049942043407
+          ],
+          "endpoint_chassis_x_m": -0.5984612880493285
+        }
+      ],
+      "endpoint": "first zero command",
+      "capture": 344,
+      "progress_deg": 22.412657928115078,
+      "views": {
+        "recorded": {
+          "pan_deg": 45.98543379732832,
+          "outer_after_tangent": 0,
+          "far_half_outer_arc": 7
+        },
+        "full_inward": {
+          "pan_deg": 59.99999999999999,
+          "outer_after_tangent": 0,
+          "far_half_outer_arc": 7
+        }
+      },
+      "first_exit_marker": {}
+    },
+    {
+      "end": "west",
+      "lookahead_m": 0.5,
+      "run": ".local/runs/autonomy-20261130T121315Z-jwmsuyrs",
+      "exit_cones": [
+        {
+          "row": "left outer",
+          "index": 2,
+          "xy": [
+            -5.157599331462928,
+            -4.529070731113565
+          ],
+          "endpoint_chassis_x_m": 1.0642462245964335
+        },
+        {
+          "row": "left outer",
+          "index": 3,
+          "xy": [
+            -4.324288030168041,
+            -3.7468904173936366
+          ],
+          "endpoint_chassis_x_m": 0.9069488704954122
+        }
+      ],
+      "endpoint": "nose",
+      "capture": 373,
+      "progress_deg": 89.4783642233607,
+      "views": {
+        "recorded": {
+          "pan_deg": -58.92501594071395,
+          "outer_after_tangent": 2,
+          "far_half_outer_arc": 2
+        },
+        "full_inward": {
+          "pan_deg": -59.99999999999999,
+          "outer_after_tangent": 2,
+          "far_half_outer_arc": 2
+        }
+      },
+      "first_exit_marker": {
+        "recorded": {
+          "capture": 354,
+          "progress_deg": 42.76182885998096
+        },
+        "full_inward": {
+          "capture": 354,
+          "progress_deg": 42.76182885998096
+        }
+      }
+    },
+    {
+      "end": "west",
+      "lookahead_m": 1.0,
+      "run": ".local/runs/autonomy-20261130T122632Z-rc64t1tl",
+      "exit_cones": [
+        {
+          "row": "left outer",
+          "index": 2,
+          "xy": [
+            -5.157599331462928,
+            -4.529070731113565
+          ],
+          "endpoint_chassis_x_m": -0.23022423115167479
+        },
+        {
+          "row": "left outer",
+          "index": 3,
+          "xy": [
+            -4.324288030168041,
+            -3.7468904173936366
+          ],
+          "endpoint_chassis_x_m": -1.3159489067002346
+        }
+      ],
+      "endpoint": "first zero command",
+      "capture": 343,
+      "progress_deg": 21.388415132069568,
+      "views": {
+        "recorded": {
+          "pan_deg": -48.132835782915826,
+          "outer_after_tangent": 0,
+          "far_half_outer_arc": 7
+        },
+        "full_inward": {
+          "pan_deg": -59.99999999999999,
+          "outer_after_tangent": 0,
+          "far_half_outer_arc": 6
+        }
+      },
+      "first_exit_marker": {}
+    }
+  ]
+}
