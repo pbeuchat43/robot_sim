@@ -6,28 +6,30 @@ import io
 import json
 import math
 from pathlib import Path
+from runpy import run_path
 import tempfile
 from types import SimpleNamespace
 import unittest
 
 from gamepad import Gamepad
 from manual_ipc import MAX_STEERING_RAD, write_camera
-import run
 from view import Driver, Gtk, keyboard_command, read_snapshot
 
 
 class LocalInputs(unittest.TestCase):
     def test_launcher_speed_and_grip(self):
-        settings = run.parse_args([])
+        # The manual and autonomy launchers are both named run.py.
+        parse_args = run_path(str(Path(__file__).with_name("run.py")))["parse_args"]
+        settings = parse_args([])
         self.assertEqual((settings.max_speed, settings.grip), (5., .8))
         for speed,grip in ((1.,0.), (5.,1.), (2.5,.3)):
-            settings = run.parse_args(['--max-speed',str(speed),'--grip',str(grip)])
+            settings = parse_args(['--max-speed',str(speed),'--grip',str(grip)])
             self.assertEqual((settings.max_speed, settings.grip), (speed,grip))
         for option,value in (('--max-speed','0'),('--max-speed','5.01'),('--max-speed','nan'),
                              ('--grip','-.001'),('--grip','1.01'),('--grip','nan')):
             with self.subTest(option=option,value=value), contextlib.redirect_stderr(io.StringIO()):
                 with self.assertRaises(SystemExit):
-                    run.parse_args([option,value])
+                    parse_args([option,value])
 
     def test_full_throttle_grip_changes_and_focus_release_share_command_snapshot(self):
         with tempfile.TemporaryDirectory() as tmp:

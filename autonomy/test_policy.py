@@ -50,7 +50,7 @@ class PolicyTests(unittest.TestCase):
 
     def test_straight_and_curved_have_signed_steering_and_speed(self):
         for radius, sign in ((None,0),(4.,1),(-4.,-1)):
-            p = Policy()
+            p = Policy(speed_m_s=.5)
             pts=corridor(radius)
             reply=p.step((0.,0.,0.),pts)
             self.assertEqual(reply["speed_m_s"],.5,reply)
@@ -63,7 +63,7 @@ class PolicyTests(unittest.TestCase):
             self.assertEqual(reply["path"][0],[-.16,0.])
 
     def test_odometry_preserves_ids_then_stops_and_recovers(self):
-        p=Policy()
+        p=Policy(speed_m_s=.5)
         obs=np.asarray(corridor())
         first=p.step((0.,0.,0.),obs)
         ids={r["id"] for r in first["tracks"]}

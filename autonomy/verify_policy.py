@@ -669,7 +669,8 @@ def validate_decision(row, cruise_speed=CRUISE, adaptive=PARAMS.modes.adaptive, 
         speed, steer, intended_speed, intended_steer = values
         positions = track_positions(p["tracks"])
         lookahead = LOOKAHEAD
-        if "adaptive" in p or adaptive or cruise_speed != CRUISE:
+        # Historical decisions without speed metadata came from the fixed 0.5 m/s planner.
+        if "adaptive" in p or adaptive or cruise_speed != .5:
             if p["adaptive"] is not adaptive or not close(p["cruise_speed_m_s"],cruise_speed):
                 return False
             if dt is not None and (adaptive or "control_dt_s" in p) and not close(p["control_dt_s"],dt):

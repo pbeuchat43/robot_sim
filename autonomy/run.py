@@ -31,6 +31,15 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 
 
+def effective_vio_motion(args):
+    """Only current VIO uses the configured motion screen by default."""
+    if getattr(args, "vio_motion", None) is not None:
+        return args.vio_motion
+    if args.odometry == "vio" and getattr(args, "policy_version", "current") == "current":
+        return PARAMS.modes.vio_motion
+    return "raw"
+
+
 def handling_arguments(args, folder):
     """Keep intervention timing and ground truth on the renderer side of the socket."""
     recover = getattr(args, "auto_recover", False)
@@ -52,7 +61,7 @@ def handling_arguments(args, folder):
     if not recover and not event:
         return [], []
     if (args.odometry != "vio" or args.camera_model == "generic" or
-            (getattr(args, "vio_motion", None) or PARAMS.modes.vio_motion) != "screened" or args.policy_version != "current"):
+            effective_vio_motion(args) != "screened" or args.policy_version != "current"):
         raise ValueError("reposition experiments require the current policy, calibrated RGB-D and screened VIO")
     controller = ["--auto-recover"] if recover else []
     if not event:
@@ -127,11 +136,9 @@ def run(args, folder):
     offset_mode = getattr(args, "offset_mode", PARAMS.modes.offset_mode)
     pan_rule = getattr(args, "pan_rule", PARAMS.modes.pan_rule)
     moving_mount = pan_enabled(pan_rule, PARAMS.pan.search_cycles)
-    vio_motion = getattr(args,"vio_motion",None) or (PARAMS.modes.vio_motion if args.odometry=="vio" and variant=="current" else "raw")
+    vio_motion = effective_vio_motion(args)
     baseline = None
-    if variant == "original":
-        baseline = subprocess.check_output(["git","-C",ROOT,"show",BASELINE_REVISION+":autonomy/policy.py"])
-    elif variant in ("before-split", "before-unified"):
+    if variant in ("original", "before-split", "before-unified"):
         baseline = gzip.decompress(SURVEY.with_name(f"policy-{variant}.py.gz").read_bytes())
     if baseline is not None:
         (folder/"original_policy.py").write_bytes(baseline)
@@ -249,7 +256,8 @@ def run(args, folder):
 
 def default_frames(course, fps, speed_m_s, adaptive, plant):
     if course == "bend":
-        return 150
+        # Allow travel to the 5 m scoring point plus start-up and acceleration time.
+        return math.ceil((5.0 / speed_m_s + 2.5) * fps)
     if course in SHUTTLE:
         distance = fixtures.shuttle_stations()[1][-1]
     elif course in DESIGN_COURSES:
@@ -276,7 +284,8 @@ def main():
                    help="default: authored on single-row courses, smooth-outer on double-turnarounds, missing elsewhere; "
                         "authored restores the original placement")
     p.add_argument("--course", choices=DRIVE_COURSES, default="bend")
-    p.add_argument("--offset-mode", choices=("fixed","remembered"), default=PARAMS.modes.offset_mode, help="one-sided boundary offset rule")
+    p.add_argument("--offset-mode", choices=("fixed","remembered"),
+                   help="one-sided boundary offset rule (the original controller supports only fixed)")
     p.add_argument("--pan-rule", choices=PAN_RULES, default=PARAMS.modes.pan_rule,
                    help="normal camera pointing rule; shared no-path search is configured in [pan]")
     p.add_argument("--policy-version", choices=("current","before-unified","before-split","original"), default="current",
@@ -315,12 +324,16 @@ def main():
         p.error("--command-delay-ms must be nonnegative and finite in nanoseconds")
     if args.vio_motion and args.odometry != "vio":
         p.error("--vio-motion requires --odometry vio")
+    if args.odometry == "vio":
+        args.vio_motion = effective_vio_motion(args)
     if args.imu_profile and args.odometry != "vio":
         p.error("--imu-profile requires --odometry vio")
     if not 0 < args.speed_m_s <= PARAMS.vehicle.max_command_speed_m_s:
         p.error(f"speed must be positive and at most {PARAMS.vehicle.max_command_speed_m_s:g} m/s")
     if args.initial_y_m is None:
         args.initial_y_m = .14 if args.course == "bend" else 0.
+    if args.offset_mode is None:
+        args.offset_mode = "fixed" if args.policy_version == "original" else PARAMS.modes.offset_mode
     if args.policy_version == "original" and args.offset_mode != "fixed":
         p.error("the archived policy supports only fixed offset")
     try:

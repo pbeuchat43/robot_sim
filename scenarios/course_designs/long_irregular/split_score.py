@@ -284,5 +284,3 @@ class Decisions:
 
 def oriented_body_segment(centers,directions,wall,side):
     return drive.wall_gaps(centers,directions,local_wall(wall,centers),side)
-
-

@@ -104,12 +104,12 @@ Clearance values are conservative signed lower bounds that account for the swept
 
 ## Reproduce the drives and scores
 
-In the configured simulator repository, the following launches the paired cases, repeats each isolated U-turn with fresh detector and odometry processes, and rebuilds the JSON and figures. `--cases` accepts a subset, including `east`, `west`, `fork-gap3-approach`, `full-s-gap3`, `round-trip`, and `circuit-2mps`. The launcher can resume a partially completed batch in the same output directory after checking its recorded settings. The earlier fixed trajectory overlay uses the corresponding camera-preview recordings when those files are available locally.
+In the configured simulator repository, the following launches the paired cases, repeats each isolated U-turn with fresh detector and odometry processes, and rebuilds the JSON and figures. `--cases` accepts a subset, including `east`, `west`, `fork-gap3-approach`, `full-s-gap3`, `round-trip`, and `circuit-2mps`. Use a fresh output directory for a new profile or source revision. The launcher can resume a partial batch when the archived source and profile match. The 30 November recordings use a pan shaft at chassis X = −80 mm. The current −135 mm shaft location changes the camera geometry on a new drive. The earlier fixed trajectory overlay uses the corresponding camera-preview recordings when those files are available locally.
 
 ```sh
-python3 autonomy/run_preferred_lookahead.py .local/preferred-lookahead
-python3 autonomy/run_preferred_lookahead.py .local/preferred-lookahead --cases east west --repeats 2
-.local/export-tools/venv/bin/python autonomy/compare_preferred_lookahead.py .local/preferred-lookahead
+python3 autonomy/run_preferred_lookahead.py .local/preferred-lookahead-repeat
+python3 autonomy/run_preferred_lookahead.py .local/preferred-lookahead-repeat --cases east west --repeats 2
+.local/export-tools/venv/bin/python autonomy/compare_preferred_lookahead.py .local/preferred-lookahead-repeat --output .local/preferred-lookahead-repeat/analysis
 ```
 
 The run-relative paths, original command settings in each launcher manifest, and archived `frames.jsonl`, `setup.json`, `policy_parameters.toml` and `verification.json` support inspection down to an individual exposure. The JSON includes completion, clearance, fresh capture counts, invalid motion increments, effective radii, cap activity, stopped-command episodes, and steering and timing distributions. [All per-drive measurements](results.json) · [Trial launcher](../../autonomy/run_preferred_lookahead.py) · [Geometric stress tests](geometric-stress.md) · [First U-turn capture notes](first-uturns.md)

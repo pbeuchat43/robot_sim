@@ -1,0 +1,26 @@
+# Copyright (c) 2026 Paul N. Beuchat. SPDX-License-Identifier: MIT
+"""Historical comparisons must work from the packaged sources in a dev-only clone."""
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import unittest
+
+
+class ArchivedPolicies(unittest.TestCase):
+    root = Path(__file__).resolve().parents[1]
+    designs = root / 'scenarios/course_designs/long_irregular'
+
+    def test_original_policy_matches_published_diagnostic(self):
+        source = gzip.decompress((self.designs/'policy-original.py.gz').read_bytes())
+        diagnostic = json.loads((self.designs/'planner-diagnostic.json').read_text())
+        self.assertEqual(hashlib.sha256(source).hexdigest(), diagnostic['method']['policy_sha256'])
+
+    def test_default_shuttle_policy_matches_published_evidence(self):
+        from audit_shuttle_memory import SHUTTLE_BASELINE, digest
+        evidence = json.loads((self.root/'docs/path-continuation-study/shuttle-evidence.json').read_text())
+        self.assertEqual(digest(SHUTTLE_BASELINE), evidence['policy_sha256'])
+
+
+if __name__ == '__main__':
+    unittest.main()

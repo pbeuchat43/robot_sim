@@ -81,7 +81,7 @@ The two travel traces in each panel are aligned at the same surveyed cross-secti
 
 ## Reproduction
 
-Run from the `robot_sim` directory on the Isaac Sim workstation. The study launcher writes separate parameter snapshots and ROS domains for the two experimental arms, plus a manifest for each recording. Trial arguments set the D455 camera, screened VIO, limited actuator plant, pursuit-preview pan, 30 Hz captures, and 1 m/s cruise ceiling. The default launcher can reuse recorded matched baseline drives. These commands render every arm independently in a new directory and score the resulting recordings.
+Run from the `robot_sim` directory on the Isaac Sim workstation. The study launcher writes separate parameter snapshots and ROS domains for the two experimental arms, plus a manifest for each recording. Trial arguments set the D455 camera, screened VIO, limited actuator plant, pursuit-preview pan, 30 Hz captures, and 1 m/s cruise ceiling. This study predates the change to the −135 mm pan pivot. Both arms used the −80 mm pivot. A repeat with the current mount requires freshly rendered drives for both arms. These commands render every arm independently in a new directory and score the resulting recordings.
 
 ```sh
 .local/export-tools/venv/bin/python autonomy/run_continuation_study.py --no-reuse-archived-baselines --output .local/continuation-repeat

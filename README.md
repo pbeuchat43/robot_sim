@@ -92,7 +92,7 @@ The same TensorRT engine returned no detections on the owner's close-up phone ph
 
 ### Drive the cone course autonomously
 
-The simulated Slash takes its next step from the speed and front-wheel steering angle computed for the current stereo capture. Its available inputs are the camera calibration, stereo images, the pinned Jazzy cone detector's spatial outputs and, in VIO mode, the camera IMU. The original generic trials used a 65 mm baseline and 640 × 480 images at the measured mount pose. World-fixed texture on the floor supplies visual features. The vehicle uses a 320 mm wheelbase kinematic bicycle with an instantaneous steering response.
+The simulated Slash takes a speed, front-wheel steering angle and camera-pan target from each usable capture. The policy receives calibration, stereo images, camera IMU samples and spatial detections from the pinned Jazzy cone detector. World-fixed floor texture supplies visual features.
 
 From this checkout, after the workstation detector setup, run
 
@@ -100,22 +100,41 @@ From this checkout, after the workstation detector setup, run
 ./setup/build_engine.sh cones
 ./autonomy/install_odometry.sh
 ./autonomy/run.py
-./autonomy/run.py --fps 30 --frames 520 --initial-y-m -0.12 --initial-yaw-deg 4
+./autonomy/run.py --frames 520 --initial-y-m -0.12 --initial-yaw-deg 4
 ```
 
-The first drive starts 140 mm left of center at 12 control steps per simulated second. The second starts 120 mm right of center with a 4° heading offset. Each run writes a replayable `drive.usda`, source camera images, `frames.jsonl` and `verification.json` to the printed directory. Use the camera and model assets from this checkout when opening the replay. With Matplotlib and NumPy installed, `python autonomy/plot_drive.py RUN_DIRECTORY drive.png` plots a recorded drive.
+The bare launcher runs 225 captures of the bend, starting 140 mm left of center. The second drive starts 120 mm right of center with a 4° heading offset. Each run writes a replayable `drive.usda`, source camera images, `frames.jsonl` and `verification.json` to the printed directory. With Matplotlib and NumPy installed, `python autonomy/plot_drive.py RUN_DIRECTORY drive.png` plots a recorded drive.
+
+#### Autonomous launcher baseline
+
+| Setting | Value with no flags |
+|---|---|
+| Perception and motion | D455 stereo and aligned RGB-D, 30 simulated captures/s, screened stereo-inertial odometry |
+| Wheel control | Fixed 1.0 m preferred rear-axle lookahead and 1.0 m/s cruise ceiling. A shorter supported path or tight turn can reduce speed. |
+| One-sided tracking | Half the remembered two-sided width. Until a width is measured, the offset is 0.60 m. |
+| Camera pan | Pursuit-preview with its own 1.0 m radius. After 0.5 s without a supported path, search up to two full left–right cycles at ±60°, holding 1 s at each extreme. |
+| Vehicle and command timing | Limited bicycle plant, 320 mm wheelbase, zero imposed capture-to-command delay |
+| Restart and continuation | A manual restart begins with empty track and width memory, including on the same course. Automatic pickup/reposition recovery and bounded continuation of the previous path are both off. |
+
+The no-argument D455 bend run on 1 December 2026 passed all 14 verifier checks. It matched 225/225 detector results, issued 224 positive drive commands and traveled 7.235 m. Minimum body clearance was 0.276 m to a cone and 0.315 m to the marked boundary. Captures were 30 Hz in simulation time and averaged 17.96 Hz in workstation wall time. Run ID `autonomy-20261130T235633Z-s6e5ap1h` used parameter SHA-256 prefix `30304ffc95c0`.
+
+The no-argument launcher uses the fixed-controller mode selections from the J08 shuttle study. That drive cleared the east U-turn and stopped on the shared trunk. The regular held-out placement completed the full round trip. On the physical car, the pan shaft measures 55 mm aft of the neutral stereo midpoint (chassis X = −135 mm). The current model uses this measurement. These studies predated the measurement and placed the shaft at the midpoint (X = −80 mm). [Mount dimensions](models/cameras/README.md#housing-and-mount) · [Per-drive provenance and outcomes](docs/path-continuation-study/native-results.json)
+
+For source comparisons, the planner at the defaults change has SHA-256 prefix `849e4af6f66c`. The J08 baseline recording used planner `28867ed51280` and TOML `545d0e692916`. The later disabled seed-6104 baseline used planner `849e4af6f66c` and TOML `7204e0212a5b`. Each run’s `setup.json` records its source hashes, profile hash and resolved settings. [Study launcher](autonomy/run_preferred_lookahead.py) · [Shuttle evidence](docs/path-continuation-study/README.md)
+
+To select the profile immediately before the defaults change, run `ROBOT_SIM_POLICY_PARAMETERS=autonomy/profiles/pre-study-defaults.toml ./autonomy/run.py` from this checkout. It uses generic stereo VO, 12 Hz, 0.5 m/s, a fixed 0.60 m offset and the ideal plant, and retains the updated −135 mm shaft location. [Former bare profile](autonomy/profiles/pre-study-defaults.toml) · [Current grouped parameters](autonomy/policy_parameters.toml)
 
 The autonomous runner defaults to zero simulated capture-to-command delay. Add `--command-delay-ms 50` to hold each steering and speed target until 50 ms after its source capture. At 30 Hz this changes the active target halfway between the next two captures. [Paired lap results, timing evidence and reproduction commands](docs/command-latency.md)
 
-1. NVIDIA cuVSLAM estimates metric motion from synchronized grayscale left and right images. It masks the hood, timestamps every estimate with its stereo capture, and expresses motion in the preceding vehicle frame, accounting for camera tilt and offset. The default odometry mode is stereo VO. Select `--odometry vio` to fuse the simulated camera IMU. In this mode the current controller screens each native increment against the last issued speed, integrated gyro yaw and fresh cone observations before moving remembered cones. The pinned ROS launch's deployment installer and package lock target ARM64 Jetson. The workstation uses NVIDIA's x86-64 Python binding and its existing Isaac Sim libraries. [VO implementation](autonomy/odometry.py) · [NVIDIA desktop release](https://github.com/NVIDIA-ISAAC/cuVSLAM/releases/tag/v17.0.1)
+1. NVIDIA cuVSLAM estimates metric motion from synchronized grayscale left and right images. It masks the hood, timestamps every estimate with its stereo capture, and expresses motion in the preceding vehicle frame, accounting for camera tilt and offset. The default VIO mode fuses the simulated camera IMU and screens each native increment against the last issued speed, integrated gyro yaw and fresh cone observations before moving remembered cones. The pinned ROS launch's deployment installer and package lock target ARM64 Jetson. The workstation uses NVIDIA's x86-64 Python binding and its existing Isaac Sim libraries. [VO implementation](autonomy/odometry.py) · [NVIDIA desktop release](https://github.com/NVIDIA-ISAAC/cuVSLAM/releases/tag/v17.0.1)
 2. The existing TensorRT detector takes RGB and optical-Z depth on the selected color grid. For the generic trials this was the left-eye image. The controller checks capture and engine identity, uses valid blue detections close to the floor and converts their spatial positions into the vehicle frame. For close detections whose centre lies within 25 mm of floor height, the controller checks the surrounding aligned depth. If a locally measured ground plane continues through every pixel of the box within 12 mm, it discards that observation. Missing depth or a protruding surface preserves the candidate. Each cone has a 2D Kalman filter. VO translates and rotates the filters and propagates a motion-dependent uncertainty estimate. Association is one-to-one, with a 300 mm limit and a squared Mahalanobis limit of 9.21 (99% for two coordinates). [Capture and control loop](autonomy/drive.py)
-3. The planner triangulates the tracked cones and searches paths through neighboring triangles, joining the midpoints of plausible cross-track edges. It scores forward progress, gate width, bends and continuity with the previous path within a 4 m planning horizon. A shared row of blue cones can bound either of two passages. Pure pursuit defaults to a preferred 1.0 m rear-axle lookahead and 0.5 m/s cruise. Both modes can target the end of a shorter credible path and reduce speed in proportion to the available radius. The target's curvature also limits speed. Missing or stale inputs and loss of a supported path give a stop command. [Tracking, planning and steering](autonomy/policy.py)
+3. The planner triangulates the tracked cones and searches paths through neighboring triangles, joining the midpoints of plausible cross-track edges. It scores forward progress, gate width, bends and continuity with the previous path within a 4 m planning horizon. A shared row of blue cones can bound either of two passages. Pure pursuit defaults to a preferred 1.0 m rear-axle lookahead and a 1.0 m/s cruise ceiling. Both modes can target the end of a shorter credible path and reduce speed in proportion to the available radius. The target's curvature also limits speed. Missing or stale inputs and loss of a supported path give a stop command. [Tracking, planning and steering](autonomy/policy.py)
 
 For evaluation, the verifier compares each issued command with the selected cone midpoints and the observed rear-axle displacement. It uses the withheld course survey and Isaac pose to measure centerline deviation, minimum clearance between the full vehicle envelope and the cone flanges, and VO drift. Fixed simulation steps and measured host capture cadence are recorded separately. [Drive evaluation](autonomy/evaluate.py)
 
 ![Driven and estimated trajectories with the matching camera frame, filtered cones, selected gates and pursuit target](docs/closed-loop-drive.png)
 
-Both of the following RTX 4090 runs on 26 November 2026 passed the independent command, motion and clearance checks.
+The historical RTX 4090 runs below used the generic 640 × 480 camera with a 65 mm stereo baseline, stereo-only VO, 0.5 m/s cruise and the ideal plant. Both passed the independent command, motion and clearance checks on 26 November 2026.
 
 | Measured result | Start 140 mm left | Start 120 mm right, heading +4° |
 | --- | ---: | ---: |
@@ -145,11 +164,11 @@ From the configured workstation checkout, run
 ./autonomy/run.py --course circuit --record-camera
 ```
 
-Both runs start on the centerline and request 0.5 m/s at 12 control steps per simulated second. The controller receives the camera feeds, odometry and detector outputs. Only the renderer and post-run verifier see the course selection. For the S-bend, the verifier checks signed steering and yaw through both turns and passage of a gate one metre into the exit straight. For a full lap, it checks forward progress through seven ordered sector gates and a forward crossing of the start line. It also checks vehicle clearance and reconstructs each command from the logged tracks.
+Both commands start on the centerline with the autonomous launcher baseline above. The controller receives the camera feeds, odometry and detector outputs. Only the renderer and post-run verifier see the course selection. For the S-bend, the verifier checks signed steering and yaw through both turns and passage of a gate one metre into the exit straight. For a full lap, it checks forward progress through seven ordered sector gates and a forward crossing of the start line. It also checks vehicle clearance and reconstructs each command from the logged tracks.
 
 When the camera sees a single row, the controller fits a short quadratic through neighbouring tracked cones and offsets the fitted boundary along its normals. A stationary restart can acquire a row on either side once at least three cones have repeated recent observations. The car's starting position and heading determine which side it can join. During a drive the controller carries side assignments between observations, checks candidate segments against tracked cones, and returns to the Delaunay midpoint path when both rows supply enough fresh evidence. An extended one-row section can sustain motion while the camera continues to support the fit. [Controller](autonomy/policy.py) · [Independent command checks](autonomy/verify_policy.py)
 
-The default fixed offset is 0.60 m. Use `--offset-mode remembered` to follow at half the last estimated track width. At supported two-sided gates the controller measures the perpendicular spacing, takes the median over fresh gate pairs, and smooths successive estimates with a 0.40 s time constant. It holds this estimate through the one-sided section. Restarting a drive clears the estimate and restores the 0.60 m starting offset. [Matched S-bend scenes and evaluation](scenarios/course_designs/long_irregular/README.md)
+The default one-sided offset is half the last estimated track width. Select `--offset-mode fixed` for a constant 0.60 m offset. At supported two-sided gates the controller measures the perpendicular spacing, takes the median over fresh gate pairs, and smooths successive estimates with a 0.40 s time constant. It holds this estimate through the one-sided section. Restarting a drive clears the estimate and restores the 0.60 m starting offset. [Matched S-bend scenes and evaluation](scenarios/course_designs/long_irregular/README.md)
 
 The split-and-rejoin experiment gives the car a choice of two 1 m lanes separated by identical blue cones. Run `./autonomy/run.py --course split-rejoin-regular --start-station-m 20 --initial-y-m 0.15 --offset-mode remembered --camera-model d455 --odometry vio --plant limited --fps 30 --speed-m-s 1 --frames 1020` to start 15 cm left of centre, two metres before the divider. Add `--mirror-course` for the reflected layout. [Rendered results for the current policy](scenarios/course_designs/long_irregular/README.md#rendered-drive-results-for-the-unified-policy)
 
@@ -159,7 +178,7 @@ The run directories contain a USD replay, the verification report and the actual
 
 ![S-bend and circuit with the recorded vehicle trajectories, stereo estimates and finish lines](docs/course-trials.png)
 
-| RTX 4090 results on 26 November 2026 | S-bend | Circuit |
+| Historical RTX 4090 runs at 0.5 m/s and 12 Hz on 26 November 2026 | S-bend | Circuit |
 | --- | ---: | ---: |
 | First passage of the exit gate or lap line | 22.29 s | 65.62 s |
 | RMS centerline error over the recorded run | 25.4 mm | 32.7 mm |
@@ -189,7 +208,7 @@ python3 autonomy/speed_sweep.py
 
 Each drive starts from rest, runs the RTX cone detector and stereo VO on new rendered frames, and uses 12 control steps per simulated second. Fixed targets increase by 0.5 m/s with a 1 m lookahead. The sweep repeats the first target that produces a measured departure, runs twice with adaptive control at that ceiling, then repeats the highest fixed target that completed a lap. A car parked on the course counts as an incomplete lap. Each drive prints the directory containing its settings, source hashes, capture log, replay and verification report.
 
-The `limited` bicycle model allows 2.5 m/s² acceleration, 3.0 m/s² braking and 3 rad/s steering slew. Its lateral acceleration limit of 3.2 m/s² bounds how tightly the car can turn at a given speed. These are provisional simulation parameters. The default `ideal` plant remains available for the original perception trials. [Vehicle model](autonomy/plant.py)
+The `limited` bicycle model allows 2.5 m/s² acceleration, 3.0 m/s² braking and 3 rad/s steering slew. Its lateral acceleration limit of 3.2 m/s² bounds how tightly the car can turn at a given speed. These are provisional simulation parameters. Select `--plant ideal` for the instantaneous steering and speed response used in the original perception trials. [Vehicle model](autonomy/plant.py)
 
 Adaptive control estimates rear-axle speed (v) from odometry and sets the preferred pursuit distance to `clamp(0.75 + 0.38 v, 0.75, 1.60)` metres. It estimates curvature from the next 3 m of the cone-derived path, takes the greater magnitude of that estimate and the curvature needed to reach the pursuit target, and limits speed to `sqrt(1.0 / |curvature|)` m/s. A second limit reserves 0.55 m at the end of the supported path and allows for braking at 1.6 m/s². The commanded speed can rise by at most 1.5 m/s² relative to the VO estimate. Missing fresh detector input, loss of valid VO or an unsupported path commands a stop. [Control rule](autonomy/policy.py) · [Independent checks](autonomy/verify_policy.py)
 
@@ -210,11 +229,11 @@ At fixed 2.5 m/s the first flange contacts occurred 9.05 m and 8.39 m around the
 
 ![First fixed-speed cone contact and adaptive lap, with measured speed and pursuit lookahead plotted against station](docs/speed-trials.png)
 
-To replay an individual comparison, run
+To compare the same speed settings with the current controller on the original generic-camera geometry, run
 
 ```bash
-./autonomy/run.py --course circuit --plant limited --speed-m-s 2.5
-./autonomy/run.py --course circuit --plant limited --speed-m-s 2.5 --adaptive --record-camera
+./autonomy/run.py --course circuit --camera-model generic --odometry vo --fps 12 --plant limited --speed-m-s 2.5
+./autonomy/run.py --course circuit --camera-model generic --odometry vo --fps 12 --plant limited --speed-m-s 2.5 --adaptive --record-camera
 python3 autonomy/course_video.py ADAPTIVE_RUN_DIRECTORY lap.mp4 --first-event --speedup 1
 ```
 
@@ -225,7 +244,7 @@ These commands repeat the nine speed and lookahead settings from the original ci
 ```bash
 python3 autonomy/speed_sweep.py --odometry vio --match-reference
 python3 autonomy/speed_sweep.py --odometry off --match-reference
-./autonomy/run.py --course circuit --plant limited --odometry vio --speed-m-s 2.5 --adaptive
+./autonomy/run.py --course circuit --camera-model generic --fps 12 --plant limited --odometry vio --speed-m-s 2.5 --adaptive
 ```
 
 **Camera IMU.** In the original generic trials a six-axis sensor sits at the midpoint of the stereo pair. Its forward/left/up axes follow the camera housing's measured 20° downward pitch. At each native tick it measures the housing's angular velocity and specific force, including acceleration and turning at the camera's offset from the rear axle, and gravity. The vehicle moves on a plane. The sensor model adds per-axis white noise, random initial bias and a bias random walk. The profile uses 240 Hz and a fixed noise seed for this comparison. A one-second stationary sample batch precedes the first image. [Model](autonomy/imu.py) · [Default calibration profile](autonomy/imu_profile.json)

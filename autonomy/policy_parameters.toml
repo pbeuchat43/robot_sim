@@ -1,22 +1,20 @@
 # Isaac Sim cone-driving policy · startup parameters
-# Defaults reproduce the controller documented in docs/cone-policy-tutorial.md.
+# Defaults reproduce the fixed controller from the preferred-lookahead and continuation studies.
 # Edit this file before a run, or set ROBOT_SIM_POLICY_PARAMETERS to a complete
 # copy. Explicit runner options override corresponding [modes] values.
 # Distances are metres, angles are radians unless marked deg, and times carry units.
 
 [modes]
-# These are the bare runner defaults. For the tutorial's D455 preview run,
-# select d455 / vio / limited / preview at 30 Hz and 1 m/s.
-camera_model = "generic"
-odometry = "vo"                 # off, vo (stereo), or vio (stereo + IMU)
+camera_model = "d455"
+odometry = "vio"                # off, vo (stereo), or vio (stereo + IMU)
 vio_motion = "screened"         # Default for current VIO. Older comparison policies default to raw.
 pan_rule = "pursuit-preview"    # fixed, preview, pursuit-preview, coverage, hybrid
-offset_mode = "fixed"           # fixed or remembered (half the last supported width)
-cruise_speed_m_s = 0.5
+offset_mode = "remembered"      # Half the last supported width, or the fixed offset before the first estimate.
+cruise_speed_m_s = 1.0
 adaptive = false                # Add path-preview, horizon and acceleration limits and a speed-based preferred lookahead.
 auto_recover = false            # Camera/IMU reposition supervisor. Requires calibrated, screened VIO.
-fps = 12                        # Simulated exposure and controller rate.
-plant = "ideal"                 # ideal or limited
+fps = 30                        # Simulated exposure and controller rate.
+plant = "limited"               # ideal or limited
 command_delay_ms = 0.0          # Simulated capture-to-actuation delay, shared with the pan estimator.
 
 [vehicle]
@@ -76,7 +74,7 @@ floor_max_box_residual_m = 0.012    # Largest accepted distance from any interio
 [pan]
 limit_deg = 60.0              # Travel from straight ahead to either mechanical stop.
 servo_rate_rpm = 115.0        # Shaft slew rate in revolutions per minute.
-pivot_xyz_m = [-0.135, 0.0, 0.34] # Point on the vertical goBILDA shaft, estimated 55 mm aft of the neutral stereo midpoint.
+pivot_xyz_m = [-0.135, 0.0, 0.34] # Vertical goBILDA shaft, measured on the car 55 mm aft of the neutral stereo midpoint.
 
 preview_distance_m = 2.0      # Arc length along the selected path for the preview target.
 min_forward_m = 0.05          # Minimum target or track X ahead of the shaft for a usable bearing.

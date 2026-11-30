@@ -1,6 +1,6 @@
 # Driving between cones with a panning stereo camera
 
-**An exposure-by-exposure tutorial for the Isaac Sim Slash policy** · Current controller, 30 November 2026
+**An exposure-by-exposure tutorial for the Isaac Sim Slash policy** · Launcher defaults updated 1 December 2026
 
 At the start of the example drive, the camera sees four blue cone surfaces on one side. Their positions already make sense in metres. The car still sends zero speed. It needs a reference for its own motion and fresh, repeated observations before it will trust an unlabelled row. Later in the same run the planner drives on remembered cones, uses cone matches and the gyro to bridge a brief interruption in native odometry, and changes to gates between two rows. This tutorial follows the information that permits each of those decisions.
 
@@ -16,9 +16,11 @@ At the start of the example drive, the camera sees four blue cone surfaces on on
 
 For local playback, keep the Markdown and its adjacent `policy-tutorial-assets` folder together. Open each linked HTML player in a browser. If a repository viewer shows its source, open the downloaded copy or play the linked MP4. The figures are bundled with the tutorial. Links to raw `.local` recordings and the sibling detector checkout refer to this workstation.
 
-The controller entry point is `autonomy/drive.py`. It synchronizes two pipelines. One locates cone surfaces using RGB and aligned depth. The other estimates vehicle motion using stereo images and inertial measurements. They meet in `Policy.step()`, which updates the local cone map and computes the wheel targets. The outer controller then has the last say over what goes on the command socket. [Capture-to-command loop](../autonomy/drive.py) · [Planner entry point](../autonomy/policy.py#L555) · [Simulator runner](../autonomy/run.py)
+The controller entry point is `autonomy/drive.py`. It synchronizes two pipelines. One locates cone surfaces using RGB and aligned depth. The other estimates vehicle motion using stereo images and inertial measurements. They meet in `Policy.step()`, which updates the local cone map and computes the wheel targets. The outer controller then has the last say over what goes on the command socket. [Capture-to-command loop](../autonomy/drive.py) · [Planner entry point](../autonomy/policy.py#L675) · [Simulator runner](../autonomy/run.py)
 
-**The worked configuration** uses the D455 profile, 30 captures/s, blue-cone RGB-D detection, stereo-inertial odometry with the current motion screen, a 1 m/s fixed-speed request, a limited bicycle plant and `--pan-rule preview`. The example starts at station 28 m on `variable-s-regular` with deliberate cone gaps, `--offset-mode fixed` (0.6 m) and zero imposed actuation delay. The optional reposition supervisor is illustrated with a *separate* real simulator recording. Bare `run.py` defaults differ, including pursuit-preview pan, generic camera, stereo-only VO, 12 Hz, 0.5 m/s and ideal plant. The archived film predates the shared search and shows preview returning toward center on path loss. The current controller searches in all five pan modes, including fixed-forward, after 0.50 s without a fresh supported path. This document describes vehicle-level targets issued by the simulator controller. Electrical motor, steering and servo commands for a physical car require a vehicle adapter.
+**The worked configuration** uses the D455 profile, 30 captures/s, blue-cone RGB-D detection, stereo-inertial odometry with the current motion screen, a 1 m/s fixed-speed request, a limited bicycle plant and `--pan-rule preview`. The example starts at station 28 m on `variable-s-regular` with deliberate cone gaps, `--offset-mode fixed` (0.6 m) and zero imposed actuation delay. The optional reposition supervisor is illustrated with a separate simulator recording. The archived film predates the shared search and shows preview returning toward center on path loss.
+
+Today’s bare launcher also uses the D455, screened VIO, 30 Hz, a 1 m/s cruise ceiling and the limited plant. It uses pursuit-preview pan, remembered half-width and the updated camera mount. Automatic pickup recovery and bounded path continuation are disabled. A manual restart forgets the learned width, including on the same course. The current controller searches in all five pan modes, including fixed-forward, after 0.50 s without a fresh supported path. This document describes vehicle-level targets issued by the simulator controller. Electrical motor, steering and servo commands for a physical car require a vehicle adapter. [Autonomous launcher baseline](../README.md#autonomous-launcher-baseline)
 
 | Read in pipeline order | Question to ask |
 |---|---|
@@ -44,23 +46,24 @@ All startup tuning for the current cone-driving policy lives in one [commented T
 
 | Parameter group | Decision it controls | Examples with the shipped defaults |
 |---|---|---|
-| [modes](../autonomy/policy_parameters.toml#L7) | Choose sensor, motion, pan, speed and restart modes | Bare runner cruise 0.5 m/s, pursuit-preview pan, 12 Hz. The film explicitly selects 1 m/s, preview and 30 Hz. |
-| [vehicle](../autonomy/policy_parameters.toml#L22) | Relate the chassis, wheel commands and limited plant | 0.320 m wheelbase, 0.145 m body half-width, 0.0425 m cone flange radius, 3.0 m/s² braking. |
-| [capture](../autonomy/policy_parameters.toml#L37) | Schedule and receive the matched result | Four cached identities, 10 ms result polling. The acquisition-relative wait uses the detector’s age budget. |
-| [detector](../autonomy/policy_parameters.toml#L46) | Turn boxes and optical depth into measurements | Score ≥0.50, class-wise IoU cutoff 0.50, central 50% ROI in each dimension, 500 ms maximum age. |
-| [observation](../autonomy/policy_parameters.toml#L59) | Admit cone surface observations and veto floor returns | Accept blue, forward points between −0.025 and +0.14 m in height. A near-floor box needs its own depth test. |
-| [odometry](../autonomy/policy_parameters.toml#L113) | Accept a native stereo pose and anchor | At least eight left-eye features and eight right-eye features at initialization. Mask the lower 140 rows at 480 px height. |
-| [motion](../autonomy/policy_parameters.toml#L120) | Screen motion, bridge a bad interval and regain native VIO | Three separated cone pairs minimum, 12 mm translation correction limit, up to four bridge steps, two native confirmations. |
-| [tracking](../autonomy/policy_parameters.toml#L223) | Associate, update and retire cone tracks | 0.30 m distance gate plus a squared Mahalanobis gate of 9.21034. Unseen lifetimes are 0.45 s and 3.2 s. |
-| [gates](../autonomy/policy_parameters.toml#L263) | Build and score Delaunay passages | 0.62 m minimum opening, 1.20 m nominal width prior, 4 m search horizon. Includes divider checks and each path cost. |
-| [row_evidence](../autonomy/policy_parameters.toml#L309) | Confirm both boundaries and learn width | 0.36 s freshness, 0.25 m width-jump check, 0.40 s width smoothing time. |
-| [boundary](../autonomy/policy_parameters.toml#L325) | Fit one row and choose the side and offset | 0.60 m fixed offset, 1.8 m maximum chain gap, five-point local fit. The same offset is the fallback before a width measurement. |
-| [pursuit](../autonomy/policy_parameters.toml#L370) | Turn the path into a wheel angle | Preferred radius of 1.0 m fixed or 0.75–1.60 m adaptive, clipped to a credible endpoint when necessary. Wheel limit ±0.45 rad. |
-| [footprint](../autonomy/policy_parameters.toml#L378) | Check the body over the commanded stopping arc | 0.0125 m centerline clearance margin and sweep samples at 0.06, 0.015 and 0.003 m. |
-| [speed](../autonomy/policy_parameters.toml#L385) | Limit the adaptive speed request | 1.0 m/s² lateral acceleration, 1.6 m/s² horizon braking, 1.5 m/s² acceleration allowance. |
-| [pan](../autonomy/policy_parameters.toml#L76) | Aim the camera and estimate the unmeasured shaft angle | 2.0 m path preview, 0.25 m² curvature gain for pursuit-preview, two left–right search cycles, ±60° travel and a 115 RPM shaft model. |
-| [ground](../autonomy/policy_parameters.toml#L163) | Fit the visible floor for reposition recovery | 15 × 10 candidate grid, 32 mm grounded height tolerance, 7° maximum tilt. |
-| [recovery](../autonomy/policy_parameters.toml#L184) | Recognize handling, confirm a stable path and ramp speed | 8 mm return-to-height band, 0.23 s confirmation, 0.20 m/s restart followed by a 0.8 m/s² ramp. |
+| [modes](../autonomy/policy_parameters.toml#L7) | Choose sensor, motion, pan, speed and restart modes | D455, 30 Hz, screened VIO, 1 m/s cruise ceiling, remembered half-width and pursuit-preview pan. The film uses preview and a fixed offset. |
+| [vehicle](../autonomy/policy_parameters.toml#L20) | Relate the chassis, wheel commands and limited plant | 0.320 m wheelbase, 0.145 m body half-width, 0.0425 m cone flange radius, 3.0 m/s² braking. |
+| [capture](../autonomy/policy_parameters.toml#L35) | Schedule and receive the matched result | Four cached identities, 10 ms result polling. The acquisition-relative wait uses the detector’s age budget. |
+| [detector](../autonomy/policy_parameters.toml#L44) | Turn boxes and optical depth into measurements | Score ≥0.50, class-wise IoU cutoff 0.50, central 50% ROI in each dimension, 500 ms maximum age. |
+| [observation](../autonomy/policy_parameters.toml#L57) | Admit cone surface observations and veto floor returns | Accept blue, forward points between −0.025 and +0.14 m in height. A near-floor box needs its own depth test. |
+| [odometry](../autonomy/policy_parameters.toml#L112) | Accept a native stereo pose and anchor | At least eight left-eye features and eight right-eye features at initialization. Mask the lower 140 rows at 480 px height. |
+| [motion](../autonomy/policy_parameters.toml#L119) | Screen motion, bridge a bad interval and regain native VIO | Three separated cone pairs minimum, 12 mm translation correction limit, up to four bridge steps, two native confirmations. |
+| [tracking](../autonomy/policy_parameters.toml#L222) | Associate, update and retire cone tracks | 0.30 m distance gate plus a squared Mahalanobis gate of 9.21034. Unseen lifetimes are 0.45 s and 3.2 s. |
+| [gates](../autonomy/policy_parameters.toml#L262) | Build and score Delaunay passages | 0.62 m minimum opening, 1.20 m nominal width prior, 4 m search horizon. Includes divider checks and each path cost. |
+| [row_evidence](../autonomy/policy_parameters.toml#L308) | Confirm both boundaries and learn width | 0.36 s freshness, 0.25 m width-jump check, 0.40 s width smoothing time. |
+| [boundary](../autonomy/policy_parameters.toml#L324) | Fit one row and choose the side and offset | 0.60 m fixed offset, 1.8 m maximum chain gap, five-point local fit. The same offset is the fallback before a width measurement. |
+| [continuation](../autonomy/policy_parameters.toml#L368) | Optionally reuse the previous path when its original landmarks still agree | Disabled. The experiment allowed up to 2 s and capped requests at 0.40 m/s. [Measured outcomes](path-continuation-study/README.md) |
+| [pursuit](../autonomy/policy_parameters.toml#L376) | Turn the path into a wheel angle | Preferred radius of 1.0 m fixed or 0.75–1.60 m adaptive, clipped to a credible endpoint when necessary. Wheel limit ±0.45 rad. |
+| [footprint](../autonomy/policy_parameters.toml#L384) | Check the body over the commanded stopping arc | 0.0125 m centerline clearance margin and sweep samples at 0.06, 0.015 and 0.003 m. |
+| [speed](../autonomy/policy_parameters.toml#L391) | Limit the adaptive speed request | 1.0 m/s² lateral acceleration, 1.6 m/s² horizon braking, 1.5 m/s² acceleration allowance. |
+| [pan](../autonomy/policy_parameters.toml#L74) | Aim the camera and estimate the unmeasured shaft angle | 2.0 m path preview, 0.25 m² curvature gain for pursuit-preview, two left–right search cycles, ±60° travel and a 115 RPM shaft model. |
+| [ground](../autonomy/policy_parameters.toml#L162) | Fit the visible floor for reposition recovery | 15 × 10 candidate grid, 32 mm grounded height tolerance, 7° maximum tilt. |
+| [recovery](../autonomy/policy_parameters.toml#L183) | Recognize handling, confirm a stable path and ramp speed | 8 mm return-to-height band, 0.23 s confirmation, 0.20 m/s restart followed by a 0.8 m/s² ramp. |
 
 For example, change `boundary.fixed_offset_m` to drive 0.65 m beside a lone row while leaving `gates.nominal_width_m` at 1.20 m. In `remembered` mode that 0.65 m applies until the car establishes a two-sided width. Increasing `pan.preview_distance_m` moves the preview point used by `preview` and `hybrid` farther along the path. For `pursuit-preview`, set `pan.pursuit_preview_radius_m` to select a camera radius in metres from the rear axle. The default requests 1.0 m independently of steering. Zero follows the current wheel target, including adaptive lookahead.
 
@@ -73,7 +76,7 @@ ROBOT_SIM_POLICY_PARAMETERS=/tmp/my-cone-policy.toml python3 autonomy/run.py \
   --camera-model d455 --odometry vio --plant limited --pan-rule preview
 ```
 
-Explicit runner flags take precedence over the corresponding mode defaults. For example, `--no-adaptive` selects fixed cruise for that run even if the profile enables adaptive speed. A running process keeps the values it loaded. Each new run saves its exact `policy_parameters.toml`, its SHA-256 in `setup.json`, and the command-line settings. The simulator’s post-run verifier uses those recorded values when reconstructing the commands. Scoring a recording made before snapshots requires the original shipped defaults in the checkout. Using a separate profile for tuning preserves those defaults for older drives. [Profile loader](../autonomy/policy_parameters.py) · [Runner and detector launch](../autonomy/run.py)
+Explicit runner flags take precedence over the corresponding mode defaults. For example, `--no-adaptive` selects fixed cruise for that run even if the profile enables adaptive speed. A running process keeps the values it loaded. Each new run saves its exact `policy_parameters.toml`, its SHA-256 in `setup.json`, and the command-line settings. The simulator’s post-run verifier uses those recorded values when reconstructing the commands. To reproduce a drive made before snapshots, use its historical revision and profile. The profile immediately before the launcher-default change is available as [pre-study-defaults.toml](../autonomy/profiles/pre-study-defaults.toml). [Profile loader](../autonomy/policy_parameters.py) · [Runner and detector launch](../autonomy/run.py)
 
 Camera intrinsics, factory extrinsics, IMU sampling/noise calibration and trained detector weights still come from their selected device/model profiles. Numeric tolerances for matrix identities, unit conversions and protocol definitions remain beside their equations. Course layouts, injected faults and the evaluator’s surveyed clearances describe the experiment. [Camera profiles](../models/cameras/rigs.json) · [IMU profile](../autonomy/imu_profile.json) · [Cone model descriptor](../../rgbd_object_detector/models/cones.json)
 
@@ -614,7 +617,7 @@ Positive $\delta$ turns left. An empty path or the absence of both a valid inter
 
 *A 1 m radius curve contributes a 1 m/s curvature limit. A shorter visible path can call for an even lower speed. The orange example at 1.5 m/s corresponds to a supported path length of about 1.25 m. The smallest applicable limit wins.*
 
-Fixed mode requests a constant cruise speed and wheel radius. Both driving modes apply the target limits below on each supported capture. The class and CLI default to 0.5 m/s, while the pan comparison used 1 m/s. The policy constructor accepts a finite cruise speed in $(0,10]$ m/s, a finite positive one-row default offset, and offset mode `fixed` or `remembered`. Invalid configuration raises an error before driving.
+Fixed mode requests a constant cruise speed and wheel radius. Both driving modes apply the target limits below on each supported capture. The shipped startup profile sets a 1 m/s ceiling for both the policy constructor and launcher. The policy constructor accepts a finite cruise speed in $(0,10]$ m/s, a finite positive one-row default offset, and offset mode `fixed` or `remembered`. Invalid configuration raises an error before driving.
 
 For *either* speed mode, calculate the path length $S=\sum_j\lVert p_{j+1}-p_j\rVert$ and preview curvature. Sample the polyline by linear interpolation in arc length from 0 to $s_p=\min(3,S)$ using $N=\max(2,\lfloor s_p/.50\rfloor)$ equal intervals. For each consecutive triple let $a,b$ be its two segment vectors. Its unsigned three-point circle curvature is
 
@@ -658,7 +661,7 @@ The steering target asks “which axle arc should I drive now?” The pan target
 
 ### Compute the preview bearing
 
-Walk the path vertices $p_0,\ldots,p_n$ from its first vertex, the rear axle, subtracting $\|p_{i+1}-p_i\|$ from a 2.0 m distance budget. For a remaining distance $d$ inside a segment of length $\ell$, take $g=p_i+(d/\ell)(p_{i+1}-p_i)$. Use $g=p_n$ if the polyline ends first. The photographed mount places the neutral pan pivot at $a=(-0.135,0,0.340)$ m. The archived examples on this page used $a_x=-0.080$ m. For $g_x-a_x>0.05$ m the target is
+Walk the path vertices $p_0,\ldots,p_n$ from its first vertex, the rear axle, subtracting $\|p_{i+1}-p_i\|$ from a 2.0 m distance budget. For a remaining distance $d$ inside a segment of length $\ell$, take $g=p_i+(d/\ell)(p_{i+1}-p_i)$. Use $g=p_n$ if the polyline ends first. The measured mount places the neutral pan pivot at $a=(-0.135,0,0.340)$ m. The archived examples on this page used $a_x=-0.080$ m. For $g_x-a_x>0.05$ m the target is
 
 $$
 \theta_P=\operatorname{atan2}(g_y-a_y,g_x-a_x).
@@ -681,15 +684,15 @@ The width cap uses the planner’s selected inside boundary. For a gate, identif
 
 Let $r$ be the cone’s inward distance measured perpendicular to $t$, and let $f$ be `pan.max_lateral_width_fraction` (default 0.50, allowed range 0–0.50). A gate supplies its full width $W$ projected onto the same normal, giving $h=\min(r,fW)$. For a single inside row, use $h=2fr$. With no eligible measured inside cone, use $f$ times the remembered corridor width, or $f$ times the nominal 1.20 m width before a measurement exists. The log records the cone ID, cap source, signed curvature, offset and predicted point. [Gaze geometry](../autonomy/pursuit_gaze.py) · [Closed-loop camera comparisons](camera-pan.md)
 
-For example, applying this rule offline to the film’s capture 960 gives $g=(0.83965,-0.02641)$ m. The path is nearly straight there ($\kappa=+0.00030$ m⁻¹). Repeating the recorded chassis increment gives $g_{k+1}=(0.80610,-0.02478)$ m and a bearing of **1.60° right**. The original drive used ordinary 2 m preview and requested **2.80° right** at that exposure. [Recorded capture data](../.local/runs/autonomy-20261129T151450Z-dgykdlhz/frames.jsonl)
+Applying this rule offline with the film’s −80 mm shaft position at capture 960 gives $g=(0.83965,-0.02641)$ m. The path is nearly straight there ($\kappa=+0.00030$ m⁻¹). Repeating the recorded chassis increment gives $g_{k+1}=(0.80610,-0.02478)$ m and a bearing of **1.60° right**. The original drive used ordinary 2 m preview and requested **2.80° right** at that exposure. [Recorded capture data](../.local/runs/autonomy-20261129T151450Z-dgykdlhz/frames.jsonl)
 
 ### Choose the normal aim
 
 | Rule | Target before the common search takes over |
 |---|---|
-| `fixed` (default) | Aim straight ahead. With search enabled, this mode also drives the shaft during a loss episode. |
+| `fixed` | Aim straight ahead. With search enabled, this mode also drives the shaft during a loss episode. |
 | `preview` (shown in the film) | Use the 2 m path bearing. Aim at center on a fresh view without a usable supported preview. |
-| `pursuit-preview` | Use the predicted bearing to the curvature-biased point on the selected path. Aim at center on a fresh view without a usable supported prediction. |
+| `pursuit-preview` (default) | Use the predicted bearing to the curvature-biased point on the selected path. Aim at center on a fresh view without a usable supported prediction. |
 | `coverage` | Choose the best view of retained cones with eligible bearings. Aim at center if none qualify. |
 | `hybrid` | Score visible cones with a preference for the 2 m preview bearing when supported. With cones only, use coverage. With just a supported preview, use its bearing. Otherwise aim at center. |
 
@@ -843,10 +846,12 @@ Compare this with the opening of the same drive and its final stop. Frame 1 had 
 
 ### Reproduce and audit the example
 
-The film and numerical trace use the archived first preview run. To repeat its settings with the current controller, run the following from the `robot_sim` checkout. The temporary profile disables search to reproduce the film’s return toward center on path loss. A new launch can vary in native feature tracking and timing.
+The film and numerical trace use the archived first preview run. To repeat its settings with the current controller, run the following from the `robot_sim` checkout. The temporary profile uses the film’s pan pivot and disables search to reproduce its return toward center on path loss. A new launch can vary in native feature tracking and timing.
 
 ```bash
-sed -E 's/^search_cycles[[:space:]]*=.*/search_cycles = 0/' autonomy/policy_parameters.toml > /tmp/film-preview.toml
+sed -E -e 's/^search_cycles[[:space:]]*=.*/search_cycles = 0/' \
+  -e 's/^pivot_xyz_m[[:space:]]*=.*/pivot_xyz_m = [-0.080, 0.0, 0.340]/' \
+  autonomy/policy_parameters.toml > /tmp/film-preview.toml
 ROBOT_SIM_POLICY_PARAMETERS=/tmp/film-preview.toml python3 autonomy/run.py --course variable-s-regular --start-station-m 28 \
   --initial-y-m 0 --cone-layout missing --offset-mode fixed \
   --camera-model d455 --odometry vio --vio-motion screened \
@@ -856,6 +861,6 @@ ROBOT_SIM_POLICY_PARAMETERS=/tmp/film-preview.toml python3 autonomy/run.py --cou
 
 The relevant `frames.jsonl` fields are `sequence`, `timing`, `observations`, `observation_details`, native `vo`, delivered `motion_used`, `policy.tracks`, `policy.gate_track_ids`, `policy.path`, `policy.target`, `pan` and the issued `command`. Optional recovery adds `recovery`. `pan-truth.jsonl`, `truth_xy_yaw`, known track layout, `plant` and external handling truth are evaluation inputs. The physical camera has command-only pan feedback.
 
-The source snapshot for this film records controller `drive.py` SHA-256 prefix `84dc9e1984ba`, `policy.py` `498f3590266f`, `motion_filter.py` `d38ef3523730`, `reposition_recovery.py` `fb754b3ba886`, `pan_policy.py` `0f39823cff89` and `pan_servo.py` `0da481ab86bf`. These identify the implementation that produced the recording. The current source reads its tuning from the grouped parameter file. The film trace reports the original commands. The worked pursuit-preview calculation applies today’s defaults to the recorded capture. The cone detector checkout is `1a8583e01922`. Archived `--policy-version before-unified`, `before-split` and `original` select historical comparators. The equations here describe `current`. All illustrations and the run player travel with this Markdown file in `policy-tutorial-assets`. Workstation links to raw run evidence and sibling ROS repositories resolve in the shared workspace.
+The source snapshot for this film records controller `drive.py` SHA-256 prefix `84dc9e1984ba`, `policy.py` `498f3590266f`, `motion_filter.py` `d38ef3523730`, `reposition_recovery.py` `fb754b3ba886`, `pan_policy.py` `0f39823cff89` and `pan_servo.py` `0da481ab86bf`. These identify the implementation that produced the recording. The current source reads its tuning from the grouped parameter file. The film trace reports the original commands. The worked pursuit-preview calculation uses the recorded capture and its historical pan pivot. The cone detector checkout is `1a8583e01922`. Archived `--policy-version before-unified`, `before-split` and `original` select historical comparators. The equations here describe `current`. All illustrations and the run player travel with this Markdown file in `policy-tutorial-assets`. Workstation links to raw run evidence and sibling ROS repositories resolve in the shared workspace.
 
 [Run arguments](../.local/pan-study-aligned/one-row-preview-1.json) · [Pinned artifacts and calibration](../.local/runs/autonomy-20261129T151450Z-dgykdlhz/setup.json) · [Original frame records](../.local/runs/autonomy-20261129T151450Z-dgykdlhz/frames.jsonl) · [Course verification](../.local/runs/autonomy-20261129T151450Z-dgykdlhz/verification.json)

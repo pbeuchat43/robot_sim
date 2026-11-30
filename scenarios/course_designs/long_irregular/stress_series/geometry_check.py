@@ -135,5 +135,3 @@ def check_respawn(car,trees,cones):
                              nearest_cone_xy=tree.data[i].tolist(),nearest_cone_row=cones[i].get("row"))
     result["passes"] = result["actual"]["signed_body_to_flange_m"]>0
     return result
-
-

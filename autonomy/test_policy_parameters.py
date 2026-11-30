@@ -72,6 +72,46 @@ class PolicyParameterTests(unittest.TestCase):
         """)
         self.assertEqual(speeds, [0.75, 1.25])
 
+    def test_bare_launcher_uses_the_recent_fixed_controller_settings(self):
+        result = self.run_with_profile(self.defaults, """
+            import json
+            import sys
+            from unittest.mock import patch
+            import run
+
+            with patch.object(sys, "argv", ["run.py"]), patch.object(run, "run_directory"), \
+                    patch.object(run, "run", return_value={"passed": True}) as drive, patch("builtins.print"):
+                assert run.main() == 0
+            args = drive.call_args.args[0]
+            print(json.dumps([args.camera_model, args.odometry, args.vio_motion, args.fps, args.speed_m_s,
+                              args.offset_mode, args.pan_rule, args.plant, args.command_delay_ms,
+                              args.adaptive, args.auto_recover, run.PARAMS.continuation.enabled,
+                              run.PARAMS.pursuit.lookahead_m, run.PARAMS.pan.pursuit_preview_radius_m, args.frames]))
+        """)
+        self.assertEqual(result, ["d455", "vio", "screened", 30, 1.0, "remembered", "pursuit-preview", "limited",
+                                  0., False, False, False, 1., 1., 225])
+
+    def test_original_controller_defaults_to_its_only_supported_offset(self):
+        result = self.run_with_profile(self.setting("modes.offset_mode", '"remembered"'), """
+            import json
+            import sys
+            from unittest.mock import patch
+            import run
+
+            with patch.object(sys, "argv", ["run.py", "--policy-version", "original"]), \
+                    patch.object(run, "run_directory"), patch.object(run, "run", return_value={"passed": True}) as drive, \
+                    patch("builtins.print"):
+                assert run.main() == 0
+            args = drive.call_args.args[0]
+            try:
+                with patch.object(sys, "argv", ["run.py", "--policy-version", "original", "--offset-mode", "remembered"]), \
+                        patch("sys.stderr"):
+                    run.main()
+            except SystemExit as error:
+                print(json.dumps([args.offset_mode, args.vio_motion, error.code]))
+        """)
+        self.assertEqual(result, ["fixed", "raw", 2])
+
     def test_camera_circle_on_curved_path_clamps_to_support_and_leaves_wheels_alone(self):
         script = """
             import json
@@ -163,6 +203,17 @@ class PolicyParameterTests(unittest.TestCase):
         self.profile.write_bytes(contents + b"\n# Edited after capture\n")
         with self.assertRaisesRegex(ValueError, "do not match"):
             recorded_parameter_file(self.folder, setup)
+
+    def test_recordings_before_parameter_snapshots_keep_their_original_fallback(self):
+        source = recorded_parameter_file(self.folder, {})
+        parameters = load_parameters(source.read_bytes(), self.defaults)
+        self.assertEqual((parameters.modes.camera_model, parameters.modes.odometry,
+                          parameters.modes.cruise_speed_m_s, parameters.modes.offset_mode,
+                          parameters.modes.fps, parameters.modes.plant),
+                         ("generic", "vo", 0.5, "fixed", 12, "ideal"))
+        self.assertNotEqual(source, DEFAULT_FILE)
+        with self.assertRaises(FileNotFoundError):
+            recorded_parameter_file(self.folder, {"policy_parameters_sha256": "missing"})
 
     def test_historical_uturn_wheel_sweep_still_couples_the_camera(self):
         import run_uturn_lookahead

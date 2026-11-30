@@ -5,29 +5,36 @@ r"""Replay screened-VIO shuttle recordings and explain the first persistent supp
 Reproduce the original paired audit from the robot_sim directory with
 
     .local/export-tools/venv/bin/python autonomy/audit_shuttle_memory.py \
-        --policy-source .local/preferred-lookahead/policy-28867ed5.py \
         --output docs/path-continuation-study/shuttle-evidence.json \
         .local/runs/autonomy-20261130T150842Z-zyi0tt7t \
         .local/runs/autonomy-20261130T150842Z-9tghh0nw
 """
 import argparse
 from dataclasses import replace
+import gzip
 import hashlib
-import importlib.util
 import json
 import math
 import os
 from pathlib import Path
 import sys
+from types import ModuleType
 from unittest.mock import patch
 
 import numpy as np
 
-from variable_s import course_archive
+from variable_s import DESIGNS, course_archive
+
+SHUTTLE_BASELINE = DESIGNS / "policy-before-continuation.py.gz"
+
+
+def file_bytes(path):
+    data = path.read_bytes()
+    return gzip.decompress(data) if path.suffix == ".gz" else data
 
 
 def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    return hashlib.sha256(file_bytes(path)).hexdigest()
 
 
 def load_policy(source, runs):
@@ -39,10 +46,10 @@ def load_policy(source, runs):
         if digest(profile) != setup["policy_parameters_sha256"] or digest(run / profile.name) != digest(profile):
             raise ValueError(f"Archived policy parameter profiles differ for {run}")
     os.environ["ROBOT_SIM_POLICY_PARAMETERS"] = str(profile.resolve())
-    spec = importlib.util.spec_from_file_location("shuttle_baseline_policy", source)
-    policy = importlib.util.module_from_spec(spec)
-    sys.modules[spec.name] = policy
-    spec.loader.exec_module(policy)
+    policy = ModuleType("shuttle_baseline_policy")
+    policy.__file__ = str(source)
+    sys.modules[policy.__name__] = policy
+    exec(compile(file_bytes(source), str(source), "exec"), policy.__dict__)
     return policy
 
 
@@ -196,8 +203,8 @@ def inspect(policy, run):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", nargs="+", type=Path, help="Original Isaac Sim run directories")
-    parser.add_argument("--policy-source", type=Path, default=Path(__file__).with_name("policy.py"),
-                        help="Exact baseline policy.py recorded by the runs")
+    parser.add_argument("--policy-source", type=Path, default=SHUTTLE_BASELINE,
+                        help="Exact policy source (.py or .py.gz); defaults to the archived shuttle baseline")
     parser.add_argument("--output", type=Path, required=True)
     options = parser.parse_args()
     policy = load_policy(options.policy_source, options.run)

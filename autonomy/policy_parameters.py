@@ -10,14 +10,15 @@ import sys
 import tomllib
 
 DEFAULT_FILE = Path(__file__).with_suffix(".toml")
+PRE_STUDY_DEFAULTS = DEFAULT_FILE.parent / "profiles" / "pre-study-defaults.toml"
 PROFILE_ENV = "ROBOT_SIM_POLICY_PARAMETERS"
 
 
 def recorded_parameter_file(run, setup):
-    """Use the recorded bytes for new runs. Older archives use the shipped defaults."""
+    """Older runs without a parameter snapshot retain their pre-study fallback."""
     expected = setup.get("policy_parameters_sha256")
     if expected is None:
-        return DEFAULT_FILE
+        return PRE_STUDY_DEFAULTS
     profile = (Path(run) / "policy_parameters.toml").resolve()
     if hashlib.sha256(profile.read_bytes()).hexdigest() != expected:
         raise ValueError(f"Recorded policy parameters do not match setup.json in {run}")

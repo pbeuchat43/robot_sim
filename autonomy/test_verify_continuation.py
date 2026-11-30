@@ -55,7 +55,7 @@ class ContinuationVerification(unittest.TestCase):
         rows = sequence()
         self.assertTrue(verify_policy.validate_boundary_history(rows))
         for row in rows[1:]:
-            self.assertTrue(verify_policy.validate_decision(row))
+            self.assertTrue(verify_policy.validate_decision(row, cruise_speed=.5))
 
     def test_rejects_forged_or_interrupted_origin(self):
         for reason in ("new endpoint","new interior vertex","renewed clock","wrong source","recycled ID",
@@ -103,7 +103,7 @@ class ContinuationVerification(unittest.TestCase):
                 p = row["policy"]
                 if reason == "disabled":
                     with patch.object(verify_policy.CONTINUATION, "enabled", False):
-                        self.assertFalse(verify_policy.validate_decision(row))
+                        self.assertFalse(verify_policy.validate_decision(row, cruise_speed=.5))
                     continue
                 if reason == "raw data absent":
                     row["observations"] = [row["observations"][0]]
@@ -126,7 +126,7 @@ class ContinuationVerification(unittest.TestCase):
                     p["continuation_speed_limit_m_s"] = .5
                 elif reason == "excess speed":
                     p["speed_m_s"] = row["command"]["speed_m_s"] = .5
-                self.assertFalse(verify_policy.validate_decision(row))
+                self.assertFalse(verify_policy.validate_decision(row, cruise_speed=.5))
 
 
 if __name__ == "__main__":

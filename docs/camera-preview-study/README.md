@@ -72,9 +72,9 @@ For these layouts, I would keep one pursuit-preview rule and reserve the existin
 
 ## Reproduce
 
-From the configured simulator repository, `python3 autonomy/run_camera_preview_study.py .local/camera-preview-study` launches all conditions. Use `--cases` and `--radii` to select a subset. Each recording includes its parameter file, renderer pose and shaft angles, policy decisions, observations, applied actuator commands and verification results. [Trial launcher](../../autonomy/run_camera_preview_study.py)
+From the configured simulator repository, `python3 autonomy/run_camera_preview_study.py .local/camera-preview-repeat` launches all conditions in a fresh directory. The published runs used the earlier pan pivot at chassis X = −80 mm. The current mount uses −135 mm. Use `--cases` and `--radii` to select a subset. Each recording includes its parameter file, renderer pose and shaft angles, policy decisions, observations, applied actuator commands and verification results. [Trial launcher](../../autonomy/run_camera_preview_study.py)
 
-Rebuild the measurements and figures from the run manifests with these commands. The full regression suite passed 258 tests, including both native GPU odometry checks.
+Rebuild the published measurements and figures from the original `.local/camera-preview-study` manifests with these commands. The full regression suite passed 258 tests, including both native GPU odometry checks.
 
 ```sh
 .local/export-tools/venv/bin/python autonomy/compare_camera_preview.py

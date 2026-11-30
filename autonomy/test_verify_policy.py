@@ -18,7 +18,11 @@ def driving_row():
 
 class VerifyPolicy(unittest.TestCase):
     def test_valid_command(self):
-        self.assertTrue(validate_decision(driving_row()))
+        row = driving_row()
+        self.assertTrue(validate_decision(row, cruise_speed=.5))
+        # Before speed/adaptive settings were logged, the only controller used 0.5 m/s.
+        row["policy"]["speed_m_s"] = row["command"]["speed_m_s"] = 1.
+        self.assertFalse(validate_decision(row, cruise_speed=1.))
 
     def test_fixed_speed_and_steering_use_supported_endpoint(self):
         # Four staggered cones support three gate midpoints on this short diagonal.
@@ -50,10 +54,10 @@ class VerifyPolicy(unittest.TestCase):
                  preferred_lookahead_m=1., lookahead_m=.8, lookahead_speed_limit_m_s=.4,
                  pursuit_curvature_per_m=0., target_speed_limit_m_s=math.sqrt(1000.), speed_m_s=.4)
         row["command"]["speed_m_s"] = .4
-        self.assertTrue(validate_decision(row))
+        self.assertTrue(validate_decision(row, cruise_speed=.5))
         # Erasing the new schema marker cannot legitimize a short historical target.
         del p["preferred_lookahead_m"]
-        self.assertFalse(validate_decision(row))
+        self.assertFalse(validate_decision(row, cruise_speed=.5))
 
     def test_endpoint_cannot_replace_an_available_preferred_target(self):
         row = driving_row()
@@ -62,7 +66,7 @@ class VerifyPolicy(unittest.TestCase):
                  lookahead_speed_limit_m_s=.48, pursuit_curvature_per_m=0.,
                  target_speed_limit_m_s=math.sqrt(1000.), speed_m_s=.48)
         row["command"]["speed_m_s"] = .48
-        self.assertFalse(validate_decision(row))
+        self.assertFalse(validate_decision(row, cruise_speed=.5))
 
     def test_short_target_still_requires_progress_beyond_first_gate(self):
         row = driving_row()
@@ -73,7 +77,7 @@ class VerifyPolicy(unittest.TestCase):
                  preferred_lookahead_m=1., lookahead_m=.68, lookahead_speed_limit_m_s=.34,
                  pursuit_curvature_per_m=0., target_speed_limit_m_s=math.sqrt(1000.), speed_m_s=.34)
         row["command"]["speed_m_s"] = .34
-        self.assertFalse(validate_decision(row))
+        self.assertFalse(validate_decision(row, cruise_speed=.5))
 
     def test_wide_gate_recovery_needs_open_gates_and_path(self):
         for width, obstacle in ((1.90, (.30, .35)), (1.20, (-.10, .08))):
@@ -83,9 +87,9 @@ class VerifyPolicy(unittest.TestCase):
                 decision.update(wide_gate_recovery=True, relaxed_gate_width=True)
                 for track in decision["tracks"]:
                     track["xy"][1] *= width / 1.20
-                self.assertTrue(validate_decision(row))
+                self.assertTrue(validate_decision(row, cruise_speed=.5))
                 decision["tracks"].append(dict(id=5, xy=list(obstacle), covariance=[[.001,0.],[0.,.001]]))
-                self.assertFalse(validate_decision(row))
+                self.assertFalse(validate_decision(row, cruise_speed=.5))
 
     def test_tampered_geometry_control_or_covariance(self):
         for key in ("steering","midpoint","target","missing","duplicate","covariance","nan","stop"):
@@ -107,39 +111,39 @@ class VerifyPolicy(unittest.TestCase):
                     r["policy"]["tracks"][0]["xy"][1] = float("nan")
                 if key=="stop":
                     r["detector_matched"]=False
-                self.assertFalse(validate_decision(r))
+                self.assertFalse(validate_decision(r, cruise_speed=.5))
 
     def test_stop_and_interlock(self):
         r=driving_row()
         r["command"]=dict(speed_m_s=0.,steering_rad=0.)
         r["detector_matched"]=False
-        self.assertTrue(validate_decision(r))
+        self.assertTrue(validate_decision(r, cruise_speed=.5))
         r["policy"].update(speed_m_s=0.,steering_rad=0.,state="stopped",target=None,gate_track_ids=[],path=[])
-        self.assertTrue(validate_decision(r))
+        self.assertTrue(validate_decision(r, cruise_speed=.5))
         r["vo"]["valid"]=True
         r["detector_matched"]=True
-        self.assertTrue(validate_decision(r))
+        self.assertTrue(validate_decision(r, cruise_speed=.5))
         r["command"]["steering_rad"]=.02
-        self.assertFalse(validate_decision(r))
+        self.assertFalse(validate_decision(r, cruise_speed=.5))
 
     def test_stale_delivered_input_interlock(self):
         row = driving_row()
         row["input_fresh"] = False
-        self.assertFalse(validate_decision(row))
+        self.assertFalse(validate_decision(row, cruise_speed=.5))
         row["command"] = dict(speed_m_s=0.,steering_rad=0.)
-        self.assertTrue(validate_decision(row))
+        self.assertTrue(validate_decision(row, cruise_speed=.5))
 
     def test_recovery_inhibit_and_acceleration_limit_apply_after_planning(self):
         r=driving_row()
         r["recovery"]=dict(state="handling",floor={"grounded":False},speed_cap_m_s=None)
-        self.assertFalse(validate_decision(r))
+        self.assertFalse(validate_decision(r, cruise_speed=.5))
         r["command"]=dict(speed_m_s=0.,steering_rad=0.)
-        self.assertTrue(validate_decision(r))
+        self.assertTrue(validate_decision(r, cruise_speed=.5))
         r["recovery"].update(state="ramping",floor={"grounded":True},speed_cap_m_s=.2)
         r["command"].update(speed_m_s=.2,steering_rad=r["policy"]["steering_rad"])
-        self.assertTrue(validate_decision(r))
+        self.assertTrue(validate_decision(r, cruise_speed=.5))
         r["command"]["speed_m_s"]=.3
-        self.assertFalse(validate_decision(r))
+        self.assertFalse(validate_decision(r, cruise_speed=.5))
 
 
 if __name__ == "__main__":

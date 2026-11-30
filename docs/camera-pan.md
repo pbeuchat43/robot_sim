@@ -118,7 +118,7 @@ $$
 q(t+\Delta t)=q(t)+\operatorname{clip}\big(q^*-q(t),-690^\circ\Delta t,+690^\circ\Delta t\big).
 $$
 
-This takes 87 ms from center to a limit and 174 ms from one limit to the other. The archived trials on this page used a vertical shaft through the neutral stereo midpoint at chassis (−80, 0, 340) mm. The photographed OAK mount places the shaft about 55 mm farther aft, at chassis X = −135 mm, Y = 0. Its housing carries the same 20° downward pitch around the shaft. The trials use ideal target following with no fitted acceleration, backlash, or load-dependent delay. [Photographed mount and dimensions](../models/cameras/README.md#housing-and-mount)
+This takes 87 ms from center to a limit and 174 ms from one limit to the other. The archived trials on this page used a vertical shaft through the neutral stereo midpoint at chassis (−80, 0, 340) mm. A subsequent measurement on the physical car places the shaft 55 mm aft of the neutral stereo midpoint, at chassis X = −135 mm, Y = 0. Its housing carries the same 20° downward pitch around the shaft. The trials use ideal target following with no fitted acceleration, backlash, or load-dependent delay. [Photographed mount and dimensions](../models/cameras/README.md#housing-and-mount)
 
 The controller estimates the angle at **exposure** from its own time-stamped command history. The simulated servo and estimator run separately. Evaluation reads the simulated shaft position from a separate file. Each cone measurement uses the exposure-specific RGB-to-chassis transform. For a neutral calibrated sensor origin $p_0$, orientation $R_0$, and pan pivot $a$, the moving origin and orientation in the chassis frame are
 

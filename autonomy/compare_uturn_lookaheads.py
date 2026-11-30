@@ -46,9 +46,15 @@ def matched_conditions(setup, profile):
     settings = setup['settings']
     normalized = {k:v for k,v in settings.items()
                   if k not in ('cone_layout','start_station_m','timeout','frames')}
-    # Some older launches explicitly selected pursuit-preview before it became the profile default.
-    effective = {**profile, 'modes': {**profile['modes'], 'pan_rule':settings['pan_rule']},
-                 'pursuit': {k:v for k,v in profile['pursuit'].items() if k != 'lookahead_m'}}
+    # Compare each applied mode once. A CLI override supersedes the default recorded in the TOML.
+    for name, default in profile['modes'].items():
+        setting = 'speed_m_s' if name == 'cruise_speed_m_s' else name
+        if normalized.get(setting) is None:
+            normalized[setting] = default
+    if 'effective_vio_motion' in setup:
+        normalized['vio_motion'] = setup['effective_vio_motion']
+    effective = {k:v for k,v in profile.items() if k != 'modes'}
+    effective['pursuit'] = {k:v for k,v in profile['pursuit'].items() if k != 'lookahead_m'}
     control = ('policy.py','pan_policy.py','pursuit_gaze.py','cone_geometry.py','drive.py','odometry.py',
                'pan_servo.py','imu.py','pan_imu.py','motion_filter.py','plant.py','camera_setup.py','command_timing.py')
     sensor_and_vehicle = ('perception/adapter.py','perception/cone_track.py','perception/route_tf.py',

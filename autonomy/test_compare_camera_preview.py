@@ -1,11 +1,28 @@
 # Copyright (c) 2026 Paul N. Beuchat. SPDX-License-Identifier: MIT
 import unittest
+from collections import defaultdict
 
 from compare_camera_preview import InstalledCones, bilateral_return, cross_row_gates, track_statistics
 import compare_uturn_lookaheads as turns
 
 
 class CameraPreviewEvidenceTest(unittest.TestCase):
+    def test_matches_applied_modes_across_changes_to_launcher_defaults(self):
+        settings = dict(camera_model='d455', odometry='vio', vio_motion=None, speed_m_s=1.,
+                        fps=30, plant='limited', offset_mode='remembered', pan_rule='pursuit-preview')
+        setup = dict(settings=settings, effective_vio_motion='screened', source_sha256=defaultdict(str),
+                     engine='same', effective_imu_profile_sha256='same', isaac_version='same')
+        old = dict(modes=dict(camera_model='generic', odometry='vo', vio_motion='raw', cruise_speed_m_s=.5,
+                              fps=12, plant='ideal', offset_mode='fixed', pan_rule='fixed'),
+                   pursuit=dict(lookahead_m=1.), vehicle=dict(brake_m_s2=3.))
+        new = dict(old, modes=dict(camera_model='d455', odometry='vio', vio_motion='screened', cruise_speed_m_s=1.,
+                                   fps=30, plant='limited', offset_mode='remembered', pan_rule='pursuit-preview'))
+        expected = turns.matched_conditions(setup, old)
+        self.assertEqual(expected, turns.matched_conditions(setup, new))
+        self.assertNotEqual(expected, turns.matched_conditions(dict(setup, settings=dict(settings, speed_m_s=.5)), new))
+        self.assertNotEqual(expected, turns.matched_conditions(dict(setup, effective_vio_motion='raw'), new))
+        self.assertNotEqual(expected, turns.matched_conditions(setup, dict(new, vehicle=dict(brake_m_s2=2.))))
+
     def test_study_checks_requested_radius_with_short_target_or_speed_adaptation(self):
         parameters = dict(lookahead_m=1.,adaptive_min_lookahead_m=.75,adaptive_max_lookahead_m=1.6,
                           adaptive_lookahead_time_s=.38)
