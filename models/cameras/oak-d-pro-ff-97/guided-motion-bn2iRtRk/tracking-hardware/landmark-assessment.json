@@ -1,0 +1,251 @@
+{
+  "run": "guided-motion-bn2iRtRk",
+  "frame": "Gravity-leveled initial FF97 left optical center. Positive right, down and forward. Positive heading turns right. Computed from archived camera and opening steady acceleration only; no odometry trajectories consumed.",
+  "measurements": {
+    "turn": {
+      "empirical_adjustment": {
+        "delta_right_down_forward_mm": [
+          -24.748315638778575,
+          3.995865829222077,
+          -22.297885248797698
+        ],
+        "heading_change_deg": -48.11654629722438,
+        "direct_landmarks": 90,
+        "direct_reprojection_median_p95_px": [
+          0.18353071645019164,
+          0.5954406059989967
+        ]
+      },
+      "eeprom_geometry": {
+        "heading_change_deg": -48.35696478864431,
+        "direct_right_by_method_mm": {
+          "raw / all": -28.61415108873957,
+          "smooth / all": -27.214712748907605,
+          "lk / all": -25.953107243133957
+        },
+        "hold_median_xyz_mm": [
+          -26.06892282305713,
+          1.9898639748148572,
+          -35.921070353816006
+        ]
+      }
+    },
+    "turn_back": {
+      "empirical_adjustment": {
+        "delta_right_down_forward_mm": [
+          26.321093851509723,
+          -3.186671529254714,
+          22.36890437805327
+        ],
+        "heading_change_deg": 50.60480136960806,
+        "direct_landmarks": 92,
+        "direct_reprojection_median_p95_px": [
+          0.1944387038140551,
+          0.6388352426146576
+        ]
+      },
+      "eeprom_geometry": {
+        "heading_change_deg": 50.851814540590944,
+        "direct_right_by_method_mm": {
+          "smooth / all": 31.930968081374957
+        },
+        "hold_median_xyz_mm": [
+          28.164367163141808,
+          -1.3742541148045833,
+          35.624266051537454
+        ]
+      }
+    },
+    "slide": {
+      "empirical_adjustment": {
+        "delta_right_down_forward_mm": [
+          272.71807228651767,
+          17.14848930850591,
+          -77.17094729402778
+        ],
+        "heading_change_deg": -1.911666154787814,
+        "direct_landmarks": 271,
+        "direct_reprojection_median_p95_px": [
+          0.1397125116915703,
+          0.40254453178843275
+        ]
+      },
+      "eeprom_geometry": {
+        "heading_change_deg": -0.3069250949908606,
+        "direct_right_by_method_mm": {
+          "raw / all": 413.3895507264518,
+          "raw / shelves": 345.88465410019876,
+          "smooth / all": 487.77197790169134,
+          "lk / all": 307.71113765433876
+        },
+        "hold_median_xyz_mm": [
+          405.5478993691219,
+          28.543136477880886,
+          -188.69389142253436
+        ]
+      }
+    },
+    "slide_back": {
+      "empirical_adjustment": {
+        "delta_right_down_forward_mm": [
+          -272.6909996375205,
+          -16.743948493728986,
+          74.04629175126277
+        ],
+        "heading_change_deg": 1.6156836226261388,
+        "direct_landmarks": 257,
+        "direct_reprojection_median_p95_px": [
+          0.13096892094183576,
+          0.35300862114777626
+        ]
+      },
+      "eeprom_geometry": {
+        "heading_change_deg": 0.010152573558461775,
+        "direct_right_by_method_mm": {
+          "raw / all": -303.9407742564413,
+          "raw / shelves": -303.4089672131199,
+          "smooth / all": -306.6856248170567,
+          "lk / all": -304.4410373777016
+        },
+        "hold_median_xyz_mm": [
+          -404.95572327101996,
+          -28.339235854937346,
+          182.43653820788626
+        ]
+      }
+    },
+    "closure": {
+      "empirical_adjustment": {
+        "delta_right_down_forward_mm": [
+          1.5998508617282505,
+          1.213735114744286,
+          -3.053636413509432
+        ],
+        "heading_change_deg": 2.192272540222004,
+        "direct_landmarks": 472,
+        "direct_reprojection_median_p95_px": [
+          0.13610570151281304,
+          0.41725091088555405
+        ]
+      },
+      "eeprom_geometry": {
+        "heading_change_deg": 2.198077230514234,
+        "direct_right_by_method_mm": {
+          "raw / all": 2.64735629395564,
+          "raw / shelves": 2.532700206305759,
+          "smooth / all": 2.4992402888461545,
+          "lk / all": 2.064480854406467
+        },
+        "hold_median_xyz_mm": [
+          2.687620438186674,
+          0.8195104829538126,
+          -6.554157516926641
+        ]
+      }
+    }
+  },
+  "robust_findings": "A left turn of 48\u00b0, turn back of approximately 51\u00b0, a rightward displacement with a backward component, departure from and return to the initial position within roughly 4\u20137 mm, with about 2.2\u00b0 of residual heading.",
+  "empirical_excursion": {
+    "peak_of_sampled_times": {
+      "t_s": 27.496315247,
+      "fixed_right_down_forward_mm": [
+        276.4948734779644,
+        17.04363232831885,
+        -76.01373176640796
+      ],
+      "common_inliers": 222,
+      "reprojection_px": [
+        0.1316826528941606,
+        0.40245739120514945
+      ]
+    },
+    "statement": "The moving camera reached a plateau around 26.6 s; no large transient beyond its right hold is resolved. This is the largest sampled value for the empirical model only."
+  },
+  "empirical_calibration": {
+    "fit_images_s": [
+      2.75,
+      3.6,
+      8.25,
+      11.5,
+      18.9,
+      21.85,
+      28.7,
+      30.15,
+      36.8,
+      38.4
+    ],
+    "rotation_vector_and_baseline_yz_slope_deg": [
+      0.11644960236032194,
+      0.6898635060349712,
+      0.0028371959622127763,
+      0.09002830936017465,
+      -0.6184000474522803
+    ],
+    "alternating_calibration_solutions_deg": [
+      [
+        0.11540099260828164,
+        0.6891459439802773,
+        0.0024991537379080993,
+        0.05761829391770836,
+        -0.710423312709965
+      ],
+      [
+        0.11725069101321964,
+        0.6904760294896327,
+        0.0031710325818496096,
+        0.1150575918311514,
+        -0.5390695128332675
+      ]
+    ],
+    "cross_validated_nominal_median_p95_vertical_px": [
+      0.8242729239397243,
+      1.6696024602220703
+    ],
+    "cross_validated_empirical_median_p95_vertical_px": [
+      0.09076752077804799,
+      0.38971873186770134
+    ],
+    "calibration_inputs": "FF97 baseline length, projection and nominal distortion retained. Fit small residual stereo rotation + baseline direction from region-spanning appearance and reciprocal patch correspondences; disjoint frame cross-check. Offline sensitivity analysis only."
+  },
+  "independent_area_sensitivity": "Across the all-view and room-cropped near-track variants in the empirical geometry, the 3 right holds are 273\u2013276 mm right and 77\u201379 mm back. Original EEPROM-only fits are highly sensitive to image region, features and landmark depth.",
+  "metric_limits": {
+    "archived_baseline_m": 0.07511716484347156,
+    "depth_reference": {
+      "nominal": {
+        "stereo_bearing_projected_samples": 71,
+        "matched_stereo_midpoint_minus_depth_ms": -0.025000000000829914,
+        "triangulated_over_aligned_device_depth_p10_p50_p90": [
+          0.9518229638623696,
+          0.9974767187632657,
+          1.0552913461018745
+        ],
+        "fraction_within_twenty_pct": 0.9577464788732394
+      },
+      "empirical": {
+        "stereo_bearing_projected_samples": 69,
+        "matched_stereo_midpoint_minus_depth_ms": -0.025000000000829914,
+        "triangulated_over_aligned_device_depth_p10_p50_p90": [
+          0.4806833713439125,
+          0.7402145193826466,
+          0.7897330177054637
+        ],
+        "fraction_within_twenty_pct": 0.057971014492753624
+      }
+    },
+    "note": "Independent disjoint-frame epipolar validation improves 2D agreement, although the empirical model produces shorter metric depths than the original aligned hardware output. The hardware depth itself shares factory calibration with the nominal model. The supplied A4 nominal 297 mm is not surveyed camera-center displacement. A direct PnP check using the single hardware depth pair had just 9\u201311 inliers at the right hold, with estimates ranging 186\u2013281 mm, and supplies no precise metric adjudication. No recalibration applied to camera or source archive."
+  },
+  "evidence": {
+    "original": "oak-stereo-holds.json",
+    "near_landmarks": "near-landmarks-sensitivity.json",
+    "epipolar_sensitivity": "epipolar-landmark-sensitivity.json",
+    "full_empirical_holds": "ff97-landmark-report.json",
+    "sdk_depth_keyframe": "hardware-depth-landmarks.json"
+  },
+  "reproduction": [
+    "oak_stereo_audit.py",
+    "near_landmark_sensitivity.py",
+    "epipolar_landmark_sensitivity.py",
+    "ff97_landmark_report.py",
+    "hardware_depth_landmarks.py"
+  ]
+}

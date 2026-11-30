@@ -1,0 +1,372 @@
+{
+  "isaac_version": "6.2.0-rc.14+release.52805.02189a84.gl",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "camera": "generic 640x480",
+  "display": "Local GTK after-paint on a private Xephyr X11 display",
+  "runs": [
+    {
+      "session": "manual-20261126T125457Z-hqannhtu",
+      "settings": {
+        "pipeline": "filtered",
+        "view": "camera",
+        "course": "technical-scaled",
+        "fps": 30,
+        "max_speed": 1.0,
+        "demo": true,
+        "frames": 900
+      },
+      "timing": {
+        "requested_fps": 30,
+        "captures": 900,
+        "capture": {
+          "intervals": 899,
+          "hz": 29.772,
+          "interval_ms": {
+            "median": 33.332,
+            "p95": 38.107,
+            "max": 129.487
+          }
+        },
+        "stage": {
+          "camera": {
+            "total": 900,
+            "valid": 900,
+            "cadence": {
+              "intervals": 899,
+              "hz": 29.766,
+              "interval_ms": {
+                "median": 33.053,
+                "p95": 46.236,
+                "max": 123.629
+              }
+            },
+            "source_mismatches": 0,
+            "status": {
+              "ok": 900
+            },
+            "acquisition_to_ready_ms": {
+              "median": 20.714,
+              "p95": 34.585,
+              "max": 70.638
+            }
+          },
+          "raw": {
+            "total": 900,
+            "valid": 900,
+            "cadence": {
+              "intervals": 899,
+              "hz": 29.787,
+              "interval_ms": {
+                "median": 33.037,
+                "p95": 46.325,
+                "max": 127.684
+              }
+            },
+            "source_mismatches": 0,
+            "status": {
+              "ok": 900
+            },
+            "acquisition_to_ready_ms": {
+              "median": 29.301,
+              "p95": 43.635,
+              "max": 151.233
+            },
+            "exact": 900
+          },
+          "filtered": {
+            "total": 900,
+            "valid": 899,
+            "cadence": {
+              "intervals": 898,
+              "hz": 29.88,
+              "interval_ms": {
+                "median": 33.036,
+                "p95": 46.339,
+                "max": 78.969
+              }
+            },
+            "source_mismatches": 0,
+            "status": {
+              "initializing": 1,
+              "ok": 899
+            },
+            "acquisition_to_ready_ms": {
+              "median": 30.297,
+              "p95": 44.754,
+              "max": 151.883
+            },
+            "raw_to_filtered_ms": {
+              "median": 0.789,
+              "p95": 1.932,
+              "max": 4.33
+            },
+            "vio_backends": {
+              "nvidia_cuvslam_stereo_inertial": 899
+            },
+            "nonempty": 898
+          }
+        },
+        "display": {
+          "camera": {
+            "frames": 360,
+            "cadence": {
+              "intervals": 356,
+              "hz": 29.994,
+              "interval_ms": {
+                "median": 31.651,
+                "p95": 48.818,
+                "max": 116.693
+              }
+            },
+            "acquisition_to_draw_ms": {
+              "median": 25.856,
+              "p95": 40.999,
+              "max": 76.581
+            },
+            "source_mismatches": 0
+          },
+          "raw": {
+            "frames": 278,
+            "cadence": {
+              "intervals": 274,
+              "hz": 30.05,
+              "interval_ms": {
+                "median": 31.587,
+                "p95": 49.591,
+                "max": 68.635
+              }
+            },
+            "acquisition_to_draw_ms": {
+              "median": 34.953,
+              "p95": 55.08,
+              "max": 82.345
+            },
+            "source_mismatches": 0
+          },
+          "filtered": {
+            "frames": 271,
+            "cadence": {
+              "intervals": 268,
+              "hz": 30.021,
+              "interval_ms": {
+                "median": 31.595,
+                "p95": 49.498,
+                "max": 70.992
+              }
+            },
+            "acquisition_to_draw_ms": {
+              "median": 36.809,
+              "p95": 53.953,
+              "max": 78.614
+            },
+            "source_mismatches": 0
+          }
+        },
+        "moving_demo_observed": true,
+        "real_time_factor": 1.0,
+        "distance_m": 5.425837517747576,
+        "peak_abs_steering_rad": 0.034999934228732016,
+        "session_end": "recording completed"
+      },
+      "stationary_cones": {
+        "course": "technical-scaled",
+        "max_center_distance_m": 0.1,
+        "minimum_runner_up_gap_m": 0.05,
+        "unique_surveyed_cones": 25,
+        "matched_consecutive_pairs": 9802,
+        "raw_world_displacement_mm": {
+          "median": 0.6748405287348025,
+          "p95": 1.7593966260942437,
+          "rms": 0.9600698596553524
+        },
+        "filtered_world_displacement_mm": {
+          "median": 0.14154552521217134,
+          "p95": 0.45866089301189467,
+          "rms": 0.25316880117367413
+        }
+      }
+    },
+    {
+      "session": "manual-20261126T125704Z-s8jpi5my",
+      "settings": {
+        "pipeline": "filtered",
+        "view": "camera",
+        "course": "technical-scaled",
+        "fps": 30,
+        "max_speed": 1.0,
+        "demo": true,
+        "frames": 900
+      },
+      "timing": {
+        "requested_fps": 30,
+        "captures": 900,
+        "capture": {
+          "intervals": 899,
+          "hz": 29.905,
+          "interval_ms": {
+            "median": 33.334,
+            "p95": 38.89,
+            "max": 132.966
+          }
+        },
+        "stage": {
+          "camera": {
+            "total": 900,
+            "valid": 900,
+            "cadence": {
+              "intervals": 899,
+              "hz": 29.912,
+              "interval_ms": {
+                "median": 33.254,
+                "p95": 46.211,
+                "max": 127.666
+              }
+            },
+            "source_mismatches": 0,
+            "status": {
+              "ok": 900
+            },
+            "acquisition_to_ready_ms": {
+              "median": 20.372,
+              "p95": 35.102,
+              "max": 48.39
+            }
+          },
+          "raw": {
+            "total": 900,
+            "valid": 900,
+            "cadence": {
+              "intervals": 899,
+              "hz": 29.934,
+              "interval_ms": {
+                "median": 33.135,
+                "p95": 45.232,
+                "max": 128.656
+              }
+            },
+            "source_mismatches": 0,
+            "status": {
+              "ok": 900
+            },
+            "acquisition_to_ready_ms": {
+              "median": 28.831,
+              "p95": 43.296,
+              "max": 159.905
+            },
+            "exact": 900
+          },
+          "filtered": {
+            "total": 900,
+            "valid": 899,
+            "cadence": {
+              "intervals": 898,
+              "hz": 30.028,
+              "interval_ms": {
+                "median": 33.139,
+                "p95": 44.978,
+                "max": 64.434
+              }
+            },
+            "source_mismatches": 0,
+            "status": {
+              "initializing": 1,
+              "ok": 899
+            },
+            "acquisition_to_ready_ms": {
+              "median": 29.904,
+              "p95": 44.431,
+              "max": 160.713
+            },
+            "raw_to_filtered_ms": {
+              "median": 0.803,
+              "p95": 1.944,
+              "max": 4.173
+            },
+            "vio_backends": {
+              "nvidia_cuvslam_stereo_inertial": 899
+            },
+            "nonempty": 898
+          }
+        },
+        "display": {
+          "camera": {
+            "frames": 361,
+            "cadence": {
+              "intervals": 357,
+              "hz": 29.939,
+              "interval_ms": {
+                "median": 31.647,
+                "p95": 50.633,
+                "max": 118.453
+              }
+            },
+            "acquisition_to_draw_ms": {
+              "median": 26.825,
+              "p95": 44.387,
+              "max": 61.969
+            },
+            "source_mismatches": 0
+          },
+          "raw": {
+            "frames": 275,
+            "cadence": {
+              "intervals": 271,
+              "hz": 30.203,
+              "interval_ms": {
+                "median": 31.557,
+                "p95": 49.598,
+                "max": 68.775
+              }
+            },
+            "acquisition_to_draw_ms": {
+              "median": 34.84,
+              "p95": 51.566,
+              "max": 67.891
+            },
+            "source_mismatches": 0
+          },
+          "filtered": {
+            "frames": 273,
+            "cadence": {
+              "intervals": 270,
+              "hz": 30.204,
+              "interval_ms": {
+                "median": 31.419,
+                "p95": 49.386,
+                "max": 63.828
+              }
+            },
+            "acquisition_to_draw_ms": {
+              "median": 35.812,
+              "p95": 53.916,
+              "max": 65.287
+            },
+            "source_mismatches": 0
+          }
+        },
+        "moving_demo_observed": true,
+        "real_time_factor": 1.0,
+        "distance_m": 5.399898625693439,
+        "peak_abs_steering_rad": 0.03499998839189934,
+        "session_end": "recording completed"
+      },
+      "stationary_cones": {
+        "course": "technical-scaled",
+        "max_center_distance_m": 0.1,
+        "minimum_runner_up_gap_m": 0.05,
+        "unique_surveyed_cones": 25,
+        "matched_consecutive_pairs": 9803,
+        "raw_world_displacement_mm": {
+          "median": 0.671602981359262,
+          "p95": 1.7729072250823992,
+          "rms": 0.954936361103034
+        },
+        "filtered_world_displacement_mm": {
+          "median": 0.14019653367712354,
+          "p95": 0.4554261873550949,
+          "rms": 0.2520591302530629
+        }
+      }
+    }
+  ]
+}

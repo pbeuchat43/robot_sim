@@ -76,12 +76,12 @@ def read_exact(stream, size, allow_eof=False):
     return data
 
 
-def read_capture(stream):
+def read_capture(stream, max_metadata_bytes=16384):
     prefix = read_exact(stream, 4, allow_eof=True)
     if prefix is None:
         return None
     length, = struct.unpack(">I", prefix)
-    require(0 < length <= 16384, "invalid capture metadata size")
+    require(0 < length <= max_metadata_bytes, "invalid capture metadata size")
     meta = json.loads(read_exact(stream, length))
     width, height = meta["width"], meta["height"]
     require(type(width) is int and type(height) is int and 0 < width <= 1920 and 0 < height <= 1080,
@@ -91,7 +91,7 @@ def read_capture(stream):
     return Capture(meta, np.ascontiguousarray(rgb[:, :, ::-1]), z, quantize_depth(z))
 
 
-def make_frame(capture, boot_id, unix_offset_ns):
+def make_frame(capture, boot_id, unix_offset_ns, scenario="static"):
     from rgbd_camera_interfaces.msg import Frame
     from sensor_msgs.msg import CameraInfo, Image
 
@@ -101,7 +101,8 @@ def make_frame(capture, boot_id, unix_offset_ns):
     now = time.monotonic_ns()
     require(type(m["acquisition_ns"]) is int and 0 < m["acquisition_ns"] <= now, "invalid acquisition time")
     require(type(m["sequence"]) is int and m["sequence"] >= 1, "invalid capture sequence")
-    require(m["expected_z_m"] in TARGET_DEPTHS, "unexpected target depth")
+    if scenario == "static":
+        require(m["expected_z_m"] in TARGET_DEPTHS, "unexpected target depth")
     w, h = m["width"], m["height"]
     fx, fy, cx, cy = (float(m[field]) for field in ("fx", "fy", "cx", "cy"))
     require(all(map(math.isfinite, (fx, fy, cx, cy))) and fx > 0 and fy > 0 and
@@ -123,7 +124,7 @@ def make_frame(capture, boot_id, unix_offset_ns):
         ("rgb", "bgr8", capture.bgr, w * 3), ("depth", "16UC1", capture.depth_mm, w * 2)
     ):
         image = Image()
-        image.header.frame_id = "sim_camera_optical_frame"
+        image.header.frame_id = "sim_camera_optical_frame" if scenario == "static" else m["optical_frame"]
         sec, nsec = divmod(ref.acquisition_ns + unix_offset_ns, 10**9)
         image.header.stamp.sec, image.header.stamp.nanosec = sec, nsec
         image.height, image.width, image.step = h, w, stride
@@ -140,7 +141,7 @@ def make_frame(capture, boot_id, unix_offset_ns):
     return frame
 
 
-def check_depth(capture, box, result, spatial):
+def measure_depth(capture, box, result, spatial):
     h, w = capture.rendered_z.shape
     u, v = box.center.position.x, box.center.position.y
     half_w = box.size_x * result.roi_fraction / 2
@@ -151,9 +152,6 @@ def check_depth(capture, box, result, spatial):
     z = capture.rendered_z[y1:y2, x1:x2]
     metres = raw.astype(np.float64) * 0.001
     valid = (raw != 0) & (metres >= result.min_depth_m) & (metres <= result.max_depth_m)
-    target = capture.meta["expected_z_m"]
-    surface_pixels = int(np.count_nonzero(np.isfinite(z) & (np.abs(z - target) <= TOLERANCE_M)))
-    require(surface_pixels * 2 > raw.size, "known sign face does not cover the majority of the central ROI")
     require(spatial.valid and spatial.roi_pixels == raw.size and spatial.valid_pixels == int(valid.sum())
             and spatial.valid_pixels > 0, "detector and source depth samples disagree")
     decoded = float(np.median(metres[valid]))
@@ -161,11 +159,20 @@ def check_depth(capture, box, result, spatial):
     reported = float(spatial.position.z)
     require(math.isclose(reported, decoded, abs_tol=1e-7, rel_tol=0.0),
             f"detector Z {reported} differs from same-frame decoded depth {decoded}")
-    require(abs(reported-rendered) <= TOLERANCE_M and abs(reported-target) <= TOLERANCE_M
-            and abs(rendered-target) <= TOLERANCE_M, "reported/rendered optical Z differs from the sign plane")
+    require(abs(reported-rendered) <= TOLERANCE_M, "reported optical Z differs from the same rendered ROI")
     return dict(roi=[x1, y1, x2, y2], roi_pixels=int(raw.size), valid_pixels=spatial.valid_pixels,
-                surface_pixels=surface_pixels, expected_z_m=target, rendered_roi_median_m=rendered,
-                decoded_roi_median_m=decoded, detector_z_m=reported, tolerance_m=TOLERANCE_M)
+                rendered_roi_median_m=rendered, decoded_roi_median_m=decoded,
+                detector_z_m=reported, tolerance_m=TOLERANCE_M), z
+
+
+def check_depth(capture, box, result, spatial):
+    evidence, z = measure_depth(capture, box, result, spatial)
+    target = capture.meta["expected_z_m"]
+    surface_pixels = int(np.count_nonzero(np.isfinite(z) & (np.abs(z - target) <= TOLERANCE_M)))
+    require(surface_pixels * 2 > z.size, "known sign face does not cover the majority of the central ROI")
+    require(abs(evidence["detector_z_m"]-target) <= TOLERANCE_M and
+            abs(evidence["rendered_roi_median_m"]-target) <= TOLERANCE_M, "optical Z differs from the known sign plane")
+    return dict(evidence, surface_pixels=surface_pixels, expected_z_m=target)
 
 
 def key(ref):
@@ -190,10 +197,11 @@ def record_match(report, match):
 
 
 class Verification:
-    def __init__(self, engine, profile, report, report_dir):
+    def __init__(self, engine, profile, report, report_dir, route=None, model_key="coco"):
         self.report = report
         self.report_dir = report_dir
         self.sources = OrderedDict()
+        self.route = route
         self.found = set()
         self.last_sequence = self.last_acquisition = 0
         self.generation = None
@@ -203,18 +211,25 @@ class Verification:
         descriptor = json.loads(profile.read_text())
         # run.sh checks this working manifest against the selected deployment revision.
         sources = Path(__file__).resolve().parents[2] / "robot_deployment" / "sources.json"
-        self.model_hash = json.loads(sources.read_text())["models"]["coco"]["onnx_sha256"]
+        self.model_hash = json.loads(sources.read_text())["models"][model_key]["onnx_sha256"]
         self.model_id = descriptor["model_id"]
         self.profile_hash = digest(profile.read_bytes())
         self.engine_hash = digest(engine.read_bytes())
+        if model_key == "cones":
+            pinned = sources.parent.parent / "rgbd_object_detector/models/cones.json"
+            require(profile.read_bytes() == pinned.read_bytes() and descriptor["classes"] == ["yellow_cone", "blue_cone"],
+                    "expected pinned cone profile and classes")
         require(manifest["engine_sha256"] == self.engine_hash and manifest["profile_sha256"] == self.profile_hash
                 and manifest["model_sha256"] == descriptor["onnx_sha256"] == self.model_hash
-                and "4090" in manifest["gpu_name"], "expected pinned COCO model and a 4090 engine manifest")
+                and "4090" in manifest["gpu_name"], f"expected pinned {model_key} model and a 4090 engine manifest")
+        self.cones = model_key == "cones"
         report.update(engine_manifest=manifest, frames_published=0, results_received=0, matches=[],
                       observed_labels={}, depth_transition=None)
 
-    def publish(self, capture, publisher):
-        frame = make_frame(capture, self.boot_id, self.offset)
+    def publish(self, capture, publisher, transforms=None):
+        if self.route:
+            route_metadata = self.route.validate_capture(capture.meta)
+        frame = make_frame(capture, self.boot_id, self.offset, "route" if self.route else "static")
         ref = frame.capture
         require(self.generation in (None, ref.generation) and ref.sequence > self.last_sequence and
                 ref.acquisition_ns > self.last_acquisition, "regressed frame identity or acquisition time")
@@ -222,13 +237,18 @@ class Verification:
         self.sources[key(ref)] = (capture, frame)
         if len(self.sources) > 32:
             self.sources.popitem(last=False)
+        if transforms:
+            transforms.publish(frame.rgb.header.stamp, capture.meta["base_xyz_m"], capture.meta["base_yaw_rad"])
         publisher.publish(frame)
+        if self.route:
+            route_metadata.update(adapter_received_ns=ref.received_ns, published_ns=time.monotonic_ns())
+            self.route.rows[ref.sequence].update(route_metadata)
+            if self.cones:
+                self.route.keep_source(capture, frame)
         self.report["frames_published"] += 1
 
-    def receive(self, result):
-        self.report["results_received"] += 1
-        require(key(result.capture) in self.sources, "unknown, duplicate, or expired result capture identity")
-        capture, frame = self.sources.pop(key(result.capture))
+    def check_result(self, frame, result):
+        """Validate the actual input identity, detector artifacts, geometry and freshness."""
         ref = frame.capture
         require(result.capture == ref and result.schema_version == 2, "capture reference differs from published frame")
         for field in ("depth_sequence", "depth_acquisition_ns", "depth_exposure_midpoint_ns",
@@ -246,6 +266,27 @@ class Verification:
                 result.source_age_ns <= result.max_frame_age_ns, "invalid source age or detector timestamps")
         detections = result.detections.detections
         require(len(detections) == len(result.spatial), "detection/spatial count mismatch")
+        return detections
+
+    def receive(self, result):
+        received_ns = time.monotonic_ns()
+        self.report["results_received"] += 1
+        require(key(result.capture) in self.sources, "unknown, duplicate, or expired result capture identity")
+        capture, frame = self.sources.pop(key(result.capture))
+        detections = self.check_result(frame, result)
+        ref = frame.capture
+        header = frame.rgb.header
+        if self.cones:
+            for index, (det, spatial) in enumerate(zip(detections, result.spatial)):
+                require(spatial.detection_index == index and det.header == header and len(det.results) == 1,
+                        "invalid spatial/detection association")
+                label = det.results[0].hypothesis.class_id
+                labels = self.report["observed_labels"]
+                labels[label] = labels.get(label, 0) + 1
+            self.route.receive_cones(capture, result, received_ns)
+            return
+        if self.route:
+            self.route.receive(result, received_ns)
         for index, (det, spatial) in enumerate(zip(detections, result.spatial)):
             require(spatial.detection_index == index and det.header == header and len(det.results) == 1,
                     "invalid spatial/detection association")
@@ -256,23 +297,38 @@ class Verification:
                 continue
             box = det.bbox
             u, v = box.center.position.x, box.center.position.y
-            if abs(u - capture.meta["cx"]) > box.size_x / 2 or abs(v - capture.meta["cy"]) > box.size_y / 2:
+            if not self.route and (abs(u - capture.meta["cx"]) > box.size_x / 2 or abs(v - capture.meta["cy"]) > box.size_y / 2):
                 continue
             require(math.isfinite(hypothesis.score) and result.score_threshold <= hypothesis.score <= 1.0,
                     "invalid stop-sign confidence")
-            evidence = check_depth(capture, box, result, spatial)
-            evidence.update(capture={field: getattr(ref, field) for field in ref.get_fields_and_field_types()},
+            evidence = dict(capture={field: getattr(ref, field) for field in ref.get_fields_and_field_types()},
                             depth_sequence=frame.depth_sequence, depth_acquisition_ns=frame.depth_acquisition_ns,
                             calibration_id=frame.calibration_id, optical_frame=header.frame_id,
                             header_unix_ns=header.stamp.sec * 10**9 + header.stamp.nanosec,
                             class_id=hypothesis.class_id, score=hypothesis.score, threshold=result.score_threshold,
                             bbox_center_xywh=[u, v, box.size_x, box.size_y], detection_index=index,
-                            position_xyz_m=[spatial.position.x, spatial.position.y, spatial.position.z],
+                            position_xyz_m=[spatial.position.x, spatial.position.y, spatial.position.z] if spatial.valid else None,
                             width=frame.rgb.width, height=frame.rgb.height, camera_k=list(frame.rgb_info.k),
                             source_bgr8_sha256=digest(capture.bgr), source_z_float32_le_sha256=digest(capture.rendered_z),
                             source_depth_16uc1_le_sha256=digest(capture.depth_mm), inference_ns=result.inference_ns,
                             source_age_ns=result.source_age_ns, max_frame_age_ns=result.max_frame_age_ns,
                             inference_backend=result.inference_backend)
+            if self.route:
+                try:
+                    require(spatial.valid, "invalid stop-sign spatial estimate: " + spatial.invalid_reason)
+                    depth, rendered = measure_depth(capture, box, result, spatial)
+                    evidence.update(depth)
+                    sample = self.route.measure(capture, box, spatial, evidence, rendered)
+                    if sample and sample not in self.route.samples:
+                        filename = f"source-rgb-{sample}-seq-{ref.sequence}.png"
+                        self.report_dir.mkdir(parents=True, exist_ok=True)
+                        save_rgb_png(self.report_dir / filename, capture.bgr)
+                        evidence["source_rgb_image"] = filename
+                        self.route.samples.add(sample)
+                except ValueError as error:
+                    self.route.record_invalid(ref.sequence, evidence, str(error))
+                continue
+            evidence.update(check_depth(capture, box, result, spatial))
             if evidence["expected_z_m"] not in self.found:
                 filename = f"source-rgb-{evidence['expected_z_m']:.1f}m-seq-{ref.sequence}.png"
                 self.report_dir.mkdir(parents=True, exist_ok=True)
@@ -287,14 +343,37 @@ def run(args, report):
     import rclpy
     from rclpy.qos import QoSProfile, ReliabilityPolicy
     from rgbd_camera_interfaces.msg import Frame
-    from rgbd_object_detector_interfaces.msg import CaptureDetections
+    from rgbd_object_detector_interfaces.msg import CaptureDetections, Status
 
-    verification = Verification(args.engine, args.profile, report, args.report.parent)
+    route = None
+    cli_args = []
+    if args.scenario != "static":
+        from route_tf import RouteTF, load_camera_mount
+
+        if args.scenario == "cones":
+            from cone_verifier import ConeVerifier
+            route = ConeVerifier(report, load_camera_mount("campus", args.camera_model), args.fps, args.report.parent)
+        else:
+            import render_route
+            from route_verifier import RouteVerifier
+            route = RouteVerifier(report, load_camera_mount(args.scenario, args.camera_model), render_route.RoutePlan(args.fps), args.scenario)
+        require(args.frames_topic.startswith("/") and args.frames_topic.endswith("/camera/frames"),
+                "route frames topic must be an absolute .../camera/frames path")
+        namespace = args.frames_topic.removesuffix("/camera/frames")
+        report["tf_topics"] = [namespace + "/tf", namespace + "/tf_static"]
+        cli_args = ["--ros-args", "-r", "/tf:=" + report["tf_topics"][0], "-r", "/tf_static:=" + report["tf_topics"][1]]
+    verification = Verification(args.engine, args.profile, report, args.report.parent, route,
+                                model_key="cones" if args.scenario == "cones" else "coco")
     rclpy.init(args=[])
-    node = rclpy.create_node("isaac_rgbd_adapter")
+    node = rclpy.create_node("isaac_rgbd_adapter", cli_args=cli_args)
+    transforms = RouteTF(node, route.mount) if route else None
     qos = QoSProfile(depth=1, reliability=ReliabilityPolicy.BEST_EFFORT)
     publisher = node.create_publisher(Frame, args.frames_topic, qos)
     node.create_subscription(CaptureDetections, args.detections_topic, verification.receive, qos)
+    if route:
+        status_topic = args.detections_topic.rsplit("/", 1)[0] + "/status"
+        report["detector_status_topic"] = status_topic
+        node.create_subscription(Status, status_topic, route.detector_status, qos)
     deadline = time.monotonic() + args.timeout
     bound = False
     try:
@@ -307,25 +386,34 @@ def run(args, report):
             connection, _ = listener.accept()
             with connection, connection.makefile("rb", buffering=0) as stream:
                 while time.monotonic() < deadline:
-                    rclpy.spin_once(node, timeout_sec=0.002)
+                    # Service detector status and result callbacks even when captures arrive continuously.
+                    for _ in range(3):
+                        rclpy.spin_once(node, timeout_sec=0)
                     if report["depth_transition"]:
                         break
-                    if not select.select([connection], [], [], 0.02)[0]:
+                    if not select.select([connection], [], [], 0.005)[0]:
                         continue
                     connection.settimeout(max(0.001, deadline - time.monotonic()))
                     capture = read_capture(stream)
                     if capture is None:
                         break
-                    verification.publish(capture, publisher)
+                    verification.publish(capture, publisher, transforms)
                 else:
-                    raise TimeoutError("timed out waiting for consecutive verified captures across a depth transition")
-            drain_until = min(deadline, time.monotonic() + 2.0)
-            while not report["depth_transition"] and time.monotonic() < drain_until and verification.sources:
+                    raise TimeoutError("timed out before capture stream met its completion condition")
+            drain_start = time.monotonic()
+            drain_until = drain_start + 2.0
+            while (not report["depth_transition"] and time.monotonic() < drain_until and
+                   (verification.sources or (route and time.monotonic() < drain_start + .6))):
                 rclpy.spin_once(node, timeout_sec=0.02)
-            require(verification.found == TARGET_DEPTHS,
-                    f"missing matched stop sign at {sorted(TARGET_DEPTHS - verification.found)} metres")
-            require(report["depth_transition"], "no consecutive verified captures across a sign depth transition")
+            if route:
+                route.finish()
+            else:
+                require(verification.found == TARGET_DEPTHS,
+                        f"missing matched stop sign at {sorted(TARGET_DEPTHS - verification.found)} metres")
+                require(report["depth_transition"], "no consecutive verified captures across a sign depth transition")
     finally:
+        if route:
+            route.summarize()
         if bound:
             args.socket.unlink(missing_ok=True)
         node.destroy_node()
@@ -338,11 +426,15 @@ def main():
     parser.add_argument("--report", type=Path, required=True)
     parser.add_argument("--engine", type=Path, required=True)
     parser.add_argument("--profile", type=Path, required=True)
+    parser.add_argument("--scenario", choices=("static", "route", "campus", "cones"), default="static")
+    from route_fixture import CAMERA_MODELS
+    parser.add_argument("--camera-model", choices=CAMERA_MODELS, default="generic")
+    parser.add_argument("--fps", type=int, default=4, help="nominal moving-route capture rate in Hz")
     parser.add_argument("--frames-topic", default="/sim/camera/frames")
     parser.add_argument("--detections-topic", default="/sim/detector/capture_detections")
     parser.add_argument("--timeout", type=float, default=240.0, help="total seconds including renderer connection")
     args = parser.parse_args()
-    report = dict(passed=False, frames_topic=args.frames_topic, detections_topic=args.detections_topic)
+    report = dict(passed=False, scenario=args.scenario, camera_model=args.camera_model, frames_topic=args.frames_topic, detections_topic=args.detections_topic)
     try:
         require(math.isfinite(args.timeout) and args.timeout > 0, "timeout must be positive and finite")
         run(args, report)

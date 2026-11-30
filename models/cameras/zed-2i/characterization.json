@@ -1,0 +1,242 @@
+{
+  "model": "ZED 2i",
+  "sensor_unit_serial": "zed-2i",
+  "video_interface_descriptor": "OV0001",
+  "usb_video_speed_mbit_s": 5000,
+  "native_video_modes": [
+    {
+      "fourcc": "YUYV",
+      "side_by_side_wh": [
+        2560,
+        720
+      ],
+      "per_eye_wh": [
+        1280,
+        720
+      ],
+      "fps": [
+        60.0,
+        30.0,
+        15.0
+      ]
+    },
+    {
+      "fourcc": "YUYV",
+      "side_by_side_wh": [
+        1344,
+        376
+      ],
+      "per_eye_wh": [
+        672,
+        376
+      ],
+      "fps": [
+        100.0,
+        60.0,
+        30.0,
+        15.0
+      ]
+    },
+    {
+      "fourcc": "YUYV",
+      "side_by_side_wh": [
+        3840,
+        1080
+      ],
+      "per_eye_wh": [
+        1920,
+        1080
+      ],
+      "fps": [
+        30.0,
+        15.0
+      ]
+    },
+    {
+      "fourcc": "YUYV",
+      "side_by_side_wh": [
+        4416,
+        1242
+      ],
+      "per_eye_wh": [
+        2208,
+        1242
+      ],
+      "fps": [
+        15.0
+      ]
+    }
+  ],
+  "sensor_only_recording": {
+    "serial": "zed-2i",
+    "firmware": "3.9",
+    "released": true,
+    "video_opened": false,
+    "raw_samples": 1578,
+    "repeated_ticks": 0,
+    "queue_overflows": 0,
+    "observed_hz": 400,
+    "rate_from_raw_ticks_hz": 400.0,
+    "device_interval_ms_min_median_max": [
+      2.5,
+      2.5,
+      2.5
+    ],
+    "accel_mean_m_s2": [
+      -9.617774443026326,
+      -0.25231437576809734,
+      1.2156013804054444
+    ],
+    "accel_mean_norm_m_s2": 9.697573639689116,
+    "gyro_mean_rad_s": [
+      0.0017032079671117552,
+      0.004356918041917137,
+      0.0029915838708934003
+    ],
+    "all_six_axis_values_finite": true,
+    "duration_scope": "Four wall-clock seconds including initial HID traffic; rate computed between first and last valid MCU tick."
+  },
+  "baseline_mm": 119.893,
+  "raw_hd_intrinsics": {
+    "LEFT_CAM_HD": {
+      "fx": "533.99",
+      "fy": "534.24",
+      "cx": "638.55",
+      "cy": "361.7005",
+      "k1": "-0.0659121",
+      "k2": "0.0458656",
+      "p1": "0.000142309",
+      "p2": "7.03645e-05",
+      "k3": "-0.0185337"
+    },
+    "RIGHT_CAM_HD": {
+      "fx": "533.62",
+      "fy": "533.78",
+      "cx": "639.17",
+      "cy": "369.0745",
+      "k1": "-0.0635866",
+      "k2": "0.0435483",
+      "p1": "-0.000160216",
+      "p2": "0.000144396",
+      "k3": "-0.0181452"
+    }
+  },
+  "video_attempts": [
+    {
+      "path": "uvc",
+      "buffers_read": 56,
+      "requested_per_eye": [
+        1280,
+        720
+      ],
+      "fps": 30,
+      "complete": false,
+      "end": "UVC select timeout. Kernel video completion errors -71."
+    },
+    {
+      "path": "uvc-repeat",
+      "buffers_read": 0,
+      "complete": false,
+      "end": "xHCI setup timeouts, reset and failed enumeration after kernel port power cycle. HID function still streamed."
+    },
+    {
+      "path": "port8-uvc",
+      "buffers_read": 240,
+      "fps_requested": 30,
+      "observed_host_hz": 29.998251953258166,
+      "complete": true,
+      "evidence": "port8-uvc/smoke.json"
+    }
+  ],
+  "reconnected_video": "usb 2-8, 5000 Mbit/s",
+  "reconnected_sensor": "usb 1-9.2, sensor serial zed-2i",
+  "usb_kernel_log": "inventory/usb-port-events.log",
+  "open_capture_stationary": {
+    "path": "port8-stationary",
+    "timing": "port8-stationary/timing-audit.json",
+    "capture": "port8-stationary/capture.json",
+    "stereo_vo": "port8-stationary/tracking-hardware/motion-summary.json"
+  },
+  "open_capture_smoke": "port8-combined-smoke/capture.json",
+  "native_sdk": {
+    "version": "5.6.0",
+    "install_scope": "workspace local",
+    "linked_version_probe": "5.6.0",
+    "calibration": "native-probe/geometry.json",
+    "four_second_trial": "native-stationary/capture.json",
+    "stationary": "native-stationary-40s/capture.json",
+    "stationary_time_audit": "native-stationary-40s/timing-audit.json",
+    "depth_mode": "PERFORMANCE (native classical stereo; SDK marks it deprecated)",
+    "marked_script": "record-motion.sh",
+    "stationary_tracking": "native-stationary-40s/tracking-hardware/motion-summary.json",
+    "marked_motion": {
+      "trial": "guided-motion-Ch3BfLm1/capture.json",
+      "cues": "guided-motion-Ch3BfLm1/cues.csv",
+      "timing": "guided-motion-Ch3BfLm1/timing-audit.json",
+      "full_tracking": "guided-motion-Ch3BfLm1/tracking-hardware/motion-summary.json",
+      "settled_pose_results": "guided-motion-Ch3BfLm1/tracking-hardware/marked-motion.json",
+      "plot": "guided-motion-Ch3BfLm1/tracking-hardware/marked-motion.png",
+      "reference": "Approximately 297 mm camera-right slide, initial turn unmeasured. Turn held relative to start, slide measured hold_between to hold_right, closure hold_between to hold_end.",
+      "independent_check": "guided-motion-Ch3BfLm1/tracking-hardware/independent-motion.md",
+      "stereo_landmarks": "guided-motion-Ch3BfLm1/tracking-hardware/zed-stereo-holds.json",
+      "imu_gyro": "guided-motion-Ch3BfLm1/tracking-hardware/zed-gyro.json"
+    }
+  },
+  "open_capture_cones": {
+    "detection": "port8-uvc/cones-3d/cone-spatial.json",
+    "annotated": "port8-uvc/cones-3d/cone-annotated.png",
+    "frame_identity": "Same original archived UVC buffer, pair ordinal 150; ROS source was replayed with new freshness timestamps.",
+    "tabletop_blue_cone": {
+      "score": 0.57940054,
+      "optical_z_m": 1.229,
+      "range_m": 1.250285,
+      "depth_samples": 151,
+      "roi_pixels": 378,
+      "mad_m": 0.002
+    },
+    "scene_review": "Also classified the top-right shelf object and a yellow desk corner as cones."
+  },
+  "native_stationary_cones": {
+    "native-stationary": {
+      "default_detector": "native-stationary/cones-3d/cone-spatial.json",
+      "manually_localized_desk_cone": "native-stationary/cones-3d/tabletop-cone-audit.json"
+    },
+    "native-stationary-40s": {
+      "default_detector": "native-stationary-40s/cones-3d/cone-spatial.json",
+      "manually_localized_desk_cone": "native-stationary-40s/cones-3d/tabletop-cone-audit.json"
+    }
+  },
+  "matched_native_depth_comparison": {
+    "svo": "svo-depth-comparison/desk.svo2",
+    "source_sha256": "95750875293cbc2e428d44d5588ab0b8ab8cdbe814a3892777cde7565353f920",
+    "frame_index": 30,
+    "sdk_timestamp_ns": 1795666811123670000,
+    "same_native_bgra_sha256": "a642e8471582f183b8ee492a236cfb95e7a23f5c2a51d1999aa1c1d4311f8c64",
+    "geometry_sha256": "871431a29ea72ecaed56561cfb0dd0a76cd7131ad1ec19822080540b02831227",
+    "notes": "Default 0.50 detector run and separate 0.02 score diagnostic on identical pixels. Cone depth audited inside the same hand-identified silhouette. No independently measured cone distance in this trial.",
+    "performance": {
+      "default_detection_count": 0,
+      "diagnostic_target_score": 0.4455294609069824,
+      "manual_optical_z_m": 1.2295001745224,
+      "manual_range_m": 1.2636262856151055,
+      "valid_cone_pixels": 401,
+      "n_cone_pixels": 402,
+      "manual_depth_evidence": "svo-depth-comparison/performance/cones-3d/tabletop-cone-audit.json",
+      "default_detections": "svo-depth-comparison/performance/cones-3d/cone-spatial.json",
+      "diagnostic_detections": "svo-depth-comparison/performance/cones-diagnostic-score-0.02/cone-spatial.json"
+    },
+    "neural": {
+      "default_detection_count": 0,
+      "diagnostic_target_score": 0.4455294609069824,
+      "manual_optical_z_m": 1.2220211029052734,
+      "manual_range_m": 1.2566975063877295,
+      "valid_cone_pixels": 402,
+      "n_cone_pixels": 402,
+      "manual_depth_evidence": "svo-depth-comparison/neural/cones-3d/tabletop-cone-audit.json",
+      "default_detections": "svo-depth-comparison/neural/cones-3d/cone-spatial.json",
+      "diagnostic_detections": "svo-depth-comparison/neural/cones-diagnostic-score-0.02/cone-spatial.json"
+    },
+    "figure": "svo-depth-comparison/detector-depth-comparison.png",
+    "detailed_evidence": "svo-depth-comparison/detector-comparison.json"
+  }
+}

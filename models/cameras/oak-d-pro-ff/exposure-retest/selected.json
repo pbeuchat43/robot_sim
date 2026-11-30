@@ -1,0 +1,150 @@
+{
+  "stationary_dir": "exposure-retest/10ms-iso100",
+  "mono_exposure_us": 10000,
+  "mono_iso": 100,
+  "selection_reason": "Both eyes retain highlight detail and left image brightness stays stable in this office. All three adjusted settings agree within 3 mm for the cone's optical depth.",
+  "projector": "Documented power-on default off; recorder issued no IR intensity commands.",
+  "physical_range_reference": null,
+  "stationary_tracked_pairs": {
+    "vo": 483,
+    "vio": 483
+  },
+  "comparison": [
+    {
+      "trial": "baseline-20ms-iso800",
+      "mono_exposure_us": 20000,
+      "mono_iso": 800,
+      "mean_left_brightness_min_max": [
+        221.3780546875,
+        221.5561640625
+      ],
+      "eyes": {
+        "ir_left": {
+          "frames": 121,
+          "white_pct": 50.04685563016529,
+          "near_white_pct": 53.50619511880165,
+          "near_black_pct": 0.25,
+          "median_gray": 255,
+          "rate_hz": 30.000022500016875
+        },
+        "ir_right": {
+          "frames": 121,
+          "white_pct": 52.70236311983471,
+          "near_white_pct": 56.80050684400826,
+          "near_black_pct": 0.25,
+          "median_gray": 255,
+          "rate_hz": 30.000022500016875
+        }
+      },
+      "saved_packet_rgb_minus_depth_exposure_midpoint_ms": -5.057,
+      "detector_score": 0.9532751441001892,
+      "cone_z_m": 1.367,
+      "cone_range_m": 1.4351658615640321,
+      "cone_depth_mad_m": 0.08699999999999997,
+      "cone_roi_valid_pixels": 991,
+      "cone_roi_total_pixels": 1190
+    },
+    {
+      "trial": "5ms-iso400",
+      "mono_exposure_us": 5000,
+      "mono_iso": 400,
+      "mean_left_brightness_min_max": [
+        104.43930859375,
+        125.14926953125
+      ],
+      "eyes": {
+        "ir_left": {
+          "frames": 120,
+          "white_pct": 13.756197916666666,
+          "near_white_pct": 15.232080078125,
+          "near_black_pct": 2.3158072916666668,
+          "median_gray": 89,
+          "rate_hz": 30.000020168080784
+        },
+        "ir_right": {
+          "frames": 120,
+          "white_pct": 13.972369791666667,
+          "near_white_pct": 15.229485677083334,
+          "near_black_pct": 2.108974609375,
+          "median_gray": 98,
+          "rate_hz": 30.000012605047313
+        }
+      },
+      "saved_packet_rgb_minus_depth_exposure_midpoint_ms": -12.556,
+      "detector_score": 0.9532751441001892,
+      "cone_z_m": 1.215,
+      "cone_range_m": 1.2756211165810176,
+      "cone_depth_mad_m": 0.0040000000000000036,
+      "cone_roi_valid_pixels": 1224,
+      "cone_roi_total_pixels": 1224
+    },
+    {
+      "trial": "5ms-iso200",
+      "mono_exposure_us": 5000,
+      "mono_iso": 200,
+      "mean_left_brightness_min_max": [
+        73.7390546875,
+        93.836828125
+      ],
+      "eyes": {
+        "ir_left": {
+          "frames": 300,
+          "white_pct": 2.6610299479166666,
+          "near_white_pct": 3.2344088541666665,
+          "near_black_pct": 3.7745,
+          "median_gray": 49,
+          "rate_hz": 30.000020066903055
+        },
+        "ir_right": {
+          "frames": 300,
+          "white_pct": 2.90640234375,
+          "near_white_pct": 3.4801731770833335,
+          "near_black_pct": 3.220401041666667,
+          "median_gray": 55,
+          "rate_hz": 30.000017056865886
+        }
+      },
+      "saved_packet_rgb_minus_depth_exposure_midpoint_ms": -12.556,
+      "detector_score": 0.9522185325622559,
+      "cone_z_m": 1.217,
+      "cone_range_m": 1.2776915839846408,
+      "cone_depth_mad_m": 0.0030000000000001137,
+      "cone_roi_valid_pixels": 1190,
+      "cone_roi_total_pixels": 1190
+    },
+    {
+      "trial": "10ms-iso100",
+      "mono_exposure_us": 10000,
+      "mono_iso": 100,
+      "mean_left_brightness_min_max": [
+        83.4203984375,
+        83.96446484375
+      ],
+      "eyes": {
+        "ir_left": {
+          "frames": 390,
+          "white_pct": 2.8166546474358976,
+          "near_white_pct": 3.276806891025641,
+          "near_black_pct": 4.473268229166667,
+          "median_gray": 48,
+          "rate_hz": 30.000020051427285
+        },
+        "ir_right": {
+          "frames": 390,
+          "white_pct": 3.065906450320513,
+          "near_white_pct": 3.504522235576923,
+          "near_black_pct": 3.8625941506410255,
+          "median_gray": 55,
+          "rate_hz": 30.000022365055234
+        }
+      },
+      "saved_packet_rgb_minus_depth_exposure_midpoint_ms": -10.056,
+      "detector_score": 0.9529269933700562,
+      "cone_z_m": 1.218,
+      "cone_range_m": 1.278745521449223,
+      "cone_depth_mad_m": 0.0029999999999998916,
+      "cone_roi_valid_pixels": 1224,
+      "cone_roi_total_pixels": 1224
+    }
+  ]
+}

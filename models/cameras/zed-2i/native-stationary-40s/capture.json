@@ -1,0 +1,33 @@
+{
+  "schema": "zed-native-stereo-imu-v1",
+  "sdk": "Stereolabs native 5.6.0",
+  "serial": "zed-2i",
+  "mode": "stationary",
+  "requested_seconds": 40.0,
+  "depth_mode": "performance",
+  "coordinate_system": "IMAGE",
+  "coordinate_units": "METER",
+  "raw_clip": "stereo.y8",
+  "per_eye_wh": [
+    1280,
+    720
+  ],
+  "packed_frame_bytes": 1843200,
+  "clip_order": "Clip record is rectified LEFT_GRAY first, then rectified RIGHT_GRAY, each contiguous uint8 (height,width).",
+  "image_clock": "getTimestamp(IMAGE).getNanoseconds(), SDK UNIX ns for latest completed grab; not specified as exposure midpoint. Host receipt uses steady_clock after grab.",
+  "imu_clock": "Per-observation native imu.timestamp from getSensorsDataBatch, including 0.75s preroll. Host receipt is the time of retrieving the batch. Per-image latched IMU timestamp is reported separately when available.",
+  "imu_axes": "Native SDK IMU axes expressed under coordinate_system IMAGE. Calibrated accelerometer m/s\u00b2 and gyro rad/s (converted from deg/s). raw_ fields are native uncalibrated counterparts.",
+  "worker_returncode": 0,
+  "completed": true,
+  "host_finish_monotonic_ns": 99241483417668,
+  "session": {
+    "video_frames": 1200,
+    "imu_samples": 16086,
+    "duplicate_imu_samples": 1,
+    "warmup_grabs": 21,
+    "measurement_start_monotonic_ns": 99200996084150,
+    "stop_monotonic_ns": 99241000089309,
+    "sdk_frame_drops_since_recording_start": 1,
+    "sdk_frame_drops_since_first_grab": 3
+  }
+}

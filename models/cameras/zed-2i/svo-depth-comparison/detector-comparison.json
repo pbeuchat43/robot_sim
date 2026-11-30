@@ -1,0 +1,181 @@
+{
+  "identity": {
+    "svo_sha256": "95750875293cbc2e428d44d5588ab0b8ab8cdbe814a3892777cde7565353f920",
+    "unit_serial": "zed-2i",
+    "svo_index": 30,
+    "sdk_image_timestamp_ns": 1795666811123670000,
+    "bgra_sha256": "a642e8471582f183b8ee492a236cfb95e7a23f5c2a51d1999aa1c1d4311f8c64",
+    "bgr_sha256": "3258ffd1d052259fc90e02db6568bb51e84926dcdaac33c63b1b241197655564",
+    "K_px": [
+      [
+        523.765075684,
+        0,
+        638.934143066
+      ],
+      [
+        0,
+        523.765075684,
+        366.322692871
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "engine_sha256": "b7658ced65d5dcbe74177e466da8a17567e8fb8e46c9ebffbbe3f938a477d52d",
+    "profile_sha256": "75ab94e47c585c2af8d4e0e0ca8b9901ac0427ffa281f235e3b62a1e82182648",
+    "low_threshold_class_box_score_arrays_identical": true
+  },
+  "default_score_threshold": 0.5,
+  "temporary_diagnostic_threshold": 0.02,
+  "source": "Offline playback of one lossless SVO frame. The two depth modes see identical left pixels and use the same detector.",
+  "interpretation": "Both default results are empty. At 0.02 the blue tabletop cone is the strongest retained box; the other six retained boxes are visually unrelated room objects. Manual cone surface and diagnostic detector ROI use different pixels.",
+  "results": {
+    "performance": {
+      "default_count": 0,
+      "diagnostic_count": 7,
+      "diagnostic_tabletop": {
+        "label": "blue_cone",
+        "score": 0.4455294609069824,
+        "bbox_cxcywh": [
+          745.099853515625,
+          427.96849822998047,
+          33.173095703125,
+          36.19164276123047
+        ],
+        "valid": true,
+        "reason": "",
+        "roi_pixels": 323,
+        "valid_pixels": 313,
+        "position_xyz_m": [
+          0.24931754696035338,
+          0.14476784366068082,
+          1.23
+        ],
+        "roi": [
+          737,
+          419,
+          754,
+          438
+        ],
+        "source_roi_median_z_m": 1.23,
+        "depth_mad_m": 0.0009999999999998899,
+        "range_m": 1.2633356512742333,
+        "roi_valid_fraction": 0.9690402476780186,
+        "roi_p10_p50_p90_m": [
+          1.228,
+          1.23,
+          1.231
+        ],
+        "supported_range": true,
+        "original_f32_roi_median_z_m": 1.2298848628997803,
+        "source_quantization_error_m": 0.0001151371002197088
+      },
+      "manually_selected_painted_surface": {
+        "method": "Manually located native rectified tabletop window; largest saturated-blue component, eroded 2 pixels. Separate from model detections.",
+        "sdk_timestamp_ns": 1795666811123670000,
+        "depth_mode": "PERFORMANCE",
+        "frame_ordinal": 30,
+        "manual_window_xyxy": [
+          715,
+          398,
+          776,
+          456
+        ],
+        "saturated_blue_bbox_xywh": [
+          729,
+          411,
+          33,
+          36
+        ],
+        "detector_indices_center_in_manual_window": [],
+        "eroded_pixels": 402,
+        "valid_pixels": 401,
+        "optical_z_p10_p50_p90_m": [
+          1.2280360460281372,
+          1.2295001745224,
+          1.2307491302490234
+        ],
+        "depth_mad_m": 0.0007337331771850586,
+        "median_straight_line_range_m": 1.2636262856151055,
+        "physical_reference_m": null
+      },
+      "native_full_frame_valid_fraction": 0.86623046875,
+      "sdk_depth_sha256": "3fedec5b05bb87de222694ad76c53a2c4205067d73e5b1877c19083a6e6589c7"
+    },
+    "neural": {
+      "default_count": 0,
+      "diagnostic_count": 7,
+      "diagnostic_tabletop": {
+        "label": "blue_cone",
+        "score": 0.4455294609069824,
+        "bbox_cxcywh": [
+          745.099853515625,
+          427.96849822998047,
+          33.173095703125,
+          36.19164276123047
+        ],
+        "valid": true,
+        "reason": "",
+        "roi_pixels": 323,
+        "valid_pixels": 321,
+        "position_xyz_m": [
+          0.2481013638044492,
+          0.144061659057458,
+          1.224
+        ],
+        "roi": [
+          737,
+          419,
+          754,
+          438
+        ],
+        "source_roi_median_z_m": 1.224,
+        "depth_mad_m": 0.0029999999999998916,
+        "range_m": 1.2571730383411883,
+        "roi_valid_fraction": 0.9938080495356038,
+        "roi_p10_p50_p90_m": [
+          1.22,
+          1.224,
+          1.23
+        ],
+        "supported_range": true,
+        "original_f32_roi_median_z_m": 1.2236238718032837,
+        "source_quantization_error_m": 0.0003761281967162855
+      },
+      "manually_selected_painted_surface": {
+        "method": "Manually located native rectified tabletop window; largest saturated-blue component, eroded 2 pixels. Separate from model detections.",
+        "sdk_timestamp_ns": 1795666811123670000,
+        "depth_mode": "NEURAL",
+        "frame_ordinal": 30,
+        "manual_window_xyxy": [
+          715,
+          398,
+          776,
+          456
+        ],
+        "saturated_blue_bbox_xywh": [
+          729,
+          411,
+          33,
+          36
+        ],
+        "detector_indices_center_in_manual_window": [],
+        "eroded_pixels": 402,
+        "valid_pixels": 402,
+        "optical_z_p10_p50_p90_m": [
+          1.2177353978157044,
+          1.2220211029052734,
+          1.2304420709609984
+        ],
+        "depth_mad_m": 0.002882242202758789,
+        "median_straight_line_range_m": 1.2566975063877295,
+        "physical_reference_m": null
+      },
+      "native_full_frame_valid_fraction": 0.9806065538194444,
+      "sdk_depth_sha256": "20121bf2c066e0420a190ae41fb4c02099be2d6c2b38b6eefa2cce71440b0d1f"
+    }
+  },
+  "ground_truth_range_m": null
+}

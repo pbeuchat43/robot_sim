@@ -1,0 +1,5 @@
+# Review CAD changes in the USD model or its generator. OpenCascade writes a
+# large generated STEP exchange file with entity numbers that change on export.
+models/*.step binary
+# OpenUSD's text writer terminates exported layers with an empty line.
+*.usda whitespace=-blank-at-eof

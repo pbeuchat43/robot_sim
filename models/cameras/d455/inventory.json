@@ -1,0 +1,4186 @@
+{
+  "device": {
+    "name": "Intel RealSense D455",
+    "serial_number": "d455",
+    "firmware_version": "5.17.0.10",
+    "recommended_firmware_version": "5.17.0.10",
+    "physical_port": "redacted-physical-port",
+    "debug_op_code": "15",
+    "advanced_mode": "YES",
+    "product_id": "0B5C",
+    "camera_locked": "YES",
+    "usb_type_descriptor": "3.2",
+    "product_line": "D400",
+    "asic_serial_number": "redacted-asic-serial-number",
+    "firmware_update_id": "redacted-asic-serial-number",
+    "dfu_device_path": "",
+    "connection_type": "USB"
+  },
+  "sensors": [
+    {
+      "sensor": "Stereo Module",
+      "modes": [
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "uyvy",
+          "fps": 30,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "uyvy",
+          "fps": 15,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "uyvy",
+          "fps": 5,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 30,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 15,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 5,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 30,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 15,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 5,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 30,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 15,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 5,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 30,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 15,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 5,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "uyvy",
+          "fps": 90,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "uyvy",
+          "fps": 60,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "uyvy",
+          "fps": 30,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "uyvy",
+          "fps": 15,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "uyvy",
+          "fps": 5,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 90,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 60,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 30,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 15,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 5,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 90,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 60,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 30,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 15,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 5,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 90,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 60,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 30,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 15,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 5,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 90,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 60,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 30,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 15,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 5,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "uyvy",
+          "fps": 100,
+          "width": 848,
+          "height": 100
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 100,
+          "width": 848,
+          "height": 100
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 100,
+          "width": 848,
+          "height": 100
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 100,
+          "width": 848,
+          "height": 100
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 100,
+          "width": 848,
+          "height": 100
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "uyvy",
+          "fps": 90,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "uyvy",
+          "fps": 60,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "uyvy",
+          "fps": 30,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "uyvy",
+          "fps": 15,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "uyvy",
+          "fps": 5,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 90,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 60,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 30,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 15,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 5,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 90,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 60,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 30,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 15,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 5,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 90,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 60,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 30,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 15,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 5,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 90,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 60,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 30,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 15,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 5,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "uyvy",
+          "fps": 90,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "uyvy",
+          "fps": 60,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "uyvy",
+          "fps": 30,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "uyvy",
+          "fps": 15,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "uyvy",
+          "fps": 5,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 90,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 60,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 30,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 15,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 5,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 90,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 60,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 30,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 15,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 5,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 90,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 60,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 30,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 15,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 5,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 90,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 60,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 30,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 15,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 5,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "uyvy",
+          "fps": 90,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "uyvy",
+          "fps": 60,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "uyvy",
+          "fps": 30,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "uyvy",
+          "fps": 15,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "uyvy",
+          "fps": 5,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 90,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 60,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 30,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 15,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 5,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 90,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 60,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 30,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 15,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 5,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 90,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 60,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 30,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 15,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 5,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 90,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 60,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 30,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 15,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 5,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "uyvy",
+          "fps": 90,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "uyvy",
+          "fps": 60,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "uyvy",
+          "fps": 30,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "uyvy",
+          "fps": 15,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "uyvy",
+          "fps": 5,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 90,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 60,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 30,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 15,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 5,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 90,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 60,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 30,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 15,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 5,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 90,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 60,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 30,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 15,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 5,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 90,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 60,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 30,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 15,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Infrared",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 5,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Infrared 1",
+          "index": 1,
+          "format": "y16",
+          "fps": 25,
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "stream": "Infrared 1",
+          "index": 1,
+          "format": "y16",
+          "fps": 15,
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "stream": "Infrared 1",
+          "index": 1,
+          "format": "y8",
+          "fps": 30,
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "stream": "Infrared 1",
+          "index": 1,
+          "format": "y8",
+          "fps": 15,
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "stream": "Infrared 1",
+          "index": 1,
+          "format": "y8",
+          "fps": 30,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Infrared 1",
+          "index": 1,
+          "format": "y8",
+          "fps": 15,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Infrared 1",
+          "index": 1,
+          "format": "y8",
+          "fps": 5,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Infrared 1",
+          "index": 1,
+          "format": "y8",
+          "fps": 90,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Infrared 1",
+          "index": 1,
+          "format": "y8",
+          "fps": 60,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Infrared 1",
+          "index": 1,
+          "format": "y8",
+          "fps": 30,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Infrared 1",
+          "index": 1,
+          "format": "y8",
+          "fps": 15,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Infrared 1",
+          "index": 1,
+          "format": "y8",
+          "fps": 5,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Infrared 1",
+          "index": 1,
+          "format": "y8",
+          "fps": 100,
+          "width": 848,
+          "height": 100
+        },
+        {
+          "stream": "Infrared 1",
+          "index": 1,
+          "format": "y8",
+          "fps": 90,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Infrared 1",
+          "index": 1,
+          "format": "y8",
+          "fps": 60,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Infrared 1",
+          "index": 1,
+          "format": "y8",
+          "fps": 30,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Infrared 1",
+          "index": 1,
+          "format": "y8",
+          "fps": 15,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Infrared 1",
+          "index": 1,
+          "format": "y8",
+          "fps": 5,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Infrared 1",
+          "index": 1,
+          "format": "y16",
+          "fps": 25,
+          "width": 640,
+          "height": 400
+        },
+        {
+          "stream": "Infrared 1",
+          "index": 1,
+          "format": "y16",
+          "fps": 15,
+          "width": 640,
+          "height": 400
+        },
+        {
+          "stream": "Infrared 1",
+          "index": 1,
+          "format": "y8",
+          "fps": 90,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Infrared 1",
+          "index": 1,
+          "format": "y8",
+          "fps": 60,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Infrared 1",
+          "index": 1,
+          "format": "y8",
+          "fps": 30,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Infrared 1",
+          "index": 1,
+          "format": "y8",
+          "fps": 15,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Infrared 1",
+          "index": 1,
+          "format": "y8",
+          "fps": 5,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Infrared 1",
+          "index": 1,
+          "format": "y8",
+          "fps": 90,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Infrared 1",
+          "index": 1,
+          "format": "y8",
+          "fps": 60,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Infrared 1",
+          "index": 1,
+          "format": "y8",
+          "fps": 30,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Infrared 1",
+          "index": 1,
+          "format": "y8",
+          "fps": 15,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Infrared 1",
+          "index": 1,
+          "format": "y8",
+          "fps": 5,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Infrared 1",
+          "index": 1,
+          "format": "y8",
+          "fps": 90,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Infrared 1",
+          "index": 1,
+          "format": "y8",
+          "fps": 60,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Infrared 1",
+          "index": 1,
+          "format": "y8",
+          "fps": 30,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Infrared 1",
+          "index": 1,
+          "format": "y8",
+          "fps": 15,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Infrared 1",
+          "index": 1,
+          "format": "y8",
+          "fps": 5,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Infrared 2",
+          "index": 2,
+          "format": "y16",
+          "fps": 25,
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "stream": "Infrared 2",
+          "index": 2,
+          "format": "y16",
+          "fps": 15,
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "stream": "Infrared 2",
+          "index": 2,
+          "format": "y8",
+          "fps": 30,
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "stream": "Infrared 2",
+          "index": 2,
+          "format": "y8",
+          "fps": 15,
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "stream": "Infrared 2",
+          "index": 2,
+          "format": "y8",
+          "fps": 30,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Infrared 2",
+          "index": 2,
+          "format": "y8",
+          "fps": 15,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Infrared 2",
+          "index": 2,
+          "format": "y8",
+          "fps": 5,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Infrared 2",
+          "index": 2,
+          "format": "y8",
+          "fps": 90,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Infrared 2",
+          "index": 2,
+          "format": "y8",
+          "fps": 60,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Infrared 2",
+          "index": 2,
+          "format": "y8",
+          "fps": 30,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Infrared 2",
+          "index": 2,
+          "format": "y8",
+          "fps": 15,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Infrared 2",
+          "index": 2,
+          "format": "y8",
+          "fps": 5,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Infrared 2",
+          "index": 2,
+          "format": "y8",
+          "fps": 100,
+          "width": 848,
+          "height": 100
+        },
+        {
+          "stream": "Infrared 2",
+          "index": 2,
+          "format": "y8",
+          "fps": 90,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Infrared 2",
+          "index": 2,
+          "format": "y8",
+          "fps": 60,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Infrared 2",
+          "index": 2,
+          "format": "y8",
+          "fps": 30,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Infrared 2",
+          "index": 2,
+          "format": "y8",
+          "fps": 15,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Infrared 2",
+          "index": 2,
+          "format": "y8",
+          "fps": 5,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Infrared 2",
+          "index": 2,
+          "format": "y16",
+          "fps": 25,
+          "width": 640,
+          "height": 400
+        },
+        {
+          "stream": "Infrared 2",
+          "index": 2,
+          "format": "y16",
+          "fps": 15,
+          "width": 640,
+          "height": 400
+        },
+        {
+          "stream": "Infrared 2",
+          "index": 2,
+          "format": "y8",
+          "fps": 90,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Infrared 2",
+          "index": 2,
+          "format": "y8",
+          "fps": 60,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Infrared 2",
+          "index": 2,
+          "format": "y8",
+          "fps": 30,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Infrared 2",
+          "index": 2,
+          "format": "y8",
+          "fps": 15,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Infrared 2",
+          "index": 2,
+          "format": "y8",
+          "fps": 5,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Infrared 2",
+          "index": 2,
+          "format": "y8",
+          "fps": 90,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Infrared 2",
+          "index": 2,
+          "format": "y8",
+          "fps": 60,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Infrared 2",
+          "index": 2,
+          "format": "y8",
+          "fps": 30,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Infrared 2",
+          "index": 2,
+          "format": "y8",
+          "fps": 15,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Infrared 2",
+          "index": 2,
+          "format": "y8",
+          "fps": 5,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Infrared 2",
+          "index": 2,
+          "format": "y8",
+          "fps": 90,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Infrared 2",
+          "index": 2,
+          "format": "y8",
+          "fps": 60,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Infrared 2",
+          "index": 2,
+          "format": "y8",
+          "fps": 30,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Infrared 2",
+          "index": 2,
+          "format": "y8",
+          "fps": 15,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Infrared 2",
+          "index": 2,
+          "format": "y8",
+          "fps": 5,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Depth",
+          "index": 0,
+          "format": "z16",
+          "fps": 30,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Depth",
+          "index": 0,
+          "format": "z16",
+          "fps": 15,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Depth",
+          "index": 0,
+          "format": "z16",
+          "fps": 5,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Depth",
+          "index": 0,
+          "format": "z16",
+          "fps": 90,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Depth",
+          "index": 0,
+          "format": "z16",
+          "fps": 60,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Depth",
+          "index": 0,
+          "format": "z16",
+          "fps": 30,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Depth",
+          "index": 0,
+          "format": "z16",
+          "fps": 15,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Depth",
+          "index": 0,
+          "format": "z16",
+          "fps": 5,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Depth",
+          "index": 0,
+          "format": "z16",
+          "fps": 100,
+          "width": 848,
+          "height": 100
+        },
+        {
+          "stream": "Depth",
+          "index": 0,
+          "format": "z16",
+          "fps": 90,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Depth",
+          "index": 0,
+          "format": "z16",
+          "fps": 60,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Depth",
+          "index": 0,
+          "format": "z16",
+          "fps": 30,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Depth",
+          "index": 0,
+          "format": "z16",
+          "fps": 15,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Depth",
+          "index": 0,
+          "format": "z16",
+          "fps": 5,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Depth",
+          "index": 0,
+          "format": "z16",
+          "fps": 90,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Depth",
+          "index": 0,
+          "format": "z16",
+          "fps": 60,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Depth",
+          "index": 0,
+          "format": "z16",
+          "fps": 30,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Depth",
+          "index": 0,
+          "format": "z16",
+          "fps": 15,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Depth",
+          "index": 0,
+          "format": "z16",
+          "fps": 5,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Depth",
+          "index": 0,
+          "format": "z16",
+          "fps": 90,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Depth",
+          "index": 0,
+          "format": "z16",
+          "fps": 60,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Depth",
+          "index": 0,
+          "format": "z16",
+          "fps": 30,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Depth",
+          "index": 0,
+          "format": "z16",
+          "fps": 15,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Depth",
+          "index": 0,
+          "format": "z16",
+          "fps": 5,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Depth",
+          "index": 0,
+          "format": "z16",
+          "fps": 90,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Depth",
+          "index": 0,
+          "format": "z16",
+          "fps": 60,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Depth",
+          "index": 0,
+          "format": "z16",
+          "fps": 30,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Depth",
+          "index": 0,
+          "format": "z16",
+          "fps": 15,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Depth",
+          "index": 0,
+          "format": "z16",
+          "fps": 5,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Depth",
+          "index": 0,
+          "format": "z16",
+          "fps": 90,
+          "width": 256,
+          "height": 144
+        }
+      ]
+    },
+    {
+      "sensor": "RGB Camera",
+      "modes": [
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 30,
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 15,
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 10,
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 5,
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "y8",
+          "fps": 30,
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "y8",
+          "fps": 15,
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "y8",
+          "fps": 10,
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "y8",
+          "fps": 5,
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 30,
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 15,
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 10,
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 5,
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 30,
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 15,
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 10,
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 5,
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 30,
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 15,
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 10,
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 5,
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "yuyv",
+          "fps": 30,
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "yuyv",
+          "fps": 15,
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "yuyv",
+          "fps": 10,
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "yuyv",
+          "fps": 5,
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 30,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 15,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 10,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 5,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "y8",
+          "fps": 30,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "y8",
+          "fps": 15,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "y8",
+          "fps": 10,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "y8",
+          "fps": 5,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 30,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 15,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 10,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 5,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 30,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 15,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 10,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 5,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 30,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 15,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 10,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 5,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "yuyv",
+          "fps": 30,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "yuyv",
+          "fps": 15,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "yuyv",
+          "fps": 10,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "yuyv",
+          "fps": 5,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 60,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 30,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 15,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 5,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "y8",
+          "fps": 60,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "y8",
+          "fps": 30,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "y8",
+          "fps": 15,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "y8",
+          "fps": 5,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 60,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 30,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 15,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 5,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 60,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 30,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 15,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 5,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 60,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 30,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 15,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 5,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "yuyv",
+          "fps": 60,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "yuyv",
+          "fps": 30,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "yuyv",
+          "fps": 15,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "yuyv",
+          "fps": 5,
+          "width": 848,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 60,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 30,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 15,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 5,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "y8",
+          "fps": 60,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "y8",
+          "fps": 30,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "y8",
+          "fps": 15,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "y8",
+          "fps": 5,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 60,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 30,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 15,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 5,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 60,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 30,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 15,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 5,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 60,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 30,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 15,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 5,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "yuyv",
+          "fps": 60,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "yuyv",
+          "fps": 30,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "yuyv",
+          "fps": 15,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "yuyv",
+          "fps": 5,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 90,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 60,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 30,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 15,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 5,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "y8",
+          "fps": 90,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "y8",
+          "fps": 60,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "y8",
+          "fps": 30,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "y8",
+          "fps": 15,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "y8",
+          "fps": 5,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 90,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 60,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 30,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 15,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 5,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 90,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 60,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 30,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 15,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 5,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 90,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 60,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 30,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 15,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 5,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "yuyv",
+          "fps": 90,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "yuyv",
+          "fps": 60,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "yuyv",
+          "fps": 30,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "yuyv",
+          "fps": 15,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "yuyv",
+          "fps": 5,
+          "width": 640,
+          "height": 360
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 90,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 60,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 30,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 15,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 5,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "y8",
+          "fps": 90,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "y8",
+          "fps": 60,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "y8",
+          "fps": 30,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "y8",
+          "fps": 15,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "y8",
+          "fps": 5,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 90,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 60,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 30,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 15,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 5,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 90,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 60,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 30,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 15,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 5,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 90,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 60,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 30,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 15,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 5,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "yuyv",
+          "fps": 90,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "yuyv",
+          "fps": 60,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "yuyv",
+          "fps": 30,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "yuyv",
+          "fps": 15,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "yuyv",
+          "fps": 5,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 90,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 60,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 30,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 15,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgb8",
+          "fps": 5,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "y8",
+          "fps": 90,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "y8",
+          "fps": 60,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "y8",
+          "fps": 30,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "y8",
+          "fps": 15,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "y8",
+          "fps": 5,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 90,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 60,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 30,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 15,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgra8",
+          "fps": 5,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 90,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 60,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 30,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 15,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "rgba8",
+          "fps": 5,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 90,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 60,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 30,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 15,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "bgr8",
+          "fps": 5,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "yuyv",
+          "fps": 90,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "yuyv",
+          "fps": 60,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "yuyv",
+          "fps": 30,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "yuyv",
+          "fps": 15,
+          "width": 424,
+          "height": 240
+        },
+        {
+          "stream": "Color",
+          "index": 0,
+          "format": "yuyv",
+          "fps": 5,
+          "width": 424,
+          "height": 240
+        }
+      ]
+    },
+    {
+      "sensor": "Motion Module",
+      "modes": [
+        {
+          "stream": "Accel",
+          "index": 0,
+          "format": "motion_xyz32f",
+          "fps": 400
+        },
+        {
+          "stream": "Accel",
+          "index": 0,
+          "format": "motion_xyz32f",
+          "fps": 200
+        },
+        {
+          "stream": "Accel",
+          "index": 0,
+          "format": "motion_xyz32f",
+          "fps": 100
+        },
+        {
+          "stream": "Gyro",
+          "index": 0,
+          "format": "motion_xyz32f",
+          "fps": 400
+        },
+        {
+          "stream": "Gyro",
+          "index": 0,
+          "format": "motion_xyz32f",
+          "fps": 200
+        }
+      ]
+    }
+  ],
+  "intrinsics": {
+    "Infrared 1": {
+      "width": 640,
+      "height": 480,
+      "fx": 391.8973388671875,
+      "fy": 391.8973388671875,
+      "cx": 320.7451171875,
+      "cy": 234.37997436523438,
+      "model": "distortion.brown_conrady",
+      "coeffs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Infrared 2": {
+      "width": 640,
+      "height": 480,
+      "fx": 391.8973388671875,
+      "fy": 391.8973388671875,
+      "cx": 320.7451171875,
+      "cy": 234.37997436523438,
+      "model": "distortion.brown_conrady",
+      "coeffs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Depth": {
+      "width": 640,
+      "height": 480,
+      "fx": 391.8973388671875,
+      "fy": 391.8973388671875,
+      "cx": 320.7451171875,
+      "cy": 234.37997436523438,
+      "model": "distortion.brown_conrady",
+      "coeffs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Color": {
+      "width": 1280,
+      "height": 720,
+      "fx": 646.0855712890625,
+      "fy": 645.3370971679688,
+      "cx": 646.1024169921875,
+      "cy": 367.3412780761719,
+      "model": "distortion.inverse_brown_conrady",
+      "coeffs": [
+        -0.0551617257297039,
+        0.063816599547863,
+        -0.00029827712569385767,
+        0.000918601406738162,
+        -0.020749621093273163
+      ]
+    },
+    "Accel": {
+      "data": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "noise_variances": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bias_variances": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Gyro": {
+      "data": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "noise_variances": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bias_variances": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "extrinsics": {
+    "Infrared 1 -> Infrared 2": {
+      "rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "translation": [
+        -0.09505131840705872,
+        0.0,
+        0.0
+      ]
+    },
+    "Infrared 1 -> Depth": {
+      "rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Infrared 1 -> Color": {
+      "rotation": [
+        0.9999880790710449,
+        0.004476956091821194,
+        -0.0019410819513723254,
+        -0.00448412261903286,
+        0.9999830722808838,
+        -0.0037035178393125534,
+        0.001924468670040369,
+        0.0037121777422726154,
+        0.999991238117218
+      ],
+      "translation": [
+        -0.05911868065595627,
+        -0.0001080247966456227,
+        0.00045788116403855383
+      ]
+    },
+    "Infrared 1 -> Accel": {
+      "rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "translation": [
+        -0.030220000073313713,
+        0.007400000002235174,
+        0.016019999980926514
+      ]
+    },
+    "Infrared 1 -> Gyro": {
+      "rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "translation": [
+        -0.030220000073313713,
+        0.007400000002235174,
+        0.016019999980926514
+      ]
+    },
+    "Infrared 2 -> Infrared 1": {
+      "rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "translation": [
+        0.09505131840705872,
+        0.0,
+        0.0
+      ]
+    },
+    "Infrared 2 -> Depth": {
+      "rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "translation": [
+        0.09505131840705872,
+        0.0,
+        0.0
+      ]
+    },
+    "Infrared 2 -> Color": {
+      "rotation": [
+        0.9999880790710449,
+        0.004476956091821194,
+        -0.0019410819513723254,
+        -0.00448412261903286,
+        0.9999830722808838,
+        -0.0037035178393125534,
+        0.001924468670040369,
+        0.0037121777422726154,
+        0.999991238117218
+      ],
+      "translation": [
+        0.035931505262851715,
+        0.00031751577625982463,
+        0.00027337876963429153
+      ]
+    },
+    "Infrared 2 -> Accel": {
+      "rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "translation": [
+        0.06483131647109985,
+        0.007400000002235174,
+        0.016019999980926514
+      ]
+    },
+    "Infrared 2 -> Gyro": {
+      "rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "translation": [
+        0.06483131647109985,
+        0.007400000002235174,
+        0.016019999980926514
+      ]
+    },
+    "Depth -> Infrared 1": {
+      "rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Depth -> Infrared 2": {
+      "rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "translation": [
+        -0.09505131840705872,
+        0.0,
+        0.0
+      ]
+    },
+    "Depth -> Color": {
+      "rotation": [
+        0.9999880790710449,
+        0.004476956091821194,
+        -0.0019410819513723254,
+        -0.00448412261903286,
+        0.9999830722808838,
+        -0.0037035178393125534,
+        0.001924468670040369,
+        0.0037121777422726154,
+        0.999991238117218
+      ],
+      "translation": [
+        -0.05911868065595627,
+        -0.0001080247966456227,
+        0.00045788116403855383
+      ]
+    },
+    "Depth -> Accel": {
+      "rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "translation": [
+        -0.030220000073313713,
+        0.007400000002235174,
+        0.016019999980926514
+      ]
+    },
+    "Depth -> Gyro": {
+      "rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "translation": [
+        -0.030220000073313713,
+        0.007400000002235174,
+        0.016019999980926514
+      ]
+    },
+    "Color -> Infrared 1": {
+      "rotation": [
+        0.9999880790710449,
+        -0.00448412261903286,
+        0.001924468670040369,
+        0.004476956091821194,
+        0.9999830722808838,
+        0.0037121777422726154,
+        -0.0019410819513723254,
+        -0.0037035178393125534,
+        0.999991238117218
+      ],
+      "translation": [
+        0.05911935120820999,
+        -0.00015537669241894037,
+        -0.0003437041013967246
+      ]
+    },
+    "Color -> Infrared 2": {
+      "rotation": [
+        0.9999880790710449,
+        -0.00448412261903286,
+        0.001924468670040369,
+        0.004476956091821194,
+        0.9999830722808838,
+        0.0037121777422726154,
+        -0.0019410819513723254,
+        -0.0037035178393125534,
+        0.999991238117218
+      ],
+      "translation": [
+        -0.035931967198848724,
+        -0.00015537669241894037,
+        -0.0003437041013967246
+      ]
+    },
+    "Color -> Depth": {
+      "rotation": [
+        0.9999880790710449,
+        -0.00448412261903286,
+        0.001924468670040369,
+        0.004476956091821194,
+        0.9999830722808838,
+        0.0037121777422726154,
+        -0.0019410819513723254,
+        -0.0037035178393125534,
+        0.999991238117218
+      ],
+      "translation": [
+        0.05911935120820999,
+        -0.00015537669241894037,
+        -0.0003437041013967246
+      ]
+    },
+    "Color -> Accel": {
+      "rotation": [
+        0.9999880790710449,
+        -0.00448412261903286,
+        0.001924468670040369,
+        0.004476956091821194,
+        0.9999830722808838,
+        0.0037121777422726154,
+        -0.0019410819513723254,
+        -0.0037035178393125534,
+        0.999991238117218
+      ],
+      "translation": [
+        0.02889935113489628,
+        0.007244623266160488,
+        0.01567629538476467
+      ]
+    },
+    "Color -> Gyro": {
+      "rotation": [
+        0.9999880790710449,
+        -0.00448412261903286,
+        0.001924468670040369,
+        0.004476956091821194,
+        0.9999830722808838,
+        0.0037121777422726154,
+        -0.0019410819513723254,
+        -0.0037035178393125534,
+        0.999991238117218
+      ],
+      "translation": [
+        0.02889935113489628,
+        0.007244623266160488,
+        0.01567629538476467
+      ]
+    },
+    "Accel -> Infrared 1": {
+      "rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "translation": [
+        0.030220000073313713,
+        -0.007400000002235174,
+        -0.016019999980926514
+      ]
+    },
+    "Accel -> Infrared 2": {
+      "rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "translation": [
+        -0.06483131647109985,
+        -0.007400000002235174,
+        -0.016019999980926514
+      ]
+    },
+    "Accel -> Depth": {
+      "rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "translation": [
+        0.030220000073313713,
+        -0.007400000002235174,
+        -0.016019999980926514
+      ]
+    },
+    "Accel -> Color": {
+      "rotation": [
+        0.9999880790710449,
+        0.004476956091821194,
+        -0.0019410819513723254,
+        -0.00448412261903286,
+        0.9999830722808838,
+        -0.0037035178393125534,
+        0.001924468670040369,
+        0.0037121777422726154,
+        0.999991238117218
+      ],
+      "translation": [
+        -0.028896687552332878,
+        -0.007432074751704931,
+        -0.015593232586979866
+      ]
+    },
+    "Accel -> Gyro": {
+      "rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Gyro -> Infrared 1": {
+      "rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "translation": [
+        0.030220000073313713,
+        -0.007400000002235174,
+        -0.016019999980926514
+      ]
+    },
+    "Gyro -> Infrared 2": {
+      "rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "translation": [
+        -0.06483131647109985,
+        -0.007400000002235174,
+        -0.016019999980926514
+      ]
+    },
+    "Gyro -> Depth": {
+      "rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "translation": [
+        0.030220000073313713,
+        -0.007400000002235174,
+        -0.016019999980926514
+      ]
+    },
+    "Gyro -> Color": {
+      "rotation": [
+        0.9999880790710449,
+        0.004476956091821194,
+        -0.0019410819513723254,
+        -0.00448412261903286,
+        0.9999830722808838,
+        -0.0037035178393125534,
+        0.001924468670040369,
+        0.0037121777422726154,
+        0.999991238117218
+      ],
+      "translation": [
+        -0.028896687552332878,
+        -0.007432074751704931,
+        -0.015593232586979866
+      ]
+    },
+    "Gyro -> Accel": {
+      "rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

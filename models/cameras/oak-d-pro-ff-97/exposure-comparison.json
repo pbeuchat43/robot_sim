@@ -1,0 +1,62 @@
+{
+  "fixed-reference": {
+    "ir_left": {
+      "samples": 300,
+      "exposure_us_min_median_max": [
+        20000.0,
+        20000.0,
+        20000.0
+      ],
+      "iso_min_median_max": [
+        800.0,
+        800.0,
+        800.0
+      ],
+      "mean_saturated_percent": 40.04685286458333
+    },
+    "ir_right": {
+      "samples": 301,
+      "exposure_us_min_median_max": [
+        20000.0,
+        20000.0,
+        20000.0
+      ],
+      "iso_min_median_max": [
+        800.0,
+        800.0,
+        800.0
+      ],
+      "mean_saturated_percent": 42.08731312292359
+    }
+  },
+  "stationary": {
+    "ir_left": {
+      "samples": 300,
+      "exposure_us_min_median_max": [
+        19992.0,
+        19992.0,
+        19992.0
+      ],
+      "iso_min_median_max": [
+        111.0,
+        111.0,
+        115.0
+      ],
+      "mean_saturated_percent": 7.155897135416665
+    },
+    "ir_right": {
+      "samples": 300,
+      "exposure_us_min_median_max": [
+        19992.0,
+        19992.0,
+        19992.0
+      ],
+      "iso_min_median_max": [
+        111.0,
+        111.0,
+        113.0
+      ],
+      "mean_saturated_percent": 6.894628906250001
+    }
+  }
+}

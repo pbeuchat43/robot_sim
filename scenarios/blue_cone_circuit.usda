@@ -1,0 +1,1094 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary cameraSettings = {
+            string boundCamera = "/World/Overview"
+        }
+        double centerlineLengthM = 31.199702942880727
+        bool closed = 1
+        double completionStationM = 31.199702942880727
+        string courseName = "circuit"
+        double laneWidthM = 1.2
+        int leftBoundarySeed = 60103
+        int rightBoundarySeed = 97367
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "World" (
+    prepend references = @cone_course_floor.usdc@
+)
+{
+    def Cube "Floor" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </World/Looks/Floor>
+        color3f[] primvars:displayColor = [(0.19, 0.175, 0.16)]
+        double size = 1
+        float3 xformOp:scale = (40, 40, 0.1)
+        double3 xformOp:translate = (2, 2, -0.05)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def "Looks"
+    {
+        def Material "Floor"
+        {
+            token outputs:surface.connect = </World/Looks/Floor/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.19, 0.175, 0.16)
+                float inputs:roughness = 0.93
+                token outputs:surface
+            }
+        }
+    }
+
+    def DomeLight "Fill"
+    {
+        color3f inputs:color = (0.91, 0.95, 1)
+        float inputs:intensity = 430
+    }
+
+    def DistantLight "Key"
+    {
+        float inputs:angle = 10
+        color3f inputs:color = (1, 0.95, 0.88)
+        float inputs:intensity = 1500
+        float3 xformOp:rotateXYZ = (-23, 24, -23)
+        uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+    }
+
+    def Xform "Robot" (
+        prepend references = @../models/slash_campus.usda@
+    )
+    {
+    }
+
+    def Scope "Cones"
+    {
+        def Xform "L01" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 0.09121863821481213
+            custom token survey:side = "left"
+            custom double survey:stationM = 0.09121863821481213
+            double3 xformOp:translate = (0.09121863821481213, 0.6, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "L02" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 0.6615873193553723
+            custom token survey:side = "left"
+            custom double survey:stationM = 0.6615873193553723
+            double3 xformOp:translate = (0.6615873193553723, 0.6, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "L03" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 1.256897234559696
+            custom token survey:side = "left"
+            custom double survey:stationM = 1.256897234559696
+            double3 xformOp:translate = (1.256897234559696, 0.6, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "L04" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 1.778991949816354
+            custom token survey:side = "left"
+            custom double survey:stationM = 1.778991949816354
+            double3 xformOp:translate = (1.778991949816354, 0.6, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "L05" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 2.6719054593361298
+            custom token survey:side = "left"
+            custom double survey:stationM = 2.8269605653367753
+            double3 xformOp:translate = (2.6644516846421173, 0.6863365462384882, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "L06" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 3.513102464600355
+            custom token survey:side = "left"
+            custom double survey:stationM = 3.7935404748382724
+            double3 xformOp:translate = (3.433477958408437, 1.0204748940926152, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "L07" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 4.1103097076975725
+            custom token survey:side = "left"
+            custom double survey:stationM = 4.258034997247219
+            double3 xformOp:translate = (3.991932065239281, 1.2286425677482258, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "L08" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 4.633110323872866
+            custom token survey:side = "left"
+            custom double survey:stationM = 4.6646576987168915
+            double3 xformOp:translate = (4.508102214807327, 1.3063340814458444, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "L09" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 5.169722372408658
+            custom token survey:side = "left"
+            custom double survey:stationM = 5.169722372408658
+            double3 xformOp:translate = (5.044648861737674, 1.3100653599424752, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "L10" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 6.076664833061325
+            custom token survey:side = "left"
+            custom double survey:stationM = 6.239343099782516
+            double3 xformOp:translate = (5.945468397806727, 1.3776481622093422, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "L11" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 6.644524154404565
+            custom token survey:side = "left"
+            custom double survey:stationM = 6.991373011831673
+            double3 xformOp:translate = (6.460873515001751, 1.6106671746240582, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "L12" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 7.1756331670669775
+            custom token survey:side = "left"
+            custom double survey:stationM = 7.694733596168381
+            double3 xformOp:translate = (6.8582270735535005, 1.9603168407473301, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "L13" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 8.170977809343833
+            custom token survey:side = "left"
+            custom double survey:stationM = 9.012892717021515
+            double3 xformOp:translate = (7.274076250826833, 2.85144612663139, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "L14" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 9.063469821184796
+            custom token survey:side = "left"
+            custom double survey:stationM = 10.005947617261732
+            double3 xformOp:translate = (7.3, 3.742488465885729, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "L15" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 9.763368404597934
+            custom token survey:side = "left"
+            custom double survey:stationM = 10.844623493425322
+            double3 xformOp:translate = (7.221442195946725, 4.436319539476063, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "L16" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 10.432981804777976
+            custom token survey:side = "left"
+            custom double survey:stationM = 11.650429449574187
+            double3 xformOp:translate = (6.995599527954606, 5.065171921755098, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "L17" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 10.949964045478305
+            custom token survey:side = "left"
+            custom double survey:stationM = 12.272560620586447
+            double3 xformOp:translate = (6.727528984457646, 5.506449031437315, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "L18" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 11.909134892081688
+            custom token survey:side = "left"
+            custom double survey:stationM = 13.426817063109162
+            double3 xformOp:translate = (6.0450870030309245, 6.174434853652094, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "L19" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 12.541122210228796
+            custom token survey:side = "left"
+            custom double survey:stationM = 14.187344174777715
+            double3 xformOp:translate = (5.493046724747074, 6.4796138859013315, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "L20" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 13.515621954649923
+            custom token survey:side = "left"
+            custom double survey:stationM = 15.36004725704721
+            double3 xformOp:translate = (4.549122409139856, 6.703337393951283, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "L21" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 14.140762337574902
+            custom token survey:side = "left"
+            custom double survey:stationM = 16.025717929728778
+            double3 xformOp:translate = (3.924133541711586, 6.710065359942475, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "L22" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 14.80625412426367
+            custom token survey:side = "left"
+            custom double survey:stationM = 16.691209716417546
+            double3 xformOp:translate = (3.2586417550228175, 6.710065359942475, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "L23" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 15.706816518053486
+            custom token survey:side = "left"
+            custom double survey:stationM = 17.59177211020736
+            double3 xformOp:translate = (2.3580793612330018, 6.710065359942475, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "L24" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 16.698412753640028
+            custom token survey:side = "left"
+            custom double survey:stationM = 18.810333778337025
+            double3 xformOp:translate = (1.389771531344839, 6.526252705324485, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "L25" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 17.691108157165594
+            custom token survey:side = "left"
+            custom double survey:stationM = 19.75358846771766
+            double3 xformOp:translate = (0.4872565274550593, 6.117321707997799, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "L26" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 18.662008215349903
+            custom token survey:side = "left"
+            custom double survey:stationM = 20.546963807503772
+            double3 xformOp:translate = (-0.47203882539243175, 6, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "L27" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 19.524712818686055
+            custom token survey:side = "left"
+            custom double survey:stationM = 21.4858014147519
+            double3 xformOp:translate = (-1.3341140153120277, 5.9851268696835325, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "L28" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 20.2442855225346
+            custom token survey:side = "left"
+            custom double survey:stationM = 22.43874904957835
+            double3 xformOp:translate = (-2.0125521378312063, 5.759269584544397, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "L29" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 21.119367238679065
+            custom token survey:side = "left"
+            custom double survey:stationM = 23.597641052039936
+            double3 xformOp:translate = (-2.6454936330722116, 5.166833039457931, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "L30" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 21.654422183789727
+            custom token survey:side = "left"
+            custom double survey:stationM = 24.306227330700004
+            double3 xformOp:translate = (-2.8713090462535913, 4.6838204404668256, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "L31" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 22.16640651242436
+            custom token survey:side = "left"
+            custom double survey:stationM = 24.984260630783705
+            double3 xformOp:translate = (-2.9497642265903505, 4.179534827350167, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "L32" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 22.959569597918627
+            custom token survey:side = "left"
+            custom double survey:stationM = 25.82028305463566
+            double3 xformOp:translate = (-2.945463231751153, 3.3864568851891015, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "L33" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 23.665256686609744
+            custom token survey:side = "left"
+            custom double survey:stationM = 26.669499720687682
+            double3 xformOp:translate = (-2.8228382835219126, 2.693212963985176, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "L34" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 24.336668724847765
+            custom token survey:side = "left"
+            custom double survey:stationM = 27.477470139584284
+            double3 xformOp:translate = (-2.5567178480043045, 2.078370343565936, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "L35" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 25.24515353155185
+            custom token survey:side = "left"
+            custom double survey:stationM = 28.57073151714343
+            double3 xformOp:translate = (-1.9903588116684208, 1.3726227242818292, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "L36" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 26.052368906859996
+            custom token survey:side = "left"
+            custom double survey:stationM = 29.542126290819336
+            double3 xformOp:translate = (-1.3279153324407529, 0.9157750912519315, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "L37" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 26.866862033580635
+            custom token survey:side = "left"
+            custom double survey:stationM = 30.52227903653401
+            double3 xformOp:translate = (-0.559519551170606, 0.6535473641266215, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R01" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 0.08175714519467192
+            custom token survey:side = "right"
+            custom double survey:stationM = 0.08175714519467192
+            double3 xformOp:translate = (0.08175714519467192, -0.6, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R02" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 0.6484735481785198
+            custom token survey:side = "right"
+            custom double survey:stationM = 0.6484735481785198
+            double3 xformOp:translate = (0.6484735481785198, -0.6, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R03" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 1.1991305295532833
+            custom token survey:side = "right"
+            custom double survey:stationM = 1.1991305295532833
+            double3 xformOp:translate = (1.1991305295532833, -0.6, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R04" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 2.016137545945446
+            custom token survey:side = "right"
+            custom double survey:stationM = 2.013589512375112
+            double3 xformOp:translate = (2.0161374974396495, -0.5999657342108212, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R05" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 2.666414060067976
+            custom token survey:side = "right"
+            custom double survey:stationM = 2.561190787425664
+            double3 xformOp:translate = (2.6630033394920845, -0.5417143893972377, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R06" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 3.1751813943604246
+            custom token survey:side = "right"
+            custom double survey:stationM = 2.989626437356147
+            double3 xformOp:translate = (3.15653824707226, -0.4197264099734147, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R07" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 3.865659562411267
+            custom token survey:side = "right"
+            custom double survey:stationM = 3.5710817367673826
+            double3 xformOp:translate = (3.791606497398003, -0.15114102336521495, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R08" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 4.459246256747204
+            custom token survey:side = "right"
+            custom double survey:stationM = 4.332915355177692
+            double3 xformOp:translate = (4.336501117913191, 0.07693905966250258, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R09" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 5.0883792036746
+            custom token survey:side = "right"
+            custom double survey:stationM = 5.0883792036746
+            double3 xformOp:translate = (4.9633056930036155, 0.11006535994247513, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R10" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 5.624305781222614
+            custom token survey:side = "right"
+            custom double survey:stationM = 5.614620744392785
+            double3 xformOp:translate = (5.4992301326239525, 0.110462698276233, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R11" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 6.239300259885654
+            custom token survey:side = "right"
+            custom double survey:stationM = 6.108632702663096
+            double3 xformOp:translate = (6.108988716402305, 0.18210735626706376, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R12" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 6.7557567336084485
+            custom token survey:side = "right"
+            custom double survey:stationM = 6.523491181555176
+            double3 xformOp:translate = (6.6014151155584795, 0.3357524821501702, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R13" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 7.2848159302168485
+            custom token survey:side = "right"
+            custom double survey:stationM = 6.948473159158645
+            double3 xformOp:translate = (7.071593913067927, 0.5768632422015799, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R14" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 7.973989060200867
+            custom token survey:side = "right"
+            custom double survey:stationM = 7.502071247178595
+            double3 xformOp:translate = (7.609114633843404, 1.0058313898446913, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R15" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 8.804573034304456
+            custom token survey:side = "right"
+            custom double survey:stationM = 8.169261652606068
+            double3 xformOp:translate = (8.108971184020954, 1.6659528332075553, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R16" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 9.347044632568664
+            custom token survey:side = "right"
+            custom double survey:stationM = 8.60501752662158
+            double3 xformOp:translate = (8.331368267526098, 2.1599569123760913, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R17" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 10.117318450145733
+            custom token survey:side = "right"
+            custom double survey:stationM = 9.223762068609716
+            double3 xformOp:translate = (8.489867310376228, 2.911656955684493, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R18" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 10.9736713967026
+            custom token survey:side = "right"
+            custom double survey:stationM = 10.030084816629442
+            double3 xformOp:translate = (8.499992913865775, 3.76773444488466, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R19" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 11.901760134275607
+            custom token survey:side = "right"
+            custom double survey:stationM = 10.823992049975026
+            double3 xformOp:translate = (8.39494711193817, 4.6879138721593465, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R20" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 12.698995349247681
+            custom token survey:side = "right"
+            custom double survey:stationM = 11.505964342300535
+            double3 xformOp:translate = (8.143388523748927, 5.4431290865701785, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R21" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 13.639176356787406
+            custom token survey:side = "right"
+            custom double survey:stationM = 12.310215565617646
+            double3 xformOp:translate = (7.668412657333299, 6.2521804125935665, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R22" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 14.606134031661197
+            custom token survey:side = "right"
+            custom double survey:stationM = 13.137372130871132
+            double3 xformOp:translate = (7.00331376466024, 6.951056752325805, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R23" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 15.310375802598962
+            custom token survey:side = "right"
+            custom double survey:stationM = 13.739795814444399
+            double3 xformOp:translate = (6.4262957355019275, 7.353322380910571, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R24" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 16.212345488529515
+            custom token survey:side = "right"
+            custom double survey:stationM = 14.511360244577764
+            double3 xformOp:translate = (5.602616860018263, 7.716509597132985, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R25" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 16.911261481953005
+            custom token survey:side = "right"
+            custom double survey:stationM = 15.109228142566533
+            double3 xformOp:translate = (4.921721511203231, 7.870495326944406, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R26" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 17.658479239646926
+            custom token survey:side = "right"
+            custom double survey:stationM = 15.773523647493047
+            double3 xformOp:translate = (4.176327823947315, 7.910065359942474, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R27" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 18.268161892402226
+            custom token survey:side = "right"
+            custom double survey:stationM = 16.383206300248347
+            double3 xformOp:translate = (3.5666451711920155, 7.910065359942474, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R28" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 18.99508670592576
+            custom token survey:side = "right"
+            custom double survey:stationM = 17.11013111377188
+            double3 xformOp:translate = (2.8397203576684804, 7.910065359942474, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R29" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 19.59912991153409
+            custom token survey:side = "right"
+            custom double survey:stationM = 17.696123343389704
+            double3 xformOp:translate = (2.2356943969731105, 7.908345790494787, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R30" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 20.2634609726916
+            custom token survey:side = "right"
+            custom double survey:stationM = 18.255560026469716
+            double3 xformOp:translate = (1.5767836396695447, 7.83056753842824, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R31" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 21.204083921224605
+            custom token survey:side = "right"
+            custom double survey:stationM = 19.047663562076455
+            double3 xformOp:translate = (0.6887825845174438, 7.527719043172748, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R32" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 21.939718606942467
+            custom token survey:side = "right"
+            custom double survey:stationM = 19.926698227859482
+            double3 xformOp:translate = (0.01773655189438525, 7.234038375812563, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R33" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 22.496333071116982
+            custom token survey:side = "right"
+            custom double survey:stationM = 20.6113774789631
+            double3 xformOp:translate = (-0.5364524968517569, 7.199999999999999, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R34" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 23.19659718310336
+            custom token survey:side = "right"
+            custom double survey:stationM = 21.284746520358368
+            double3 xformOp:translate = (-1.2366708295250302, 7.196936343994889, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R35" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 23.947110333587478
+            custom token survey:side = "right"
+            custom double survey:stationM = 21.88761773959971
+            double3 xformOp:translate = (-1.974769712061645, 7.071862069102439, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R36" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 24.85252144434781
+            custom token survey:side = "right"
+            custom double survey:stationM = 22.614915189226863
+            double3 xformOp:translate = (-2.7911973035551574, 6.688178811756131, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R37" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 25.545382923770354
+            custom token survey:side = "right"
+            custom double survey:stationM = 23.17147604974661
+            double3 xformOp:translate = (-3.3193932127650436, 6.242078814751599, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R38" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 26.503331919388703
+            custom token survey:side = "right"
+            custom double survey:stationM = 23.940976062620365
+            double3 xformOp:translate = (-3.8571550613057575, 5.454069004277013, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R39" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 27.263989198393407
+            custom token survey:side = "right"
+            custom double survey:stationM = 24.551995844115943
+            double3 xformOp:translate = (-4.093721812399509, 4.733206404254444, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R40" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 27.951001459850655
+            custom token survey:side = "right"
+            custom double survey:stationM = 25.123568071619832
+            double3 xformOp:translate = (-4.1499999999999995, 4.049807911139007, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R41" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 28.873781515144692
+            custom token survey:side = "right"
+            custom double survey:stationM = 25.98519552775893
+            double3 xformOp:translate = (-4.128463781022106, 3.127759773601974, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R42" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 29.782602084174137
+            custom token survey:side = "right"
+            custom double survey:stationM = 26.762620351868453
+            double3 xformOp:translate = (-3.938132279353061, 2.240949141432057, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R43" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 30.636210993637917
+            custom token survey:side = "right"
+            custom double survey:stationM = 27.492815925024217
+            double3 xformOp:translate = (-3.5877558666835134, 1.464212896511718, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R44" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 31.513740907605687
+            custom token survey:side = "right"
+            custom double survey:stationM = 28.243474044201466
+            double3 xformOp:translate = (-3.0700791905336575, 0.7576687582143484, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R45" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 32.30426985058474
+            custom token survey:side = "right"
+            custom double survey:stationM = 28.91970964602692
+            double3 xformOp:translate = (-2.4858497974874036, 0.22689139745150244, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R46" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 33.19746420578359
+            custom token survey:side = "right"
+            custom double survey:stationM = 29.68376746794401
+            double3 xformOp:translate = (-1.7187803876068681, -0.22733953718460387, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R47" (
+            instanceable = true
+            prepend references = @../models/blue_cone.usda@
+        )
+        {
+            custom double survey:boundaryStationM = 34.05347937799216
+            custom token survey:side = "right"
+            custom double survey:stationM = 30.41602141043568
+            double3 xformOp:translate = (-0.9087118708702077, -0.49928916425334824, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    def Camera "Overview"
+    {
+        float2 clippingRange = (0.05, 100)
+        float focalLength = 0.36
+        float horizontalAperture = 0.36
+        float verticalAperture = 0.2025
+        matrix4d xformOp:transform = ( (1, 0, -0, 0), (0, 0.9578262852211514, 0.28734788556634544, 0), (0, -0.28734788556634544, 0.9578262852211514, 0), (2.1749964569328877, -1.5786575163933843, 17.475633987882073, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+}
+

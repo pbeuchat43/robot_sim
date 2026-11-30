@@ -1,0 +1,62 @@
+{
+  "sdk": "5.6.0",
+  "stereo_count": 1200,
+  "imu_count": 16086,
+  "stereo_rate_hz": 29.973306508182286,
+  "imu_rate_hz": 394.6886689626398,
+  "stereo_interval_ms_min_median_max": [
+    33.012,
+    33.374,
+    66.945
+  ],
+  "imu_interval_ms_min_median_max": [
+    0.988936,
+    2.5325,
+    4.092519
+  ],
+  "warmup_frames": 21,
+  "sdk_drops_after_warmup": 1,
+  "bracketed_image_count": 1199,
+  "nearest_imu_absolute_offset_ms_p50_max": [
+    0.640164,
+    1.501291
+  ],
+  "latched_imu_stamps_found_in_batch": 1200,
+  "image_minus_latched_imu_ms_min_median_max": [
+    -2.395071,
+    -0.139817,
+    2.327933
+  ],
+  "host_duration_s": 40.004005159,
+  "matched_packet_index": 11,
+  "positive_depth_fraction": 0.8422710503472223,
+  "color_depth_video_timestamps_identical": true,
+  "imu_static_axes": {
+    "ax": {
+      "mean": -0.3393709664266913,
+      "sample_stdev": 0.03898943876715222
+    },
+    "ay": {
+      "mean": -9.68891356706967,
+      "sample_stdev": 0.010127713412839679
+    },
+    "az": {
+      "mean": -1.3657451622752999,
+      "sample_stdev": 0.033037186788051925
+    },
+    "gx_rad_s": {
+      "mean": -0.0013853688654920477,
+      "sample_stdev": 0.0029818308742622242
+    },
+    "gy_rad_s": {
+      "mean": 0.0015978214247819118,
+      "sample_stdev": 0.001655564260148312
+    },
+    "gz_rad_s": {
+      "mean": -0.001413905274330695,
+      "sample_stdev": 0.003530244273182356
+    }
+  },
+  "static_mean_accel_magnitude_m_s2": 9.790581117138988,
+  "note": "SDK calibrated native IMU axes, accelerometer m/s^2, gyro rad/s. Mean and sample standard deviation over image recording only; one fixed orientation does not identify full calibration."
+}

@@ -1,0 +1,65 @@
+{
+  "rates": {
+    "gyro_accel_nominal_mcu_hz": 400.0,
+    "gyro_accel_host_receipt_hz": 394.6894585742557,
+    "stereo_delivered_hz": 29.823308272838222,
+    "stereo_sequence_hz": 29.998298346526294
+  },
+  "stereo_frame_count": 1194,
+  "gyro_accel_sample_count": 15911,
+  "stereo_missing_sequence_numbers": [
+    155,
+    1081,
+    1099,
+    1101,
+    1107,
+    1108,
+    1109
+  ],
+  "stereo_max_interval_ms": 133.381,
+  "imu_nominal_mcu_tick_step_min_max": [
+    64,
+    64
+  ],
+  "imu_sdk_clock_backward_steps_ns": [
+    -100326002859
+  ],
+  "sync_pulses": 1209,
+  "sync_pulse_counter_min_max": [
+    123,
+    1331
+  ],
+  "sync_counter_gaps": 0,
+  "stationary_raw_axes": {
+    "acceleration_m_s2": {
+      "ax": {
+        "mean": -9.62019829549032,
+        "sample_stdev": 0.010063279575061071
+      },
+      "ay": {
+        "mean": -0.2737328263659311,
+        "sample_stdev": 0.04139578943075355
+      },
+      "az": {
+        "mean": 1.1651247019402677,
+        "sample_stdev": 0.03448779075304893
+      }
+    },
+    "angular_velocity_rad_s": {
+      "gx_rad_s": {
+        "mean": 0.001981595383407465,
+        "sample_stdev": 0.001504432607861223
+      },
+      "gy_rad_s": {
+        "mean": 0.002944089351882216,
+        "sample_stdev": 0.0030967308347915837
+      },
+      "gz_rad_s": {
+        "mean": 0.004014944233527723,
+        "sample_stdev": 0.0037104689207513096
+      }
+    }
+  },
+  "timing_note": "Hardware ticks, V4L2 stamps, and host receipt are distinct clocks. The nominal 39.0625-us MCU tick maps to a different rate on the host. A sync pulse counter is not an absolute V4L2 sequence number.",
+  "axis_note": "Uncompensated Open Capture raw sensor axes. The observed gyro mean assumes the scene and camera were stationary."
+}

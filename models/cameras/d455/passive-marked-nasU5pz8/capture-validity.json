@@ -1,0 +1,473 @@
+{
+  "verification": "pass",
+  "checks": {
+    "all_six_data": true,
+    "cadence_after_warmup_valid": true,
+    "postwarm_ir_and_depth_passive": true,
+    "postwarm_ir_and_depth_laser_power_zero": true,
+    "restored_to_observed_prior": true,
+    "all_sessions_released": true,
+    "eye_binaries_consistent": true,
+    "six_motion_components_finite": true,
+    "cue_sequence_correct": true
+  },
+  "profile": {
+    "ir_left": {
+      "stream_index": 1,
+      "format": "format.y8",
+      "fps": 30,
+      "sensor": "Stereo Module",
+      "width": 640,
+      "height": 480
+    },
+    "ir_right": {
+      "stream_index": 2,
+      "format": "format.y8",
+      "fps": 30,
+      "sensor": "Stereo Module",
+      "width": 640,
+      "height": 480
+    },
+    "depth": {
+      "stream_index": 0,
+      "format": "format.z16",
+      "fps": 30,
+      "sensor": "Stereo Module",
+      "width": 640,
+      "height": 480
+    },
+    "color": {
+      "stream_index": 0,
+      "format": "format.bgr8",
+      "fps": 30,
+      "sensor": "RGB Camera",
+      "width": 1280,
+      "height": 720
+    },
+    "accel": {
+      "stream_index": 0,
+      "format": "format.motion_xyz32f",
+      "fps": 100,
+      "sensor": "Motion Module"
+    },
+    "gyro": {
+      "stream_index": 0,
+      "format": "format.motion_xyz32f",
+      "fps": 200,
+      "sensor": "Motion Module"
+    }
+  },
+  "capture_time_s": 40.00019,
+  "warmup_s": 2.0,
+  "release_elapsed_s": 2.899238,
+  "cue_seconds": [
+    0.0001,
+    4.0001,
+    10.0001,
+    13.0001,
+    19.0002,
+    23.0002,
+    28.0001,
+    31.0001,
+    36.0001
+  ],
+  "clocks": "Raw firmware frame_timestamp in microseconds. Postwarm window uses host monotonic callback arrival.",
+  "streams": {
+    "color": {
+      "all": {
+        "frames": 1184,
+        "device_rate_hz": 29.961607,
+        "device_dt_ms_p0_p50_p99_p100": [
+          33.376,
+          33.376,
+          33.377,
+          33.377
+        ],
+        "clock_nonincreasing": 0,
+        "device_dt_gt_1p5_nominal_period": 0,
+        "frame_number_missing": 0,
+        "frame_number_resets": 0,
+        "frame_number_duplicates": 0,
+        "sdk_domains": {
+          "global_time": 1184
+        }
+      },
+      "postwarm_timed": {
+        "frames": 1138,
+        "device_rate_hz": 29.961606,
+        "device_dt_ms_p0_p50_p99_p100": [
+          33.376,
+          33.376,
+          33.377,
+          33.377
+        ],
+        "clock_nonincreasing": 0,
+        "device_dt_gt_1p5_nominal_period": 0,
+        "frame_number_missing": 0,
+        "frame_number_resets": 0,
+        "frame_number_duplicates": 0,
+        "sdk_domains": {
+          "global_time": 1138
+        }
+      }
+    },
+    "depth": {
+      "all": {
+        "frames": 1179,
+        "device_rate_hz": 29.609505,
+        "device_dt_ms_p0_p50_p99_p100": [
+          33.343,
+          33.376,
+          33.377,
+          501.107
+        ],
+        "clock_nonincreasing": 0,
+        "device_dt_gt_1p5_nominal_period": 1,
+        "frame_number_missing": 0,
+        "frame_number_resets": 1,
+        "frame_number_duplicates": 0,
+        "sdk_domains": {
+          "global_time": 1179
+        },
+        "startup_reset": {
+          "previous": 6,
+          "current": 1,
+          "interval_ms": 501.107,
+          "elapsed_since_cues_start_s": 0.914329962
+        }
+      },
+      "postwarm_timed": {
+        "frames": 1139,
+        "device_rate_hz": 29.961606,
+        "device_dt_ms_p0_p50_p99_p100": [
+          33.376,
+          33.376,
+          33.377,
+          33.377
+        ],
+        "clock_nonincreasing": 0,
+        "device_dt_gt_1p5_nominal_period": 0,
+        "frame_number_missing": 0,
+        "frame_number_resets": 0,
+        "frame_number_duplicates": 0,
+        "sdk_domains": {
+          "global_time": 1139
+        }
+      }
+    },
+    "ir_left": {
+      "all": {
+        "frames": 1180,
+        "device_rate_hz": 29.659498,
+        "device_dt_ms_p0_p50_p99_p100": [
+          33.343,
+          33.376,
+          33.377,
+          434.419
+        ],
+        "clock_nonincreasing": 0,
+        "device_dt_gt_1p5_nominal_period": 1,
+        "frame_number_missing": 0,
+        "frame_number_resets": 1,
+        "frame_number_duplicates": 0,
+        "sdk_domains": {
+          "global_time": 1180
+        },
+        "startup_reset": {
+          "previous": 7,
+          "current": 0,
+          "interval_ms": 434.419,
+          "elapsed_since_cues_start_s": 0.914004116
+        }
+      },
+      "postwarm_timed": {
+        "frames": 1139,
+        "device_rate_hz": 29.961606,
+        "device_dt_ms_p0_p50_p99_p100": [
+          33.376,
+          33.376,
+          33.377,
+          33.377
+        ],
+        "clock_nonincreasing": 0,
+        "device_dt_gt_1p5_nominal_period": 0,
+        "frame_number_missing": 0,
+        "frame_number_resets": 0,
+        "frame_number_duplicates": 0,
+        "sdk_domains": {
+          "global_time": 1139
+        }
+      }
+    },
+    "ir_right": {
+      "all": {
+        "frames": 1180,
+        "device_rate_hz": 29.659498,
+        "device_dt_ms_p0_p50_p99_p100": [
+          33.343,
+          33.376,
+          33.377,
+          434.419
+        ],
+        "clock_nonincreasing": 0,
+        "device_dt_gt_1p5_nominal_period": 1,
+        "frame_number_missing": 0,
+        "frame_number_resets": 1,
+        "frame_number_duplicates": 0,
+        "sdk_domains": {
+          "global_time": 1180
+        },
+        "startup_reset": {
+          "previous": 7,
+          "current": 0,
+          "interval_ms": 434.419,
+          "elapsed_since_cues_start_s": 0.914594587
+        }
+      },
+      "postwarm_timed": {
+        "frames": 1139,
+        "device_rate_hz": 29.961606,
+        "device_dt_ms_p0_p50_p99_p100": [
+          33.376,
+          33.376,
+          33.377,
+          33.377
+        ],
+        "clock_nonincreasing": 0,
+        "device_dt_gt_1p5_nominal_period": 0,
+        "frame_number_missing": 0,
+        "frame_number_resets": 0,
+        "frame_number_duplicates": 0,
+        "sdk_domains": {
+          "global_time": 1139
+        }
+      }
+    },
+    "accel": {
+      "all": {
+        "frames": 4025,
+        "device_rate_hz": 100.852145,
+        "device_dt_ms_p0_p50_p99_p100": [
+          9.906,
+          9.916,
+          9.92077,
+          9.922
+        ],
+        "clock_nonincreasing": 0,
+        "device_dt_gt_1p5_nominal_period": 0,
+        "frame_number_missing": 0,
+        "frame_number_resets": 0,
+        "frame_number_duplicates": 0,
+        "sdk_domains": {
+          "hardware_clock": 2,
+          "global_time": 4023
+        }
+      },
+      "postwarm_timed": {
+        "frames": 3833,
+        "device_rate_hz": 100.848745,
+        "device_dt_ms_p0_p50_p99_p100": [
+          9.909,
+          9.916,
+          9.921,
+          9.922
+        ],
+        "clock_nonincreasing": 0,
+        "device_dt_gt_1p5_nominal_period": 0,
+        "frame_number_missing": 0,
+        "frame_number_resets": 0,
+        "frame_number_duplicates": 0,
+        "sdk_domains": {
+          "global_time": 3833
+        }
+      }
+    },
+    "gyro": {
+      "all": {
+        "frames": 7974,
+        "device_rate_hz": 200.133977,
+        "device_dt_ms_p0_p50_p99_p100": [
+          4.996,
+          4.997,
+          4.997,
+          4.998
+        ],
+        "clock_nonincreasing": 0,
+        "device_dt_gt_1p5_nominal_period": 0,
+        "frame_number_missing": 0,
+        "frame_number_resets": 0,
+        "frame_number_duplicates": 0,
+        "sdk_domains": {
+          "global_time": 7974
+        }
+      },
+      "postwarm_timed": {
+        "frames": 7605,
+        "device_rate_hz": 200.133398,
+        "device_dt_ms_p0_p50_p99_p100": [
+          4.996,
+          4.997,
+          4.997,
+          4.998
+        ],
+        "clock_nonincreasing": 0,
+        "device_dt_gt_1p5_nominal_period": 0,
+        "frame_number_missing": 0,
+        "frame_number_resets": 0,
+        "frame_number_duplicates": 0,
+        "sdk_domains": {
+          "global_time": 7605
+        }
+      }
+    }
+  },
+  "paired_streams": {
+    "all": {
+      "eye_pairs_exact_midpoint": 1180,
+      "eye_pairs_exact_midpoint_and_frame_number": 1180,
+      "eye_pairs_exact_depth_midpoint": 1178,
+      "rgb_depth_within_16p6ms": 1172,
+      "rgb_minus_depth_midpoint_ms_p0_p50_p99_p100": [
+        15.939,
+        15.94,
+        15.94,
+        283.254
+      ]
+    },
+    "postwarm_timed": {
+      "eye_pairs_exact_midpoint": 1139,
+      "eye_pairs_exact_midpoint_and_frame_number": 1139,
+      "eye_pairs_exact_depth_midpoint": 1139,
+      "rgb_depth_within_16p6ms": 1138,
+      "rgb_minus_depth_midpoint_ms_p0_p50_p99_p100": [
+        -17.436,
+        15.94,
+        15.94,
+        15.94
+      ],
+      "using_full_color_neighborhood": {
+        "admitted": 1139,
+        "minimum_ms": 15.939,
+        "maximum_ms": 15.94,
+        "neighbor_outside_timed_window": [
+          {
+            "color_frame_number": 1183,
+            "after_timed_end_ms": 1.58437,
+            "after_warm_start_ms": 38001.77398,
+            "rgb_minus_depth_midpoint_ms": 15.94
+          }
+        ]
+      }
+    }
+  },
+  "emitter": {
+    "prior": 1.0,
+    "requested": 0.0,
+    "verified_set": 0.0,
+    "streaming": 0.0,
+    "transient_set_read_busy_count": 1,
+    "successful_restore": true,
+    "restore_readback": 1.0,
+    "depth_and_eye_postwarm_frame_modes": {
+      "depth": {
+        "missing": 0,
+        "values": {
+          "0": 1139
+        }
+      },
+      "ir_left": {
+        "missing": 0,
+        "values": {
+          "0": 1139
+        }
+      },
+      "ir_right": {
+        "missing": 0,
+        "values": {
+          "0": 1139
+        }
+      }
+    },
+    "depth_and_eye_postwarm_laser_power": {
+      "depth": {
+        "missing": 0,
+        "values": {
+          "0": 1139
+        }
+      },
+      "ir_left": {
+        "missing": 0,
+        "values": {
+          "0": 1139
+        }
+      },
+      "ir_right": {
+        "missing": 0,
+        "values": {
+          "0": 1139
+        }
+      }
+    }
+  },
+  "selected_packet_delta_from_depth_ms": {
+    "sdk": {
+      "depth": 0.0,
+      "color": 0.02880859375,
+      "ir_left": 0.0,
+      "ir_right": 0.0
+    },
+    "exposure_midpoint": {
+      "depth": 0.0,
+      "color": 15.939,
+      "ir_left": 0.0,
+      "ir_right": 0.0
+    }
+  },
+  "recorded_eye_buffers": {
+    "ir_left": {
+      "frames": 1180,
+      "bytes": 362496000,
+      "index_and_size_correct": true
+    },
+    "ir_right": {
+      "frames": 1180,
+      "bytes": 362496000,
+      "index_and_size_correct": true
+    }
+  },
+  "selected_npz_arrays": {
+    "depth_z16": {
+      "shape": [
+        480,
+        640
+      ],
+      "dtype": "uint16",
+      "nonzero_fraction": 0.61883
+    },
+    "color_bgr": {
+      "shape": [
+        720,
+        1280,
+        3
+      ],
+      "dtype": "uint8",
+      "nonzero_fraction": 0.98957
+    },
+    "ir_left": {
+      "shape": [
+        480,
+        640
+      ],
+      "dtype": "uint8",
+      "nonzero_fraction": 1.0
+    },
+    "ir_right": {
+      "shape": [
+        480,
+        640
+      ],
+      "dtype": "uint8",
+      "nonzero_fraction": 1.0
+    }
+  }
+}

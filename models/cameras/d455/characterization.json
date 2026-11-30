@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "unit": {
+    "model": "Intel RealSense D455",
+    "serial_reference": "inventory.json#/device/serial_number",
+    "firmware": "5.17.0.10",
+    "usb_reported": "3.2",
+    "librealsense_python_version": "2.56.5.9235"
+  },
+  "source_files": {
+    "inventory": {
+      "path": "inventory.json",
+      "sha256": "df5708e34a27faf0e5dcb8cd3a6ad0568b1d15f4ff31a2253a25229950740aed"
+    },
+    "video_capture": {
+      "path": "video/packet.json",
+      "sha256": "898dbdcfd5f988170e7c4814fb53ff2878fb98c1e6a8e0581ad707697fbc2eb6"
+    },
+    "video_timing": {
+      "path": "video/timing.json",
+      "sha256": "c28714eda9bc323015eebc70ebdb139caae6a2951843b774440022ede536d21b"
+    },
+    "imu_capture": {
+      "path": "stationary-imu/packet.json",
+      "sha256": "82effbca90ae750f3d2a34baeff70a69ac707b691724f1e1aabe9468ac5a4459"
+    },
+    "imu_statistics": {
+      "path": "stationary-imu/stationary-imu-statistics.json",
+      "sha256": "624a5f1ad472bdc0b44d5969247d8b15486c8d7a9d1b842124b24962240e070d"
+    },
+    "cone_measurement": {
+      "path": "video/cones-3d/cone-spatial.json",
+      "sha256": "b64afba088892068a33f50e1fd51eb1e8c655e81dd9f5db1611c3e59d7632b6f"
+    }
+  },
+  "optics": {
+    "scope": "Factory calibrated geometry reported by the SDK for these stream profiles. Camera-to-vehicle mounting pose was not measured.",
+    "axis_order": [
+      "right",
+      "down",
+      "forward"
+    ],
+    "intrinsics_units": "Image dimensions, focal lengths, and principal point are in pixels; distortion coefficients retain their SDK convention.",
+    "ir_left_ir_right_depth_shared": {
+      "width": 640,
+      "height": 480,
+      "fx": 391.8973388671875,
+      "fy": 391.8973388671875,
+      "cx": 320.7451171875,
+      "cy": 234.37997436523438,
+      "model": "distortion.brown_conrady",
+      "coeffs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "color": {
+      "width": 1280,
+      "height": 720,
+      "cx": 646.1024169921875,
+      "cy": 367.3412780761719,
+      "model": "distortion.inverse_brown_conrady",
+      "coeffs": [
+        -0.0551617257297039,
+        0.063816599547863,
+        -0.00029827712569385767,
+        0.000918601406738162,
+        -0.020749621093273163
+      ],
+      "focal_lengths_px_by_recording": {
+        "inventory": {
+          "fx": 646.0855712890625,
+          "fy": 645.3370971679688
+        },
+        "video_capture": {
+          "fx": 646.613525390625,
+          "fy": 645.8644409179688
+        },
+        "imu_capture": {
+          "fx": 646.9656372070312,
+          "fy": 646.216064453125
+        }
+      }
+    },
+    "depth_m_per_z16_unit": 0.0010000000474974513,
+    "invalid_depth_raw": 0,
+    "optical_ir_stereo_baseline_m": 0.09505131840705872,
+    "transform_convention": "A_from_B maps B coordinates into A using X_A = R_rows @ X_B + t_m. Rows are stored explicitly.",
+    "transforms": {
+      "ir_left_from_ir_right": {
+        "R_rows": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "t_m": [
+          0.09505131840705872,
+          0.0,
+          0.0
+        ]
+      },
+      "ir_left_from_depth": {
+        "R_rows": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "t_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color_from_depth": {
+        "R_rows": [
+          [
+            0.9999880790710449,
+            -0.00448412261903286,
+            0.001924468670040369
+          ],
+          [
+            0.004476956091821194,
+            0.9999830722808838,
+            0.0037121777422726154
+          ],
+          [
+            -0.0019410819513723254,
+            -0.0037035178393125534,
+            0.999991238117218
+          ]
+        ],
+        "t_m": [
+          -0.05911868065595627,
+          -0.0001080247966456227,
+          0.00045788116403855383
+        ]
+      },
+      "ir_left_from_accel_or_gyro": {
+        "R_rows": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "t_m": [
+          0.030220000073313713,
+          -0.007400000002235174,
+          -0.016019999980926514
+        ]
+      }
+    }
+  },
+  "native_cadence": {
+    "clock": "Firmware frame_timestamp in microseconds. Calculated as (samples\u22121) / measured span. Camera figures use video_capture; motion figures use imu_capture.",
+    "streams": {
+      "color": {
+        "nominal_hz": 30,
+        "measured_hz": 29.96160623956528,
+        "samples": 839,
+        "span_s": 27.969127999999998,
+        "frame_number_gaps": 0
+      },
+      "depth": {
+        "nominal_hz": 30,
+        "measured_hz": 29.961606239565256,
+        "samples": 839,
+        "span_s": 27.969128000000026,
+        "frame_number_gaps": 0
+      },
+      "ir_left": {
+        "nominal_hz": 30,
+        "measured_hz": 29.961606239565256,
+        "samples": 839,
+        "span_s": 27.969128000000026,
+        "frame_number_gaps": 0
+      },
+      "ir_right": {
+        "nominal_hz": 30,
+        "measured_hz": 29.961606239565256,
+        "samples": 839,
+        "span_s": 27.969128000000026,
+        "frame_number_gaps": 0
+      },
+      "accel": {
+        "nominal_hz": 100,
+        "measured_hz": 100.79598827680508,
+        "samples": 4234,
+        "span_s": 41.995718999999994,
+        "frame_number_gaps": 0
+      },
+      "gyro": {
+        "nominal_hz": 200,
+        "measured_hz": 200.12474164443486,
+        "samples": 8406,
+        "span_s": 41.998805,
+        "frame_number_gaps": 0
+      }
+    },
+    "sampling": "Independent accelerometer and gyroscope streams. A fused uniform simulation clock requires an explicit alignment/resampling scheme."
+  },
+  "rgb_depth_timing": {
+    "sign": "Positive denotes color later than depth.",
+    "basis": "Device sensor_timestamp is an exposure midpoint; frame_timestamp is a firmware readout timestamp. SDK global timestamps include a host-clock mapping.",
+    "selected_video_pair": {
+      "sdk_rgb_minus_depth_ms": 0.023681640625,
+      "device_readout_rgb_minus_depth_ms": 0.033,
+      "device_exposure_midpoint_rgb_minus_depth_ms": 15.939,
+      "device_exposure_midpoint_ir_minus_depth_ms": {
+        "ir_left": 0.0,
+        "ir_right": 0.0
+      },
+      "selected_image_frame_numbers": {
+        "depth": 56,
+        "color": 68,
+        "ir_left": 55,
+        "ir_right": 55
+      },
+      "depth_exposure_ms": 31.979
+    },
+    "selected_stationary_imu_pair": {
+      "sdk_rgb_minus_depth_ms": 0.03125,
+      "device_readout_rgb_minus_depth_ms": 0.033,
+      "device_exposure_midpoint_rgb_minus_depth_ms": 15.939,
+      "device_exposure_midpoint_ir_minus_depth_ms": {
+        "ir_left": 0.0,
+        "ir_right": 0.0
+      },
+      "selected_image_frame_numbers": {
+        "depth": 108,
+        "color": 119,
+        "ir_left": 107,
+        "ir_right": 107
+      },
+      "depth_exposure_ms": 31.979
+    },
+    "postwarmup_video_pairs": 839,
+    "video_midpoint_rgb_minus_depth_p0_p50_p99_p100_ms": [
+      15.939,
+      15.94,
+      15.94,
+      15.94
+    ],
+    "video_ir_group_midpoint_span_max_ms": 0.0,
+    "scope": "Observed with this profile and exposure. Auto-exposure, synchronization mode, lighting and frame rate can change the exposure relationship. A moving scene can shift during the measured color\u2013depth separation."
+  },
+  "imu_short_term": {
+    "measurement": "Stationary bench dwell. Each component is expressed in its SDK motion frame. The reported extrinsic rotation into left IR optical axes is identity.",
+    "axis_order": [
+      "right",
+      "down",
+      "forward"
+    ],
+    "warmup_excluded_s": 3.0,
+    "scatter_statistic": "Sample standard deviation about each axis mean (N\u22121).",
+    "observations": {
+      "accel": {
+        "units": "m/s^2",
+        "mean_xyz": [
+          0.6096335975598433,
+          -9.474990918380673,
+          -1.6073108153293647
+        ],
+        "sample_sd_xyz": [
+          0.017910926159305632,
+          0.01128101075780841,
+          0.018463345805006873
+        ],
+        "lag1_correlation_xyz": [
+          0.21619520041296744,
+          0.059292558848546235,
+          0.2098365720709994
+        ],
+        "norm_of_mean": 9.629670507537874
+      },
+      "gyro": {
+        "units": "rad/s",
+        "mean_xyz": [
+          -1.3799437956231713e-05,
+          0.0016057140701392796,
+          0.0004603055572664499
+        ],
+        "sample_sd_xyz": [
+          0.002582148368886527,
+          0.003068555178269824,
+          0.0020240501909425247
+        ],
+        "lag1_correlation_xyz": [
+          0.1716382551788699,
+          0.14155116408848625,
+          -0.053024566312590386
+        ],
+        "norm_of_mean": 0.0016704458403616492
+      }
+    },
+    "limitations": [
+      "Accelerometer mean includes gravity in the observed orientation. Gyroscope mean is an apparent rest offset for this dwell.",
+      "Observed scatter includes short-term sensor behavior and environmental vibration. Axis lag-one correlations quantify some time dependence.",
+      "Noise density, bias random walk, temperature dependence, and long-term bias stability require additional characterization. The SDK motion intrinsics reported zero noise and bias variance entries.",
+      "All six streams recorded samples; the collector reported a HID close error at shutdown after capture."
+    ]
+  },
+  "motion_and_projector_trials": {
+    "capture_order": "rotate first, then translate",
+    "image_filter_for_replay": "7x7 elliptical grayscale morphological opening on each IR image before tracking. Dataset-specific diagnostic on emitter-on frames.",
+    "evidence": {
+      "unfiltered_motion": "guided-motion-6GUFJaRN/tracking-hardware/motion-summary.json",
+      "filtered_motion": "guided-motion-6GUFJaRN/tracking-filtered/motion-summary.json",
+      "stereo_relocalization": "guided-motion-6GUFJaRN/tracking-hardware/keyframe-relocalization.json",
+      "gyro_heading": "guided-motion-6GUFJaRN/tracking-hardware/signed-rotation-translation.json",
+      "comparison_plot": "guided-motion-6GUFJaRN/motion-comparison.png",
+      "projector_cone_comparison": "desk-emitter-on/cones-3d/emitter-comparison.json",
+      "projector_restore": "passive-restore-check/packet.json"
+    },
+    "scope": "One operator-guided desk recording. The gyro and direct stereo matches of stationary scene landmarks provide cross-checks. Absolute pose was uninstrumented."
+  },
+  "projector_off_marked_trial": {
+    "slide_reference": {
+      "approx_mm": 297,
+      "source": "operator used the long edge of A4 paper"
+    },
+    "physical_turn_reference": null,
+    "turn_reference_note": "Operator estimated the rotation by hand. The cue specified 30 degrees. The measured angles can be used for sensor agreement only.",
+    "evidence": {
+      "hold_estimates": "passive-marked-nasU5pz8/tracking-hardware/marked-hold-results.json",
+      "stereo_landmarks": "passive-marked-nasU5pz8/tracking-hardware/marked-keyframe-relocalization.json",
+      "acquisition": "passive-marked-nasU5pz8/capture-validity.json",
+      "replay": "passive-marked-nasU5pz8/tracking-hardware/motion-summary.json",
+      "plot": "passive-marked-nasU5pz8/marked-motion.png",
+      "stereo_hold_summary": "passive-marked-nasU5pz8/tracking-hardware/stereo-holds.json"
+    }
+  }
+}

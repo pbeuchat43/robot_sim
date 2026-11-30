@@ -37,13 +37,10 @@ def parse_args():
     return args
 
 
-def make_scene(stage):
+def make_scenery(stage, root, sign_center):
+    """Author the sign and backdrop in local image-right, image-up, face-normal axes."""
     from pxr import Gf, Sdf, UsdGeom, UsdLux, UsdShade
 
-    UsdGeom.SetStageMetersPerUnit(stage, 1.0)
-    UsdGeom.SetStageUpAxis(stage, UsdGeom.Tokens.y)
-    world = UsdGeom.Xform.Define(stage, "/World")
-    stage.SetDefaultPrim(world.GetPrim())
     UsdGeom.Scope.Define(stage, "/World/Materials")
 
     def material(name, color):
@@ -84,16 +81,16 @@ def make_scene(stage):
 
     # Unrotated USD pinhole looks down -Z, with +Y up. A local Z of zero on
     # the red face gives a known optical Z after translating the whole sign.
-    sign = UsdGeom.Xform.Define(stage, "/World/Sign")
+    sign = UsdGeom.Xform.Define(stage, f"{root}/Sign")
     translate = sign.AddTranslateOp()
-    translate.Set(Gf.Vec3d(0, 0, -DISTANCES_M[0]))
-    cube("/World/Sign/Post", (0, -0.67, -0.045), (0.052, 1.45, 0.048), metal)
+    translate.Set(Gf.Vec3d(*sign_center))
+    cube(f"{root}/Sign/Post", (0, -0.67, -0.045), (0.052, 1.45, 0.048), metal)
     back = octagon(SIGN_HALF_WIDTH_M, -0.012)
     front = octagon(SIGN_HALF_WIDTH_M, -0.002)
     sides = [[back[i], back[(i + 1) % 8], front[(i + 1) % 8], front[i]] for i in range(8)]
-    polygons("/World/Sign/Plate", [back[::-1], front, *sides], metal)
-    polygons("/World/Sign/WhiteRim", [octagon(0.386, -0.001)], white)
-    polygons("/World/Sign/Face", [octagon(0.369, 0.0)], red)
+    polygons(f"{root}/Sign/Plate", [back[::-1], front, *sides], metal)
+    polygons(f"{root}/Sign/WhiteRim", [octagon(0.386, -0.001)], white)
+    polygons(f"{root}/Sign/Face", [octagon(0.369, 0.0)], red)
 
     # Letter strokes occupy a unit square per glyph. Paint sits 0.4 mm ahead
     # of the red face to avoid coincident surfaces during rendering.
@@ -123,17 +120,28 @@ def make_scene(stage):
                     (x2 + tx - ty, y2 + ty + tx, .0004),
                     (x1 - tx - ty, y1 - ty + tx, .0004),
                 ])
-    polygons("/World/Sign/STOP", faces, white)
+    polygons(f"{root}/Sign/STOP", faces, white)
 
-    cube("/World/Road", (0, -1.36, -7), (30, 0.12, 34), material("Asphalt", (.12, .13, .14)))
-    cube("/World/Sky", (0, 7, -15), (55, 23, 0.2), material("Sky", (.29, .52, .76)))
-    cube("/World/Hedge", (0, -0.94, -10), (28, 0.95, 1), material("Leaves", (.11, .21, .08)))
-    UsdLux.DomeLight.Define(stage, "/World/Daylight").CreateIntensityAttr(850)
-    light = UsdLux.DistantLight.Define(stage, "/World/Sun")
+    cube(f"{root}/Road", (0, -1.36, -7), (30, 0.12, 34), material("Asphalt", (.12, .13, .14)))
+    cube(f"{root}/Sky", (0, 7, -15), (55, 23, 0.2), material("Sky", (.29, .52, .76)))
+    cube(f"{root}/Hedge", (0, -0.94, -10), (28, 0.95, 1), material("Leaves", (.11, .21, .08)))
+    UsdLux.DomeLight.Define(stage, f"{root}/Daylight").CreateIntensityAttr(850)
+    light = UsdLux.DistantLight.Define(stage, f"{root}/Sun")
     light.CreateIntensityAttr(1100)
     light.CreateAngleAttr(4.0)
     light.AddRotateXYZOp().Set(Gf.Vec3f(-22, -27, 0))
 
+    return translate
+
+
+def make_scene(stage):
+    from pxr import Gf, UsdGeom
+
+    UsdGeom.SetStageMetersPerUnit(stage, 1.0)
+    UsdGeom.SetStageUpAxis(stage, UsdGeom.Tokens.y)
+    world = UsdGeom.Xform.Define(stage, "/World")
+    stage.SetDefaultPrim(world.GetPrim())
+    translate = make_scenery(stage, "/World", (0, 0, -DISTANCES_M[0]))
     camera = UsdGeom.Camera.Define(stage, "/World/Camera")
     camera.CreateProjectionAttr(UsdGeom.Tokens.perspective)
     camera.CreateFocalLengthAttr(29.0)
@@ -159,7 +167,7 @@ def connect(path, timeout):
             time.sleep(0.10)
 
 
-def capture(rep, annotators, expected_z, subframes):
+def capture_pair(rep, annotators, subframes, size=(WIDTH, HEIGHT)):
     import numpy as np
 
     # All annotators read the same completed render product. No Kit update
@@ -168,15 +176,58 @@ def capture(rep, annotators, expected_z, subframes):
     rep.orchestrator.step(rt_subframes=subframes, delta_time=0.0, wait_for_render=True)
     rgba = np.asarray(annotators[0].get_data())
     depth = np.asarray(annotators[1].get_data()).squeeze()
-    if rgba.dtype != np.uint8 or rgba.shape not in ((HEIGHT, WIDTH, 3), (HEIGHT, WIDTH, 4)):
+    width, height = size
+    if rgba.dtype != np.uint8 or rgba.shape not in ((height, width, 3), (height, width, 4)):
         raise RuntimeError(f"unexpected color array: {rgba.shape}, {rgba.dtype}")
-    if depth.dtype != np.float32 or depth.shape != (HEIGHT, WIDTH):
+    if depth.dtype != np.float32 or depth.shape != (height, width):
         raise RuntimeError(f"unexpected depth array: {depth.shape}, {depth.dtype}")
+    return acquisition_ns, np.ascontiguousarray(rgba[:, :, :3]), np.ascontiguousarray(depth, dtype="<f4")
+
+
+def capture(rep, annotators, expected_z, subframes):
+    import numpy as np
+
+    acquisition_ns, rgb, depth = capture_pair(rep, annotators, subframes)
     v, u = HEIGHT // 2, WIDTH // 2
     center = depth[v - 12:v + 12, u - 12:u + 12]
     if np.mean(np.abs(center - expected_z) <= .005) < .98:
         raise RuntimeError(f"wrong visible sign depth: expected {expected_z}, observed {np.median(center)} m")
-    return acquisition_ns, np.ascontiguousarray(rgba[:, :, :3]), np.ascontiguousarray(depth, dtype="<f4")
+    return acquisition_ns, rgb, depth
+
+
+def raster_size(camera):
+    prim = camera.GetPrim()
+    width = prim.GetAttribute("cameraModel:width").Get()
+    height = prim.GetAttribute("cameraModel:height").Get()
+    if width is None and height is None:
+        return WIDTH, HEIGHT
+    if not width or not height:
+        raise ValueError(f"Incomplete calibrated raster at {prim.GetPath()}")
+    return int(width), int(height)
+
+
+def stream_header(camera, size=(WIDTH, HEIGHT)):
+    width, height = size
+    focal = camera.GetFocalLengthAttr().Get()
+    aperture_x = camera.GetHorizontalApertureAttr().Get()
+    aperture_y = camera.GetVerticalApertureAttr().Get()
+    calibration = dict(fx=width*focal/aperture_x, fy=height*focal/aperture_y,
+                       cx=width*(.5-camera.GetHorizontalApertureOffsetAttr().Get()/aperture_x),
+                       cy=height*(.5+camera.GetVerticalApertureOffsetAttr().Get()/aperture_y))
+    if camera.GetPrim().HasAttribute("cameraModel:width"):
+        if raster_size(camera) != (width, height):
+            raise ValueError("Render resolution differs from the selected camera calibration")
+        calibration = {key: float(camera.GetPrim().GetAttribute("cameraModel:"+key).Get())
+                       for key in calibration}
+    return dict(width=width, height=height, **calibration,
+                boot_id=Path("/proc/sys/kernel/random/boot_id").read_text().strip(),
+                generation=str(uuid.uuid4()))
+
+
+def send_capture(peer, header, rgb, depth):
+    metadata = json.dumps(header, separators=(",", ":")).encode()
+    peer.sendall(b"".join((struct.pack("!I", len(metadata)), metadata,
+                           memoryview(rgb).cast("B"), memoryview(depth).cast("B"))))
 
 
 def stream(app, args):
@@ -190,17 +241,7 @@ def stream(app, args):
     for annotator in annotators:
         annotator.attach(product)
     rep.orchestrator.set_capture_on_play(False)
-    # Use authored aperture, focal length and raster aspect; the fixture has no
-    # aperture offsets, lens distortion, crop or post-render resizing.
-    focal = camera.GetFocalLengthAttr().Get()
-    header = {
-        "width": WIDTH, "height": HEIGHT,
-        "fx": WIDTH * focal / camera.GetHorizontalApertureAttr().Get(),
-        "fy": HEIGHT * focal / camera.GetVerticalApertureAttr().Get(),
-        "cx": WIDTH / 2, "cy": HEIGHT / 2,
-        "boot_id": Path("/proc/sys/kernel/random/boot_id").read_text().strip(),
-        "generation": str(uuid.uuid4()),
-    }
+    header = stream_header(camera)
     # Warm shader/annotator initialization before measuring capture age.
     print("Warming Isaac renderer", flush=True)
     rep.orchestrator.step(rt_subframes=8, delta_time=0.0, wait_for_render=True)
@@ -216,11 +257,8 @@ def stream(app, args):
             acquired, rgb, depth = capture(rep, annotators, z, 4 if changed else 1)
             sequence += 1
             header.update(sequence=sequence, acquisition_ns=acquired, expected_z_m=z)
-            metadata = json.dumps(header, separators=(",", ":")).encode()
-            packet = b"".join((struct.pack("!I", len(metadata)), metadata,
-                               memoryview(rgb).cast("B"), memoryview(depth).cast("B")))
             try:
-                peer.sendall(packet)
+                send_capture(peer, header, rgb, depth)
             except (BrokenPipeError, ConnectionResetError):
                 print("Adapter closed the stream", flush=True)
                 break
@@ -229,8 +267,7 @@ def stream(app, args):
             time.sleep(max(0.0, 1 / args.fps - (time.monotonic() - start)))
 
 
-def main():
-    args = parse_args()
+def run_headless(producer, args):
     from isaacsim import SimulationApp
 
     # Kit extensions must be imported only after the application starts.
@@ -239,7 +276,7 @@ def main():
         "disable_viewport_updates": True,
     })
     try:
-        stream(app, args)
+        producer(app, args)
     except BaseException as error:
         # Kit's fast shutdown terminates Python before an uncaught traceback or
         # its nonzero status can reach the launcher. Preserve both explicitly.
@@ -254,6 +291,10 @@ def main():
         raise
     else:
         app.close()
+
+
+def main():
+    run_headless(stream, parse_args())
 
 
 if __name__ == "__main__":

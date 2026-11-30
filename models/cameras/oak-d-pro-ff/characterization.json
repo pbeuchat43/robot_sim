@@ -1,0 +1,785 @@
+{
+  "device": {
+    "mxid": "oak-d-pro-ff",
+    "product_name": "OAK-D-PRO-FF",
+    "device_name": "OAK-D-PRO",
+    "platform": "RVC2",
+    "protocol": "X_LINK_USB_VSC",
+    "usb_speed": "SUPER",
+    "discovery_state": "X_LINK_UNBOOTED",
+    "imu": "BMI270",
+    "ir_drivers": [
+      {
+        "name": "LM3644",
+        "i2c_bus": 2,
+        "i2c_address": 99
+      }
+    ],
+    "imu_firmware": "1.0.0"
+  },
+  "depthai": "3.12.1",
+  "sensors": [
+    {
+      "socket": "CAM_A",
+      "sensor_model": "IMX378",
+      "has_autofocus": false,
+      "active_width": 4056,
+      "active_height": 3040
+    },
+    {
+      "socket": "CAM_B",
+      "sensor_model": "OV9282",
+      "has_autofocus": false,
+      "active_width": 1280,
+      "active_height": 800
+    },
+    {
+      "socket": "CAM_C",
+      "sensor_model": "OV9282",
+      "has_autofocus": false,
+      "active_width": 1280,
+      "active_height": 800
+    }
+  ],
+  "calibrated_stereo_baseline_m": 0.07516644150018692,
+  "capture_profile": {
+    "fps": 30,
+    "mono_exposure_us": 20000,
+    "mono_iso": 800,
+    "requested_imu_hz": 200,
+    "stereo_preset": "DENSITY",
+    "subpixel": true,
+    "rgb_depth_event_tolerance_ms": 5.0,
+    "raw_stereo_event_tolerance_ms": 0.1,
+    "xlink_chunk_bytes": 0,
+    "imu_queue_messages": 16,
+    "imu_max_reports_per_batch": 10
+  },
+  "delivered_image_models": {
+    "ir_left": {
+      "width": 640,
+      "height": 400,
+      "K_px": [
+        [
+          401.4631652832031,
+          0.0,
+          333.97076416015625
+        ],
+        [
+          0.0,
+          401.4631652832031,
+          202.1836395263672
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "fx": 401.4631652832031,
+      "fy": 401.4631652832031,
+      "cx": 333.97076416015625,
+      "cy": 202.1836395263672,
+      "model": "Perspective",
+      "coeffs": [
+        -8.047041893005371,
+        102.95726013183594,
+        0.00030419020913541317,
+        -0.00017295558063779026,
+        -50.260276794433594,
+        -8.10185432434082,
+        102.33221435546875,
+        -48.43706512451172,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sdk_model": "Perspective",
+      "sdk_coeffs": [
+        -8.047041893005371,
+        102.95726013183594,
+        0.00030419020913541317,
+        -0.00017295558063779026,
+        -50.260276794433594,
+        -8.10185432434082,
+        102.33221435546875,
+        -48.43706512451172,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "ir_right": {
+      "width": 640,
+      "height": 400,
+      "K_px": [
+        [
+          401.0826721191406,
+          0.0,
+          329.5969543457031
+        ],
+        [
+          0.0,
+          401.0826721191406,
+          199.0812225341797
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "fx": 401.0826721191406,
+      "fy": 401.0826721191406,
+      "cx": 329.5969543457031,
+      "cy": 199.0812225341797,
+      "model": "Perspective",
+      "coeffs": [
+        8.830146789550781,
+        3.370495557785034,
+        -0.00025439326418563724,
+        -0.0009360943222418427,
+        -23.71225357055664,
+        8.473318099975586,
+        4.529275417327881,
+        -24.63257598876953,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sdk_model": "Perspective",
+      "sdk_coeffs": [
+        8.830146789550781,
+        3.370495557785034,
+        -0.00025439326418563724,
+        -0.0009360943222418427,
+        -23.71225357055664,
+        8.473318099975586,
+        4.529275417327881,
+        -24.63257598876953,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "color": {
+      "width": 1280,
+      "height": 720,
+      "K_px": [
+        [
+          965.9447631835938,
+          0.0,
+          643.3394165039062
+        ],
+        [
+          0.0,
+          965.9447631835938,
+          381.283935546875
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "fx": 965.9447631835938,
+      "fy": 965.9447631835938,
+      "cx": 643.3394165039062,
+      "cy": 381.283935546875,
+      "model": "none",
+      "coeffs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sdk_model": "Perspective",
+      "sdk_coeffs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "depth": {
+      "width": 1280,
+      "height": 720,
+      "K_px": [
+        [
+          965.9447631835938,
+          0.0,
+          643.3394165039062
+        ],
+        [
+          0.0,
+          965.9447631835938,
+          381.283935546875
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "fx": 965.9447631835938,
+      "fy": 965.9447631835938,
+      "cx": 643.3394165039062,
+      "cy": 381.283935546875,
+      "model": "none",
+      "coeffs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sdk_model": "Perspective",
+      "sdk_coeffs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "extrinsics_m": {
+    "color -> ir_left": [
+      [
+        0.9999904632568359,
+        0.0037885152269154787,
+        0.0021487195044755936,
+        0.03815712034702301
+      ],
+      [
+        -0.003779093734920025,
+        0.9999833106994629,
+        -0.004372052848339081,
+        0.00036079075653105974
+      ],
+      [
+        -0.0021652458235621452,
+        0.0043638925999403,
+        0.9999880790710449,
+        0.001711933990009129
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "color -> ir_right": [
+      [
+        0.9999386072158813,
+        0.004473986104130745,
+        -0.010134791024029255,
+        -0.03702932596206665
+      ],
+      [
+        -0.004477566108107567,
+        0.999989926815033,
+        -0.00033056578831747174,
+        0.00045018832315690815
+      ],
+      [
+        0.010133210569620132,
+        0.00037592469016090035,
+        0.9999485611915588,
+        0.001447505783289671
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "imu -> color": [
+      [
+        0.0,
+        1.0,
+        0.0,
+        -0.031849998980760574
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        -0.0023139999248087406
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "ir_left -> color": [
+      [
+        0.9999904632568359,
+        -0.003779093734920025,
+        -0.0021652458235621452,
+        -0.03815168887376785
+      ],
+      [
+        0.0037885152269154787,
+        0.9999833106994629,
+        0.0043638925999403,
+        -0.0005128142656758428
+      ],
+      [
+        0.0021487195044755936,
+        -0.004372052848339081,
+        0.9999880790710449,
+        -0.001792325172573328
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "ir_left -> ir_right": [
+      [
+        0.9999242424964905,
+        0.0007393595878966153,
+        -0.012280259281396866,
+        -0.07516280561685562
+      ],
+      [
+        -0.0006897565326653421,
+        0.9999915957450867,
+        0.0040429821237921715,
+        0.00010879840556299314
+      ],
+      [
+        0.012283146381378174,
+        -0.004034203942865133,
+        0.9999163150787354,
+        -0.0007315190159715712
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "imu -> ir_left": [
+      [
+        0.0037885152269154787,
+        0.9999904632568359,
+        -0.0021487195044755936,
+        0.0062986561097204685
+      ],
+      [
+        0.9999833106994629,
+        -0.003779093734920025,
+        0.004372052848339081,
+        -0.0018328063888475299
+      ],
+      [
+        0.0043638925999403,
+        -0.0021652458235621452,
+        -0.9999880790710449,
+        0.001770799164660275
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "ir_right -> color": [
+      [
+        0.9999386072158813,
+        -0.004477566108107567,
+        0.010133210569620132,
+        0.03701440617442131
+      ],
+      [
+        0.004473986104130745,
+        0.999989926815033,
+        0.00037592469016090035,
+        -0.0002850592718459666
+      ],
+      [
+        -0.010134791024029255,
+        -0.00033056578831747174,
+        0.9999485611915588,
+        -0.0018225670792162418
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "ir_right -> ir_left": [
+      [
+        0.9999242424964905,
+        -0.0006897565326653421,
+        0.012283146381378174,
+        0.07516617327928543
+      ],
+      [
+        0.0007393595878966153,
+        0.9999915957450867,
+        -0.004034203942865133,
+        -5.617633360088803e-05
+      ],
+      [
+        -0.012280259281396866,
+        0.0040429821237921715,
+        0.9999163150787354,
+        -0.0001920005597639829
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "imu -> ir_right": [
+      [
+        0.004473986104130745,
+        0.9999386072158813,
+        0.010134791024029255,
+        -0.06888772547245026
+      ],
+      [
+        0.999989926815033,
+        -0.004477566108107567,
+        0.00033056578831747174,
+        -0.001721177832223475
+      ],
+      [
+        0.00037592469016090035,
+        0.010133210569620132,
+        -0.9999485611915588,
+        0.0011238930746912956
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "extrinsics_convention": "row-major homogeneous matrices; destination point = R @ source point + t; t in metres; SDK calibrated translation, useSpecTranslation=false",
+  "stationary_postwarm_seconds": 37.0,
+  "stationary_postwarm_statistics": {
+    "color": {
+      "count": 1110,
+      "unique_count": 1110,
+      "adjacent_repeat_count": 0,
+      "sequence_skips": 0,
+      "sequence_reversals": 0,
+      "device_timestamp_nonincreasing": 0,
+      "device_rate_hz": 30.000007844907373,
+      "device_dt_ms_p0_p50_p99_p100": [
+        33.321,
+        33.333,
+        33.347,
+        33.347
+      ]
+    },
+    "depth": {
+      "count": 1110,
+      "unique_count": 1110,
+      "adjacent_repeat_count": 0,
+      "sequence_skips": 0,
+      "sequence_reversals": 0,
+      "device_timestamp_nonincreasing": 0,
+      "device_rate_hz": 30.000019206504632,
+      "device_dt_ms_p0_p50_p99_p100": [
+        33.329,
+        33.333,
+        33.337,
+        33.337
+      ]
+    },
+    "ir_left": {
+      "count": 1110,
+      "unique_count": 1110,
+      "adjacent_repeat_count": 0,
+      "sequence_skips": 0,
+      "sequence_reversals": 0,
+      "device_timestamp_nonincreasing": 0,
+      "device_rate_hz": 30.000018394961685,
+      "device_dt_ms_p0_p50_p99_p100": [
+        33.331,
+        33.333,
+        33.335,
+        33.336
+      ]
+    },
+    "ir_right": {
+      "count": 1110,
+      "unique_count": 1110,
+      "adjacent_repeat_count": 0,
+      "sequence_skips": 0,
+      "sequence_reversals": 0,
+      "device_timestamp_nonincreasing": 0,
+      "device_rate_hz": 30.000019206504632,
+      "device_dt_ms_p0_p50_p99_p100": [
+        33.329,
+        33.333,
+        33.337,
+        33.337
+      ]
+    },
+    "accel": {
+      "count": 7320,
+      "unique_count": 7320,
+      "adjacent_repeat_count": 0,
+      "sequence_skips": 0,
+      "sequence_reversals": 0,
+      "device_timestamp_nonincreasing": 0,
+      "device_rate_hz": 197.82149317144206,
+      "device_dt_ms_p0_p50_p99_p100": [
+        4.993,
+        5.055,
+        5.072,
+        5.127
+      ],
+      "xyz_mean": [
+        -9.736129635539863,
+        -0.3184958764519848,
+        0.5527263198312514
+      ],
+      "xyz_sample_sd": [
+        0.024583729908063352,
+        0.019818266819151577,
+        0.017373387447308913
+      ],
+      "norm_of_mean": 9.757006010451603
+    },
+    "gyro": {
+      "count": 7320,
+      "unique_count": 7320,
+      "adjacent_repeat_count": 0,
+      "sequence_skips": 0,
+      "sequence_reversals": 0,
+      "device_timestamp_nonincreasing": 0,
+      "device_rate_hz": 197.82149317144206,
+      "device_dt_ms_p0_p50_p99_p100": [
+        4.993,
+        5.055,
+        5.072,
+        5.127
+      ],
+      "xyz_mean": [
+        0.0010866570618522705,
+        -0.00882219424181175,
+        -0.005133352243173562
+      ],
+      "xyz_sample_sd": [
+        0.001174438069311615,
+        0.001275876301874977,
+        0.0013387722205380917
+      ],
+      "norm_of_mean": 0.010264659763617344
+    }
+  },
+  "motion_units": {
+    "accel": "m/s^2",
+    "gyro": "rad/s"
+  },
+  "imu_noise_scope": "One stationary pose. Sample standard deviations describe the observed short-term scatter; bias stability, random walk, temperature response, and complete accelerometer calibration require additional measurements.",
+  "rgb_minus_depth_example_ms": {
+    "device_timestamp_ns": -0.058,
+    "sdk_timestamp_ns": -0.059,
+    "device_midpoint_ns": -5.056,
+    "sdk_midpoint_ns": -5.057
+  },
+  "accepted_pair_event_gate_ms": 5.0,
+  "cone": {
+    "label": "blue_cone",
+    "score": 0.924144983291626,
+    "bbox_cxcywh": [
+      852.7427978515625,
+      564.6589508056641,
+      66.5662841796875,
+      71.04580307006836
+    ],
+    "valid": true,
+    "reason": "",
+    "roi_pixels": 1188,
+    "valid_pixels": 943,
+    "position_xyz_m": [
+      0.29634657509690204,
+      0.25951136691562554,
+      1.367
+    ],
+    "roi": [
+      837,
+      547,
+      870,
+      583
+    ],
+    "source_roi_median_z_m": 1.367,
+    "depth_mad_m": 0.07800000000000007
+  },
+  "tracked_frames": {
+    "vo": {
+      "tracked": 1242
+    },
+    "vio": {
+      "tracked": 1242
+    }
+  },
+  "evidence": {
+    "inventory": "inventory/inventory.json",
+    "matched_packet": "stationary/packet.json",
+    "cone_replay": "stationary/cones-3d/cone-spatial.json",
+    "odometry_replay": "stationary/tracking-hardware/motion-summary.json",
+    "dual_live_detectors": "live-dual/live-dual.json",
+    "stationary_exposure_retest": "exposure-retest/selected.json",
+    "marked_motion_adjusted_launcher": "record-motion-adjusted.sh"
+  },
+  "dual_detector_trial": {
+    "duration_s": 30.0,
+    "number_of_exact_pairs": 900,
+    "camera_hz": 30.0,
+    "web_rtc_viewer": false,
+    "live_vio": false,
+    "detector_source_age_p95_ms": {
+      "cones": 72.42129375,
+      "coco": 75.3808418
+    }
+  },
+  "marked_motion_trial": {
+    "recording": "guided-motion-vcHkdNAm",
+    "ir_illumination": {
+      "dot_projector_documented_default": "off",
+      "flood_led_documented_default": "off",
+      "intensity_command_sent": false,
+      "hardware_intensity_readback": null,
+      "manufacturer_source": "https://docs.luxonis.com/hardware/products/OAK-D%20Pro"
+    },
+    "tracked_stereo_pairs": {
+      "vo": 1215,
+      "vio": 1215,
+      "total": 1215
+    },
+    "approximate_slide_reference_mm": 297,
+    "right_slide_peak_mm": {
+      "vo": 305.2,
+      "vio": 308.4
+    },
+    "right_slide_settled_mm": {
+      "vo": 282.89,
+      "vio": 284.27
+    },
+    "turn_reference": "Hand estimate",
+    "left_turn_magnitude_degrees": {
+      "vo": 31.46,
+      "vio": 31.44,
+      "bias_corrected_gyro": 30.86
+    },
+    "evidence": {
+      "capture_audit": "guided-motion-vcHkdNAm/capture-validity.json",
+      "pose_results": "guided-motion-vcHkdNAm/tracking-hardware/marked-hold-results.json",
+      "timing_audit": "guided-motion-vcHkdNAm/tracking-hardware/hold-timing-audit.json",
+      "stereo_feature_check": "guided-motion-vcHkdNAm/tracking-hardware/oak-stereo-holds.json",
+      "plot": "guided-motion-vcHkdNAm/marked-motion.png"
+    }
+  },
+  "adjusted_marked_motion_trial": {
+    "recording": "guided-motion-adjusted-E4x3dJuT",
+    "confirmed_eye_exposure_us": 10000,
+    "confirmed_eye_iso": 100,
+    "pooled_clipped_percent": {
+      "ir_left": 2.6510668193172355,
+      "ir_right": 2.7916238421107407
+    },
+    "reference_slide_mm": 297,
+    "reference_accuracy": "Approximate hand-placed A4 edge. Turn angle unmeasured.",
+    "settled_right_slide_mm": {
+      "vo": 283.84367,
+      "vio": 291.3505
+    },
+    "stereo_landmarks_right_slide_mm": 286.27,
+    "cone_range_m": 1.2832541228651195,
+    "cone_z_m": 1.228,
+    "saved_color_depth_offset": "RGB exposure midpoint precedes aligned depth midpoint by 10.056 ms on the saved RGB-D packet.",
+    "stereo_tracking": "VO and VIO each tracked 1233 of 1233 pairs in offline replay of physical streams.",
+    "live_detector_trials": {
+      "default": {
+        "report": "exposure-retest/live-dual-10ms-iso100/live-dual.json",
+        "published": 900,
+        "both_matched": 670,
+        "duration_s": 30.0,
+        "p95_source_age_ms": {
+          "cones": 71.31148359999999,
+          "coco": 73.8185151
+        }
+      },
+      "project_local_frames": {
+        "report": "exposure-retest/live-dual-10ms-iso100-local-frames/live-dual.json",
+        "published": 900,
+        "both_matched": 900,
+        "duration_s": 30.0,
+        "p95_source_age_ms": {
+          "cones": 72.93569134999998,
+          "coco": 75.4633723
+        }
+      }
+    },
+    "web_rtc_viewer": false,
+    "repeat_live_command_from_workspace": "rgbd_camera/tools/with_local_frames.sh robot_sim/setup/with-detector.sh python robot_sim/.local/oak/characterize/live_dual.py --mxid oak-d-pro-ff --mono-exposure-us 10000 --mono-iso 100 --seconds 30 --warmup 4 --output NEW_RUN_DIRECTORY",
+    "evidence": [
+      "guided-motion-adjusted-E4x3dJuT/motion-capture-audit.json",
+      "guided-motion-adjusted-E4x3dJuT/tracking-hardware/adjusted-motion-audit.json",
+      "guided-motion-adjusted-E4x3dJuT/tracking-hardware/landmark-summary.json",
+      "guided-motion-adjusted-E4x3dJuT/cones-3d/cue-and-range.json",
+      "guided-motion-adjusted-E4x3dJuT/marked-motion.png"
+    ]
+  }
+}

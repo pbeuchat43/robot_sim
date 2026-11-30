@@ -1,0 +1,172 @@
+{
+  "accel": {
+    "samples": 4234,
+    "received_samples_before_warmup": 342,
+    "units": "m/s^2",
+    "nominal_rate_hz": 100,
+    "timestamp_domains": [
+      "global_time"
+    ],
+    "sdk_timestamp": {
+      "span_s": 41.95240380859375,
+      "effective_rate_hz": 100.90005853568968,
+      "mean_dt_ms": 9.910797025417848,
+      "sd_dt_ms": 0.06337387173487845,
+      "rms_jitter_from_nominal_ms": 0.10941878037318249,
+      "dt_ms": {
+        "min": 9.353271484375,
+        "p01": 9.497041015625,
+        "median": 9.920166015625,
+        "p99": 9.94873046875,
+        "max": 9.951904296875
+      },
+      "nonpositive_dt": 0,
+      "over_1p5_period": 0
+    },
+    "reported_device_metadata_us": {
+      "frame_timestamp": {
+        "span_s": 41.995718999999994,
+        "effective_rate_hz": 100.79598827680508,
+        "mean_dt_ms": 9.921029766123317,
+        "sd_dt_ms": 0.001647178479794851,
+        "rms_jitter_from_nominal_ms": 0.07898740655648412,
+        "dt_ms": {
+          "min": 9.915999999999713,
+          "p01": 9.916999999999916,
+          "median": 9.921000000000276,
+          "p99": 9.924000000002707,
+          "max": 9.92500000000291
+        },
+        "nonpositive_dt": 0,
+        "over_1p5_period": 0
+      }
+    },
+    "callback_arrival": {
+      "span_s": 41.992468599,
+      "effective_rate_hz": 100.80379032779234,
+      "mean_dt_ms": 9.920261894401134,
+      "sd_dt_ms": 0.24033242491790696,
+      "rms_jitter_from_nominal_ms": 0.25318806223716395,
+      "dt_ms": {
+        "min": 7.678293000000849,
+        "p01": 9.148689359997807,
+        "median": 9.977034999999887,
+        "p99": 10.726315680000418,
+        "max": 12.181524999999965
+      },
+      "nonpositive_dt": 0,
+      "over_1p5_period": 0
+    },
+    "frame_number_gaps": 0,
+    "frame_number_nonincreasing": 0,
+    "xyz_mean": [
+      0.6096335975598433,
+      -9.474990918380673,
+      -1.6073108153293647
+    ],
+    "xyz_sample_sd": [
+      0.017910926159305632,
+      0.01128101075780841,
+      0.018463345805006873
+    ],
+    "norm_of_mean": 9.629670507537874,
+    "mean_norm": 9.629705362105021,
+    "sd_norm": 0.010840748429958606,
+    "vector_residual_norm_p50_p99_max": [
+      0.022465292289431206,
+      0.07004202347915553,
+      0.17671566557132393
+    ],
+    "residual_lag_one_correlation": [
+      0.21619520041296744,
+      0.059292558848546235,
+      0.2098365720709994
+    ]
+  },
+  "gyro": {
+    "samples": 8406,
+    "received_samples_before_warmup": 576,
+    "units": "rad/s",
+    "nominal_rate_hz": 200,
+    "timestamp_domains": [
+      "global_time"
+    ],
+    "sdk_timestamp": {
+      "span_s": 41.95550219726562,
+      "effective_rate_hz": 200.3312929131803,
+      "mean_dt_ms": 4.991731373856707,
+      "sd_dt_ms": 0.03169992424859502,
+      "rms_jitter_from_nominal_ms": 0.03275875177169506,
+      "dt_ms": {
+        "min": 4.71044921875,
+        "p01": 4.784453125,
+        "median": 4.996337890625,
+        "p99": 5.009765625,
+        "max": 5.01171875
+      },
+      "nonpositive_dt": 0,
+      "over_1p5_period": 0
+    },
+    "reported_device_metadata_us": {
+      "frame_timestamp": {
+        "span_s": 41.998805,
+        "effective_rate_hz": 200.12474164443486,
+        "mean_dt_ms": 4.996883402736467,
+        "sd_dt_ms": 0.00036890931675283945,
+        "rms_jitter_from_nominal_ms": 0.0031383524969342555,
+        "dt_ms": {
+          "min": 4.995999999999185,
+          "p01": 4.995999999999185,
+          "median": 4.996999999999389,
+          "p99": 4.9979999999995925,
+          "max": 4.9980000000068685
+        },
+        "nonpositive_dt": 0,
+        "over_1p5_period": 0
+      }
+    },
+    "callback_arrival": {
+      "span_s": 41.995581139,
+      "effective_rate_hz": 200.1401045548227,
+      "mean_dt_ms": 4.996499838072576,
+      "sd_dt_ms": 0.19298482886584983,
+      "rms_jitter_from_nominal_ms": 0.19300508862670357,
+      "dt_ms": {
+        "min": 3.1423159999976633,
+        "p01": 4.2998421200008305,
+        "median": 4.996334999999817,
+        "p99": 5.697347920003521,
+        "max": 6.827026000002661
+      },
+      "nonpositive_dt": 0,
+      "over_1p5_period": 0
+    },
+    "frame_number_gaps": 0,
+    "frame_number_nonincreasing": 0,
+    "xyz_mean": [
+      -1.3799437956231713e-05,
+      0.0016057140701392796,
+      0.0004603055572664499
+    ],
+    "xyz_sample_sd": [
+      0.002582148368886527,
+      0.003068555178269824,
+      0.0020240501909425247
+    ],
+    "norm_of_mean": 0.0016704458403616492,
+    "mean_norm": 0.004364472594322818,
+    "sd_norm": 0.001979932873381042,
+    "vector_residual_norm_p50_p99_max": [
+      0.0038751183665908283,
+      0.009316845527722543,
+      0.013879376833528849
+    ],
+    "residual_lag_one_correlation": [
+      0.1716382551788699,
+      0.14155116408848625,
+      -0.053024566312590386
+    ]
+  },
+  "window": "Frame callback arrival at or after recorded all-sensors-started plus warmup",
+  "limits": "Stationary dwell characterizes the observed short-term scatter in the reported SDK axes; orientation, bias, vibration and temperature are not independently observed."
+}

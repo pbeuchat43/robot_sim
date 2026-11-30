@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "course": "technical",
+  "guidance": "rear-axle pure pursuit of the surveyed centerline",
+  "plant": "limited",
+  "wheelbase_m": 0.32,
+  "footprint_m": [
+    0.56,
+    0.29
+  ],
+  "lane_width_m": 1.2,
+  "tested_rear_axle_stations_m": [
+    70.7380508354583,
+    77.0744167237235
+  ],
+  "arc_stations_m": [
+    72.2380508354583,
+    75.56813904826348
+  ],
+  "arc_radius_m": 1.06,
+  "survey_arc_yaw_deg": -180.0,
+  "achieved_arc_yaw_deg": -175.4730066456316,
+  "tangent_witness_offset_m": 0.2,
+  "achieved_tangent_to_tangent_yaw_deg": -181.2072781608555,
+  "control_hz": 30,
+  "survey_lookahead_m": 0.25,
+  "max_sample_interval_s": 0.004761904761904762,
+  "requested_speed_m_s": 0.5,
+  "achieved_arc_speed_range_m_s": [
+    0.5,
+    0.5
+  ],
+  "policy_command_clamp_rad": 0.45,
+  "renderer_command_guard_rad": 0.55,
+  "plant_absolute_steering_limit_rad": null,
+  "plant_steering_rate_limit_rad_s": 3.0,
+  "plant_lateral_accel_limit_m_s2": 3.2,
+  "measured_vehicle_steering_lock_rad": null,
+  "peak_realized_steering_rad": 0.30694026704661154,
+  "peak_realized_steering_rate_rad_s": 3.000000000000001,
+  "peak_realized_lateral_accel_m_s2": 0.24762273959186965,
+  "between_samples_clearance_allowance_m": 0.00202302083301896,
+  "swept_lane_margin_lower_bound_m": 0.3358408444047738,
+  "swept_cone_flange_clearance_lower_bound_m": 0.3306810631873367
+}

@@ -1,0 +1,130 @@
+#usda 1.0
+(
+    defaultPrim = "Sensor"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Sensor" (
+    doc = "Rectified stereo midpoint, aligned to the native SDK left eye. Native SDK rectified left color image; left gray and color share the projection and optical center. Native SDK optical Z on rectified left grid."
+)
+{
+    custom double cameraModel:baselineMeters = 0.11989390105
+    custom bool cameraModel:factoryPolarizer = 1
+    custom string cameraModel:id = "zed-2i"
+    custom string cameraModel:photometry = "The physical unit has a factory polarizer. The standard RTX RGB output does not model its polarization response."
+    custom string cameraModel:productLabel = "ZED 2i - P"
+    custom string cameraModel:serial = "zed-2i"
+
+    def Xform "Housing" (
+        prepend references = @../housings/zed-2i.usdc@
+    )
+    {
+    }
+
+    def Xform "front_camera_optical"
+    {
+        matrix4d xformOp:transform = ( (0, -1, 0, 0), (0, 0, -1, 0), (1, 0, 0, 0), (0, 0.059946950525, 0, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+
+        def Camera "Camera" (
+            prepend apiSchemas = ["OmniLensDistortionOpenCvPinholeAPI"]
+        )
+        {
+            custom double cameraModel:cx = 638.932983398
+            custom double cameraModel:cy = 366.323181152
+            custom double cameraModel:fx = 524.166564941
+            custom double cameraModel:fy = 524.166564941
+            custom int cameraModel:height = 720
+            custom int cameraModel:width = 1280
+            float2 clippingRange = (0.025, 60)
+            float focalLength = 0.29
+            float horizontalAperture = 0.70817184
+            float horizontalApertureOffset = 0.0005903368
+            custom token omni:lensdistortion:model = "opencvPinhole"
+            custom float omni:lensdistortion:opencvPinhole:cx = 638.933
+            custom float omni:lensdistortion:opencvPinhole:cy = 366.32318
+            custom float omni:lensdistortion:opencvPinhole:fx = 524.16656
+            custom float omni:lensdistortion:opencvPinhole:fy = 524.16656
+            custom int2 omni:lensdistortion:opencvPinhole:imageSize = (1280, 720)
+            token projection = "perspective"
+            float verticalAperture = 0.39834666
+            float verticalApertureOffset = 0.0034983584
+            float xformOp:rotateX = 180
+            uniform token[] xformOpOrder = ["xformOp:rotateX"]
+        }
+    }
+
+    def Xform "front_camera_left_optical"
+    {
+        matrix4d xformOp:transform = ( (0, -1, 0, 0), (0, 0, -1, 0), (1, 0, 0, 0), (0, 0.059946950525, 0, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+
+        def Camera "Camera" (
+            prepend apiSchemas = ["OmniLensDistortionOpenCvPinholeAPI"]
+        )
+        {
+            custom double cameraModel:cx = 638.932983398
+            custom double cameraModel:cy = 366.323181152
+            custom double cameraModel:fx = 524.166564941
+            custom double cameraModel:fy = 524.166564941
+            custom int cameraModel:height = 720
+            custom int cameraModel:width = 1280
+            float2 clippingRange = (0.025, 60)
+            float focalLength = 0.29
+            float horizontalAperture = 0.70817184
+            float horizontalApertureOffset = 0.0005903368
+            custom token omni:lensdistortion:model = "opencvPinhole"
+            custom float omni:lensdistortion:opencvPinhole:cx = 638.933
+            custom float omni:lensdistortion:opencvPinhole:cy = 366.32318
+            custom float omni:lensdistortion:opencvPinhole:fx = 524.16656
+            custom float omni:lensdistortion:opencvPinhole:fy = 524.16656
+            custom int2 omni:lensdistortion:opencvPinhole:imageSize = (1280, 720)
+            token projection = "perspective"
+            float verticalAperture = 0.39834666
+            float verticalApertureOffset = 0.0034983584
+            float xformOp:rotateX = 180
+            uniform token[] xformOpOrder = ["xformOp:rotateX"]
+        }
+    }
+
+    def Xform "front_camera_right_optical"
+    {
+        matrix4d xformOp:transform = ( (0, -1, 0, 0), (0, 0, -1, 0), (1, 0, 0, 0), (0, -0.059946950525, 0, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+
+        def Camera "Camera" (
+            prepend apiSchemas = ["OmniLensDistortionOpenCvPinholeAPI"]
+        )
+        {
+            custom double cameraModel:cx = 638.932983398
+            custom double cameraModel:cy = 366.323181152
+            custom double cameraModel:fx = 524.166564941
+            custom double cameraModel:fy = 524.166564941
+            custom int cameraModel:height = 720
+            custom int cameraModel:width = 1280
+            float2 clippingRange = (0.025, 60)
+            float focalLength = 0.29
+            float horizontalAperture = 0.70817184
+            float horizontalApertureOffset = 0.0005903368
+            custom token omni:lensdistortion:model = "opencvPinhole"
+            custom float omni:lensdistortion:opencvPinhole:cx = 638.933
+            custom float omni:lensdistortion:opencvPinhole:cy = 366.32318
+            custom float omni:lensdistortion:opencvPinhole:fx = 524.16656
+            custom float omni:lensdistortion:opencvPinhole:fy = 524.16656
+            custom int2 omni:lensdistortion:opencvPinhole:imageSize = (1280, 720)
+            token projection = "perspective"
+            float verticalAperture = 0.39834666
+            float verticalApertureOffset = 0.0034983584
+            float xformOp:rotateX = 180
+            uniform token[] xformOpOrder = ["xformOp:rotateX"]
+        }
+    }
+
+    def Xform "front_camera_imu"
+    {
+        matrix4d xformOp:transform = ( (-0.00045978769601876445, -0.9999488287894328, -0.010105859583262777, 0), (0.00007871774354884706, 0.010105824428560251, -0.9999489317540848, 0), (0.9999998911993894, -0.0004605597259306517, 0.00007406718173625804, 0), (-0.00200000009499, 0.036885948851700004, 0.000217000022531, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+}
+

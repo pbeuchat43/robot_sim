@@ -1,6 +1,329 @@
 # Campus robot simulation
 
-This repository runs the campus robot's existing Jazzy perception stack against Isaac Sim on an x86-64 NVIDIA workstation. The first scenario is a procedural stop sign seen by a single rectified RGB-D camera.
+This repository runs the campus robot's existing Jazzy perception stack against Isaac Sim on an x86-64 NVIDIA workstation. It includes moving-camera and stationary RGB-D tests and a surveyed 2D lidar scene.
+
+## Photo-based campus Slash
+
+![Campus Slash with an exposed plywood deck, a front RPLIDAR and a rear camera mast](docs/slash-campus.png)
+
+Open the [campus Slash in Isaac Sim](models/slash_campus.usda) or the [coloured STEP assembly in CAD](models/slash_campus.step). The front of the truck is at the lidar end. The model includes the open chassis, plywood instrument deck and mast, fan-cooled Jetson, exposed suspension and rear bumper cage visible in the owner's photo.
+
+The base origin is on the ground halfway between the axles. Coordinates below are in millimetres, with +X forward, +Y left and +Z up. The owner confirmed the 320 mm wheelbase and measured approximately 290 mm across the outsides of the tires. Each tire is about 45 mm wide and 105 mm in diameter. These dimensions give a 245 mm wheel-center track and a 52.5 mm axle height at nominal ride height. Both sensor centers are assumed to lie on the vehicle centerline.
+
+The STEP assembly was reopened in OpenCascade. It spans 533 × 290 × 369 mm, including the estimated bumpers and camera housing. Each of the four wheel assemblies measures 105 × 45 × 105 mm and touches the ground plane.
+
+| Datum | Location from the owner's measurements | XYZ in the model |
+| --- | --- | --- |
+| RPLIDAR C1 measurement center | 40 mm ahead of the front axle, 140 mm above ground, level | (+200, 0, 140) |
+| Midpoint between stereo lenses | 80 mm ahead of the rear axle, 340 mm above ground, looking forward and 20° down | (−80, 0, 340) |
+
+The C1 housing follows the manufacturer's 55.6 × 55.6 × 41.3 mm envelope, with the scan plane 29.8 mm above its base. The C1 test uses the scan frame `/Robot/lidar_link`. [SLAMTEC C1 mechanical drawing, figure 4-1](https://wiki.slamtec.com/download/attachments/83066883/SLAMTEC_rplidar_datasheet_C1_v1.0_en.pdf)
+
+The Jetson board center is modeled 75 mm forward of the chassis midpoint and 127 mm above ground, with the fan near 150 mm. The board, mast, cables and adapter plate are estimates from the photo.
+
+### Swap the camera
+
+In Isaac Sim, open the campus Slash and select `/Robot/front_camera_mount` in the Stage panel. Under **Properties → Variants → cameraModel**, choose `d455`, `oak-d-pro-ff`, `oak-d-pro-ff-97` or `zed-2i`. In the supplied driving scenes the same mount is under `/World/Robot`. Each choice loads the housing, RGB and rectified stereo cameras, and the unit's IMU frame together. The default `generic` camera preserves the original trials. [Camera models, calibrations and validation](models/cameras/README.md)
+
+![Four Isaac Sim renders of the cameras on the same Slash mast](docs/camera-models.jpg)
+
+For a cone perception run or a closed-loop bend with stereo-inertial odometry, pass the same selection to the launcher. Run from `robot_sim` after workstation setup.
+
+```bash
+./perception/run.sh cones --camera-model oak-d-pro-ff-97 --fps 4
+./autonomy/run.py --course bend --camera-model zed-2i --odometry vio
+```
+
+To regenerate this variant, use a Python environment with `usd-core` for USD and `cadquery-ocp-novtk` for STEP. From the checkout root run
+
+```bash
+python models/build_slash_campus.py
+python models/export_step.py models/slash_campus.usda
+python -m unittest discover -s models -p test_slash_campus.py
+```
+
+### Run the measured-car camera route
+
+```bash
+./perception/run.sh campus
+```
+
+This runs the measured Slash past a 300 mm stop sign centered at world XYZ (3.20, 0, 0.20) m. It requests 30 Hz for 600 real-time captures, using the pinned detector, one RTX subframe, and the camera repository's large-frame shared-memory profile. The 30 Hz test requires a detector result for every published capture. Empty detections count as delivered results. The target is fully visible through the approach and turn. The camera's downward tilt brings the front of the car into the bottom of the image. [Replayable USD scene](scenarios/campus_stop_sign_pass.usda)
+
+Each run writes `verification.json` with frame identity, measured cadence, age, and rendered-depth comparisons. A second ROS process looks up `world → front_camera_optical` at each positive detection's acquisition stamp and checks the resulting world point to within 1 µm of the verifier's reconstruction. It writes `live-tf.json` in the same run directory.
+
+On the RTX 4090 on 26 November 2026, two runs each delivered 600/600 results at a measured camera publication rate of 29.44 Hz. Both returned 428 verified stop signs and 172 empty results. In the repeat, the capture-to-detector-completion age was 45.3 ms at p95 and 88.0 ms maximum against a 500 ms limit. The maximum optical-Z difference from the same frame's rendered ROI median was 0.50 mm. The largest plane-normal error was 2.31 mm against a 20 mm tolerance. The independent TF subscriber reproduced all 428 world points.
+
+### Blue practice cones
+
+The cone stands 80 mm high, with a 12 mm flat tip, a 70 mm body diameter at the base and an 85 mm circular flange. The hollow underside, 1.3 mm flange thickness, three mounting holes and blue plastic finish are estimates from the photo. The STEP and USD share one CAD profile. [Isaac cone asset](models/blue_cone.usda) · [STEP solid](models/blue_cone.step) · [CAD generator](models/build_blue_cone.py)
+
+The course has 17 blue cones on each side of a gentle left bend. The two rows follow arcs 1.20 m apart, measured between their centerlines. Each side has its own starting point and 0.47–0.53 m spacing along the arc. The Slash drives the centerline at 0.55 m/s for eight seconds. The original runs below used the generic 640 × 480 camera at the measured mount height and pitch. [Replayable course](scenarios/blue_cone_track.usda) · [Cone positions and trajectory](perception/cone_track.py)
+
+Run from the workstation checkout after detector setup.
+
+```bash
+./setup/build_engine.sh cones
+./perception/run.sh cones
+```
+
+The builder obtains the ONNX from the source and Git revision in the deployment manifest, verifies its SHA-256 against the cone descriptor and builds a local TensorRT engine. For offline setup, set `CONE_ONNX` to the path of a copy of the pinned ONNX. The run uses the existing detector's blue and yellow classes and the default 0.50 score threshold. Every cone placed on this course is blue. [Detector descriptor](../rgbd_object_detector/models/cones.json)
+
+![Cone model and actual detector boxes from frame 120 of the first drive](docs/blue-cones.png)
+
+Two RTX 4090 runs on 26 November 2026 returned detections on both boundaries in every frame. Each row counts a cone once per camera frame in which it qualifies, so a single physical cone can contribute multiple observations.
+
+| Result | First drive | Repeat |
+| --- | ---: | ---: |
+| Matched camera frames | 240/240 | 240/240 |
+| Measured capture rate | 29.53 Hz | 29.65 Hz |
+| Eligible cones correctly classified | 3,641/3,685 (98.81%) | 3,639/3,685 (98.75%) |
+| Eligible cones missed | 44 | 46 |
+| Detections without a surveyed match | 16 | 19 |
+| Additional matches on clipped or small cones | 521 | 523 |
+| Correct eligible detections with valid cone-surface depth | 3,640/3,641 | 3,638/3,639 |
+
+The verifier scores cones whose full outline is in frame and at least 8 × 10 pixels, with at least eight sampled middle-body pixels and at least 60% agreeing with the surveyed surface depth within 12 mm. It matches boxes one-to-one at an intersection-over-union of at least 0.25. In the repeat, it found 178/178 eligible appearances under 1.5 m, 1,478/1,485 from 1.5 to under 3 m, and 1,983/2,022 from 3 m onward. A single yellow prediction scored 0.503 and had no surveyed match.
+
+For valid depth outputs, the largest difference from the exact frame's rendered optical-Z median was 0.50 mm across both runs against a 10 mm tolerance. The one eligible blue detection missing depth in the repeat was 5.43 m from the camera, beyond the configured 5 m optical-Z window for its central pixels. Reports retain the capture IDs, per-cone matches and misses, depth validity and three lossless source images in the run directory. [Scoring implementation](perception/cone_verifier.py)
+
+The same TensorRT engine returned no detections on the owner's close-up phone photo at the default threshold. The strongest blue score was 0.168 with the full portrait scaled proportionally to 810 × 1080, and 0.008 with a centered 960 × 720 landscape crop. The phone image and these synthetic drives sample different viewpoints, lighting and cone sizes in the image. On-car accuracy still needs real mounted-camera frames.
+
+### Drive the cone course autonomously
+
+The simulated Slash takes its next step from the speed and front-wheel steering angle computed for the current stereo capture. Its available inputs are the camera calibration, stereo images, the pinned Jazzy cone detector's spatial outputs and, in VIO mode, the camera IMU. The original generic trials used a 65 mm baseline and 640 × 480 images at the measured mount pose. World-fixed texture on the floor supplies visual features. The vehicle uses a 320 mm wheelbase kinematic bicycle with an instantaneous steering response.
+
+From this checkout, after the workstation detector setup, run
+
+```bash
+./setup/build_engine.sh cones
+./autonomy/install_odometry.sh
+./autonomy/run.py
+./autonomy/run.py --fps 30 --frames 520 --initial-y-m -0.12 --initial-yaw-deg 4
+```
+
+The first drive starts 140 mm left of center at 12 control steps per simulated second. The second starts 120 mm right of center with a 4° heading offset. Each run writes a replayable `drive.usda`, source camera images, `frames.jsonl` and `verification.json` to the printed directory. Use the camera and model assets from this checkout when opening the replay. With Matplotlib and NumPy installed, `python autonomy/plot_drive.py RUN_DIRECTORY drive.png` plots a recorded drive.
+
+The autonomous runner defaults to zero simulated capture-to-command delay. Add `--command-delay-ms 50` to hold each steering and speed target until 50 ms after its source capture. At 30 Hz this changes the active target halfway between the next two captures. [Paired lap results, timing evidence and reproduction commands](docs/command-latency.md)
+
+1. NVIDIA cuVSLAM estimates metric motion from synchronized grayscale left and right images. It masks the hood, timestamps every estimate with its stereo capture, and expresses motion in the preceding vehicle frame, accounting for camera tilt and offset. The default odometry mode is stereo VO. Select `--odometry vio` to fuse the simulated camera IMU. The pinned ROS launch's deployment installer and package lock target ARM64 Jetson. The workstation uses NVIDIA's x86-64 Python binding and its existing Isaac Sim libraries. [VO implementation](autonomy/odometry.py) · [NVIDIA desktop release](https://github.com/NVIDIA-ISAAC/cuVSLAM/releases/tag/v17.0.1)
+2. The existing TensorRT detector takes RGB and optical-Z depth on the selected color grid. For the generic trials this was the left-eye image. The controller checks capture and engine identity, uses valid blue detections close to the floor and converts their spatial positions into the vehicle frame. Each cone has a 2D Kalman filter. VO translates and rotates the filters and propagates a motion-dependent uncertainty estimate. Association is one-to-one, with a 300 mm limit and a squared Mahalanobis limit of 9.21 (99% for two coordinates). [Capture and control loop](autonomy/drive.py)
+3. The planner triangulates the tracked cones and searches paths through neighboring triangles, joining the midpoints of plausible cross-track edges. It scores forward progress, gate width, bends and continuity with the previous path within a 4 m planning horizon. Both boundaries can use the same blue cone. Pure pursuit uses a fixed 1.0 m lookahead from the rear axle and commands 0.5 m/s on a supported path. Missing or stale inputs and loss of a supported path give a stop command. [Tracking, planning and steering](autonomy/policy.py)
+
+For evaluation, the verifier compares each issued command with the selected cone midpoints and the observed rear-axle displacement. It uses the withheld course survey and Isaac pose to measure centerline deviation, minimum clearance between the full vehicle envelope and the cone flanges, and VO drift. Fixed simulation steps and measured host capture cadence are recorded separately. [Drive evaluation](autonomy/evaluate.py)
+
+![Driven and estimated trajectories with the matching camera frame, filtered cones, selected gates and pursuit target](docs/closed-loop-drive.png)
+
+Both of the following RTX 4090 runs on 26 November 2026 passed the independent command, motion and clearance checks.
+
+| Measured result | Start 140 mm left | Start 120 mm right, heading +4° |
+| --- | ---: | ---: |
+| Distance driven | 6.17 m | 7.10 m |
+| Matched detector captures | 150/150 | 520/520 |
+| Valid stereo motion estimates after initialization | 149/149 | 519/519 |
+| Actual capture rate / requested rate | 11.85 / 12 Hz | 27.94 / 30 Hz |
+| RMS distance from the surveyed centerline | 52.8 mm | 27.0 mm |
+| Minimum sampled body-to-cone clearance | 276 mm | 295 mm |
+| Final VO position error | 26.5 mm | 35.7 mm |
+
+On the longer run, 5,273 confirmed filter updates matched 29 surveyed cones within the 150 mm evaluation radius. The median cone-position error was 17.9 mm. Each of those physical cones retained one filter ID, and no ID switched between cones. One cone acquired a second ID during the shorter run. The longer drive paused for four simulation steps when no supported path reached the lookahead, resumed, and then remained stopped for the final 89 steps near the end of the markings. The 12 Hz run ended at its capture limit while still driving. These drives exercised a single open bend on a textured floor.
+
+### Drive the S-bend and the closed circuit
+
+Both courses use the measured blue cones and a 1.20 m track measured between the boundary centerlines. Each side gets its own random seed, initial position and sequence of distances along its own boundary. Gaps range from 0.50 to 1.00 m, including the last-to-first gap around the circuit. This lets cones line up by chance. The saved USD scenes can also be opened directly. [S-bend](scenarios/blue_cone_s_bend.usda) · [Closed circuit](scenarios/blue_cone_circuit.usda) · [Survey and placement generator](autonomy/courses.py)
+
+| Course | Geometry | Left / right cones |
+| --- | --- | ---: |
+| S-bend | 14.69 m open course. A 55° left bend at 2.35 m radius leads into a 92° right bend at 3.20 m radius and an exit straight. | 21 / 20 |
+| Circuit | 31.20 m closed lap combining straights, left-right chicanes and 90° corners. Bend radii range from 2.10 to 3.55 m. | 37 / 47 |
+
+From the configured workstation checkout, run
+
+```bash
+./autonomy/run.py --course s-bend --record-camera
+./autonomy/run.py --course circuit --record-camera
+```
+
+Both runs start on the centerline and request 0.5 m/s at 12 control steps per simulated second. The controller receives the camera feeds, odometry and detector outputs. Only the renderer and post-run verifier see the course selection. For the S-bend, the verifier checks signed steering and yaw through both turns and passage of a gate one metre into the exit straight. For a full lap, it checks forward progress through seven ordered sector gates and a forward crossing of the start line. It also checks vehicle clearance and reconstructs each command from the logged tracks.
+
+On tighter turns, the forward camera sometimes loses sight of the inside row. After a path between the two rows has established left and right, the controller can follow a chain of at least three tracked cones on the known outer boundary and estimate the centerline 0.60 m inward. At least two of the cones must have repeated recent observations. The controller records the contributing IDs, estimated path and how far it has driven since it last saw both sides. This mode expires after 12 m or 30 s without a supported two-sided path, and stops earlier if geometry or observations no longer support steering. The verifier traces the side assignments across frames. [Controller](autonomy/policy.py) · [Independent command checks](autonomy/verify_policy.py)
+
+The run directories contain a USD replay, the verification report and the actual observation and command log. With `--record-camera`, the run also saves up to six images per simulated second. To make a video with the observed vehicle trajectory beside the corresponding camera images, run `python3 autonomy/course_video.py RUN_DIRECTORY drive.mp4` with Pillow installed.
+
+![S-bend and circuit with the recorded vehicle trajectories, stereo estimates and finish lines](docs/course-trials.png)
+
+| RTX 4090 results on 26 November 2026 | S-bend | Circuit |
+| --- | ---: | ---: |
+| First passage of the exit gate or lap line | 22.29 s | 65.62 s |
+| RMS centerline error over the recorded run | 25.4 mm | 32.7 mm |
+| Closest sampled body-to-cone clearance | 347 mm | 330 mm |
+| Exact source frames with detector results | 413/413 | 849/849 |
+| Valid stereo motion estimates after initialization | 412/412 | 848/848 |
+| Steering commands from two rows / one row | 246 / 75 | 507 / 297 |
+| Final VO position error over the recorded run | 50 mm | 167 mm |
+
+The S-bend drive passed the exit gate and then stopped on the exit straight. On the circuit the car crossed the lap line 14 mm left of center, then continued into a second lap until the recording ended. Before the crossing it paused three times when the cone evidence was insufficient, for 3.67 simulated seconds in total. The times above are simulation times. [Watch the S-bend](docs/s-bend-drive.mp4) · [Watch the lap](docs/circuit-drive.mp4)
+
+### Drive locally with a gamepad
+
+Run `./manual/run.py` from this checkout to drive the Slash on the expanded cone circuit. The local window switches between the 640 × 480 onboard image, raw cone positions and stereo-inertial Kalman tracks with keys **1**, **2** and **3**. The Logitech left stick steers and the right trigger sets forward speed. Keyboard controls are available. [Controls, timing results and demo](manual/README.md)
+
+### Four calibrated cameras at 30 Hz and the technical circuit
+
+The D455, both OAKs and ZED 2i each returned 375/375 exact detector results and 374/374 VIO updates on the 0.5 m/s bend. With 30 Hz requested, measured host capture rates were 22.09–22.55 Hz. All four completed the original 31.20 m circuit with the adaptive controller. The 83.21 m `technical` circuit exposes cone-pairing failures on adjacent folds. On the 145.62 m `technical-scaled` circuit all four cameras completed a clean lap in 86.27–88.47 simulated seconds. Both layouts retain the 1.20 m lane and independently spaced blue cones. [Camera comparison, course geometry and run instructions](docs/camera-course-comparison.md) · [Tight circuit USD](scenarios/blue_cone_technical.usda) · [Expanded circuit USD](scenarios/blue_cone_technical_scaled.usda)
+
+### Compare fixed and adaptive speed on the circuit
+
+Run the full experiment on the configured Isaac workstation with
+
+```bash
+python3 autonomy/speed_sweep.py
+```
+
+Each drive starts from rest, runs the RTX cone detector and stereo VO on new rendered frames, and uses 12 control steps per simulated second. Fixed targets increase by 0.5 m/s with a 1 m lookahead. The sweep repeats the first target that produces a measured departure, runs twice with adaptive control at that ceiling, then repeats the highest fixed target that completed a lap. A car parked on the course counts as an incomplete lap. Each drive prints the directory containing its settings, source hashes, capture log, replay and verification report.
+
+The `limited` bicycle model allows 2.5 m/s² acceleration, 3.0 m/s² braking and 3 rad/s steering slew. Its lateral acceleration limit of 3.2 m/s² bounds how tightly the car can turn at a given speed. These are provisional simulation parameters. The default `ideal` plant remains available for the original perception trials. [Vehicle model](autonomy/plant.py)
+
+Adaptive control estimates rear-axle speed (v) from stereo VO and sets the pursuit distance to `clamp(0.75 + 0.38 v, 0.75, 1.60)` metres. It estimates curvature from the next 3 m of the cone-derived path, takes the greater magnitude of that estimate and the curvature needed to reach the pursuit target, and limits speed to `sqrt(1.0 / |curvature|)` m/s. A second limit reserves 0.55 m at the end of the supported path and allows for braking at 1.6 m/s². The commanded speed can rise by at most 1.5 m/s² relative to the VO estimate. Missing fresh detector input, loss of valid VO or an unsupported path commands a stop. [Control rule](autonomy/policy.py) · [Independent checks](autonomy/verify_policy.py)
+
+Nine RTX 4090 runs on 26 November 2026 gave the following first-lap results. The verifier reconstructed the motion at intervals under 5 ms, checked it against the rendered poses, and bounded the movement of the 560 × 290 mm body envelope between samples. Clearances below are conservative lower bounds from the envelope to the 85 mm cone flanges.
+
+| Control | Target or ceiling | Lap time from rest | Minimum cone clearance |
+| --- | ---: | --- | --- |
+| Fixed | 0.5 m/s | 63.35 s | 327 mm |
+| Fixed | 1.0 m/s | 31.85 s | 320 mm |
+| Fixed | 1.5 m/s | 21.57 s | 315 mm |
+| Fixed | 2.0 m/s | 19.15 s, 19.30 s | 83 mm, 84 mm |
+| Fixed | 2.5 m/s | Both left the lane in the first 90° left turn | Contact on both runs |
+| Adaptive | 2.5 m/s | 21.76 s, 22.00 s | 301 mm, 301 mm |
+
+At fixed 2.5 m/s the first flange contacts occurred 9.05 m and 8.39 m around the circuit. The body crossed the lane edge at 4.39 s and 4.26 s respectively. On the first run the planner lost a supported corridor while the detector and VO continued delivering valid inputs. It requested zero speed and steering, and the braking car made contact at 1.28 m/s. The second run contacted the adjacent cone while using the outer row to steer. Adaptive control averaged 1.42 and 1.41 m/s over the two laps and reached 2.12 and 2.13 m/s. Its selected lookahead ranged from 0.75 to 1.60 m across the two runs. The 2.0 m/s fixed setting was quicker on this layout. [Per-run measurements and local run IDs](docs/speed-trials.csv) · [Adaptive lap video at simulation speed](docs/adaptive-circuit.mp4)
+
+![First fixed-speed cone contact and adaptive lap, with measured speed and pursuit lookahead plotted against station](docs/speed-trials.png)
+
+To replay an individual comparison, run
+
+```bash
+./autonomy/run.py --course circuit --plant limited --speed-m-s 2.5
+./autonomy/run.py --course circuit --plant limited --speed-m-s 2.5 --adaptive --record-camera
+python3 autonomy/course_video.py ADAPTIVE_RUN_DIRECTORY lap.mp4 --first-event --speedup 1
+```
+
+### Compare stereo VO, stereo VIO and driving without odometry
+
+These commands repeat the nine speed and lookahead settings from the original circuit experiment. Each run starts from rest on the same independently marked 31.20 m circuit and uses the limited bicycle model at 12 control steps per simulated second.
+
+```bash
+python3 autonomy/speed_sweep.py --odometry vio --match-reference
+python3 autonomy/speed_sweep.py --odometry off --match-reference
+./autonomy/run.py --course circuit --plant limited --odometry vio --speed-m-s 2.5 --adaptive
+```
+
+**Camera IMU.** In the original generic trials a six-axis sensor sits at the midpoint of the stereo pair. Its forward/left/up axes follow the camera housing's measured 20° downward pitch. At each native tick it measures the housing's angular velocity and specific force, including acceleration and turning at the camera's offset from the rear axle, and gravity. The vehicle moves on a plane. The sensor model adds per-axis white noise, random initial bias and a bias random walk. The profile uses 240 Hz and a fixed noise seed for this comparison. A one-second stationary sample batch precedes the first image. [Model](autonomy/imu.py) · [Default calibration profile](autonomy/imu_profile.json)
+
+For a physical camera variant the launcher uses its factory IMU transform and stream rates. To refine the stochastic model or mount corrections, pass `--imu-profile /path/to/camera.json` with VIO. The JSON can override individual defaults. Translation is in metres in the camera housing frame and roll/pitch/yaw in degrees. Gyro and accelerometer noise densities use rad/s/√Hz and m/s²/√Hz. Initial bias standard deviations use rad/s and m/s². Bias random-walk coefficients use those same output units per √s. Record the camera's actual rate, camera-to-IMU transform and stationary gyro/accelerometer samples to replace the provisional values. Each VIO log includes the extrinsic, time-stamped raw readings and the number registered with the tracker.
+
+**Estimator and clocks.** The workstation uses the native cuVSLAM 17.0.1 `Multisensor` tracker with rectified grayscale stereo and one calibrated IMU. It registers each IMU batch before the corresponding stereo exposure. The estimator uses a shared simulation clock for both sensors. The RGB-D detector retains its host-monotonic freshness contract. For ROS consumers, the simulator publishes `sensor_msgs/Imu` on `<namespace>/camera/imu/combined`, with orientation unavailable, followed by the rectified mono8 images and calibration on `<namespace>/camera/stereo/{left,right}/{image,camera_info}`. All five streams use the same fixed offset from native sensor time to the first ROS camera stamp. This preserves sample intervals when rendering takes longer than a simulation step. The IMU is delivered in capture-sized batches. Static transforms locate the right eye and IMU relative to the left eye. The logs distinguish visual support and availability of native gravity during startup. [VIO backend](autonomy/odometry.py) · [ROS publisher](autonomy/imu_publisher.py)
+
+**Odometry off.** The detector, cone association, Delaunay planner, pure pursuit, actuator limits and stale-frame stop still run. The controller receives no camera-motion estimate, IMU, wheel odometry or simulator pose. Unobserved cone coordinates stay fixed in the vehicle frame. The adaptive controller uses the last issued speed for its lookahead, acceleration ramp and distance budget. An unexpected estimator loss in VO or VIO still commands a stop. [Policy](autonomy/policy.py) · [Independent verification](autonomy/evaluate.py)
+
+On 26 November 2026 the RTX 4090 ran nine new VIO trials and nine with odometry disabled. The comparison uses the nine saved stereo-only runs on the same course. Each matrix has one fixed run at 0.5, 1.0 and 1.5 m/s, two at 2.0 m/s, two at 2.5 m/s and two adaptive runs with a 2.5 m/s ceiling. The verifier scores the first lap, cone-flange contact, a lane exit or a stop with no supported path. The same 560 × 290 mm body envelope and 5 ms maximum clearance-check interval apply to all modes.
+
+| Matched circuit result | Stereo VO | Stereo VIO | Odometry off |
+| --- | ---: | ---: | ---: |
+| Clean laps | 7/9 | 9/9 | 0/9 |
+| Fixed 2.5 m/s | Two cone contacts | 12.95 s, 12.96 s | One on-course stop, one departure |
+| Adaptive 2.5 m/s ceiling | 21.76 s, 22.00 s | 21.72 s, 20.78 s | Both stopped at 6.33 m |
+| Adaptive endpoint position error against Isaac | 0.251 m, 0.678 m | 0.029 m, 0.050 m | No estimate |
+
+In the off runs, seven cars stopped on course and two reached a cone or crossed the boundary. The detector matched all 3,583 scored captures. In each adaptive off run, 66 track IDs became associated with more than one surveyed cone during the recording; both adaptive VO and both adaptive VIO runs had zero such IDs. The figure shows the measured vehicle poses. [27 per-run records](docs/odometry-trials.csv)
+
+![Circuit progress and events in all 27 matched runs, with the first adaptive trajectory for each mode](docs/odometry-comparison.png)
+
+These are end-to-end estimator comparisons. The VIO and VO configurations also differ in native prediction and sensor-clock handling. A separate native replay isolated the IMU contribution by feeding identical stereo images to the same VIO tracker while perturbing only the IMU. All three trackers returned 129 valid motion estimates. VIO starts from rest in each circuit trial. Its first native gravity estimate arrived between 3.75 and 19.83 simulated seconds in the matched runs. [Repeatable native replay test](autonomy/test_inertial_odometry.py)
+
+**Extended VIO sweep.** Fixed 3.0 m/s completed both laps in 11.21 s and 11.20 s, with 51–52 mm of clearance to the nearest cone flange. At fixed 3.5 m/s, the body crossed the lane boundary at 8.27 m and 8.25 m. At the same 3.5 m/s ceiling, adaptive VIO completed both laps in 21.07 s and 21.05 s, peaked at 2.26 and 2.37 m/s, and kept at least 296 mm from every cone. These limits use the provisional vehicle dynamics and a single cone layout. [Six extended trials](docs/vio-speed-extension.csv)
+
+Across the full recordings of the nine matched VIO runs, cuVSLAM registered 73,640 IMU measurements. A separate drive exercised a custom XYZ offset, roll/pitch/yaw and gyro noise density. An independent ROS subscriber received 360 IMU samples, checked stereo and calibration at seven common exposure stamps, and measured successive IMU intervals of 4,166,666 or 4,166,667 ns.
+
+### Run the C1 wall-and-post survey
+
+```bash
+./lidar/run.sh --scans 60
+```
+
+The stationary Slash scans the nearest collidable surface along each of 500 rays with Isaac Sim's PhysX scene-query API. The beam origin is the measured `lidar_link` mount. Parts of the car crossing the scan plane can return hits, including the Jetson assembly behind the scanner. The test uses an ideal 0.05–12 m range window, one horizontal plane, and a nominal 10 Hz clockwise sweep. This models geometry and nominal timing. Optical reflectivity, intensity, sensor noise and motion distortion on a moving vehicle are outside this test. [C1 specifications](https://www.slamtec.com/en/c1/spec) · [Survey scene](scenarios/campus_c1_survey.usda)
+
+The Jazzy bridge publishes `sensor_msgs/msg/LaserScan` on `/scan` in the isolated ROS domain printed in the run report. The header identifies the first ray. Array indices follow firing order from +π with a −0.72° angular increment and a nominal +0.2 ms time increment. Angles use +X forward and +Y left. A separate subscriber checks every scan stamp, range array and `world → base_link → lidar_link` transform. It also checks clear sectors for positive infinity, the wall and post interior ranges within 20 mm, and post-center bearings within 1.08°. Each run saves the scene, timing and ROS evidence under `.local/runs/lidar-*/`.
+
+On 26 November 2026 the subscriber received 60/60 scans at 9.96 Hz, covering 30,000 samples. The wall directly ahead measured 2.000 m. The left and right post centers appeared at +24.12° and −26.28° versus surveyed bearings of +24.44° and −26.57°. The largest interior post range error was 0.17 mm. The pinned `robot_runtime` scan projection also mapped the recorded forward wall return to (2.20, 0, 0.14) m in `base_link`.
+
+![Measured-model camera detection during the turn and a ROS lidar scan overlaid on the stationary survey](docs/campus-sensors.png)
+
+## Original robot model and moving-camera route
+
+![Three-quarter Isaac render of the short-course robot with front camera, roof lidar and rear Jetson enclosure](docs/slash.png)
+
+Open the [STEP assembly](models/slash.step) in a CAD viewer or the [USD robot model](models/slash.usda) in Isaac Sim. The [animated USD scene](scenarios/stop_sign_pass.usda) plays the approach, turn and pass. Keep the checkout's directory structure so the scene can resolve the robot asset. The overview camera is `/World/Overview`. The on-board camera is `/World/Robot/front_camera_mount/front_camera_optical/Camera`.
+
+The 20-second replay shows the same route from both cameras, with the overview on the left and the robot's view on the right. [Watch the replay](docs/stop-sign-pass.mp4)
+
+The model represents a 1/10 Slash-style short-course truck. Its geometry and sensor locations are nominal. The base origin is on the ground at the footprint center, with +X forward, +Y left and +Z up. The source generator uses metres. The STEP exporter reads the same USD asset and writes millimetres, including analytical solids for primitive parts and surface panels for the bodywork. OpenCascade read back a valid assembly measuring 500.0 × 300.4 × 220.5 mm. [USD generator](models/build_slash.py) · [CAD export](models/export_step.py)
+
+| Item | Nominal geometry |
+| --- | --- |
+| Vehicle | 0.500 m long, about 0.300 m wide, 0.320 m wheelbase, 0.050 m wheel radius |
+| RGB-D camera | Optical center 0.120 m forward and 0.180 m above the base origin, looking forward. Rectified 640 × 480 pinhole with 580 px focal length. |
+| 2D lidar | Visual representation of a horizontal scanner. Frame origin 0.015 m aft and 0.205 m above the base origin. |
+| Jetson Orin | Representative electronics enclosure with cooling fins on the rear deck. |
+
+The deployment example supplies the chassis dimensions and camera mount. The lidar and Jetson placements are assumptions. The route drives the base kinematically. The active sensor is the mounted RGB-D camera. [Deployment geometry](../robot_deployment/robot_models/example-car.yaml)
+
+After workstation setup, start the test from this checkout.
+
+```bash
+./perception/run.sh route
+```
+
+At 4 Hz the robot approaches for 24 captures, follows a left-hand arc for 24, and passes the fixed sign for 32. The heading changes by 18°. The sign face is centered at world XYZ (3.20, 0.00, 0.58) m. The adapter sends the capture-stamped `world → base_link → front_camera_mount → front_camera_optical` transforms on the run's namespaced TF topics. The test uses the pinned detector, the host monotonic clock and the same 500 ms freshness limit as the stationary regression.
+
+The emitted `verification.json` pairs detector results with their source frames, reconstructs each stop-sign point in world coordinates and records its error, frame age and sequence gaps. Each point must lie inside the sign and within **20 mm of its plane**. Fully visible signs must also land within **100 mm of the sign center**. A bounding box clipped by the image edge shifts the detector's sampling ray, so the verifier reports center displacement separately for partial views. The final pass requires an empty detector result after the sign has left the camera view. Each run also saves a replayable USD scene and RGB samples from the approach and turn.
+
+### Run the route at a nominal 30 Hz
+
+Run from the `robot_sim` checkout. The wrapper loads the pinned camera repository's same-host Fast DDS shared-memory profile for the adapter and detector.
+
+```bash
+../rgbd_camera/tools/with_local_frames.sh ./perception/run.sh route --fps 30 --rt-subframes 1
+```
+
+This samples the same 20-second trajectory at 600 poses and renders an RGB and optical-Z pair at each pose. `--rt-subframes` controls how many RTX subframes contribute to each capture. Both the capture rate and the subframe count default to 4. Each run saves the requested settings in `setup.log` and the time spent rendering and sending the images in `renderer.log`.
+
+In `verification.json`, `route.coverage.all` reports capture, ROS publication and observed detector result rates using the first and last host-monotonic timestamp for each event. It also reports interval and latency percentiles. `route.detector_status` records how many frames the detector received, processed, replaced or rejected. The geometry verdict permits missing results. Check the rates and missing-result count separately when evaluating real-time delivery.
+
+On 26 November 2026 the RTX 4090 ran these tests with the same 640 × 480 camera, TensorRT engine and 500 ms detector freshness limit. Each row covers 600 published frames. The result rate includes empty detections.
+
+| Fast DDS transport | RTX subframes | Camera publish Hz | Observed result Hz | Results received | Capture to detector completion, p95 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original launcher defaults | 4 | 29.49 | 20.38 | 414/600 | 41.1 ms |
+| Large-frame shared memory | 4 | 29.12 | 29.13 | 600/600 | 45.2 ms |
+| Large-frame shared memory | 1 | 29.70 | 29.72 | 600/600 | 42.4 ms |
+| Large-frame shared memory, repeat | 1 | 29.48 | 29.50 | 600/600 | 43.1 ms |
+
+The detector received and processed 414 inputs with the original transport. With shared memory it received and processed all 600 in each run. Each one-subframe run returned 447 verified stop-sign results and 153 empty results, including seven empty results as the sign left the image. Peak error normal to the sign was 1.56 mm or less. The camera targeted a 33.33 ms period. On the repeat, acquisition intervals reached 86.4 ms and ROS publication intervals reached 108.2 ms.
+
+### Moving-route verification on the RTX 4090, 25 November 2026
+
+Two independent runs passed. In the repeat run the camera delivered 80 captures over a 19.76 s first-to-last span (4.00 Hz). The table counts a missing result when the verifier received no detector output for a published capture. An empty result confirms the detector processed that capture.
+
+| Phase | Published | Stop-sign result | Empty result | Missing result |
+| --- | ---: | ---: | ---: | ---: |
+| Approach | 24 | 12 | 0 | 12 |
+| Turn | 24 | 21 | 0 | 3 |
+| Pass | 32 | 12 | 19 | 1 |
+| Total | 80 | 45 | 19 | 16 |
+
+The peak error normal to the sign face was **0.96 mm** across all 45 detections. Peak center errors were **16.74 mm** with the sign fully visible and **353.14 mm** with a clipped box. Median detector completion age was **32.2 ms**, maximum **50.6 ms**, and the longest interval of missing results spanned six successive captures. A separate ROS client looked up all 45 detection timestamps in tf2 and reproduced the recorded world coordinates to within 1 µm. The original stationary depth-transition test also passed.
 
 ## Workstation setup
 

@@ -1,0 +1,143 @@
+{
+  "length_units": "mm",
+  "models": {
+    "DM9098Pro_enclosure.stp": {
+      "source": "https://oak-files.fra1.cdn.digitaloceanspaces.com/OAK-D-Pro/DM9098Pro_enclosure.stp",
+      "size_bytes": 8888250,
+      "sha256": "9440c72a8e5abdb9737ff7add4ad45f3571cfb69c0341570c093dbcaeb5137f4",
+      "verification": "Open CASCADE STEPControl_Reader transferred the original STEP geometry in millimetres; exact non-tessellated bounds",
+      "transferred_roots": 1,
+      "solids": 14,
+      "faces": 2092,
+      "bbox_min_xyz_mm": [
+        -4.0000001,
+        -26.5000001,
+        -13.000000100003966
+      ],
+      "bbox_max_xyz_mm": [
+        93.0000001,
+        3.0000001,
+        10.100900285290967
+      ],
+      "bbox_xyz_mm": [
+        97.00000019999999,
+        29.500000200000002,
+        23.100900385294935
+      ],
+      "valid_brep": true,
+      "summed_oriented_volume_mm3": 29761.69437316644,
+      "source_index": "https://github.com/luxonis/oak-hardware/tree/master/DM9098_OAK-D-Pro/Mechanical",
+      "applicable_variants": [
+        "OAK-D-PRO-FF (A00565, fixed IMX378)",
+        "OAK-D-PRO-FF-97 (OV9782)"
+      ],
+      "nominal_product_dimensions_note": "Standard OAK-D Pro is listed as 97 x 29.5 x 22.9 mm. This published standard Pro STEP spans 23.101 mm on its Z axis."
+    },
+    "ZED2i.step": {
+      "source": "https://cdn.sanity.io/files/s18ewfw4/staging/1eae249387d9bde53972abbe470483024c31c6fb.step/ZED2i.step",
+      "size_bytes": 3681669,
+      "sha256": "63355c9d0856cf45fc6e49840ac589e80f4587e38ddf6b6b3144ec9fa279e14a",
+      "verification": "Open CASCADE STEPControl_Reader transferred the original STEP geometry in millimetres; exact non-tessellated bounds",
+      "transferred_roots": 1,
+      "solids": 9,
+      "faces": 1767,
+      "bbox_min_xyz_mm": [
+        -124.27908339229478,
+        -45.51021184405207,
+        -8.73585029186822
+      ],
+      "bbox_max_xyz_mm": [
+        50.971400365281646,
+        10.20836184124464,
+        21.514758418026208
+      ],
+      "bbox_xyz_mm": [
+        175.25048375757643,
+        55.71857368529671,
+        30.25060870989443
+      ],
+      "valid_brep": true,
+      "summed_oriented_volume_mm3": 78338.95108459622,
+      "declared_variant": "ZED 2i Narrow, explicit 4.6 mm lenses. For mechanical details only: measured camera aligns with nominal 2.1 mm wide.",
+      "source_index": "https://docs.stereolabs.com/docs/products/cameras/zed/specifications",
+      "solid_union_bbox_min_xyz_mm": [
+        -124.27908339229478,
+        -32.79363835875544,
+        -8.73585029186822
+      ],
+      "solid_union_bbox_max_xyz_mm": [
+        50.971400365281646,
+        10.20836184124464,
+        21.514758418026208
+      ],
+      "solid_union_bbox_xyz_mm": [
+        175.25048375757643,
+        43.002000200000076,
+        30.25060870989443
+      ]
+    },
+    "D455_Solid.SLDPRT": {
+      "source": "https://dev.realsenseai.com/download/41950/",
+      "size_bytes": 1908169,
+      "sha256": "c88bf0ddec7192f1127066cdd8db947e5d8c73ff376d6dc6b896206df24183ff",
+      "verification": "Exact plain D455 native SOLIDWORKS member verified against vendor ZIP CRC. Native B-rep inspection unavailable locally; vendor d455.stl measured separately.",
+      "source_archive_sha256": "31d176bd773f0e25c76c0af2d68c0575fdb550bceb60ffe9da72f92f2a53ca73",
+      "archive_member": "D455_Solid.SLDPRT",
+      "archive_member_crc32": "338633ca"
+    },
+    "d455.stl": {
+      "source": "https://raw.githubusercontent.com/realsenseai/realsense-ros/960306819f45006ca3f903aa046bed32c509679a/realsense2_description/meshes/d455.stl",
+      "size_bytes": 2558184,
+      "sha256": "47e8321db7cb42291810c69329ab10b601108d651dfcac28bfc12469fa142fa6",
+      "verification": "Binary STL record length and every triangle vertex; unit millimetres per vendor D455 URDF 0.001 scaling",
+      "triangles": 51162,
+      "bbox_min_xyz_mm": [
+        -61.997249603271484,
+        -14.5,
+        -26.0
+      ],
+      "bbox_max_xyz_mm": [
+        61.997249603271484,
+        14.499533653259277,
+        1.9926017433280485e-11
+      ],
+      "bbox_xyz_mm": [
+        123.99449920654297,
+        28.999533653259277,
+        26.000000000019927
+      ],
+      "urdf_source": "https://raw.githubusercontent.com/realsenseai/realsense-ros/960306819f45006ca3f903aa046bed32c509679a/realsense2_description/urdf/_d455.urdf.xacro"
+    },
+    "ZED 2i.step": {
+      "source": "https://cdn.sanity.io/files/s18ewfw4/staging/b913901ae1b0d61eb3dc496ea40eb2b65ef30cf6.step/ZED%202i.step",
+      "source_index": "https://www.stereolabs.com/3dmodels",
+      "size_bytes": 1735509,
+      "sha256": "8189d0325a88c7b1d986bed46da7f0263a67eb33403e67a8b7ffb40a9ac6513d",
+      "verification": "Open CASCADE imported Stereolabs catalog STEP; generic ZED 2i single exterior model, no focal-length designation in its product name.",
+      "transferred_roots": 1,
+      "solids": 1,
+      "faces": 807,
+      "bbox_xyz_mm": [
+        175.2504837573146,
+        43.0020002,
+        30.250608709866526
+      ],
+      "valid_brep": true,
+      "solid_union_bbox_min_xyz_mm": [
+        -124.27908339199999,
+        -32.793638359,
+        -8.735850291866527
+      ],
+      "solid_union_bbox_max_xyz_mm": [
+        50.971400365314615,
+        10.208361840999999,
+        21.514758418
+      ],
+      "solid_union_bbox_xyz_mm": [
+        175.2504837573146,
+        43.0020002,
+        30.250608709866526
+      ]
+    }
+  }
+}
