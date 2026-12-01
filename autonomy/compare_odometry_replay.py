@@ -23,6 +23,26 @@ def file_digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+def publisher_transport():
+    import os
+    from xml.etree.ElementTree import parse
+    from ament_index_python.packages import get_package_share_directory
+    from rclpy.utilities import get_rmw_implementation_identifier
+
+    rmw = get_rmw_implementation_identifier()
+    version = parse(Path(get_package_share_directory(rmw)) / "package.xml").findtext("version")
+    identity = dict(rmw=rmw, rmw_version=version)
+    if rmw.startswith("rmw_fastrtps"):
+        profile = os.environ.get("FASTRTPS_DEFAULT_PROFILES_FILE")
+        local_xml = Path("DEFAULT_FASTRTPS_PROFILES.xml")
+        read_local = os.environ.get("SKIP_DEFAULT_XML") != "1" and local_xml.is_file()
+        identity.update(profile=profile, profile_sha256=file_digest(profile) if profile and Path(profile).is_file() else None,
+                        cwd_profile=str(local_xml.resolve()) if read_local else None,
+                        cwd_profile_sha256=file_digest(local_xml) if read_local else None,
+                        builtin_transports=os.getenv("FASTDDS_BUILTIN_TRANSPORTS", "DEFAULT"))
+    return identity
+
+
 class Recording:
     """Stream original mono8 pixels and housing IMU. Expose truth only to the scorer."""
     def __init__(self, folder, occlusion=None, repeat_after_gap=False):
@@ -241,7 +261,7 @@ def desktop(stream,mode):
     return rows, identity
 
 
-def run_ros(stream, prefix, output, mode):
+def run_ros(stream, prefix, output, mode, *, delivery_trace=False):
     import os
     import queue
     import secrets
@@ -272,10 +292,15 @@ def run_ros(stream, prefix, output, mode):
     stop = threading.Event()
     rows = []
     rclpy.init()
+    identity["publisher_transport"] = publisher_transport()
     node = rclpy.create_node("replay_camera",namespace=ns,
                              cli_args=["--ros-args","-r",f"/tf:={ns}/tf","-r",f"/tf_static:={ns}/tf_static"])
     sensor = CameraImuPublisher(node, ns, inertial=mode=="vio", publish_body_tf=True)
     consumer = RosOdometry(node,ns,mode,config_id)
+    trace = None
+    if delivery_trace:
+        from vo_delivery_trace import DeliveryTrace
+        trace = DeliveryTrace(ns, sensor)
 
     native = {}
     markers = set()
@@ -311,6 +336,8 @@ def run_ros(stream, prefix, output, mode):
                             camera_model="d455", stereo_baseline_m=c["baseline_m"], stereo_left=c["left"],
                             stereo_right=c["right"])
                 cap = sensor.publish(meta,unix_offset,left,right,left_from_right=c["left_from_right"])
+                if trace:
+                    trace.finish_pair()
                 captures.put((cap,row,base))
         except Exception as exc:
             captures.put(exc)
@@ -336,7 +363,11 @@ def run_ros(stream, prefix, output, mode):
                     if isinstance(task, Exception):
                         raise task
                     cap,r,base = task
-                    res = consumer.receive(cap,base,r["stereo_timestamp_ns"],cap.left.acquisition_ns+400_000_000)
+                    deadline = cap.left.acquisition_ns+400_000_000
+                    entered = time.monotonic_ns() if trace else None
+                    res = consumer.receive(cap,base,r["stereo_timestamp_ns"],deadline)
+                    if trace:
+                        trace.decision(cap, consumer, res["reason"], entered, deadline)
                     entry = score_row(r,res)
                     entry.update(replay_generation=cap.left.generation,clock_domain=cap.left.clock_domain,
                                  replay_acquisition_ns=cap.left.acquisition_ns,ros_midpoint_ns=cap.left.exposure_midpoint_ns,
@@ -363,6 +394,8 @@ def run_ros(stream, prefix, output, mode):
                         os.killpg(proc.pid,signal.SIGKILL)
                         proc.wait()
     finally:
+        if trace:
+            trace.close(work/"delivery-trace.json")
         node.destroy_node()
         rclpy.shutdown()
     return rows, identity
@@ -382,6 +415,8 @@ def main():
                           help="controlled perturbation: replace both eyes with zero from FIRST through LAST")
         if name == "ros":
             play.add_argument("--prefix",type=Path,required=True)
+            play.add_argument("--delivery-trace", action="store_true",
+                              help="record per-capture transport, adapter and consumer observations for VO diagnostics")
     pair = cmd.add_parser("compare")
     pair.add_argument("desktop",type=Path)
     pair.add_argument("ros",type=Path)
@@ -396,7 +431,7 @@ def main():
         if args.mode == "desktop":
             rows,identity = desktop(stream,args.estimator_mode)
         else:
-            rows,identity = run_ros(stream,args.prefix,args.output,args.estimator_mode)
+            rows,identity = run_ros(stream,args.prefix,args.output,args.estimator_mode,delivery_trace=args.delivery_trace)
         report = dict(backend=args.mode, estimator_mode=args.estimator_mode, identity=identity, recording=args.recording.name, zero_image_window=args.occlude, repeated_after_gap=args.repeat_after_gap,
                       input_sha256=stream.digest.hexdigest(), original_setup_sha256=file_digest(args.recording/"setup.json"),
                       recorded_camera=stream.camera, recorded_imu=stream.imu, imu_samples=stream.imu_count,

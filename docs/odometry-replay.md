@@ -10,6 +10,8 @@ The desktop and Isaac ROS estimators produced different motions on identical sim
 | Stationary pan, 160 captures | VO | 159 / 75 | 75 | 0.086 m / 9.375 m | 9.373 m / 5.074 m |
 | Variable S, 1,920 captures | VIO | 1,919 / 1,919 | 1,919 | 0.90 mm / 48.20 mm | — |
 
+The follow-up investigation sampled the renderer's optical poses at each exposure, repeated the stationary sweep with controlled scene texture, and traced both eyes of the forward VO replay through the ROS estimator. Using the supported same-host DDS profile on the publisher and the estimator recovered all 1,019 forward VO intervals. The 746 above records the original replay configuration. [Stationary and delivery investigations](odometry-investigations.md)
+
 The stationary chassis remained at the same simulated pose for all 5.3 s. Its VIO displacement from the beginning of a continuous valid segment reached 4.64 m on desktop and 11.24 m on ROS. The desktop adapter labeled 24 captures `tracking_lost` under its pose and feature checks. It used 25 captures to establish a pose anchor. Of the 40 instrumented ROS captures without usable increments, 17 timed out, 11 reported upstream tracking failure, eight returned the health reason `fresh_upstream_success_unqualified`, and four established a pose anchor. On the forward VO run, the ROS consumer recorded 160 timeouts, 87 anchors, 12 pose gaps, and 15 returns with that health reason. A timeout measures availability to the consumer at its 400 ms deadline. Native tracking failure is observable separately on the instrumented callback.
 
 ### Gravity and tracking loss

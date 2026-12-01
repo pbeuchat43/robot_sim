@@ -1,0 +1,206 @@
+{
+  "protocol": "Three stationary D455 sweep rerenders; independent RTX process per scene, separate desktop and ROS processes per replay.",
+  "original_recording": "autonomy-20261201T030429Z-97k4fy38",
+  "original_setup_sha256": "6880c8d6f943ef3dd28e2a3adeb12e93c69e741fe7216d3b21153c882303e4f0",
+  "original_capture_log_sha256": "b677185980f19343080f3d76383b9b8bf292253b9762c80b3c6fc176268a1a04",
+  "raw_results_directory": "stationary-sweep-texture-20261201",
+  "reference_renderer_commit": "b2ff584775ed0f79e6e36fbfcbf5f5b8ad14619c",
+  "rerender_robot_sim_commit": "cfcc8a29ed1f0f04303aed14f4b1ed0457df6863",
+  "renderer_sha256": "59a7978819dba62bb7c90b9343b2880074fd37ab14809fa4ab05328ab1cd8809",
+  "ablation_script_sha256": "1b82dd338645b1939494c17047b79a31556772865faea5bbe5eae18e3c7b09d8",
+  "replay_script_sha256": "7b78a243d698037b4545d897c61b2c2026ce82d6be5dc1a325ee2607d8e24366",
+  "isaac_version": "6.2.0-rc.14+release.52805.02189a84.gl",
+  "original_floor_bounds_m": {
+    "x": [
+      -18,
+      22
+    ],
+    "y": [
+      -18,
+      22
+    ]
+  },
+  "extended_floor_bounds_m": {
+    "x": [
+      -18,
+      22
+    ],
+    "y": [
+      -18,
+      52
+    ]
+  },
+  "original_aggregate_bounds_m": {
+    "x": [
+      -4,
+      12
+    ],
+    "y": [
+      -5,
+      10
+    ]
+  },
+  "added_aggregate_bounds_m": {
+    "x": [
+      -4,
+      12
+    ],
+    "y": [
+      25,
+      40
+    ]
+  },
+  "fixed_inputs": {
+    "ground_truth_chassis_xy_yaw": [
+      0.0,
+      30.0,
+      0.0
+    ],
+    "pan_range_deg": [
+      -60.0,
+      60.0
+    ],
+    "fps": 30,
+    "frames": 160,
+    "imu_samples": 1260,
+    "bottom_rows_masked": 140,
+    "original_policy_sha256": "30304ffc95c0f16b742e4608868a5a12b95cfc388a74c7328401308954d755c4",
+    "independent_inputs_sha256": "cdfe10fcb61ba54c6b2418c6cef956913e600fe84226b7ae3f3cd0c3df3dfc7f",
+    "command_stream_sha256": "c3bd556b6284269c9ea6d62a61b80d9f5ff6695d526453458f7cbd0a2ee84aff",
+    "actual_pan_sha256": "7350bcae87558815b84c1a67719bd1b25ccfe9689e65cd2219dffaef93b070e8",
+    "camera_calibration_sha256": "b34c1559bc000de0efde4c1bad9a253d20762db5477489b9a161098b4a227781",
+    "imu_calibration_sha256": "42bf44eb47956b3f964dac947bfdd633b31993e43fc9b47791d8362b29491471",
+    "source_stereo_pixels_sha256": "b94215ded06bfec95272edad01df944e1aa1834f04d9e27c5a1febc83c37a320"
+  },
+  "desktop_identity": {
+    "version": "17.0.1+51631ba",
+    "mode": "Multisensor",
+    "parameters": {
+      "bottom_crop_px_at_480": 140,
+      "min_left_observations": 8,
+      "min_right_observations": 8,
+      "tracker_reset_gap_ns": 1000000000
+    },
+    "implementation_sha256": "a34ad2c8bffac23ca1516afbc5de50b82d7a230a0be89b922ae9b4bbf1f01320",
+    "binary_sha256": "f6cbc60d6414caaf67a7ae191ace3d350a27003ba3b35496debb0366b18bdeac",
+    "adapter_sha256": "be412a633fe2d82ef973409d0c3a380df1cc51837d5d1c54698db58b4f3318f6"
+  },
+  "ros_backend_identity": "sha256:e8cdcbf1d4238c67757f940435aae13532933a4ff02a54e0a1794b9bb4d0cd56",
+  "validity": "Per-exposure availability requires an accepted chassis delta. Each of 160 captures has at most one increment and the first is an anchor.",
+  "drift": "Maximum planar distance from the start of any contiguous valid segment, integrating valid SE(2) increments in the preceding chassis frame. True displacement was zero.",
+  "arms": [
+    {
+      "condition": "original",
+      "render_report_sha256": "792c9ffc7c8e1209ed22c2160244097ba47a247af548d7579bd96ee5a8dfb80f",
+      "stereo_pixels_sha256": "0571dd7d9334c58aeac22c3ee9668a9c697e212d507294683f7a6882163eaa45",
+      "original_byte_identical_pairs": 0,
+      "mean_abs_gray_difference_from_original_recording": 0.367813222249349,
+      "max_abs_optical_pose_component_error": 3.4122010772463796e-15,
+      "desktop": {
+        "valid_increments": 109,
+        "possible_increments": 159,
+        "contiguous_valid_segments": 4,
+        "max_false_planar_step_m": 4.3540773390823055,
+        "max_false_yaw_step_deg": 11.618605437022635,
+        "peak_integrated_xy_drift_m": 7.556395137522077,
+        "reasons": {
+          "initializing": 26,
+          "tracked": 109,
+          "tracking_lost": 25
+        },
+        "raw_report_sha256": "e183098b45a305d4857f523de276c9114b806141db618064e9f59cbe978582f1"
+      },
+      "ros": {
+        "valid_increments": 121,
+        "possible_increments": 159,
+        "contiguous_valid_segments": 5,
+        "max_false_planar_step_m": 12.827569985298194,
+        "max_false_yaw_step_deg": 12.04480456406203,
+        "peak_integrated_xy_drift_m": 19.171705918134577,
+        "reasons": {
+          "initializing": 5,
+          "tracked": 121,
+          "estimate_timeout": 17,
+          "fresh_upstream_success_unqualified": 13,
+          "upstream_tracking_failed": 4
+        },
+        "raw_report_sha256": "aa12c2b18510d50e374703a454d5313b1f358bcfa09e25a8190c126092cd2c42",
+        "configuration_id": "b211b4dbe4c1835145e14619a12c9509cf8c12ee7e54441e8b9921cf91079bc0"
+      },
+      "shared_estimator_input_sha256": "5cfb9e9355e8573d87fe606d7430aff5e7c13bcdf23a73967c1a6125457238e2"
+    },
+    {
+      "condition": "floor",
+      "render_report_sha256": "5e048294666e0de545705795ef944f9943c2f4633066cede99f239091040b7ae",
+      "stereo_pixels_sha256": "1fc875f173fe5e3d2c1a6ddbc2b6f65e5f8ff3a04b8546d11f72f553b8b6ff66",
+      "original_byte_identical_pairs": 0,
+      "mean_abs_gray_difference_from_original_recording": 23.17482529703776,
+      "max_abs_optical_pose_component_error": 3.4122010772463796e-15,
+      "desktop": {
+        "valid_increments": 145,
+        "possible_increments": 159,
+        "contiguous_valid_segments": 7,
+        "max_false_planar_step_m": 0.8126763748006702,
+        "max_false_yaw_step_deg": 2.9331409748165203,
+        "peak_integrated_xy_drift_m": 17.918426298231342,
+        "reasons": {
+          "initializing": 8,
+          "tracked": 145,
+          "tracking_lost": 7
+        },
+        "raw_report_sha256": "cb00da54c4ff07b575e7bb6487d9cd1246eaf406af2293d0334bbe1305c88d6a"
+      },
+      "ros": {
+        "valid_increments": 159,
+        "possible_increments": 159,
+        "contiguous_valid_segments": 1,
+        "max_false_planar_step_m": 43.9283493108666,
+        "max_false_yaw_step_deg": 24.04024476137057,
+        "peak_integrated_xy_drift_m": 63.855768305831475,
+        "reasons": {
+          "initializing": 1,
+          "tracked": 159
+        },
+        "raw_report_sha256": "2b8b0f38953371fb42bad7fc1ce01110a995ad73e1700aec99705acb43ea4c73",
+        "configuration_id": "7d1a4d7765d4d79bab24ad8c7717e5947e04cb8bebf6881f86d8c9e24bc4ea81"
+      },
+      "shared_estimator_input_sha256": "053057679a9de92a6ab76c8a77ab1e321ee25f1e8aca1b8d43b9916d4d355b84"
+    },
+    {
+      "condition": "floor-stones",
+      "render_report_sha256": "9cbc1940704d75b2905be9e4e03aa18dd4e78edf72738416ed681db1485827c0",
+      "stereo_pixels_sha256": "5a5a3cdcd7796e4aacc40c80cb2fc7bb3210dbca1e2f7cd53d8e3e0270600380",
+      "original_byte_identical_pairs": 0,
+      "mean_abs_gray_difference_from_original_recording": 23.592436564127603,
+      "max_abs_optical_pose_component_error": 3.4122010772463796e-15,
+      "desktop": {
+        "valid_increments": 159,
+        "possible_increments": 159,
+        "contiguous_valid_segments": 1,
+        "max_false_planar_step_m": 0.0015375054930088518,
+        "max_false_yaw_step_deg": 0.02792942518952216,
+        "peak_integrated_xy_drift_m": 0.004660412726660447,
+        "reasons": {
+          "initializing": 1,
+          "tracked": 159
+        },
+        "raw_report_sha256": "551c052c86a6b83fe69d38899ea3e87367b0db7afbd0555fbfbb2c63885d49f4"
+      },
+      "ros": {
+        "valid_increments": 159,
+        "possible_increments": 159,
+        "contiguous_valid_segments": 1,
+        "max_false_planar_step_m": 0.0008927017772086317,
+        "max_false_yaw_step_deg": 0.018862105288255406,
+        "peak_integrated_xy_drift_m": 0.0032237375215822257,
+        "reasons": {
+          "initializing": 1,
+          "tracked": 159
+        },
+        "raw_report_sha256": "c3046a6478f19bd7c61393508571942c367d6b7d958243b6573b1dd935083e26",
+        "configuration_id": "c99fe6bbc672a76f84909ce924b788bd2cbad8a52f2e869b8952c698fbe90c4d"
+      },
+      "shared_estimator_input_sha256": "d9224158d6ac0c1027028826c8e96189a3c8935f131b817299fe18054790285e"
+    }
+  ]
+}
