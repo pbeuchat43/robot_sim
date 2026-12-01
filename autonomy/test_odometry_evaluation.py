@@ -55,6 +55,27 @@ class OdometryEvaluation(unittest.TestCase):
         self.assertEqual(evidence["supported_visual_deltas"],1)
         self.assertEqual(evidence["native_gravity_frames"],0)
 
+    def test_ros_uses_capture_identity_and_does_not_claim_imu_registration(self):
+        rows = inertial_rows()
+        for i,row in enumerate(rows,1):
+            capture = dict(sequence=i, generation="camera", source_id="source", calibration_id="cal",
+                           clock_domain="domain", exposure_midpoint_ns=row["stereo_timestamp_ns"]+100,
+                           imu_published_samples=i+1)
+            row.update(generation="camera", acquisition_ns=10+i, stereo_capture=capture)
+            row["vo"].update(backend="isaac_ros_visual_slam", mode="vio", capture_sequence=i, source_id="source",
+                             camera_generation="camera", clock_domain="domain", calibration_id="cal",
+                             configuration_id="cfg", association_epoch=1, estimator_generation="est",
+                             tracking_epoch=1, estimate_sequence=i, gravity_state="unavailable",
+                             first_gravity_sequence=None, acquisition_ns=10+i,
+                             exposure_midpoint_ns=capture["exposure_midpoint_ns"])
+        config = dict(imu_profile={"rate_hz":2},backend="isaac-ros",ros_configuration_id="cfg")
+        passed, evidence = check_odometry_inputs(rows,"vio",2,**config)
+        self.assertTrue(passed,evidence)
+        self.assertEqual(evidence["imu_published_samples"],3)
+        self.assertNotIn("imu_registered_samples",evidence)
+        rows[-1]["vo"]["association_epoch"] += 1
+        self.assertFalse(check_odometry_inputs(rows,"vio",2,**config)[0])
+
     def test_vio_rejects_sensor_and_backend_substitutions(self):
         for field in ("backend","native_mode","receipt","missing","duplicate","visual","anchor","clock","nan"):
             with self.subTest(field=field):

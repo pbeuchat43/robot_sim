@@ -77,15 +77,20 @@ def main(args):
     if delay_ns < 0:
         raise ValueError("Negative capture-to-command delay")
     physical = load_profile(args.camera_model) if args.camera_model != "generic" else None
-    remaps = ["--ros-args", "-r", f"/tf_static:={args.namespace}/tf_static"] if physical or servo else None
+    use_ros = args.odometry != "off" and args.odometry_backend == "isaac-ros"
+    remaps = ["--ros-args", "-r", f"/tf_static:={args.namespace}/tf_static"] if physical or servo or use_ros else None
     if servo:
         remaps.extend(["-r", f"/tf:={args.namespace}/tf"])
     node = rclpy.create_node("sim_cone_autonomy", cli_args=remaps)
     qos = QoSProfile(depth=PARAMS.capture.result_cache_depth, reliability=ReliabilityPolicy.BEST_EFFORT)
     publisher = node.create_publisher(Frame, args.namespace + "/camera/frames", qos)
-    if args.odometry == "vio":
+    if args.odometry != "off":
         from imu_publisher import CameraImuPublisher
-        imu_publisher = CameraImuPublisher(node, args.namespace, publish_relative_tf=not (physical or servo))
+        imu_publisher = CameraImuPublisher(node, args.namespace, publish_relative_tf=not (physical or servo),
+                                           inertial=args.odometry=="vio", publish_body_tf=use_ros)
+    if use_ros:
+        from ros_odometry import RosOdometry
+        ros_odometry = RosOdometry(node, args.namespace, args.odometry, args.ros_configuration_id)
     received = {}
     def collect(msg):
         observed_ns = time.monotonic_ns()
@@ -119,6 +124,12 @@ def main(args):
         while not publisher.get_subscription_count() or not subscription.get_publisher_count():
             require(time.monotonic() < deadline, "timed out discovering detector endpoints")
             rclpy.spin_once(node, timeout_sec=PARAMS.capture.discovery_poll_s)
+        if use_ros:
+            deadline = time.monotonic()+90
+            while not (imu_publisher.discovered() and ros_odometry.discovered()):
+                require(time.monotonic() < deadline, "timed out discovering supervised ROS odometry endpoints")
+                imu_publisher.status(args.camera_generation,boot,epoch_offset)
+                rclpy.spin_once(node,timeout_sec=.05)
         with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as listener:
             listener.bind(str(args.socket))
             listener.listen(1)
@@ -132,6 +143,8 @@ def main(args):
                     m = capture.meta
                     require(m["sequence"] == seq, "unexpected capture sequence")
                     require(m.get("camera_model", "generic") == args.camera_model, "unexpected camera model")
+                    if args.camera_generation is not None:
+                        require(m["generation"] == args.camera_generation, "renderer camera session changed")
                     if physical:
                         check_grids(m, physical)
                     baseline = m["stereo_baseline_m"]
@@ -178,11 +191,12 @@ def main(args):
                             if left_from_imu is None and physical:
                                 left_from_imu = from_left(physical.left.mount_from_optical, mount_from_imu(physical, config))
                             rig_tf = PanRigPublisher(node, mount, neutral_rgb, neutral_left, baseline, left_from_imu,
-                                                     m["stereo_timestamp_ns"], m["acquisition_ns"]+epoch_offset)
+                                                     m["stereo_timestamp_ns"], m["acquisition_ns"]+epoch_offset,
+                                                     left_from_right=rig.get("left_from_right"))
                             half_fov = math.atan(m["width"]/(2*m["fx"]))
                             if args.odometry == "vio":
                                 chassis_imu = ChassisIMU(m["imu_calibration"], servo)
-                        if args.odometry != "off":
+                        if args.odometry != "off" and not use_ros:
                             inertial = dict(inertial=True, imu_calibration=m["imu_calibration"]) if args.odometry == "vio" else {}
                             vo = StereoVO(fx=stereo["fx"], fy=stereo["fy"], cx=stereo["cx"], cy=stereo["cy"], **rig, **inertial)
                     exposure_extrinsic = {}
@@ -196,19 +210,24 @@ def main(args):
                         rig_tf.publish(servo, m["acquisition_ns"]+epoch_offset, exposure_ns, samples)
                         if chassis_imu:
                             samples = chassis_imu.samples(samples)
-                    odometry_start_ns = time.monotonic_ns() if vo is not None else None
+                    odometry_start_ns = time.monotonic_ns() if args.odometry != "off" else None
                     if args.odometry == "off":
                         motion = dict(valid=False, delta=None, backend="disabled", reason="odometry_disabled")
-                    elif args.odometry == "vio":
-                        motion = vo.update(left_gray,right,m["stereo_timestamp_ns"],imu_samples=m["imu_samples"],
-                                           **exposure_extrinsic)
+                    elif use_ros:
+                        stereo_capture = imu_publisher.publish(m,epoch_offset,left_gray,right,
+                                                               left_from_right=rig.get("left_from_right"))
+                        base_left = current_left if servo else rig.get("base_from_left",base_from_camera)
+                        until_ns = m["acquisition_ns"] + round(PARAMS.detector.max_frame_age_ms*1e6)
+                        motion = ros_odometry.receive(stereo_capture,base_left,m["stereo_timestamp_ns"],until_ns)
                     else:
-                        motion = vo.update(left_gray, right, exposure_ns if servo else m["acquisition_ns"], **exposure_extrinsic)
+                        motion = vo.update(left_gray,right,m["stereo_timestamp_ns"],imu_samples=m.get("imu_samples"),
+                                           capture_sequence=seq, camera_generation=m["generation"],
+                                           clock_domain="isaac_simulation:"+m["generation"], **exposure_extrinsic)
                     measured_before_dropout = None
                     if args.test_vio_dropout_frame is not None and 0 <= seq-args.test_vio_dropout_frame < 8:
                         measured_before_dropout = motion
                         motion = dict(motion, valid=False, delta=None, reason="test_vio_dropout")
-                    odometry_end_ns = time.monotonic_ns() if vo is not None else None
+                    odometry_end_ns = time.monotonic_ns() if args.odometry != "off" else None
                     identity = key(frame.capture)
                     until = m["acquisition_ns"] / 1e9 + PARAMS.detector.max_frame_age_ms / 1000
                     while identity not in received and time.monotonic() < until:
@@ -281,7 +300,17 @@ def main(args):
                         row.update(stereo_timestamp_ns=m["stereo_timestamp_ns"], imu_samples=m["imu_samples"])
                         if seq == 1:
                             row["imu_calibration"] = m["imu_calibration"]
-                        imu_publisher.publish(m, epoch_offset, left_gray, right)
+                    if args.odometry != "off":
+                        row["stereo_timestamp_ns"] = m["stereo_timestamp_ns"]
+                        if not use_ros:
+                            stereo_capture = imu_publisher.publish(m,epoch_offset,left_gray,right,
+                                                                   left_from_right=rig.get("left_from_right"))
+                        row["stereo_capture"] = dict(source_id=stereo_capture.left.source_id,
+                            generation=stereo_capture.left.generation, sequence=stereo_capture.left.sequence,
+                            calibration_id=stereo_capture.calibration_id, clock_domain=stereo_capture.left.clock_domain,
+                            unix_offset_ns=stereo_capture.left.unix_offset_ns,
+                            exposure_midpoint_ns=stereo_capture.left.exposure_midpoint_ns,
+                            imu_published_samples=imu_publisher.imu_count)
                     if getattr(args, "record_stereo", False):
                         save_pair(run / "stereo", seq, left_gray, right)
                     log.write(json.dumps(row, allow_nan=False, separators=(",", ":")) + "\n")
@@ -315,6 +344,9 @@ if __name__ == "__main__":
     parser.add_argument("--command-delay-ms", type=float, default=PARAMS.modes.command_delay_ms)
     parser.add_argument("--policy-version", choices=("original","before-split","before-unified","current"), default="current")
     parser.add_argument("--offset-mode", choices=("fixed","remembered"), default=PARAMS.modes.offset_mode)
+    parser.add_argument("--odometry-backend", choices=("desktop-reference","isaac-ros"), default="desktop-reference")
+    parser.add_argument("--ros-configuration-id")
+    parser.add_argument("--camera-generation")
     parser.add_argument("--vio-motion", choices=FILTER_VERSIONS, default=PARAMS.modes.vio_motion)
     parser.add_argument("--odometry", choices=("vo","vio","off"), default=PARAMS.modes.odometry)
     parser.add_argument("--auto-recover", action=argparse.BooleanOptionalAction, default=PARAMS.modes.auto_recover)

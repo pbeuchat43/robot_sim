@@ -16,6 +16,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import uuid
 
 from _installed_policy import package_directory, policy_source
 from courses import SINGLE_ROW_COURSES, get_course, surface_path
@@ -176,7 +177,10 @@ def run(args, folder):
     imu_profile = Path(args.imu_profile).resolve() if args.imu_profile else None
     if args.odometry == "vio":
         sources.append(DEFAULT_PROFILE)
-    settings = dict(vars(args), command_delay_ms=command_delay_ms, cone_layout=cone_layout,
+    backend = getattr(args, "odometry_backend", "desktop-reference")
+    use_ros = args.odometry != "off" and backend == "isaac-ros"
+    generation = str(uuid.uuid4())
+    settings = dict(vars(args), odometry_backend=backend, command_delay_ms=command_delay_ms, cone_layout=cone_layout,
                     camera_model=camera_model, pan_rule=pan_rule, pan_enabled=moving_mount, offset_mode=offset_mode,
                     policy_version=variant, auto_recover=getattr(args, "auto_recover", False))
     info = dict(settings=settings, ros_namespace=ns, ros_domain=int(env["ROS_DOMAIN_ID"]),
@@ -206,9 +210,22 @@ def run(args, folder):
             overrides = json.loads(imu_profile.read_text()) if imu_profile else {}
             info["imu_parameter_sources"] = {key: ("user_override" if key in overrides else
                 "camera_profile" if native.get(key) is not None else "simulator_default") for key in effective}
+    ros_odometry_argv = []
+    ros_config_id = None
+    if use_ros:
+        from ros_odometry import prepare_ros
+        prefix = Path(args.ros_odometry_prefix).resolve()
+        _, ros_config_id, ros_odometry_argv = prepare_ros(prefix, folder, ns, args.odometry, info.get("imu_profile"))
+        info["ros_odometry_prefix"] = str(prefix)
+        info["ros_odometry_configuration_id"] = ros_config_id
+    info["camera_generation"] = generation
+    info["estimator_backend"] = backend if args.odometry != "off" else "disabled"
     (folder/"setup.json").write_text(json.dumps(info,indent=2)+"\n")
     with (folder/"pins.log").open("w") as log:
-        subprocess.run([ROOT/"setup/verify_sources.py"],stdout=log,check=True)
+        pins = [ROOT/"setup/verify_sources.py"]
+        if getattr(args, "candidate_odometry", False):
+            pins.extend(["--candidate-odometry-report",folder/"odometry-source.json"])
+        subprocess.run(pins,stdout=log,stderr=subprocess.STDOUT,check=True)
     with tempfile.TemporaryDirectory(prefix="slash-drive-") as tmp, ExitStack() as stack:
         sock = Path(tmp)/"stereo.sock"
         def start(name, argv):
@@ -220,11 +237,13 @@ def run(args, folder):
             "-r",f"__ns:={ns}","-r","__node:=detector","-r",f"frames:={ns}/camera/frames",
             "-p",f"engine_path:={engine}","-p",f"model_profile:={profile}","-p","use_sim_time:=false",
             *detector_parameters()])
-        odometry_env = ["bash","-c",'source "$1" && shift && exec "$@"',"bash", HERE/"odometry-env.sh"] if args.odometry != "off" else []
+        ros_odometry = start("ros-odometry",ros_odometry_argv) if use_ros else None
+        odometry_env = ["bash","-c",'source "$1" && shift && exec "$@"',"bash", HERE/"odometry-env.sh"] if args.odometry != "off" and not use_ros else []
         controller = start("controller", [*odometry_env,
             *ros,"python",HERE/"drive.py","--socket",sock,"--namespace",ns,"--run",folder,"--frames",str(args.frames),
             "--speed-m-s",str(args.speed_m_s), "--adaptive" if args.adaptive else "--no-adaptive",
-            "--odometry", args.odometry, "--camera-model", camera_model, "--offset-mode", offset_mode,
+            "--odometry", args.odometry, "--odometry-backend", backend, "--camera-generation", generation,
+            *(["--ros-configuration-id",ros_config_id] if use_ros else []), "--camera-model", camera_model, "--offset-mode", offset_mode,
             "--policy-version", variant, "--vio-motion",vio_motion,
             "--pan-rule",pan_rule,"--command-delay-ms",str(command_delay_ms),
             *([] if getattr(args, "auto_recover", False) else ["--no-auto-recover"]),
@@ -238,12 +257,14 @@ def run(args, folder):
             if time.monotonic() > deadline:
                 raise TimeoutError(f"run timed out waiting for {label}")
         while not sock.exists():
+            if ros_odometry:
+                check(ros_odometry,"ros-odometry")
             check(detector,"detector")
             check(controller,"controller")
             time.sleep(.1)
         renderer = start("renderer", [isaac/"python.sh",HERE/"render_drive.py","--socket",sock,"--course",args.course,"--cone-layout",cone_layout,
             *(["--mirror-course"] if getattr(args,"mirror_course",False) else []),
-            "--plant",args.plant, "--camera-model",camera_model, "--command-delay-ms",str(command_delay_ms), *renderer_handling,
+            "--plant",args.plant, "--camera-generation",generation, "--camera-model",camera_model, "--command-delay-ms",str(command_delay_ms), *renderer_handling,
             *(["--pan-enabled", "--pan-truth", folder/"pan-truth.jsonl"] if moving_mount else []),
             *(["--imu"] if args.odometry == "vio" else []),
             *(["--imu-profile",imu_profile] if imu_profile else []),
@@ -251,6 +272,8 @@ def run(args, folder):
             "--initial-y-m",str(spawn[1]),"--initial-yaw-rad",str(spawn[2]),
             "--scene-output",folder/"drive.usda"])
         while renderer.poll() is None or controller.poll() is None:
+            if ros_odometry:
+                check(ros_odometry,"ros-odometry")
             check(detector,"detector")
             check(renderer,"renderer",completed=True)
             check(controller,"controller",completed=True)
@@ -314,6 +337,12 @@ def main():
     p.add_argument("--camera-model", choices=CAMERA_MODELS, default=PARAMS.modes.camera_model)
     p.add_argument("--odometry", choices=("vo", "vio", "off"), default=PARAMS.modes.odometry,
                    help="stereo vision, stereo visual-inertial, or no ego-motion estimate")
+    p.add_argument("--odometry-backend", choices=("desktop-reference","isaac-ros"), default="desktop-reference",
+                   help="estimator implementation used for VO or VIO")
+    p.add_argument("--candidate-odometry", action="store_true",
+                   help="qualify a visual_odometry development checkout and record its source fingerprint")
+    p.add_argument("--ros-odometry-prefix", default=str(ROOT/".local/odometry/ros"),
+                   help="installed instrumented Isaac ROS estimator prefix")
     p.add_argument("--vio-motion", choices=FILTER_VERSIONS, help="VIO motion input: screened adds the direction check and masks the next capture after each native gravity initialization, screened-legacy uses the previous screen, raw bypasses screening")
     p.add_argument("--imu-profile", help="camera IMU profile JSON, used with --odometry vio")
     p.add_argument("--plant", choices=("ideal","limited"), default=PARAMS.modes.plant, help="select instantaneous or grip- and actuator-limited bicycle")

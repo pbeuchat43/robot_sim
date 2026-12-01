@@ -311,6 +311,8 @@ def stream(app, args):
                   stereo_baseline_m=profile.baseline_m if profile else BASELINE_M,
                   optical_frame=FRAMES["rgb" if profile or pan is not None else "left"],
                   route_sequence_count=args.frames, dt_s=dt)
+    if getattr(args, "camera_generation", None):
+        common["generation"] = args.camera_generation
     if profile:
         for label, camera in (("stereo_left", left), ("stereo_right", right)):
             info = stream_header(camera, eye_size)
@@ -351,8 +353,7 @@ def stream(app, args):
                           command_schedule=dict(source_sequence=sequence, capture_sim_ns=capture_ns, apply_sim_ns=due_ns),
                           applied_commands=applied, active_command_sequence=schedule.active_sequence,
                           pending_command_count=schedule.pending_count)
-            if sensor or pan is not None:
-                header["stereo_timestamp_ns"] = stereo_ns
+            header["stereo_timestamp_ns"] = stereo_ns
             if sensor:
                 header.update(imu_samples=samples, imu_calibration=sensor.calibration)
             send_capture(peer, header, rgb, depth)
@@ -400,6 +401,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--socket", type=Path, required=True)
     parser.add_argument("--camera-model", choices=CAMERA_MODELS, default="generic")
+    parser.add_argument("--camera-generation", help="camera session identity allocated by the driving launcher")
     parser.add_argument("--mirror-course", action="store_true")
     parser.add_argument("--cone-layout", choices=CONE_LAYOUTS,
                         help="defaults to smooth-outer on double-turnaround courses and missing elsewhere")

@@ -54,7 +54,7 @@ class RosStereoImu(unittest.TestCase):
             [0,-1,0,.0325],[0,0,-1,0],[1,0,0,0],[0,0,0,1]])
         for i,host in enumerate((2_500_000_000,2_790_000_000)):
             t=2_000_000_000+i*100_000_000
-            meta=dict(acquisition_ns=host,stereo_timestamp_ns=t,imu_calibration=calibration,
+            meta=dict(sequence=i+1, generation="test-session", boot_id="test-boot", acquisition_ns=host,stereo_timestamp_ns=t,imu_calibration=calibration,
                       optical_frame="front_camera_left_optical",stereo_baseline_m=.065,
                       width=3,height=2,fx=4.,fy=5.,cx=1.5,cy=1.,
                       imu_samples=[dict(timestamp_ns=t-j,angular_velocity_rad_s=[0.,0.,.5],
@@ -69,15 +69,32 @@ class RosStereoImu(unittest.TestCase):
         self.assertAlmostEqual(by_child["front_camera_right_optical"].rotation.w,1.)
         self.assertAlmostEqual(by_child["front_camera_imu"].translation.x,.0325)
         for i in (0,1):
-            batch=calls[i*6:i*6+6]
+            batch=calls[i*8:i*8+8]
             self.assertEqual([t for t,_ in batch[:2]],["/test/camera/imu/combined"]*2)
             stamp=10_500_000_000+i*100_000_000
             self.assertEqual([ns(m.header.stamp) for _,m in batch[:2]],[stamp-5_000_000,stamp])
-            camera=dict(batch[2:])
+            capture = dict(batch)["/test/camera/stereo/capture"]
+            status = dict(batch)["/test/camera/status"]
+            for side in ("left","right"):
+                ref = getattr(capture, side)
+                self.assertEqual(ref.stream_id, "stereo_"+side)
+                self.assertEqual((ref.generation, ref.source_id, ref.sequence), ("test-session", status.source_id, i+1))
+                self.assertEqual(ref.exposure_midpoint_ns + ref.unix_offset_ns, stamp)
+                self.assertEqual(ref.acquisition_ns, (2_500_000_000,2_790_000_000)[i])
+                self.assertEqual(ref.clock_domain, "linux_monotonic:test-boot")
+            self.assertTrue(capture.rectified)
+            self.assertEqual(capture.pairing_tolerance_ns, 1_000_000)
+            self.assertEqual(ns(capture.header.stamp), stamp)
+            self.assertEqual(status.stereo_state, "streaming")
+            self.assertEqual(status.last_stereo_ns, capture.left.acquisition_ns)
+            self.assertEqual(status.combined_imu_state, "streaming")
+            self.assertEqual(status.combined_imu_samples, 2*(i+1))
+            camera={t: m for t, m in batch if t.endswith(("/image", "/camera_info"))}
             self.assertTrue(all(ns(m.header.stamp)==stamp for m in camera.values()))
             for side,pixels in (("left",left),("right",right)):
                 img=camera[f"/test/camera/stereo/{side}/image"]
                 info=camera[f"/test/camera/stereo/{side}/camera_info"]
+                self.assertEqual((info.roi.width,info.roi.height),(3,1))
                 self.assertEqual(img.header,info.header)
                 self.assertEqual(img.header.frame_id,f"front_camera_{side}_optical")
                 self.assertEqual(img.data.tobytes(),pixels.tobytes())

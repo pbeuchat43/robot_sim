@@ -595,7 +595,7 @@ def check_imu_calibration(cal, saved_profile, fps, camera_model="generic"):
             raise ValueError(f"{frame} disagrees with the camera mount and IMU profile")
 
 
-def check_imu_batch(row, evidence, fps):
+def check_imu_batch(row, evidence, fps, ros=False):
     """Match every native registration receipt to the complete calibrated sensor clock."""
     motion, samples, seq = row["vo"], row["imu_samples"], row["sequence"]
     if "vo_before_test_dropout" in row:
@@ -606,21 +606,24 @@ def check_imu_batch(row, evidence, fps):
     stamp = row["stereo_timestamp_ns"]
     ns = 1_000_000_000
     if (type(stamp) is not int or stamp != 2*ns + round((seq-1)*ns/fps)
-            or motion["timestamp_ns"]!=stamp or motion["image_timestamp_ns"]!=stamp):
+            or motion["timestamp_ns"]!=stamp or (not ros and motion["image_timestamp_ns"]!=stamp)):
         raise ValueError("stereo and native pose timestamps do not agree with the capture clock")
-    if motion["native_mode"]!="Multisensor":
+    if not ros and motion["native_mode"]!="Multisensor":
         raise ValueError("native VIO fusion mode was not Multisensor")
     if seq==1:
         rate = row["imu_calibration"]["rate_hz"]
         if type(rate) is not int or not 1<=rate<=2000:
             raise ValueError("invalid sensor rate in IMU calibration")
-        evidence.update(imu_rate_hz=rate, accel_rate_hz=row["imu_calibration"].get("accel_rate_hz",rate), native_mode=motion["native_mode"],
+        evidence.update(imu_rate_hz=rate, accel_rate_hz=row["imu_calibration"].get("accel_rate_hz",rate))
+        if not ros:
+            evidence.update(native_mode=motion["native_mode"],
                         stereo_anchor_available=False, stereo_anchors=0, supported_visual_deltas=0,
                         native_gravity_frames=0, first_native_gravity_sequence=None,
                         native_warming_up_frames=0, native_warmup_status_frames=0,
                         first_stereo_timestamp_ns=stamp)
     rate = evidence["imu_rate_hz"]
-    total = evidence["imu_registered_samples"]
+    count_field = "imu_published_samples" if ros else "imu_registered_samples"
+    total = evidence[count_field]
     if not isinstance(samples,list) or not samples:
         raise ValueError("VIO capture has no native IMU batch")
     previous = evidence.get("last_stereo_timestamp_ns",ns)
@@ -644,6 +647,13 @@ def check_imu_batch(row, evidence, fps):
         previous = t
     if ns+round((total+1)*ns/rate)<=stamp:
         raise ValueError("IMU batch ended before its final scheduled sample")
+    evidence.setdefault("first_imu_timestamp_ns", samples[0]["timestamp_ns"])
+    evidence.update(last_imu_timestamp_ns=samples[-1]["timestamp_ns"],last_stereo_timestamp_ns=stamp)
+    evidence[count_field] = total
+    if ros:
+        if row["stereo_capture"]["imu_published_samples"] != total:
+            raise ValueError("ROS IMU publication count differs from the calibrated sensor batch")
+        return
     receipt = motion["imu"]
     if (receipt["registered_count"]!=len(samples) or receipt["registered_total"]!=total
             or receipt["first_timestamp_ns"]!=samples[0]["timestamp_ns"]
@@ -673,17 +683,21 @@ def check_imu_batch(row, evidence, fps):
             raise ValueError("invalid native tracker warmup status")
         evidence["native_warmup_status_frames"] += 1
         evidence["native_warming_up_frames"] += int(motion["native_warming_up"])
-    evidence.setdefault("first_imu_timestamp_ns", samples[0]["timestamp_ns"])
-    evidence.update(last_imu_timestamp_ns=samples[-1]["timestamp_ns"],last_stereo_timestamp_ns=stamp,
-                    imu_registered_samples=total)
+
 
 
 def check_odometry_inputs(rows, mode, fps, explicit=True, imu_profile=None, camera_model="generic", motion_filter_version=0,
-                          pan_config=None, pan_truth_path=None):
+                          pan_config=None, pan_truth_path=None, backend="desktop-reference", ros_configuration_id=None):
     """Audit the source mode throughout the recording, including captures after the first lap."""
     backends = {"vo":"nvidia_cuvslam_stereo","vio":"nvidia_cuvslam_stereo_inertial","off":"disabled"}
+    ros = backend == "isaac-ros" and mode != "off"
+    if ros:
+        backends[mode] = "isaac_ros_visual_slam"
     evidence = dict(scope="entire_recording", recorded_frames=len(rows), expected_backend=backends[mode],
-                    imu_registered_samples=0, unchanged_unobserved_track_updates=0)
+                    unchanged_unobserved_track_updates=0)
+    count_field = "imu_published_samples" if ros else "imu_registered_samples"
+    evidence[count_field] = 0
+    previous_ros_epoch = None
     tracks = {}
     try:
         for row in rows:
@@ -695,6 +709,20 @@ def check_odometry_inputs(rows, mode, fps, explicit=True, imu_profile=None, came
                 raise ValueError("mode does not match run settings")
             if (explicit or "backend" in m) and m.get("backend")!=backends[mode]:
                 raise ValueError("estimator backend differs from selected mode")
+            if ros:
+                capture = row["stereo_capture"]
+                if (m["mode"] != mode or m["configuration_id"] != ros_configuration_id or
+                        not ros_configuration_id or m["timestamp_ns"] != row["stereo_timestamp_ns"] or
+                        m["capture_sequence"] != capture["sequence"] or capture["sequence"] != row["sequence"] or
+                        m["acquisition_ns"] != row["acquisition_ns"] or m["camera_generation"] != row["generation"] or
+                        capture["generation"] != row["generation"] or
+                        any(m[k] != capture[k] for k in ("source_id","calibration_id","clock_domain","exposure_midpoint_ns"))):
+                    raise ValueError("ROS estimate and renderer capture identities differ")
+                epoch = (m["estimator_generation"],m["association_epoch"],m["tracking_epoch"],
+                         m["camera_generation"],m["clock_domain"],m["calibration_id"])
+                if m["valid"] and (m["reason"] != "tracked" or previous_ros_epoch != epoch or not finite_vector3(m["delta"])):
+                    raise ValueError("ROS delta lacks consecutive accepted poses in one continuity epoch")
+                previous_ros_epoch = epoch if "estimate_sequence" in m else None
             if row["sequence"]==1 and camera_model!="generic":
                 check_camera_calibration(row,camera_model)
                 evidence["camera_calibration_verified"] = True
@@ -704,7 +732,7 @@ def check_odometry_inputs(rows, mode, fps, explicit=True, imu_profile=None, came
                     evidence["imu_calibration_verified"] = True
                 elif "imu_calibration" in row and row["imu_calibration"]!=rows[0]["imu_calibration"]:
                     raise ValueError("IMU calibration changed during recording")
-                check_imu_batch(row,evidence,fps)
+                check_imu_batch(row,evidence,fps,ros=ros)
             elif row.get("imu_samples") or m.get("imu"):
                 raise ValueError("IMU input found outside VIO mode")
             if mode=="off":
@@ -730,8 +758,8 @@ def check_odometry_inputs(rows, mode, fps, explicit=True, imu_profile=None, came
             if mode!="vio":
                 raise ValueError("motion screening requires stereo-inertial inputs")
             evidence["motion_sources"]=audit_screened_motion(rows,fps,version=motion_filter_version)
-        if mode=="vio" and not evidence["imu_registered_samples"]:
-            raise ValueError("VIO did not register inertial observations")
+        if mode=="vio" and not evidence[count_field]:
+            raise ValueError("VIO has no inertial observations")
     except (KeyError,IndexError,ValueError,TypeError,OverflowError) as error:
         evidence["error"] = str(error)
         return False,evidence
@@ -831,7 +859,9 @@ def evaluate(run, expected, fps, course_name="bend"):
     input_check, input_evidence = check_odometry_inputs(rows, odometry_mode, fps, explicit="odometry" in config,
                                                         imu_profile=imu_profile,camera_model=config.get("camera_model","generic"),
                                                         motion_filter_version=setup.get("motion_filter_version",0), pan_config=config,
-                                                        pan_truth_path=run/"pan-truth.jsonl")
+                                                        pan_truth_path=run/"pan-truth.jsonl",
+                                                        backend=config.get("odometry_backend","desktop-reference"),
+                                                        ros_configuration_id=setup.get("ros_odometry_configuration_id"))
     complete = recorded==expected and all(r["sequence"]==i for i,r in enumerate(rows,1))
     if trial or single_row:
         full_stations = [projection.project(*r["truth_xy_yaw"][:2])[0] for r in rows]
