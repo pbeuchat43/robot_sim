@@ -112,8 +112,10 @@ The bare launcher runs 225 captures of the bend, starting 140 mm left of center.
 
 Select the estimator mode with `--odometry off|vo|vio` and its implementation with `--odometry-backend desktop-reference|isaac-ros`. The bare launcher uses `desktop-reference`. For a supervised Isaac ROS run, supply a workstation build of the instrumented v4.6 wrapper and `visual_odometry`. The default prefix is `.local/odometry/ros`. An external prefix must provide `setup.bash` and `manifest.json`. Build the matching camera and odometry message types into the controller environment with `./setup/install_detector.sh`.
 
+The D455 recordings cover forward driving, a stationary pan sweep and gravity initialization after tracking loss. They support keeping the desktop reference as Isaac's default. [Workstation build](../visual_odometry/docs/installation.md) · [Matched-input comparison](docs/odometry-replay.md)
+
 ```bash
-./autonomy/run.py --odometry vio --odometry-backend isaac-ros --candidate-odometry
+./autonomy/run.py --odometry vio --odometry-backend isaac-ros
 ```
 
 `--candidate-odometry` permits a development revision of `visual_odometry` and records its commit, tracked diff digest and untracked source digests in `odometry-source.json`. Other component pins are checked normally. For ROS runs, `odometry-config.json` and `odometry-build.json` record the effective configuration and backend identity. Both implementations receive the rendered rectified pair and the same sensor intervals. The ROS adapter publishes a `StereoCapture` alongside the image and camera-info topics, reports camera health, and uses the atomic odometry estimate associated with that pair. Its exposure clock follows simulation time. Host-monotonic acquisition and receipt times measure freshness. Camera-body poses are converted to chassis increments using the estimated mount at both exposures. [Camera publisher](autonomy/imu_publisher.py) · [ROS consumer](autonomy/ros_odometry.py)
