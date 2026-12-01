@@ -53,12 +53,14 @@ Both 225-capture VIO drives published 1,693 IMU measurements. Each delivered 224
 
 The local run directories under `.local/runs` use the prefix `autonomy-20261201T` and these suffixes in table order, `031112Z-igl1yht2`, `031952Z-v3xq4w2o`, `031601Z-rmdofnym`, `031641Z-jeqz1kfk`, `031741Z-tt0ctz7y`. Each contains the resolved settings, policy snapshot, source hashes and scored `verification.json`. The ROS VIO build manifest SHA256 is `c155ecaa560876a9a4c65ef8fed71626b9e8a01b7adf370516b3df0a2fd253b8`. Isaac Sim reported `6.2.0-rc.14+release.52805.02189a84.gl`.
 
-Reproduce these runs after installing the D455 simulator, controller interfaces, desktop binding and instrumented workstation ROS prefix. Use `--candidate-odometry` when qualifying a development checkout.
+With the coordinated component pins, a bare launch and an explicit ROS launch from the installed default prefix each passed all 14 checks over 225 captures. Both supplied 224 consecutive chassis increments. Final planar error was 5.73 mm on desktop and 9.80 mm on ROS. The installed ROS manifest SHA256 was `e8cdcbf1d4238c67757f940435aae13532933a4ff02a54e0a1794b9bb4d0cd56`. [Desktop verification](../.local/runs/autonomy-20261201T032644Z-4oxvg6aw/verification.json) · [ROS verification](../.local/runs/autonomy-20261201T033344Z-e6terg5q/verification.json)
+
+Reproduce these runs after installing the D455 simulator, controller interfaces, desktop binding and instrumented workstation ROS prefix. Add `--candidate-odometry` when qualifying a different revision of the odometry component.
 
 ```bash
-./autonomy/run.py --candidate-odometry --odometry vio --odometry-backend desktop-reference
-./autonomy/run.py --candidate-odometry --odometry vio --odometry-backend isaac-ros
-./autonomy/run.py --candidate-odometry --odometry vo --odometry-backend isaac-ros
-./autonomy/run.py --candidate-odometry --odometry off --odometry-backend isaac-ros
-./autonomy/run.py --candidate-odometry --odometry off --odometry-backend isaac-ros --frames 350
+./autonomy/run.py
+./autonomy/run.py --odometry-backend isaac-ros
+./autonomy/run.py --odometry vo --odometry-backend isaac-ros
+./autonomy/run.py --odometry off
+./autonomy/run.py --odometry off --frames 350
 ```
