@@ -2,7 +2,7 @@
 
 This repository runs the campus robot's Jazzy perception stack against Isaac Sim on an x86-64 NVIDIA workstation. It includes autonomous cone driving, manual driving, moving-camera and stationary RGB-D tests, and a surveyed 2D lidar scene.
 
-Development starts from `dev`. The repository guide covers feature branches, squash merges and releases. [Repository guidance](AGENTS.md) · [Verification](docs/verification.md) · [Third-party notices](NOTICE.md)
+[Repository setup and releases](../robot_runtime/docs/repository-setup-and-releases.md) ([GitHub copy](https://github.com/pbeuchat43/robot_runtime/blob/dev/docs/repository-setup-and-releases.md)) · [Repository guidance](AGENTS.md) · [Verification](docs/verification.md) · [Third-party notices](NOTICE.md)
 
 ## Photo-based campus Slash
 

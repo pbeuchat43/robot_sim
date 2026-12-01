@@ -6,9 +6,7 @@ Follow the [Lucid Conduct naming conventions](../robot_runtime/docs/naming-conve
 
 ## Development and releases
 
-- Use `dev` as the default checkout and the base for feature and maintenance branches. Make intermediate commits as useful. After the user confirms the work is finished, squash each completed feature into `dev` with a message that describes its outcome.
-- Verify the integrated contents and any published heads before removing the completed branches and their temporary worktrees or clones. Preserve unrelated work. The squash on `dev` is the lasting record of the feature.
-- Reserve `main` for separately agreed, verified release milestones. Merge the verified `dev` revision into `main` with its history intact, tag the release on `main`, then synchronize `dev` with that tagged commit before continuing development.
+Follow the shared [repository setup and release guide](../robot_runtime/docs/repository-setup-and-releases.md) ([GitHub copy](https://github.com/pbeuchat43/robot_runtime/blob/dev/docs/repository-setup-and-releases.md)) for branching, integration and releases.
 
 ## Policy and integration
 
