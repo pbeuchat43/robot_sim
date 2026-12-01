@@ -2,6 +2,9 @@
 
 Follow the [Lucid Conduct naming conventions](../robot_runtime/docs/naming-conventions.md) when introducing or reviewing names.
 
+Use the [code structure and control flow guide](../robot_runtime/docs/code-structure-and-control-flow.md) ([GitHub copy](https://github.com/pbeuchat43/robot_runtime/blob/dev/docs/code-structure-and-control-flow.md)) when organizing implementation code.
+Use the [interface ownership and behavioral contracts guide](../robot_runtime/docs/interface-ownership-and-behavioral-contracts.md) ([GitHub copy](https://github.com/pbeuchat43/robot_runtime/blob/dev/docs/interface-ownership-and-behavioral-contracts.md)) when defining or changing a public interface.
+
 `robot_sim` owns the Isaac Sim models, sensor adapters, driving experiments and verification tools for the campus Slash. The cone policy currently lives in this checkout. Start with the [launcher baseline](README.md#autonomous-launcher-baseline), the [policy tutorial](docs/cone-policy-tutorial.md) or the [manual driving guide](manual/README.md), according to the change.
 
 ## Development and releases
