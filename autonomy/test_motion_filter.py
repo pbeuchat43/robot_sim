@@ -175,6 +175,48 @@ class MotionTests(unittest.TestCase):
             with self.subTest(key=key), self.assertRaises(ValueError):
                 audit_screened_motion(altered,30,version=2)
 
+    def test_independent_audit_of_acquisition_scoped_gravity(self):
+        from audit_motion import audit_screened_motion
+        from copy import deepcopy
+
+        points = [[.5, -.6], [1.5, -.6], [.5, .6], [1.5, .6]]
+        command = dict(speed_m_s=0., steering_rad=0.)
+        calibration = dict(base_from_imu=[[1,0,0],[0,1,0],[0,0,1]], rate_hz=200)
+        screen = MotionFilter(1/30, calibration, mode='screened')
+        rows = []
+        # The marker for 102 reaches the consumer at 103. A gap after 106 misses
+        # the g+1 exposure. The camera generation then changes and resets numbering.
+        for i, (seq, epoch, marker) in enumerate([
+                (100, 1, None), (101, 1, None), (103, 1, 102), (104, 1, None),
+                (105, 2, None), (106, 2, 106), (108, 2, 106), (0, 3, None), (1, 3, None)]):
+            stamp = 1_000_000_000 + i*33_333_333
+            samples = [dict(timestamp_ns=stamp-33_333_333+offset, angular_velocity_rad_s=[0.]*3)
+                       for offset in range(5_000_000, 33_333_334, 5_000_000)]
+            native = dict(valid=True, delta=[0.]*3, capture_sequence=seq, camera_generation=epoch,
+                          clock_domain='device', gravity_state='unknown', first_gravity_sequence=marker)
+            if seq == 0:
+                del native['clock_domain']
+            if seq == 1:
+                native['clock_domain'] = 'host'
+            used = screen.update(native, stamp, command, samples, points, sequence=seq)
+            used.update(fresh_cones=True, screening_start_ns=stamp+1, max_frame_age_ns=100)
+            rows.append(dict(sequence=seq, motion_used=used, vo=native, stereo_timestamp_ns=stamp,
+                             acquisition_ns=stamp, command=command, detector_matched=True,
+                             observations=points, imu_samples=samples))
+        rows[0]['imu_calibration']=calibration
+        self.assertEqual([r['sequence'] for r in rows if r['motion_used']['rejection_rule']], [103])
+        self.assertTrue(rows[-1]['motion_used']['epoch_changed'])
+        audit_screened_motion(rows, 30, version=2)
+        for i, field, key, value in ((2, 'vo', 'capture_sequence', 102),
+                                     (2, 'vo', 'first_gravity_sequence', 104),
+                                     (4, 'motion_used', 'epoch_changed', False),
+                                     (6, 'motion_used', 'rejection_rule', 'gravity_g_plus_1'),
+                                     (6, 'vo', 'first_gravity_sequence', 107)):
+            with self.subTest(sequence=rows[i]['sequence'], key=key), self.assertRaises(ValueError):
+                changed = deepcopy(rows)
+                changed[i][field][key] = value
+                audit_screened_motion(changed, 30, version=2)
+
     def test_independent_audit_rejects_changed_motion_and_reused_cones(self):
         from audit_motion import audit_screened_motion
         from copy import deepcopy

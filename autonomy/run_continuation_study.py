@@ -13,6 +13,7 @@ import subprocess
 import sys
 import tomllib
 
+from _installed_policy import policy_source
 from policy_parameters import DEFAULT_FILE, PROFILE_ENV
 from run_preferred_lookahead import arguments
 from variable_s import ROOT
@@ -123,7 +124,7 @@ def trial(output, case, mode, arm, domain, profile, archive):
             if code not in (0, 1) or folder is None:
                 raise RuntimeError(f"Isaac drive failed. See {log}")
     setup = checked_run(folder, args, arm)
-    if arm == "enabled" and (setup["policy_sha256"] != hashlib.sha256((ROOT / "autonomy/policy.py").read_bytes()).hexdigest()
+    if arm == "enabled" and (setup["policy_sha256"] != hashlib.sha256(policy_source().read_bytes()).hexdigest()
                              or setup["policy_parameters_sha256"] != hashlib.sha256(profile.read_bytes()).hexdigest()):
         raise ValueError(f"{folder}: existing candidate differs from current source or profile")
     entry = dict(case=case, mode=mode, arm=arm, run=str(folder.relative_to(ROOT)), arguments=args,

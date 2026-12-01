@@ -1,6 +1,7 @@
 # Copyright (c) 2026 Paul N. Beuchat. SPDX-License-Identifier: MIT
 """Replay a recorded Isaac drive through the planner and final command checks."""
 from collections import Counter
+from functools import partial
 import gzip
 import hashlib
 import json
@@ -54,39 +55,32 @@ class PolicyCommandReplayTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             return trace
 
-        from command_output import finalize_command
-        from pan_policy import PanPolicy
-        from pan_servo import PAN_PIVOT_M
+        from cone_policy.session import Capture, PolicySession
         from policy import Policy
 
         settings = trace["settings"]
-        planner = Policy(speed_m_s=settings["speed_m_s"], adaptive=settings["adaptive"],
-                         offset_mode=settings["offset_mode"])
-        pan = PanPolicy(settings["pan_rule"])
+        now_ns = 0
+        session = PolicySession(odometry_mode=settings["odometry"], motion_input="screened",
+                                pan_rule=settings["pan_rule"], auto_recover=False, clock_ns=lambda: now_ns,
+                                planner_factory=partial(Policy, speed_m_s=settings["speed_m_s"],
+                                                        adaptive=settings["adaptive"], offset_mode=settings["offset_mode"]))
         frames = trace["frames"]
         self.assertEqual([frame["sequence"] for frame in frames], list(range(1, captures + 1)))
-        previous_speed = 0.
 
         for frame in frames:
             sequence = frame["sequence"]
             with self.subTest(capture=sequence):
                 expected = frame["expected"]
                 delta = frame["delta"]
-                speed_reference = previous_speed if settings["odometry"] == "off" else None
-                decision = planner.step(delta=delta, observations=frame["observations"],
-                                        dt=frame["dt_s"], uncompensated_speed_m_s=speed_reference)
-
-                # These frames stayed fresh (or unmatched) through command dispatch.
-                # Replay the recorded age instead of querying a new machine's clock.
-                output = finalize_command(
-                    sequence, decision, {"valid": delta is not None, "delta": delta},
-                    odometry_mode=settings["odometry"], detector_age_ns=lambda: frame["command_age_ns"],
-                    max_age_ns=frame["max_age_ns"], pan=pan,
-                    pan_inputs=dict(dt_s=frame["dt_s"], pan_rad=frame["estimated_pan_rad"],
-                                    rgb_half_fov_rad=trace["rgb_half_fov_rad"],
-                                    pivot_xy=PAN_PIVOT_M[:2], ego_delta=delta))
-                pan = output.pan
-                previous_speed = output.command["speed_m_s"]
+                # Reproduce the recorded dispatch age on the same clock as acquisition.
+                exposure_ns = round(sequence * frame["dt_s"] * 1e9)
+                now_ns = exposure_ns + frame["command_age_ns"]
+                result = session.step(Capture(
+                    sequence=sequence, acquisition_ns=exposure_ns, exposure_ns=exposure_ns, dt_s=frame["dt_s"],
+                    observations=frame["observations"], motion={"valid": delta is not None, "delta": delta},
+                    max_age_ns=frame["max_age_ns"], pan_rad=frame["estimated_pan_rad"],
+                    rgb_half_fov_rad=trace["rgb_half_fov_rad"]))
+                decision, output = result.decision, result.output
 
                 for key in ("path_mode", "state", "reason"):
                     self.assertEqual(decision[key], expected[key], key)

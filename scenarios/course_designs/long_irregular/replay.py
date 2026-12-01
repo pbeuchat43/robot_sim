@@ -65,11 +65,12 @@ def main():
     if args.output and args.output.exists():
         parser.error(f'Output already exists: {args.output}')
     sys.path.insert(0, str(AUTONOMY))
+    from _installed_policy import policy_source
     from policy import Policy
 
     with gzip.open(HERE / 'surveys.json.gz', 'rt', encoding='utf-8') as file:
         courses = json.load(file)['courses']
-    results = {'policy_sha256': hashlib.sha256((AUTONOMY / 'policy.py').read_bytes()).hexdigest(), 'courses': {}}
+    results = {'policy_sha256': hashlib.sha256(policy_source().read_bytes()).hexdigest(), 'courses': {}}
     print('Course   Placement  Targets / frames    S cold restart at 28 m')
     for course, route_name in ROUTES.items():
         survey = courses[course]

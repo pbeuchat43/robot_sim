@@ -134,6 +134,7 @@ def analyze(entry):
     # The general camera-study matcher varies this setting. Here it must match too.
     effective["pursuit"] = profile["pursuit"]
     hashes.pop("autonomy/policy.py")
+    hashes.pop("cone_policy/policy.py", None)
     # This exact driver revision adds only the two-line cache reset on a zero issued
     # command when continuation is enabled. All other driver revisions must match.
     driver = hashes["autonomy/drive.py"]

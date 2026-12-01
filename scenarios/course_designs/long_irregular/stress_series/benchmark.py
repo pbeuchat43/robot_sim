@@ -328,7 +328,7 @@ def main():
     p.add_argument('mode',choices=('geometry','drive'))
     p.add_argument('--courses',nargs='+',choices=fixtures.PREFIX,default=list(fixtures.PREFIX))
     p.add_argument('--variants',nargs='+',choices=fixtures.JITTER,default=list(fixtures.JITTER))
-    p.add_argument('--policy',type=Path,default=drive.AUTONOMY/'policy.py')
+    p.add_argument('--policy',type=Path,default=drive.policy_source())
     p.add_argument('--jobs',type=int,default=8)
     p.add_argument('--output',type=Path,required=True)
     a=p.parse_args()
@@ -339,7 +339,7 @@ def main():
         modes={'s':list(product(drive.STARTS,('left','right'),MODES)),
                'split':list(product(('authored','mirrored'),split_loop.STARTS,OFFSETS,MODES)),
                'shuttle':[(*start,mode) for start in SHUTTLE_STARTS for mode in MODES]}
-        source=a.policy.resolve()
+        source=drive.policy_source(a.policy)
         with TemporaryDirectory(prefix='stress-verified-policy-') as root:
             if source.suffix=='.gz':
                 snapshot=Path(root)/'policy.py'

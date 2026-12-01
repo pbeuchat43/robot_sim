@@ -36,7 +36,7 @@ class PolicyParameterTests(unittest.TestCase):
     def run_with_profile(self, contents, script):
         self.profile.write_bytes(contents)
         output = subprocess.check_output(
-            [sys.executable, "-c", dedent(script)], text=True, cwd=DEFAULT_FILE.parent,
+            [sys.executable, "-c", dedent(script)], text=True, cwd=Path(__file__).resolve().parent,
             env={**os.environ, PROFILE_ENV: str(self.profile)},
         )
         return json.loads(output)

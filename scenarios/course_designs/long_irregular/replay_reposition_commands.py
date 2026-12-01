@@ -12,6 +12,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0,str(ROOT/'autonomy'))
+from _installed_policy import package_directory
 from motion_filter import MotionFilter
 from policy import Policy
 from reposition_recovery import RepositionRecovery
@@ -74,7 +75,7 @@ def compare(run):
     prior = ModuleType('reposition_before_motion_window')
     exec(compile(prior_source,str(snapshot),'exec'),prior.__dict__)
     return dict(run=str(run.relative_to(ROOT)), old_supervisor_sha256=hashlib.sha256(prior_source).hexdigest(),
-        new_supervisor_sha256=file_hash(ROOT/'autonomy/reposition_recovery.py'), replay_sha256=file_hash(Path(__file__)),
+        new_supervisor_sha256=file_hash(package_directory()/'reposition_recovery.py'), replay_sha256=file_hash(Path(__file__)),
         scope='Each supervisor uses original VIO, floor fits, cones, IMU samples and freshness and its own motion filter, cone planner, local resets and command history. Stop at its first differing issued command. Renderer truth describes the event afterwards. No subsequent alternative path is inferred.',
         old=replay(run,prior.RepositionRecovery),new=replay(run,RepositionRecovery))
 

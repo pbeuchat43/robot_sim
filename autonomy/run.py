@@ -17,6 +17,7 @@ import sys
 import tempfile
 import time
 
+from _installed_policy import package_directory, policy_source
 from courses import SINGLE_ROW_COURSES, get_course, surface_path
 from motion_filter import FILTER_VERSIONS
 from pan_policy import PAN_RULES
@@ -182,10 +183,15 @@ def run(args, folder):
                 robot_sim_commit=subprocess.check_output(["git","-C",ROOT,"rev-parse","HEAD"],text=True).strip(),
                 source_sha256={str(f.relative_to(ROOT)):hashlib.sha256(f.read_bytes()).hexdigest() for f in sources},
                 isaac_version=version,engine=json.loads(Path(str(engine)+".json").read_text()))
+    package = package_directory()
+    info["source_sha256"].update({
+        f"cone_policy/{source.name}": hashlib.sha256(source.read_bytes()).hexdigest()
+        for source in package.glob("*.py")
+    })
     info["policy_parameters_sha256"] = hashlib.sha256(PARAMETER_BYTES).hexdigest()
     info["effective_vio_motion"] = vio_motion if args.odometry=="vio" else "disabled"
     info["motion_filter_version"] = FILTER_VERSIONS[vio_motion] if args.odometry=="vio" else 0
-    info["policy_sha256"] = hashlib.sha256(baseline if baseline is not None else (HERE/"policy.py").read_bytes()).hexdigest()
+    info["policy_sha256"] = hashlib.sha256(baseline if baseline is not None else policy_source().read_bytes()).hexdigest()
     info["spawn_base_xy_yaw"] = spawn
     if args.odometry == "vio":
         effective = load_imu_profile(imu_profile, camera_model)

@@ -37,10 +37,11 @@ def source_bytes(path):
 
 @lru_cache(maxsize=2)
 def load_policy(path):
-    path=Path(path)
+    path=drive.policy_source(path)
     if path.suffix!='.gz':
         return drive.policy_class(str(path))
-    mod=ModuleType('archived_split_policy')
+    mod=ModuleType('cone_policy.archived_split_policy')
+    mod.__package__='cone_policy'
     mod.__file__=str(path)
     sys.modules[mod.__name__]=mod
     exec(compile(source_bytes(path),str(path),'exec'),mod.__dict__)
@@ -199,14 +200,14 @@ def main():
     parser.add_argument('--starts',nargs='+',choices=STARTS,default=tuple(STARTS))
     parser.add_argument('--offsets',nargs='+',type=float,default=OFFSETS,help='metres left of the neutral rear-axle spine')
     parser.add_argument('--modes',nargs='+',choices=('fixed','remembered'),default=('fixed','remembered'))
-    parser.add_argument('--policy-file',type=Path,default=drive.AUTONOMY/'policy.py',help='use policy-before-split.py.gz for baseline')
+    parser.add_argument('--policy-file',type=Path,default=drive.policy_source(),help='use policy-before-split.py.gz for baseline')
     parser.add_argument('--compare-with',type=Path,help='score JSON for the same trials with the previous policy')
     parser.add_argument('--jobs',type=int,default=1)
     parser.add_argument('--output',type=Path)
     args=parser.parse_args()
     if args.jobs<1 or any(not math.isfinite(x) for x in args.offsets):
         parser.error('jobs must be positive and offsets must be finite')
-    source=args.policy_file.resolve()
+    source=drive.policy_source(args.policy_file)
     initial_hash=hashlib.sha256(source_bytes(source)).hexdigest()
     jobs=list(product(args.levels,args.orientations,args.starts,args.offsets,args.modes,[str(source)]))
     if args.jobs==1:

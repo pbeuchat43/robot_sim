@@ -79,6 +79,7 @@ def launch(output, case, domain):
     rule = {"reacquire": "pursuit-preview", "reacquire-hold": "preview"}.get(case, case.removeprefix("empty-"))
     env = dict(os.environ, ROS_DOMAIN_ID=str(domain))
     env.pop(PROFILE_ENV, None)
+    env.pop("ROBOT_SIM_POLICY_PARAMETERS", None)
     if rule == "zero":
         rule = "preview"
         original = DEFAULT_FILE.read_text()

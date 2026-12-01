@@ -15,6 +15,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / 'autonomy'))
+from _installed_policy import package_directory
 from motion_filter import MotionFilter, rear_signed_speed
 
 MANIFESTS = ('unified-native-intermediate.json', 'unified-native-results.json')
@@ -335,7 +336,7 @@ def main():
         limitations='These two cohorts revisit the same courses; the observations are not independent field drives. Commands and pose trajectories stay fixed. Changed commands, native gravity timing, camera-frame repeats, independent wheel odometry and behavior after an actual latched stop are not measured by this replay. All true rear travel was forward or within 1 mm of zero. Actual reverse, wheel slip and uncommanded external motion are untested. Cone matching uses the command prior and same gyro, so the two translations are corroborating estimates with shared inputs. Weak visual evidence may agree with a bad native step. A later confirmation frame without support could still cause a stop after an optional rejection. The 2 cm innovation threshold is exploratory.',
         true_signed_rear_intervals={key:dict(sum((r['signed_truth'] for r in group),Counter()))
                                     for key,group in [('primary_38',primary),('historical_16',history)]},
-        code_sha256=digest(Path(__file__)),filter_sha256=digest(ROOT/'autonomy/motion_filter.py'),
+        code_sha256=digest(Path(__file__)),filter_sha256=digest(package_directory()/'motion_filter.py'),
         manifests={name:digest(HERE/name) for name in (*MANIFESTS,history_name)},summary={m:summary(primary,m) for m in MODES},
         historical_validation={m:summary(history,m) for m in MODES},recordings=details)
     args.output.write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')

@@ -23,6 +23,7 @@ from unittest.mock import patch
 
 import numpy as np
 
+from _installed_policy import bootstrap, policy_source
 from variable_s import DESIGNS, course_archive
 
 SHUTTLE_BASELINE = DESIGNS / "policy-before-continuation.py.gz"
@@ -45,8 +46,10 @@ def load_policy(source, runs):
             raise ValueError(f"Source differs from archive {run}. Supply the archived --policy-source.")
         if digest(profile) != setup["policy_parameters_sha256"] or digest(run / profile.name) != digest(profile):
             raise ValueError(f"Archived policy parameter profiles differ for {run}")
-    os.environ["ROBOT_SIM_POLICY_PARAMETERS"] = str(profile.resolve())
-    policy = ModuleType("shuttle_baseline_policy")
+    os.environ["CONE_POLICY_PARAMETERS"] = str(profile.resolve())
+    bootstrap()
+    policy = ModuleType("cone_policy.shuttle_baseline_policy")
+    policy.__package__ = "cone_policy"
     policy.__file__ = str(source)
     sys.modules[policy.__name__] = policy
     exec(compile(file_bytes(source), str(source), "exec"), policy.__dict__)
@@ -207,6 +210,7 @@ if __name__ == "__main__":
                         help="Exact policy source (.py or .py.gz); defaults to the archived shuttle baseline")
     parser.add_argument("--output", type=Path, required=True)
     options = parser.parse_args()
+    options.policy_source = policy_source(options.policy_source)
     policy = load_policy(options.policy_source, options.run)
     report = dict(policy_sha256=digest(options.policy_source),
                   profile_sha256=digest(options.run[0] / "policy_parameters.toml"),

@@ -22,6 +22,7 @@ from scipy.spatial import cKDTree
 HERE = Path(__file__).resolve().parent
 AUTONOMY = HERE.parents[2] / 'autonomy'
 sys.path.insert(0, str(AUTONOMY))
+from _installed_policy import policy_source
 from plant import Actuators, Pose, SUBSTEPS_PER_S, WHEELBASE_M, arc, step
 
 DT = .1
@@ -225,8 +226,12 @@ def digest(path):
 
 @lru_cache(maxsize=2)
 def policy_class(path):
-    sys.path.insert(0, str(Path(path).parent))
-    spec = importlib.util.spec_from_file_location('evaluated_cone_policy',path)
+    path = policy_source(path)
+    if path == policy_source():
+        from cone_policy.policy import Policy
+        return Policy
+    sys.path.insert(0, str(path.parent))
+    spec = importlib.util.spec_from_file_location('cone_policy.evaluated_cone_policy',path)
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module
     spec.loader.exec_module(module)
@@ -415,14 +420,14 @@ def main():
     p.add_argument('--starts',nargs='+',choices=tuple(STARTS),default=('cold','approach','wide_approach','entry'))
     p.add_argument('--sides',nargs='+',choices=('left','right'),default=('left','right'))
     p.add_argument('--modes',nargs='+',choices=('baseline','fixed','remembered'),default=('fixed','remembered'))
-    p.add_argument('--policy-file',type=Path,default=AUTONOMY/'policy.py')
+    p.add_argument('--policy-file',type=Path,default=policy_source())
     p.add_argument('--end-station',type=float,help='forward rear-axle station gate (default 4 m before the survey end)')
     p.add_argument('--jobs',type=int,default=1)
     p.add_argument('--output',type=Path,help='write metrics and transitions to this JSON file')
     args=p.parse_args()
     if args.jobs<1 or (args.end_station is not None and not max(STARTS[s] for s in args.starts)<args.end_station<=89.25):
         p.error('choose positive jobs and an end station ahead of the starts, within the 89.25 m course')
-    source=args.policy_file.resolve()
+    source=policy_source(args.policy_file)
     initial_hash=digest(source)
     jobs=list(product(args.levels,args.starts,args.sides,args.modes,[str(source)],[args.end_station]))
     if args.jobs==1:

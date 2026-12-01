@@ -23,6 +23,7 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT/'autonomy'))
 from closed_loop import MID, unit_vector
 from gravity_motion_audit import delta
+from _installed_policy import package_directory
 from motion_filter import MotionFilter, rotate
 from plant import Pose
 from split_score import Decisions, Scene
@@ -277,6 +278,9 @@ def validate_pair(first, second):
                    'autonomy/plant.py','autonomy/camera_setup.py','autonomy/policy.py','perception/adapter.py'):
         if first['source_sha256'][source]!=second['source_sha256'][source]:
             raise ValueError('unmatched runtime source '+source)
+    for key in first['source_sha256'].keys() | second['source_sha256'].keys():
+        if key.startswith('cone_policy/') and first['source_sha256'].get(key) != second['source_sha256'].get(key):
+            raise ValueError('unmatched runtime source '+key)
     return a
 
 
@@ -352,7 +356,7 @@ def paired(entry, allow_partial):
     placement=course_archive(settings['course'],settings['cone_layout'])['placements'][settings['course'].rsplit('-',1)[1]]
     return dict(case=entry['case'], repeat_of=entry.get('repeat_of'), settings=settings, initial_truth_xy_yaw=baseline[3]['truth_xy_yaw'],
                 physical_cones=len(placement['cones']), policy_sha256=setups[0]['policy_sha256'],
-                recorded_motion_filter_sha256=setups[0]['source_sha256']['autonomy/motion_filter.py'],
+                recorded_motion_filter_sha256=setups[0]['source_sha256'].get('cone_policy/motion_filter.py', setups[0]['source_sha256']['autonomy/motion_filter.py']),
                 baseline=a,candidate=b,common_distance_m=float(common),common_distance_centerline=dict(baseline=matched[0],candidate=matched[1]),
                 candidate_minus_baseline=dict(travel_m=b['path']['travel_m']-a['path']['travel_m'],
                     common_distance_centerline_rms_m=difference(matched[0]['rear_centerline_rms_m'],matched[1]['rear_centerline_rms_m']),
@@ -416,7 +420,7 @@ def main():
         parser.error('each live drive must be unique')
     pairs=[paired(p,args.allow_partial) for p in entries]
     report=dict(protocol='Fresh closed-loop trajectories compare screened-legacy v1 and screened v2. The independent verifier checks actuator replay, physical swept clearance, and course-specific completion. Rear-axle distance to the nominal surveyed centerline uses finite segments including their end points. RMS is weighted by traveled distance. Common-distance results end at the shorter actual rear-axle travel. g denotes first reported native gravity in each drive. Raw reversals require a native-valid forward increment below -0.05 m during true forward motion. Stop attribution identifies the command interlock or planner that issued a zero-speed command. Downstream paths and detections can diverge between drives. Each fixed-input comparison runs both filters over one original drive using the recorded native increments, IMU, fresh cone observations and issued command history. The original filter must reproduce its logged decisions. Counterfactuals measure the direct effect on delivered motion, with no alternative trajectory or route verdict inferred.',
-                scorer_sha256=sha(Path(__file__)),replay_motion_filter_sha256=sha(ROOT/'autonomy/motion_filter.py'),
+                scorer_sha256=sha(Path(__file__)),replay_motion_filter_sha256=sha(package_directory()/'motion_filter.py'),
                 inputs=entries,group_summary=group_summary(pairs),pairs=pairs)
     args.output.write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
 

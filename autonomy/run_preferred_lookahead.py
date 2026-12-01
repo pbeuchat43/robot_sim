@@ -12,6 +12,7 @@ import subprocess
 import sys
 import tomllib
 
+from _installed_policy import policy_source
 from policy_parameters import DEFAULT_FILE, PROFILE_ENV
 from run_camera_preview_study import CASES as CAMERA_CASES, arguments as camera_arguments
 from variable_s import ROOT
@@ -56,7 +57,7 @@ def trial(output, case, mode, repeat, domain, profile):
     args = arguments(case, mode)
     course = args[args.index('--course')+1]
     profile_digest = hashlib.sha256(profile.read_bytes()).hexdigest()
-    policy_digest = hashlib.sha256((ROOT/'autonomy/policy.py').read_bytes()).hexdigest()
+    policy_digest = hashlib.sha256(policy_source().read_bytes()).hexdigest()
     if manifest.exists():
         previous = json.loads(manifest.read_text())
         setup = json.loads((ROOT/previous['run']/'setup.json').read_text())

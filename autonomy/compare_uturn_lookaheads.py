@@ -64,6 +64,7 @@ def matched_conditions(setup, profile):
     # Earlier runs performed the final command checks entirely inside drive.py.
     if 'autonomy/command_output.py' in setup['source_sha256']:
         files.append('autonomy/command_output.py')
+    files.extend(name for name in setup['source_sha256'] if name.startswith('cone_policy/'))
     sources = {name:setup['source_sha256'][name] for name in files}
     return (normalized, effective, sources, setup['engine'], setup['effective_imu_profile_sha256'], setup['isaac_version'])
 

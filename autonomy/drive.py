@@ -2,6 +2,7 @@
 # Copyright (c) 2026 Paul N. Beuchat. SPDX-License-Identifier: MIT
 """Drive using the Jazzy cone detector and the selected ego-motion mode."""
 import argparse
+from functools import partial
 import importlib.util
 import json
 import math
@@ -23,48 +24,42 @@ sys.path.append(str(isaac / "exts/omni.pip.compute/pip_prebundle"))
 import cv2
 sys.path.insert(0, str(ROOT / "perception"))
 from adapter import Verification, key, make_frame, read_capture, read_exact, require
-from cone_geometry import flat_floor_box
+from _installed_policy import bootstrap
+
+bootstrap()
+from cone_policy.observations import admit_cone
+from cone_policy.session import Capture, PolicySession
 from stereo_recording import save_pair
 from route_tf import load_camera_mount
 from camera_setup import CAMERA_MODELS, base_from_mount, check_grids, from_left, load_profile, mount_from_imu, stereo_pair
-from command_output import finalize_command
 from imu import profile as imu_profile
 from odometry import StereoVO, base_from_left_camera
-from motion_filter import FILTER_VERSIONS, MotionFilter
+from motion_filter import FILTER_VERSIONS
 from pan_imu import ChassisIMU
-from pan_policy import PAN_RULES, PanPolicy
-from pan_servo import PAN_PIVOT_M, PanServo, pan_enabled, panned_transform
+from pan_policy import PAN_RULES
+from pan_servo import PanServo, pan_enabled, panned_transform
 from policy import Policy
 from policy_parameters import PARAMS
-from reposition_recovery import RepositionRecovery, estimate_floor
+from reposition_recovery import estimate_floor
 
 
 def observations(result, frame, base_from_camera, evidence=None):
     """Transform admitted cone surface points to the car's FLU frame."""
-    obs = PARAMS.observation
     points = []
     depth = np.frombuffer(frame.depth.data,dtype="<u2").reshape(frame.depth.height,frame.depth.step//2)[:, :frame.depth.width]
     for idx, (det, estimate) in enumerate(zip(result.detections.detections, result.spatial)):
         require(estimate.detection_index == idx and det.header == frame.rgb.header and len(det.results) == 1,
                 "detector spatial estimate differs from source detection")
-        if det.results[0].hypothesis.class_id != obs.class_id or not estimate.valid:
-            continue
-        u, v, z = estimate.position.x, estimate.position.y, estimate.position.z
-        x, y, h, _ = base_from_camera @ [u, v, z, 1.]
-        # An 80 mm cone is close to the floor. Background ROIs and hits on the
-        # vehicle body can produce a valid raster depth with implausible height.
-        if (all(map(math.isfinite, (x, y, h))) and x > obs.min_forward_m
-                and obs.min_height_m <= h <= obs.max_height_m):
-            box = det.bbox
-            bounds = [box.center.position.x,box.center.position.y,box.size_x,box.size_y]
-            floor = bool(z <= obs.floor_check_max_depth_m and h <= obs.floor_check_max_height_m and
-                         flat_floor_box(depth,frame.rgb_info.k,base_from_camera[2,:3],bounds))
-            if not floor:
-                points.append([x, y])
-            if evidence is not None:
-                evidence.append(dict(xyz_m=[x,y,h],score=det.results[0].hypothesis.score,flat_floor=floor,
-                                     bbox_xywh=bounds,
-                                     optical_depth_m=z))
+        hypothesis = det.results[0].hypothesis
+        point = estimate.position
+        box = det.bbox
+        xy = admit_cone(class_id=hypothesis.class_id, valid=estimate.valid,
+                        optical_xyz_m=(point.x, point.y, point.z), score=hypothesis.score,
+                        box_xywh=(box.center.position.x, box.center.position.y, box.size_x, box.size_y),
+                        depth_mm=depth, intrinsics=frame.rgb_info.k,
+                        base_from_camera=base_from_camera, evidence=evidence)
+        if xy is not None:
+            points.append(xy)
     return points
 
 
@@ -76,22 +71,21 @@ def main(args):
         (run / "stereo").mkdir()
     rclpy.init(args=[])
     pan_rule = getattr(args, "pan_rule", PARAMS.modes.pan_rule)
-    pan = PanPolicy(pan_rule) if pan_enabled(pan_rule, PARAMS.pan.search_cycles) else None
-    servo = PanServo() if pan else None
+    servo = PanServo() if pan_enabled(pan_rule, PARAMS.pan.search_cycles) else None
     chassis_imu = None
-    delay_ns = round(args.command_delay_ms * 1e6) if pan else 0
+    delay_ns = round(args.command_delay_ms * 1e6) if servo else 0
     if delay_ns < 0:
         raise ValueError("Negative capture-to-command delay")
     physical = load_profile(args.camera_model) if args.camera_model != "generic" else None
-    remaps = ["--ros-args", "-r", f"/tf_static:={args.namespace}/tf_static"] if physical or pan else None
-    if pan:
+    remaps = ["--ros-args", "-r", f"/tf_static:={args.namespace}/tf_static"] if physical or servo else None
+    if servo:
         remaps.extend(["-r", f"/tf:={args.namespace}/tf"])
     node = rclpy.create_node("sim_cone_autonomy", cli_args=remaps)
     qos = QoSProfile(depth=PARAMS.capture.result_cache_depth, reliability=ReliabilityPolicy.BEST_EFFORT)
     publisher = node.create_publisher(Frame, args.namespace + "/camera/frames", qos)
     if args.odometry == "vio":
         from imu_publisher import CameraImuPublisher
-        imu_publisher = CameraImuPublisher(node, args.namespace, publish_relative_tf=not (physical or pan))
+        imu_publisher = CameraImuPublisher(node, args.namespace, publish_relative_tf=not (physical or servo))
     received = {}
     def collect(msg):
         observed_ns = time.monotonic_ns()
@@ -114,17 +108,12 @@ def main(args):
         sys.modules[spec.name] = module
         spec.loader.exec_module(module)
         policy_class = module.Policy
-    policy = policy_class(**policy_args)
     vo, previous_meta = None, None
-    motion_filter = None
-    recovery = None
     if args.auto_recover:
         require(args.odometry == "vio" and args.vio_motion == "screened" and args.policy_version == "current",
                 "automatic recovery requires current policy and screened VIO")
-    previous_command = dict(speed_m_s=0.,steering_rad=0.)
-    # The no-odometry controller can use its own last issued speed, including when
-    # command delivery is delayed. Application records and plant state are for evaluation.
-    previous_speed = 0.
+    session = PolicySession(odometry_mode=args.odometry, vio_motion=args.vio_motion, pan_rule=pan_rule,
+                            auto_recover=args.auto_recover, planner_factory=partial(policy_class, **policy_args))
     try:
         deadline = time.monotonic() + PARAMS.capture.discovery_timeout_s
         while not publisher.get_subscription_count() or not subscription.get_publisher_count():
@@ -172,7 +161,7 @@ def main(args):
                             stereo = m["stereo_left"]
                             config = m.get("imu_calibration") or imu_profile(camera_model=args.camera_model)
                             # Keep the transient-local writer alive for late joining tf2 consumers.
-                            if not pan:
+                            if not servo:
                                 rig_tf = publish_rig_tf(node, physical, mount, m["acquisition_ns"]+epoch_offset,
                                                         mount_from_imu(physical, config))
                         else:
@@ -180,7 +169,7 @@ def main(args):
                                        baseline_m=baseline)
                             base_from_camera = base_from_left_camera(**rig)
                             stereo = m
-                        if pan:
+                        if servo:
                             from imu_publisher import PanRigPublisher
 
                             neutral_rgb = base_from_camera
@@ -198,7 +187,7 @@ def main(args):
                             vo = StereoVO(fx=stereo["fx"], fy=stereo["fy"], cx=stereo["cx"], cy=stereo["cy"], **rig, **inertial)
                     exposure_extrinsic = {}
                     samples = m.get("imu_samples", [])
-                    if pan:
+                    if servo:
                         exposure_ns = m["stereo_timestamp_ns"]
                         pan_rad = servo.angle_at(exposure_ns)
                         base_from_camera = panned_transform(neutral_rgb, pan_rad)
@@ -214,7 +203,7 @@ def main(args):
                         motion = vo.update(left_gray,right,m["stereo_timestamp_ns"],imu_samples=m["imu_samples"],
                                            **exposure_extrinsic)
                     else:
-                        motion = vo.update(left_gray, right, exposure_ns if pan else m["acquisition_ns"], **exposure_extrinsic)
+                        motion = vo.update(left_gray, right, exposure_ns if servo else m["acquisition_ns"], **exposure_extrinsic)
                     measured_before_dropout = None
                     if args.test_vio_dropout_frame is not None and 0 <= seq-args.test_vio_dropout_frame < 8:
                         measured_before_dropout = motion
@@ -229,46 +218,19 @@ def main(args):
                     if msg is not None:
                         verification.check_result(frame, msg)
                         points = observations(msg, frame, base_from_camera, point_evidence)
-                    used = motion
-                    if args.odometry == "vio" and args.vio_motion != "raw":
-                        if motion_filter is None:
-                            motion_filter = MotionFilter(m["dt_s"], m["imu_calibration"], mode=args.vio_motion)
-                        if args.auto_recover:
-                            if recovery is None:
-                                recovery = RepositionRecovery(m["dt_s"], m["imu_calibration"]["rate_hz"])
-                            floor = estimate_floor(capture.depth_mm, frame.rgb_info.k, base_from_camera)
-                            if recovery.observe(m["stereo_timestamp_ns"], motion, samples, floor):
-                                motion_filter.reanchor()
-                                policy = policy_class(**policy_args)
-                                if pan:
-                                    pan.reset_scene()
-                        screening_ns = time.monotonic_ns()
-                        usable = msg is not None and screening_ns-m["acquisition_ns"] <= msg.max_frame_age_ns
-                        used = motion_filter.update(motion, m["stereo_timestamp_ns"], previous_command,
-                                                    samples, points if usable else [])
-                        used.update(fresh_cones=usable, screening_start_ns=screening_ns,
-                                    max_frame_age_ns=msg.max_frame_age_ns if msg else None)
-                    delta = used["delta"] if used["valid"] else None
-                    policy_start_ns = time.monotonic_ns()
-                    decision = policy.step(delta=delta, observations=[] if recovery and not usable else points, dt=m["dt_s"],
-                                           uncompensated_speed_m_s=previous_speed if args.odometry=="off" else None)
-                    policy_end_ns = time.monotonic_ns()
-                    pan_inputs = (dict(dt_s=m["dt_s"], pan_rad=pan_rad, rgb_half_fov_rad=half_fov,
-                                       pivot_xy=PAN_PIVOT_M[:2], ego_delta=delta) if pan else None)
-                    out = finalize_command(
-                        seq, decision, used, odometry_mode=args.odometry,
-                        detector_age_ns=lambda: time.monotonic_ns() - m["acquisition_ns"],
-                        max_age_ns=msg.max_frame_age_ns if msg is not None else None,
-                        pan=pan, pan_inputs=pan_inputs, recovery=recovery, point_count=len(points))
-                    command, pan = out.command, out.pan
+                    floor = estimate_floor(capture.depth_mm, frame.rgb_info.k, base_from_camera) if args.auto_recover else None
+                    result = session.step(Capture(
+                        sequence=seq, acquisition_ns=m["acquisition_ns"],
+                        exposure_ns=m.get("stereo_timestamp_ns", m["acquisition_ns"]), dt_s=m["dt_s"],
+                        observations=points, motion=motion, max_age_ns=msg.max_frame_age_ns if msg is not None else None,
+                        imu_samples=samples, imu_calibration=m.get("imu_calibration"), floor=floor,
+                        pan_rad=pan_rad if servo else None, rgb_half_fov_rad=half_fov if servo else None))
+                    decision, used, out = result.decision, result.motion, result.output
+                    command = out.command
                     speed, steer = command["speed_m_s"], command["steering_rad"]
-                    previous_speed = speed
-                    if speed == 0. and getattr(policy, "continuation_enabled", False):
-                        policy.supported_path = None  # A held or expired command cannot seed a restart.
-                    previous_command = command
                     conn.sendall((json.dumps(command, allow_nan=False) + "\n").encode())
                     command_sent_ns = time.monotonic_ns()
-                    if pan:
+                    if servo:
                         servo.submit(exposure_ns + delay_ns, command["pan_command"])
                         # The slower native accelerometer can retain a sample across captures.
                         oldest = min(chassis_imu.accel_stamp, chassis_imu.gyro_stamp) if chassis_imu else exposure_ns
@@ -279,7 +241,7 @@ def main(args):
                                   controller_input_ready_ns=input_ready_ns, frame_publish_start_ns=publish_start_ns,
                                   frame_publish_end_ns=publish_end_ns, detector_callback_ns=callback_ns,
                                   odometry_start_ns=odometry_start_ns, odometry_end_ns=odometry_end_ns,
-                                  policy_start_ns=policy_start_ns, policy_end_ns=policy_end_ns, command_sent_ns=command_sent_ns)
+                                  policy_start_ns=result.policy_start_ns, policy_end_ns=result.policy_end_ns, command_sent_ns=command_sent_ns)
                     for field in ("started_ns","completed_ns","preprocess_ns","inference_ns","postprocess_ns"):
                         timing["detector_"+field] = getattr(msg,field) if msg is not None else None
                     # Simulator truth is logged only after the command has been issued.
@@ -293,15 +255,15 @@ def main(args):
                                command_schedule=dict(m["command_schedule"], speed_m_s=speed, steering_rad=steer),
                                applied_commands=m["applied_commands"], active_command_sequence=m["active_command_sequence"],
                                pending_command_count=m["pending_command_count"])
-                    if motion_filter is not None:
+                    if session.motion_filter is not None:
                         row["motion_used"] = used
-                    if pan:
+                    if servo:
                         row["pan"] = dict(out.pan_record, estimated_angle_rad=pan_rad, base_from_rgb=base_from_camera.tolist(),
                                           base_from_left=current_left.tolist())
                         row["stereo_timestamp_ns"] = exposure_ns
                         if chassis_imu:
                             row["chassis_imu_samples"] = samples
-                    if recovery is not None:
+                    if session.recovery is not None:
                         row["recovery"] = out.recovery_record
                     if measured_before_dropout is not None:
                         row["vo_before_test_dropout"] = measured_before_dropout

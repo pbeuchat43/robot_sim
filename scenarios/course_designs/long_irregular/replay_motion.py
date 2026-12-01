@@ -14,6 +14,7 @@ import closed_loop as course
 from split_score import Scene, world_points
 from split_loop import load_policy, source_bytes
 from plant import Pose
+from _installed_policy import package_directory
 from motion_filter import MotionFilter
 
 HERE=Path(__file__).resolve().parent
@@ -116,7 +117,7 @@ def main():
     report=dict(method='Replay of recorded raw inputs and previous issued commands on a fixed trajectory; no steering feedback into the recorded poses. Ground truth is read only by the endpoint and maneuver evaluators.',
                 turn='absolute true yaw rate > 0.25 rad/s',braking='realized speed derivative < -0.5 m/s^2',
                 source_manifest_sha256=course.digest(manifest),policy_sha256=digest,
-                filter_sha256=course.digest(ROOT/'autonomy/motion_filter.py'),replay_sha256=course.digest(Path(__file__)),cases=results)
+                filter_sha256=course.digest(package_directory()/'motion_filter.py'),replay_sha256=course.digest(Path(__file__)),cases=results)
     args.output.write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
     for k,v in results.items():print(k,v['before']['unmatched_gates'],v['after']['unmatched_gates'],round(v['after']['max_error_m'],3))
 if __name__=='__main__':main()

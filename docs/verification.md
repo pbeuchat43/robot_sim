@@ -16,7 +16,7 @@ The evaluator uses the surveyed course and simulated vehicle pose to score decis
 
 ## Replay the policy before changing implementations
 
-Run from a fresh checkout on a CPU with Python 3.12, NumPy and SciPy. The fixtures contain the inputs and the decisions recorded by the original implementation. The command replays use the parameter snapshot shipped with each drive and cover operation with optional pickup recovery and previous-path continuation disabled.
+From a fresh checkout, install the sibling package with `python -m pip install ../cone_policy` in the CPU test environment, or run `./setup/install_policy.sh` on the configured Isaac workstation. The replays run with Python 3.12, NumPy and SciPy. The fixtures contain the inputs and the decisions recorded by the original implementation. The command replays drive the installed package through `PolicySession.step()` using the parameter snapshot shipped with each drive and cover operation with optional pickup recovery and previous-path continuation disabled.
 
 ```bash
 python -m unittest discover -s autonomy -p 'test_*replay*.py'
@@ -33,3 +33,5 @@ The 225-capture default D455 bend includes both two-sided and one-sided planning
 The motion fixtures preserve consecutive prefixes of 165 and 448 captures. Both reach the first native gravity estimate and exercise the rejection of the following increment. One increment was backward and the other forward. The longer run also covers an injected eight-capture loss of native VIO, a latched stop and a later reanchor. In this replay the supervisor's reanchor decision and the previously issued commands come from the recording.
 
 These tests start downstream of image processing. Comparing two odometry backends requires feeding both the same stereo pairs, IMU samples, timestamps and calibration. The fixture exporters select fields from original Isaac logs and copy expected decisions directly. Each fixture records its source run and a digest. [Command fixture exporter](../autonomy/fixtures/policy_command/export.py) · [Motion fixture exporter](../autonomy/fixtures/motion_screen/export.py)
+
+The shared package runs its own CPU suite with `python -m unittest discover -s tests` from the installed package's checkout. A visual-odometry backend can exercise the same screened session with explicit first-gravity acquisition IDs, unknown telemetry or a new tracking epoch. The Isaac recordings above remain independent oracles for the original desktop binding. [Portable policy API and gravity contract](../../cone_policy/README.md) · [Policy session tests](../../cone_policy/tests/test_session.py)
