@@ -1,5 +1,7 @@
 # Repository guidance
 
+Follow the [Lucid Conduct naming conventions](../robot_runtime/docs/naming-conventions.md) when introducing or reviewing names.
+
 `robot_sim` owns the Isaac Sim models, sensor adapters, driving experiments and verification tools for the campus Slash. The cone policy currently lives in this checkout. Start with the [launcher baseline](README.md#autonomous-launcher-baseline), the [policy tutorial](docs/cone-policy-tutorial.md) or the [manual driving guide](manual/README.md), according to the change.
 
 ## Development and releases
