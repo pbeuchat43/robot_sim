@@ -18,7 +18,7 @@ The regular S-bend stopped near station 40.19 m in an earlier drive when fresh c
 
 The controller samples 150 locations on the depth image and fits a plane in the calibrated vehicle frame. Enough inliers must remain spread across the floor patch for a height estimate. The time history of good fits before handling provides a local resting height. Calculating that reference requires at least five samples spanning 0.10 s, with median absolute deviation at most 2.5 mm. The reference freezes when the car stops so that a steady hand cannot teach the controller a new resting height.
 
-After confirmed external motion, the measured floor must return to within 8 mm of the frozen reference. Its measured height must vary by at most 3 mm across at least 0.16 s. The controller checks the IMU, raw VIO and sensor timestamps, starts a fresh motion baseline, and clears the old cone tracks, side, path and learned width. A stable, freshly observed path and quiet motion must persist for at least 0.23 s before drive resumes. The first command is capped at 0.20 m/s, with the cap increasing by 0.8 m/s each second. A genuine clock or IMU integrity fault continues to inhibit driving. A sustained image of a usable lane alone cannot release the hold.
+After confirmed external motion, the measured floor must return to within 8 mm of the frozen reference. Its measured height must vary by at most 3 mm across at least 0.16 s. The controller checks the IMU, raw VIO and sensor timestamps, starts a fresh motion baseline, and clears the old cone estimates, side, path and learned width. A stable, freshly observed path and quiet motion must persist for at least 0.23 s before drive resumes. The first command is capped at 0.20 m/s, with the cap increasing by 0.8 m/s each second. A genuine clock or IMU integrity fault continues to inhibit driving. A sustained image of a usable lane alone cannot release the hold.
 
 The stationary check also accumulates planar movement over a 0.21 s window. This catches a slow hand-slide whose individual frame displacements are small. It discounts the largest single translation in the window so that one VIO outlier does not clear the old cone map. The slow-slide test advances the last 22 cm over seven seconds, including 6.73 s at 3.20 cm/s, before set-down.
 
@@ -55,7 +55,7 @@ From the `robot_sim` checkout, this runs the regular S-bend case with its additi
 ```bash
 autonomy/run.py --course variable-s-regular --cone-layout missing --start-station-m 28 \
   --camera-model d455 --odometry vio --vio-motion screened --plant limited --fps 30 \
-  --speed-m-s 1 --offset-mode fixed --frames 810 --auto-recover \
+  --speed-m-per-s 1 --offset-mode fixed --frames 810 --auto-recover \
   --handling-event lift --handling-station-m 40.19 --handling-target-m 41.69 \
   --handling-low-hold --test-vio-dropout-frame 366
 ```

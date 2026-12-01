@@ -23,8 +23,8 @@ class StopObservations(unittest.TestCase):
         self.assertAlmostEqual(result["cones"][0]["residual_m"],0.)
         self.assertEqual(result["cones"][0]["delta_station_m"],2.)
         row.update(detector_matched=True,input_fresh=True,vo={"valid":True},
-                   policy=dict(tracks=[dict(id=5,xy=[1,0],unseen_s=.1),dict(id=7,xy=[3,0],unseen_s=0.)],
-                               gate_track_ids=[[5,7]],path_mode="bilateral_delaunay"))
+                   policy=dict(cone_estimates=[dict(cone_id=5,xy=[1,0],unseen_s=.1),dict(cone_id=7,xy=[3,0],unseen_s=0.)],
+                               gate_cone_ids=[[5,7]],path_mode="bilateral_delaunay"))
         result = command_evidence(row,course,projection)
-        self.assertEqual(result["track_associations"][5]["survey_cone"]["id"],"L1")
-        self.assertIsNone(result["track_associations"][7]["survey_cone"])
+        self.assertEqual(result["cone_estimate_associations"][5]["survey_cone"]["id"],"L1")
+        self.assertIsNone(result["cone_estimate_associations"][7]["survey_cone"])

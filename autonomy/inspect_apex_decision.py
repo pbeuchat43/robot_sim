@@ -9,6 +9,8 @@ import math
 from pathlib import Path
 from unittest.mock import patch
 
+from recorded_schema import decode_record
+
 import numpy as np
 
 import policy
@@ -18,11 +20,11 @@ from variable_s import course_archive
 
 def describe_path(row, decision, cones):
     result = {"mode": decision["path_mode"], "reason": decision["reason"],
-              "candidate_gates": decision["candidate_gates"], "candidate_paths": decision["candidate_paths"]}
+              "candidate_gate_count": decision["candidate_gate_count"], "best_path_update_count": decision["best_path_update_count"]}
     if decision["path_mode"] != "single_boundary":
         return result
-    tracks = decision["tracks"]
-    points = np.array([t["xy"] for t in tracks])
+    cone_estimates = decision["cone_estimates"]
+    points = np.array([t["xy"] for t in cone_estimates])
     path = np.array(decision["path"])
     distances = []
     for a, b in zip(path, path[1:]):
@@ -30,19 +32,19 @@ def describe_path(row, decision, cones):
         fraction = np.clip((points - a) @ segment / (segment @ segment), 0., 1.)
         distances.append(np.linalg.norm(points - a - fraction[:, None] * segment, axis=1))
     segment, obstacle = np.unravel_index(np.argmin(distances), np.shape(distances))
-    obstacle_id = tracks[obstacle]["id"]
-    track_ids = decision["boundary_track_ids"]
+    obstacle_id = cone_estimates[obstacle]["cone_id"]
+    cone_ids = decision["boundary_cone_ids"]
     x, y, yaw = row["truth_xy_yaw"]
     associations = {}
-    for track in tracks:
-        if track["id"] in [*track_ids, obstacle_id]:
-            world = policy.rotation(yaw) @ track["xy"] + (x, y)
+    for cone_estimate in cone_estimates:
+        if cone_estimate["cone_id"] in [*cone_ids, obstacle_id]:
+            world = policy.rotation(yaw) @ cone_estimate["xy"] + (x, y)
             closest = min(cones, key=lambda cone: math.dist(cone["xy"], world))
-            associations[track["id"]] = {"nearest_row": closest["row"], "index": closest["index"],
+            associations[cone_estimate["cone_id"]] = {"nearest_row": closest["row"], "index": closest["index"],
                                          "center_residual_m": math.dist(closest["xy"], world)}
-    result.update(row_track_ids=track_ids, fresh_row_track_ids=decision["fresh_boundary_ids"],
+    result.update(row_cone_ids=cone_ids, fresh_row_cone_ids=decision["fresh_boundary_ids"],
                   target_xy_m=decision["target"], checked_body_sweep_m=decision["footprint_sweep_m"],
-                  segment_endpoints_m=path[segment:segment + 2].tolist(), nearest_track_id=obstacle_id,
+                  segment_endpoints_m=path[segment:segment + 2].tolist(), nearest_cone_id=obstacle_id,
                   nearest_segment_distance_m=float(distances[segment][obstacle]), survey_matches=associations)
     return result
 
@@ -58,22 +60,22 @@ def probe_lookaheads(planner, inputs, radii):
     for radius in radii:
         evaluated[radius] = []
 
-        def observed_boundary(tracks, sides, lookahead, **kwargs):
+        def observed_boundary(cone_estimates, sides, lookahead, **kwargs):
             def observed_pursuit(path, lookahead):
                 if path is not kwargs["previous"]:
                     evaluated[radius].append(np.asarray(path).tolist())
                 return pursuit(path, lookahead)
 
             with patch.object(policy, target_function, observed_pursuit):
-                return boundary_solver(tracks, sides, lookahead, **kwargs)
+                return boundary_solver(cone_estimates, sides, lookahead, **kwargs)
 
         with patch.object(policy, "LOOKAHEAD", radius), patch.object(policy, "single_boundary", observed_boundary):
             decision = copy.deepcopy(planner).step(**inputs)
         trials.append(dict(lookahead_m=radius, mode=decision["path_mode"], reason=decision["reason"],
-                           candidate_gates=decision["candidate_gates"], candidate_paths=decision["candidate_paths"],
-                           selected_boundary_ids=decision.get("boundary_track_ids", [])))
+                           candidate_gate_count=decision["candidate_gate_count"], best_path_update_count=decision["best_path_update_count"],
+                           selected_boundary_ids=decision.get("boundary_cone_ids", [])))
         if decision["path_mode"] == "single_boundary":
-            key = (tuple(decision["boundary_track_ids"]), decision["boundary_side"])
+            key = (tuple(decision["boundary_cone_ids"]), decision["boundary_side"])
             boundary_paths[key] = decision["path"]
 
     chains = []
@@ -88,25 +90,25 @@ def probe_lookaheads(planner, inputs, radii):
                 limit = radius * policy.BOUNDARY.max_target_lateral_fraction
                 sample.update(max_abs_lateral_m=limit, lateral_margin_m=None if point is None else limit-abs(point[1]))
             targets.append(sample)
-        chains.append(dict(track_ids=list(ids), side=side, fitted_path_xy_m=path, targets=targets))
+        chains.append(dict(cone_ids=list(ids), side=side, fitted_path_xy_m=path, targets=targets))
     return dict(trials=trials, selected_chains=chains)
 
 
 def inspect(run, sequence, probe_clearance, radii=None):
-    setup = json.loads((run / "setup.json").read_text())
+    setup = decode_record((run / "setup.json").read_text())
     settings = setup["settings"]
     if hashlib.sha256(Path(policy.__file__).read_bytes()).hexdigest() != setup["policy_sha256"]:
         raise ValueError("Recorded policy source hash differs from the current policy")
     if settings["odometry"] != "vio" or settings["vio_motion"] != "screened" or settings["auto_recover"]:
         raise ValueError("This replay requires screened VIO and disabled reposition recovery")
-    planner = policy.Policy(settings["speed_m_s"], settings["adaptive"], offset_mode=settings["offset_mode"])
+    planner = policy.Policy(settings["speed_m_per_s"], settings["adaptive"], offset_mode=settings["offset_mode"])
     name = settings["course"]
     survey = course_archive(name, settings["cone_layout"])
     cones = survey["placements"][name.rsplit("-", 1)[1]]["cones"]
     result = dict(run=run.name, probe_sequence=sequence, segment_clearance_m=policy.MIN_CONE_CLEARANCE,
                   probe_segment_clearance_m=probe_clearance)
     with (run / "frames.jsonl").open() as stream:
-        for row in map(json.loads, stream):
+        for row in map(decode_record, stream):
             seq = row["sequence"]
             expected = row["policy"]
             motion = row["motion_used"]
@@ -115,8 +117,8 @@ def inspect(run, sequence, probe_clearance, radii=None):
             if seq == sequence:
                 probe = copy.deepcopy(planner)
             decision = planner.step(**inputs)
-            if (decision["path_mode"] != expected["path_mode"] or not np.array_equal(decision["gate_track_ids"], expected["gate_track_ids"])
-                    or decision.get("boundary_track_ids") != expected.get("boundary_track_ids")
+            if (decision["path_mode"] != expected["path_mode"] or not np.array_equal(decision["gate_cone_ids"], expected["gate_cone_ids"])
+                    or decision.get("boundary_cone_ids") != expected.get("boundary_cone_ids")
                     or not np.allclose(decision["path"], expected["path"], atol=1e-8, rtol=0)):
                 raise ValueError(f"Archived planner decision differs at sequence {seq}")
             if seq == sequence - 1:
@@ -126,7 +128,7 @@ def inspect(run, sequence, probe_clearance, radii=None):
                 if radii:
                     return dict(run=str(run), sequence=seq, verified_replay_frames=seq,
                                 recorded_lookahead_m=expected["lookahead_m"], recorded_mode=expected["path_mode"],
-                                accepted_observations=expected["accepted_observations"],
+                                accepted_observation_count=expected["accepted_observation_count"],
                                 **probe_lookaheads(probe, inputs, radii))
                 # This intervention changes only the segment clearance on this exposure.
                 with patch.object(policy, "MIN_CONE_CLEARANCE", probe_clearance):

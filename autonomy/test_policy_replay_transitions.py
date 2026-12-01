@@ -11,7 +11,7 @@ from policy import Policy
 
 def replay_from_start(observations):
     """Each manual launch starts new planner, pan policy and command-only servo state."""
-    planner = Policy(speed_m_s=1., adaptive=False, offset_mode="remembered")
+    planner = Policy(speed_m_per_s=1., adaptive=False, offset_mode="remembered")
     pan = PanPolicy("pursuit-preview")
     servo = PanServo()
     motion = {"valid": True, "delta": (0., 0., 0.)}
@@ -40,16 +40,16 @@ class PolicyRestartReplay(unittest.TestCase):
         self.assertEqual(last["path_mode"], "single_boundary")
         self.assertAlmostEqual(last["remembered_width_m"], 1.60)
         self.assertAlmostEqual(last["boundary_offset_m"], .80)
-        self.assertGreater(len(last["tracks"]), len(left))
-        self.assertGreater(command["speed_m_s"], 0.)
+        self.assertGreater(len(last["cone_estimates"]), len(left))
+        self.assertGreater(command["speed_m_per_s"], 0.)
         self.assertAlmostEqual(command["steering_rad"], 0.)
         self.assertAlmostEqual(command["pan_command"], 0.)
 
         (first, stopped), (confirmed, driving) = replay_from_start([left, left])
         self.assertIsNone(first["remembered_width_m"])
-        self.assertEqual(len(first["tracks"]), len(left))
-        self.assertTrue(all(track["hits"] == 1 for track in first["tracks"]))
-        self.assertEqual((stopped["speed_m_s"], stopped["steering_rad"]), (0., 0.))
+        self.assertEqual(len(first["cone_estimates"]), len(left))
+        self.assertTrue(all(cone_estimate["observation_count"] == 1 for cone_estimate in first["cone_estimates"]))
+        self.assertEqual((stopped["speed_m_per_s"], stopped["steering_rad"]), (0., 0.))
         self.assertEqual(confirmed["path_mode"], "single_boundary")
         self.assertIsNone(confirmed["remembered_width_m"])
         self.assertAlmostEqual(confirmed["boundary_offset_m"], .60)
@@ -57,7 +57,7 @@ class PolicyRestartReplay(unittest.TestCase):
         # chassis, on the 1 m pursuit circle of a 0.32 m wheelbase car.
         self.assertAlmostEqual(confirmed["target"][1], .20)
         self.assertAlmostEqual(driving["steering_rad"], math.atan(2 * .32 * .20))
-        self.assertGreater(driving["speed_m_s"], 0.)
+        self.assertGreater(driving["speed_m_per_s"], 0.)
         self.assertGreater(driving["pan_command"], 0.)
 
 

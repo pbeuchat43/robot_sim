@@ -76,7 +76,7 @@ The rendered trials used the D455 camera model, RGB-D cone detector, stereo-iner
 
 ```bash
 ./autonomy/run.py --course variable-s-regular --offset-mode remembered --start-station-m 12 \
-  --camera-model d455 --odometry vio --plant limited --fps 30 --speed-m-s 1 --frames 2460 --record-camera
+  --camera-model d455 --odometry vio --plant limited --fps 30 --speed-m-per-s 1 --frames 2460 --record-camera
 ```
 
 For the corresponding cold restart, select `--start-station-m 28 --offset-mode fixed --frames 1920`. Use `--course variable-s-clean` for the clean control. The independent verifier reads the archived survey after driving. It measures progress, identifies whether selected gates connect cones from opposite physical rows, and checks clearance between the body and cone bases.
@@ -96,15 +96,15 @@ The outer rows widen to 2 m. A third row of identical blue cones divides the roa
 
 The survey is available to the scorer. It identifies which side of the physical divider the car occupied, checks the swept footprint against the cones, and examines the cone IDs used for each selected gate. A gate between the outer rows is valid on the common approach or after the merge. A gate that crosses the installed divider would assign the car both lanes at once. Width measurements are scored at stations 24–34 m, with the car fully inside the divided section. Peak steering changes are absolute differences between successive commands at fork entry (stations 17–25 m) and at the merge (stations 34–42 m).
 
-The old policy stopped on the clean widening approach. In a stationary D455 capture, four real cross-row edges projected to about 1.77, 1.87, 1.87 and 1.97 m. The relaxed Delaunay search admitted only the first of those widths. The archived `before-unified` policy tried its nominal gates, its relaxed gates, and its supported one-row path first. When all three searches failed, it tried Delaunay gates with transverse widths up to 2.18 m and raw edge lengths up to 2.45 m. For a raw edge longer than 1.78 m, a tracked cone within 0.45 m of its central 22–78% vetoes that edge. Each segment to or between gate midpoints must clear every local tracked cone by at least 0.20 m. The same fresh two-row evidence is required to update lane width. The controller receives anonymous cone positions and ego motion throughout.
+The old policy stopped on the clean widening approach. In a stationary D455 capture, four real cross-row edges projected to about 1.77, 1.87, 1.87 and 1.97 m. The relaxed Delaunay search admitted only the first of those widths. The archived `before-unified` policy tried its nominal gates, its relaxed gates, and its supported one-row path first. When all three searches failed, it tried Delaunay gates with transverse widths up to 2.18 m and raw edge lengths up to 2.45 m. For a raw edge longer than 1.78 m, a cone estimate within 0.45 m of its central 22–78% vetoes that edge. Each segment to or between gate midpoints must clear every local cone estimate by at least 0.20 m. The same fresh two-row evidence is required to update lane width. The controller receives anonymous cone positions and ego motion throughout.
 
 ### Current gate search and exact-cone drives
 
-The controller builds one local Delaunay triangulation and searches connected gate midpoints. Raw edge length and transverse gate width have no maximum. The contour of the road still matters. The gate width projected perpendicular to the incoming travel direction must reach both 0.62 m and half the raw edge length. A changing width adds a continuous score penalty. Two fresh tracks on each side must support the rows, with additional corroboration for a width change over 0.25 m. Once any local track has repeated, a single-hit cone can block a path but cannot serve as a gate endpoint. The initial all-new bilateral map can use one capture.
+The controller builds one local Delaunay triangulation and searches connected gate midpoints. Raw edge length and transverse gate width have no maximum. The contour of the road still matters. The gate width projected perpendicular to the incoming travel direction must reach both 0.62 m and half the raw edge length. A changing width adds a continuous score penalty. Two fresh cone estimates on each side must support the rows, with additional corroboration for a width change over 0.25 m. Once any local cone estimate has received a second observation, a cone observed only once can block a path but cannot serve as a gate endpoint. The initial all-new bilateral map can use one capture.
 
 An observed cone inside a proposed gate can divide it into two narrower passages. Farther along the path, a row that suddenly moves sideways more than 0.65 m and turns more than 0.85 rad relative to its preceding segment loses support. The selected steering arc must clear the cone flanges with the full rectangular body, including the turning front corner, through the next capture, command transit and braking distance. A supported single row can still supply the fixed or remembered offset.
 
-In capture 495 of the archived clean D455 approach, the old strict limits were 1.776 m raw and 1.572 m transverse. Its relaxed transverse limit was 1.78 m. Tracks 50 and 54 formed a genuine 1.883 m edge with 1.813 m transverse width. The unified search accepted it and the next two widening gates, then followed the divider-to-outer gates into one passage. [Gate IDs, measurements, clearance model and reproduction commands](unified-gates-results.json)
+In capture 495 of the archived clean D455 approach, the old strict limits were 1.776 m raw and 1.572 m transverse. Its relaxed transverse limit was 1.78 m. Cone estimates 50 and 54 formed a genuine 1.883 m edge with 1.813 m transverse width. The unified search accepted it and the next two widening gates, then followed the divider-to-outer gates into one passage. [Gate IDs, measurements, clearance model and reproduction commands](unified-gates-results.json)
 
 | Original placement | Passed with prior / current policy | Minimum current swept flange clearance among finishers | Current fork / merge peak step |
 |---|---:|---:|---:|
@@ -147,7 +147,7 @@ To reproduce the full clean approach, run the following from the `robot_sim` che
 
 ```bash
 ./autonomy/run.py --course split-rejoin-clean --offset-mode fixed \
-  --camera-model d455 --odometry vio --plant limited --fps 30 --speed-m-s 1 --frames 1590
+  --camera-model d455 --odometry vio --plant limited --fps 30 --speed-m-per-s 1 --frames 1590
 ```
 
 ## Stereo-inertial reverse estimates
@@ -173,7 +173,7 @@ The replay command also accepts a directory produced by `--record-stereo`. The v
 
 ## Motion screen
 
-The current controller screens each native stereo-inertial increment before using it to move the cone tracks. It predicts rear-axle travel from the previous issued speed and the last accepted signed speed, allowing acceleration and braking. It integrates the calibrated body yaw rate over the two exposure timestamps and moves that rear-axle arc to the axle midpoint where cuVSLAM reports motion. A native increment that agrees with this prediction passes through unchanged. When the speed or yaw differs, the controller can retain a real maneuver if consecutive raw cone observations and the gyro corroborate it. [Motion filter](../../../autonomy/motion_filter.py)
+The current controller screens each native stereo-inertial increment before using it to move the cone estimates. It predicts rear-axle travel from the previous issued speed and the last accepted signed speed, allowing acceleration and braking. It integrates the calibrated body yaw rate over the two exposure timestamps and moves that rear-axle arc to the axle midpoint where cuVSLAM reports motion. A native increment that agrees with this prediction passes through unchanged. When the speed or yaw differs, the controller can retain a real maneuver if consecutive raw cone observations and the gyro corroborate it. [Motion filter](../../../autonomy/motion_filter.py)
 
 The filter accepts exposure intervals from 0.3 to 2.5 nominal frame periods, capped at one second. It integrates over the actual elapsed time and allows gyro sample gaps up to 2.5 nominal sample periods. At 30 Hz with a 200 Hz gyro these limits are 10–83.3 ms between exposures and 12.5 ms between gyro samples. A duplicate, reversed or out-of-window exposure timestamp, or incomplete gyro coverage, latches a stop.
 
@@ -183,7 +183,7 @@ On the original 14 split drives and two serial controls, we replayed the archive
 
 For a matched live comparison, run the same launch command twice with `--odometry vio`, once with `--vio-motion raw` and once with `--vio-motion screened`. The current planner defaults to screened VIO. Archived planners default to raw VIO and accept the same override. The run manifest records the effective selection. To repeat the fixed-trajectory comparison with NumPy and SciPy installed, run `python3 replay_motion.py` from this directory with the source run directories available under `robot_sim/.local/runs`. [Replay script](replay_motion.py)
 
-Two later drives selected single-observation cone tracks whose original RGB-D positions already missed the survey. On the irregular split, two divider cones projected into one detector box and the reported depth fell between them. On the clean split, an extra detection appeared at 1 mm inferred height while the true cone was separately detected in the same frame. [Raw detections, track histories and survey comparisons](split-endpoint-diagnostics.json)
+Two later drives selected single-observation cone estimates whose original RGB-D positions already missed the survey. On the irregular split, two divider cones projected into one detector box and the reported depth fell between them. On the clean split, an extra detection appeared at 1 mm inferred height while the true cone was separately detected in the same frame. [Raw detections, estimate histories and survey comparisons](split-endpoint-diagnostics.json)
 
 On a later full clean approach the controller braked at station 20.50 m. Fourteen raw cone matches at capture 548 gave a rigid motion of 6.6 cm forward and −0.042 rad yaw, approximately twice the simulated motion and gyro turn for that exposure interval. Four captures earlier, the cones had shown nearly zero relative motion as the vehicle advanced. This is consistent with a timing mismatch in the visual measurements. The log does not identify the component responsible. The filter latched its stop and the vehicle came to rest at station 20.67 m. [Per-capture motion, cone matches and two passing comparisons](split-motion-stop-diagnostic.json)
 
@@ -207,7 +207,7 @@ At the regular fork, a previous version selected a gate between the two outer ro
 
 On the primary full clean approach the car drove the right lane. At station 20.76 m the nearest gate was only 0.20 m ahead of the rear axle. Its bearing made the continuation of the right lane exceed the first-bend limit. A second entrance to the same lane was still visible 0.92 m ahead. The planner chose the left lane for four captures (0.13 s), then returned to the right. Its largest consecutive steering change was 32.8°. Replaying both unified versions on all 1,590 identical inputs gave the same steering. A separate serial repeat also finished in the right lane and briefly planned the left lane, again missing the strict branch-consistency check. Its largest fork steering change was 32.8°. This case measures a repeatable limitation in how the search prioritises its nearest gates. [Gate groups, steering commands and footprint margins](split-fork-hesitation.json)
 
-On the ±8 cm split, two selected endpoints missed the survey's 15 cm tolerance at captures 544 and 545. Both tracks had repeated observations. Their last raw measurements came from captures 543 and 545. Scoring all raw detections in those two captures at the logged poses gave median survey discrepancies of 7.05 cm and 8.85 cm. Using the immediately preceding exposure poses reduced those discrepancies to 1.97 cm and 1.96 cm. The visual points appear to be about one exposure out of step with the labelled pose on these frames. The available data do not establish where the timing discrepancy originated. [Raw RGB-D points, tracks and surveyed positions](split-endpoint-diagnostics.json)
+On the ±8 cm split, two selected endpoints missed the survey's 15 cm tolerance at captures 544 and 545. Both cone estimates had repeated observations. Their last raw measurements came from captures 543 and 545. Scoring all raw detections in those two captures at the logged poses gave median survey discrepancies of 7.05 cm and 8.85 cm. Using the immediately preceding exposure poses reduced those discrepancies to 1.97 cm and 1.96 cm. The visual points appear to be about one exposure out of step with the labelled pose on these frames. The available data do not establish where the timing discrepancy originated. [Raw RGB-D points, cone estimates and surveyed positions](split-endpoint-diagnostics.json)
 
 On the ±8 cm shuttle, the vehicle entered the east turnaround on the right arm and reached the apex, 7.79 m beyond the mouth. It stopped with valid native motion when the planner lost forward corridor support. The drive's minimum swept clearances were 123 mm to a cone flange and 166 mm to a surveyed boundary. The stop occurs with the return arm still to be negotiated. [Vehicle, camera view and visible cones at rest](stress_series/turnaround-stop.png)
 
@@ -215,9 +215,9 @@ To reproduce the new S and shuttle cases from the `robot_sim` checkout, use the 
 
 ```bash
 ./autonomy/run.py --course variable-s-j08 --cone-layout authored --start-station-m 12 --offset-mode remembered \
-  --camera-model d455 --odometry vio --plant limited --fps 30 --speed-m-s 1 --frames 2460
+  --camera-model d455 --odometry vio --plant limited --fps 30 --speed-m-per-s 1 --frames 2460
 ./autonomy/run.py --course double-turnaround-j08 --cone-layout authored --offset-mode remembered \
-  --camera-model d455 --odometry vio --plant limited --fps 30 --speed-m-s 1 --frames 4120
+  --camera-model d455 --odometry vio --plant limited --fps 30 --speed-m-per-s 1 --frames 4120
 ```
 
 ## Gravity initialization and reverse-motion handling
@@ -244,7 +244,7 @@ This experiment isolated the direction check. The baseline in its table is avail
 
 We replayed candidate decisions on the recorded trajectories with the recorded commands, cone observations and exposure timestamps. The ordinary filter reproduced the logged motion decisions. The proposed additional check uses signed rear-axle displacement over the interval between exposures. When native motion would otherwise pass, test whether its displacement is negative while **both** the command/gyro prediction and the displacement supported by fresh cone matches and gyro exceed **+1 cm**. In that case, use the existing bounded replacement if it passes all of its checks. If evidence for this optional change is weak, keep the ordinary filter decision. The command and cone estimates share inputs because matching uses the prediction and gyro. A commanded speed alone cannot establish a direction of travel. The threshold was tested at 30 Hz and about 1 m/s.
 
-| Motion passed to the cone tracker at `g+1` | Backward steps, 38 drives | Planar RMS error | Maximum planar error |
+| Motion passed to the cone estimator at `g+1` | Backward steps, 38 drives | Planar RMS error | Maximum planar error |
 |---|---:|---:|---:|
 | Raw cuVSLAM | 24 | 7.63 cm | 18.06 cm |
 | Legacy filter | 5 | 2.24 cm | 4.77 cm |
@@ -288,7 +288,7 @@ On the same recorded inputs, the direction check intervened 43 times. All 43 red
 |---|---|---|---|
 | Authored clean and regular split controls | Both passed | Both passed | All four drives finished on the right. |
 | Gapped clean split | Failed gate check | Failed gate check | Both finished on the right. An early planned gate spanned the divider. |
-| Gapped regular split | Passed | Failed gate check | Both finished on the right with at least 15 cm of cone clearance. A duplicate track near the divider tip supplied an endpoint outside the 15 cm survey tolerance. Both filters reproduce the error on the updated car's recorded inputs. [Gate replay](gravity-gap-split-diagnostics.json) |
+| Gapped regular split | Passed | Failed gate check | Both finished on the right with at least 15 cm of cone clearance. A duplicate cone estimate near the divider tip supplied an endpoint outside the 15 cm survey tolerance. Both filters reproduce the error on the updated car's recorded inputs. [Gate replay](gravity-gap-split-diagnostics.json) |
 | Gapped clean S, two rows at start | Passed | Passed | Both traversed the one-row section, reacquired the second row and finished beyond 88 m. |
 | Gapped regular S, one row at restart | Passed | Stopped at handoff | Legacy reached 88.16 m. The updated controller first requested a stop at 40.02 m and came to rest at 40.19 m. |
 | Gapped ±8 cm S, two rows at start | Stopped | Stopped | Both reached 29.17 m. The one-sided chain lost support. |
@@ -305,7 +305,7 @@ To repeat the regular one-sided restart from 28 m, run this command from `robot_
 ```bash
 autonomy/run.py --course variable-s-regular --cone-layout missing --start-station-m 28 \
   --offset-mode fixed --camera-model d455 --odometry vio --vio-motion screened \
-  --plant limited --fps 30 --speed-m-s 1 --frames 1920 --record-stereo
+  --plant limited --fps 30 --speed-m-per-s 1 --frames 1920 --record-stereo
 ```
 
 The gapped ±8 cm S-bend gives a reproducible example of how placement affects one-sided planning. Both cars first requested a stop at station 29.00 m. At the previous capture, cones 027, 028 and 029 still formed a usable row. Cone 027 had now been unseen for 0.867 s, past the 0.85 s limit for chaining. Cone 030 was one of the omitted cones. The next visible cone, 031, lay 2.33 m ahead of 029, past the 1.80 m link limit. With no qualifying three-cone chain, the planner stopped before evaluating an offset path. Both drives had valid motion and coasted to station 29.17 m. [Boundary chain and eligibility checks](../../../autonomy/policy.py)

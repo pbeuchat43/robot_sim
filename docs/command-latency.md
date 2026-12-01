@@ -36,7 +36,7 @@ From the configured `robot_sim` checkout, this runs one delayed lap with the cal
 
 ```bash
 ./autonomy/run.py --course circuit --camera-model d455 --odometry vio --fps 30 \
-    --plant limited --adaptive --speed-m-s 2.5 --command-delay-ms 50
+    --plant limited --adaptive --speed-m-per-s 2.5 --command-delay-ms 50
 ```
 
 For the full comparison, choose a new index filename. The driver runs the matched trials serially on one GPU. The index points to the raw records in `.local/runs/`. The comparison checks driving source and asset hashes, engine, camera profile and settings before computing the differences.

@@ -10,8 +10,8 @@ from summarize_camera_trials import CourseLocation, cadence, departure_details, 
 def row(seq, valid=True, speed=.5, policy="supported_gate_path"):
     return dict(sequence=seq, acquisition_ns=seq*40_000_000, command_age_ms=15.,
                 simulation_time_s=(seq-1)/30, truth_xy_yaw=[.1*seq, 0., 0.], observations=[[1., .5]],
-                command=dict(speed_m_s=speed, steering_rad=0.), detector_matched=True, input_fresh=True, detections=1,
-                policy=dict(reason=policy, speed_m_s=speed), vo=dict(valid=valid, reason="tracked" if valid else "tracking_lost"))
+                command=dict(speed_m_per_s=speed, steering_rad=0.), detector_matched=True, input_fresh=True, detections=1,
+                policy=dict(reason=policy, speed_m_per_s=speed), vo=dict(valid=valid, reason="tracked" if valid else "tracking_lost"))
 
 
 class CameraTrialSummary(unittest.TestCase):

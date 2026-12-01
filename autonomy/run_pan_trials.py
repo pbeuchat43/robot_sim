@@ -8,6 +8,8 @@ from pathlib import Path
 import subprocess
 import sys
 
+from recorded_schema import decode_record
+
 from pan_policy import PAN_RULES as RULES
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,7 +32,7 @@ def drive(job, output, domain):
         return
     cli = ["autonomy/run.py", "--course", course, "--camera-model", "d455",
            "--plant", "limited", "--odometry", "vio", "--vio-motion", "screened",
-           "--fps", "30", "--speed-m-s", "1", "--cone-layout", "missing",
+           "--fps", "30", "--speed-m-per-s", "1", "--cone-layout", "missing",
            "--offset-mode", offset_mode, "--start-station-m", str(station), "--initial-y-m", str(offset),
            "--pan-rule", rule, "--frames", str(frames), "--timeout", str(max(400, int(.25*frames)+240)), *flags]
     log = output / f"{name}.log"
@@ -40,7 +42,7 @@ def drive(job, output, domain):
                                 stdout=stream, stderr=subprocess.STDOUT)
     lines = log.read_text().splitlines()
     run = Path(next(line.removeprefix("Run directory: ") for line in lines if line.startswith("Run directory: ")))
-    report = json.loads((run / "verification.json").read_text())
+    report = decode_record((run / "verification.json").read_text())
     if result.returncode not in (0, 1) or report.get("error") or report.get("frames") != frames:
         raise RuntimeError(f"{name} failed to record its drive: {run}, {report.get('error')}")
     metadata = dict(case=case, rule=rule, repeat=repeat, run=str(run.relative_to(ROOT)), arguments=cli)

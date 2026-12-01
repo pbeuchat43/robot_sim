@@ -1,7 +1,8 @@
 """Independent check of exposure angle and chassis yaw rate from issued pan commands."""
 from bisect import bisect_right
-import json
 import math
+
+from recorded_schema import decode_record
 
 from pan_servo import recorded_pan_enabled
 from policy_parameters import PARAMS
@@ -54,7 +55,7 @@ def check_pan_inputs(rows, config, fps, truth_path=None):
             if len(corrected) != len(row["imu_samples"]):
                 raise ValueError("chassis gyro sample count differs from the raw housing sensor")
             def yaw(sample):
-                return sum(a*b for a,b in zip(neutral_axis, sample["angular_velocity_rad_s"]))
+                return sum(a*b for a,b in zip(neutral_axis, sample["angular_velocity_rad_per_s"]))
             for raw, chassis in zip(row["imu_samples"], corrected):
                 t = raw["timestamp_ns"]
                 if t != chassis["timestamp_ns"]:
@@ -75,6 +76,6 @@ def check_pan_inputs(rows, config, fps, truth_path=None):
         if enabled:
             with truth_path.open() as stream:
                 for row, line in zip(rows, stream, strict=True):
-                    renderer_angle_error(row, json.loads(line), delay)
+                    renderer_angle_error(row, decode_record(line), delay)
             evidence["renderer_exposures"] = len(rows)
     return evidence

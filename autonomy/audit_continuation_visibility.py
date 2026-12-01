@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 import re
 
+from recorded_schema import decode_record
+
 import numpy as np
 
 from variable_s import ROOT, course_archive
@@ -17,29 +19,29 @@ def rotation(yaw):
 
 
 def audit(run, mesh):
-    settings = json.loads((run/'setup.json').read_text())['settings']
+    settings = decode_record((run/'setup.json').read_text())['settings']
     course = settings['course']
     if not course.startswith('double-turnaround-'):
         raise ValueError('This diagnostic uses the double-turnaround shuttle survey')
     placement = course_archive(course, settings['cone_layout'])['placements'][course.rsplit('-', 1)[1]]
     cones = placement['cones']
     with (run/'pan-truth.jsonl').open() as stream:
-        shaft = {r['sequence']: r['pan_angle_rad'] for r in map(json.loads, stream)}
+        shaft = {r['sequence']: r['pan_angle_rad'] for r in map(decode_record, stream)}
     episodes, episode = [], []
     with (run/'frames.jsonl').open() as stream:
-        for row in map(json.loads, stream):
+        for row in map(decode_record, stream):
             if row['sequence'] == 1:
                 rgb = row['camera_calibration']['rgb']
             if row['policy']['path_mode'] == 'path_continuation':
                 episode.append(row)
             elif episode:
                 if row['policy']['state'] == 'stopped':
-                    tracks = {t['id']:t for t in row['policy']['tracks']}
+                    cone_estimates = {t['cone_id']:t for t in row['policy']['cone_estimates']}
                     for i in episode[-1]['policy']['continuation_current_ids']:
-                        if i not in tracks or tracks[i]['unseen_s'] == 0.:
+                        if i not in cone_estimates or cone_estimates[i]['unseen_s'] == 0.:
                             continue
                         center = np.array(row['truth_xy_yaw'][:2])
-                        estimated = center + rotation(row['truth_xy_yaw'][2]) @ tracks[i]['xy']
+                        estimated = center + rotation(row['truth_xy_yaw'][2]) @ cone_estimates[i]['xy']
                         cone = min(cones, key=lambda c: np.linalg.norm(c['xy']-estimated))
                         captures = []
                         for capture in [*episode,row]:
@@ -54,10 +56,10 @@ def audit(run, mesh):
                             if np.any(optical[:, 2] <= 0):
                                 raise ValueError('Cone intersects the RGB camera plane')
                             u = rgb['fx']*optical[:, 0]/optical[:, 2] + rgb['cx']
-                            track = next(t for t in capture['policy']['tracks'] if t['id'] == i)
-                            captures.append(dict(sequence=capture['sequence'], seen=track['unseen_s']==0.,
+                            cone_estimate = next(t for t in capture['policy']['cone_estimates'] if t['cone_id'] == i)
+                            captures.append(dict(sequence=capture['sequence'], seen=cone_estimate['unseen_s']==0.,
                                                  u_min_px=float(u.min()), u_max_px=float(u.max())))
-                        episodes.append(dict(track_id=i, row=cone['row'], cone_index=cone['index'],
+                        episodes.append(dict(cone_id=i, row=cone['row'], cone_index=cone['index'],
                                              survey_match_distance_m=float(np.linalg.norm(cone['xy']-estimated)),
                                              captures=captures))
                 episode = []

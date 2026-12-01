@@ -17,7 +17,7 @@ from render_drive import (BASELINE_M, FRAMES, HEIGHT, ROBOT, WIDTH, add_imu, cap
                           make_scene, mono8, place, run_headless, send_capture, stream_header)
 from courses import COURSE_NAMES
 from manual_dynamics import MotionState, corner_accel_limit, sample_imu, step_motion
-from manual_ipc import DEFAULT_GRIP, MAX_SPEED_M_S, MAX_STEERING_RAD
+from manual_ipc import DEFAULT_GRIP, MAX_SPEED_M_PER_S, MAX_STEERING_RAD
 from pace_car import PaceCar
 from plant import Pose
 import imu
@@ -28,11 +28,11 @@ COMMAND_LIFETIME_NS = 250_000_000
 @dataclass(frozen=True)
 class Command:
     stamp_ns: int
-    speed_m_s: float
+    speed_m_per_s: float
     steering_rad: float
     grip: float = DEFAULT_GRIP
-    pace_speed_m_s: float = MAX_SPEED_M_S
-    pace_corner_accel_m_s2: float = corner_accel_limit(DEFAULT_GRIP)
+    pace_speed_m_per_s: float = MAX_SPEED_M_PER_S
+    pace_corner_accel_m_per_s2: float = corner_accel_limit(DEFAULT_GRIP)
     reset_car_id: int = 0
     reset_pace_id: int = 0
     pace_enabled: bool | None = None
@@ -42,18 +42,18 @@ class Command:
 def read_command(path):
     try:
         data = json.loads(path.read_bytes())
-        stamp, speed, steering = (data[k] for k in ("stamp_ns", "speed_m_s", "steering_rad"))
+        stamp, speed, steering = (data[k] for k in ("stamp_ns", "speed_m_per_s", "steering_rad"))
         grip = data.get("grip", DEFAULT_GRIP)
         if (type(stamp) is not int or type(speed) not in (int, float) or type(steering) not in (int, float)
                 or type(grip) not in (int, float) or not 0 <= grip <= 1
-                or stamp <= 0 or not 0 <= speed <= MAX_SPEED_M_S or not abs(steering) <= MAX_STEERING_RAD):
+                or stamp <= 0 or not 0 <= speed <= MAX_SPEED_M_PER_S or not abs(steering) <= MAX_STEERING_RAD):
             return None
-        pace_speed = data.get("pace_speed_m_s", MAX_SPEED_M_S)
-        if type(pace_speed) not in (int, float) or not 0 <= pace_speed <= MAX_SPEED_M_S:
+        pace_speed = data.get("pace_speed_m_per_s", MAX_SPEED_M_PER_S)
+        if type(pace_speed) not in (int, float) or not 0 <= pace_speed <= MAX_SPEED_M_PER_S:
             return None
         corner_accel = corner_accel_limit(grip)
-        if "pace_corner_accel_m_s2" in data:
-            setting = data["pace_corner_accel_m_s2"]
+        if "pace_corner_accel_m_per_s2" in data:
+            setting = data["pace_corner_accel_m_per_s2"]
             if setting is None:
                 corner_accel = math.inf
             elif type(setting) in (int, float) and 0 < setting < math.inf:
@@ -96,7 +96,7 @@ class WallVehicle:
         dt = (end_ns - self.last_ns) / 1e9
         self.pose, self.actuators = step_motion(self.pose, self.actuators, speed, steering, dt, self.command.grip, trace)
         if self.pace_started:
-            self.pace.advance(dt, self.command.pace_speed_m_s, self.command.pace_corner_accel_m_s2)
+            self.pace.advance(dt, self.command.pace_speed_m_per_s, self.command.pace_corner_accel_m_per_s2)
         if self.sensor:
             self.samples.extend(sample_imu(self.sensor, trace, self.stereo_stamp(self.last_ns),
                                            self.stereo_stamp(end_ns)))
@@ -104,7 +104,7 @@ class WallVehicle:
 
     def advance(self, now):
         expiry = self.command.stamp_ns + COMMAND_LIFETIME_NS
-        self.step_until(min(expiry, now), self.command.speed_m_s, self.command.steering_rad)
+        self.step_until(min(expiry, now), self.command.speed_m_per_s, self.command.steering_rad)
         self.step_until(now, 0., 0.)
 
     def apply(self, now, command):
@@ -113,12 +113,12 @@ class WallVehicle:
             if now < command.stamp_ns + COMMAND_LIFETIME_NS:
                 self.apply_controls(command)
             if self.driver_wait_release:
-                command = replace(command, speed_m_s=0., steering_rad=0.)
+                command = replace(command, speed_m_per_s=0., steering_rad=0.)
             self.command = command
         self.advance(now)
 
     def apply_controls(self, command):
-        held = command.speed_m_s > 0 if command.throttle_pressed is None else command.throttle_pressed
+        held = command.speed_m_per_s > 0 if command.throttle_pressed is None else command.throttle_pressed
         if not held:
             self.driver_wait_release = self.pace_wait_release = False
         home = command.reset_car_id > self.reset_car_id
@@ -139,7 +139,7 @@ class WallVehicle:
             self.pace.reset_ahead(self.pose)
             self.pace_started = False
             self.pace_wait_release = held
-        elif held and not self.pace_wait_release and command.speed_m_s > 0:
+        elif held and not self.pace_wait_release and command.speed_m_per_s > 0:
             self.pace_started = True
 
     def take_samples(self):
@@ -154,15 +154,15 @@ class WallVehicle:
             return None, reference
         pace = self.pace
         pose = pace.pose
-        limit = self.command.pace_corner_accel_m_s2
+        limit = self.command.pace_corner_accel_m_per_s2
         dx, dy = pose.x-self.pose.x, pose.y-self.pose.y
         c,s = math.cos(self.pose.yaw), math.sin(self.pose.yaw)
         reference["pace_reference"] = dict(xy=[c*dx+s*dy, -s*dx+c*dy],
                                            yaw_rad=math.remainder(pose.yaw-self.pose.yaw, math.tau))
         return pose, dict(**reference, pace_x_m=pose.x, pace_y_m=pose.y, pace_yaw_rad=pose.yaw,
-                          pace_speed_m_s=pace.speed_m_s, pace_station_m=pace.station_m, pace_distance_m=pace.distance_m,
-                          pace_max_speed_m_s=self.command.pace_speed_m_s,
-                          pace_corner_accel_m_s2=None if math.isinf(limit) else limit)
+                          pace_speed_m_per_s=pace.speed_m_per_s, pace_station_m=pace.station_m, pace_distance_m=pace.distance_m,
+                          pace_max_speed_m_per_s=self.command.pace_speed_m_per_s,
+                          pace_corner_accel_m_per_s2=None if math.isinf(limit) else limit)
 
 
 class Driver:
@@ -326,11 +326,11 @@ def stream(app, args):
                 command_fresh = 0 < command.stamp_ns <= acquired < command.stamp_ns + COMMAND_LIFETIME_NS
                 log.write(json.dumps(dict(sequence=sequence, acquisition_ns=acquired,
                           simulation_time_s=elapsed, camera_ready_ns=camera_ready,
-                          x_m=base.x, y_m=base.y, yaw_rad=base.yaw, speed_m_s=state.speed_m_s,
+                          x_m=base.x, y_m=base.y, yaw_rad=base.yaw, speed_m_per_s=state.speed_m_per_s,
                           steering_rad=state.steering_rad, grip=command.grip,
-                          lateral_m_s=state.lateral_m_s, rear_lateral_m_s=state.rear_lateral_m_s,
-                          yaw_rate_rad_s=state.yaw_rate_rad_s, command_stamp_ns=command.stamp_ns,
-                          command_speed_m_s=command.speed_m_s if command_fresh else 0.,
+                          lateral_m_per_s=state.lateral_m_per_s, rear_lateral_m_per_s=state.rear_lateral_m_per_s,
+                          yaw_rate_rad_per_s=state.yaw_rate_rad_per_s, command_stamp_ns=command.stamp_ns,
+                          command_speed_m_per_s=command.speed_m_per_s if command_fresh else 0.,
                           command_steering_rad=command.steering_rad if command_fresh else 0.,
                           imu_sample_count=len(samples), **pace_log)) + "\n")
                 previous_acquisition = acquired

@@ -46,7 +46,7 @@ export CMAKE_BUILD_PARALLEL_LEVEL=${CMAKE_BUILD_PARALLEL_LEVEL:-4}
 export MAKEFLAGS=${MAKEFLAGS:--j$CMAKE_BUILD_PARALLEL_LEVEL}
 ./pixi run --as-is colcon --log-base log build --base-paths \
     vision_msgs/vision_msgs "$workspace/rgbd_camera/rgbd_camera_interfaces" \
-    "$workspace/rgbd_object_detector/rgbd_object_detector_interfaces" \
+    "$workspace/rgbd_object_detector/rgbd_object_detector_interfaces" "$workspace/visual_odometry/visual_odometry_interfaces" \
     --merge-install --cmake-args -DBUILD_TESTING=OFF -DCMAKE_BUILD_TYPE=Release
 
 nvidia="$state/nvidia/usr"

@@ -10,6 +10,10 @@ import hashlib
 from itertools import islice
 import json
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from recorded_schema import decode_record
 
 
 CASES = (
@@ -28,7 +32,7 @@ def export(run, last_capture, output):
     with (run / "frames.jsonl").open("rb") as stream:
         for sequence, line in enumerate(islice(stream, last_capture), start=1):
             source_hash.update(line)
-            row = json.loads(line)
+            row = decode_record(line)
             if row["sequence"] != sequence:
                 raise ValueError(f"Nonconsecutive sequence at {sequence}")
             if sequence == 1:
@@ -37,10 +41,10 @@ def export(run, last_capture, output):
 
             motion = row["motion_used"]
             fresh = (row["detector_matched"] and
-                     motion["screening_start_ns"] - row["acquisition_ns"] <= motion["max_frame_age_ns"])
+                     0 <= motion["screening_start_ns"] - row["acquisition_ns"] <= motion["max_frame_age_ns"])
             if fresh != motion["fresh_cones"]:
                 raise ValueError(f"Inconsistent detector freshness at capture {sequence}")
-            native = select_fields(row["vo"], ("valid", "delta", "reason", "gravity_rig_m_s2"))
+            native = select_fields(row["vo"], ("valid", "delta", "reason", "gravity_rig_m_per_s2"))
             if "native_tracker_restarted" in row["vo"]:
                 native["native_tracker_restarted"] = row["vo"]["native_tracker_restarted"]
             # A fixed camera's native IMU axes already match the neutral mount.
@@ -50,17 +54,17 @@ def export(run, last_capture, output):
                 "sequence": sequence,
                 "exposure_ns": row["stereo_timestamp_ns"],
                 "native": native,
-                "gyro": [select_fields(s, ("timestamp_ns", "angular_velocity_rad_s")) for s in samples],
+                "gyro": [select_fields(s, ("timestamp_ns", "angular_velocity_rad_per_s")) for s in samples],
                 "fresh_cones_xy_m": row["observations"] if fresh else [],
-                "issued_command": select_fields(row["command"], ("speed_m_s", "steering_rad")),
+                "issued_command": select_fields(row["command"], ("speed_m_per_s", "steering_rad")),
                 "reanchor": row["recovery"]["reset_state"],
                 "expected": select_fields(motion, ("valid", "delta", "source", "reason", "rejection_rule",
-                                                   "gravity_first_capture", "latched", "bridge_steps",
+                                                   "first_gravity_sequence", "latched", "bridge_steps",
                                                    "native_confirmations")),
             })
     if len(captures) != last_capture:
         raise ValueError(f"Expected {last_capture} captures from {run.name}")
-    trace = dict(schema_version=1, run=run.name, source_prefix_sha256=source_hash.hexdigest(),
+    trace = dict(schema_version=2, run=run.name, source_prefix_sha256=source_hash.hexdigest(),
                  period_s=period, calibration=calibration, captures=captures)
     data = json.dumps(trace, separators=(",", ":"), allow_nan=False).encode() + b"\n"
     with output.open("wb") as raw, gzip.GzipFile(filename="", fileobj=raw, mode="wb", mtime=0) as stream:

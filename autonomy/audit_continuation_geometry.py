@@ -9,6 +9,8 @@ import json
 import math
 from pathlib import Path
 
+from recorded_schema import decode_record
+
 import numpy as np
 from scipy.spatial import KDTree
 
@@ -21,7 +23,7 @@ from stress_series.shuttle import ShuttleClearance
 def first_row_loss(run):
     previous = None
     with (run / "frames.jsonl").open() as stream:
-        for row in map(json.loads, stream):
+        for row in map(decode_record, stream):
             if (previous and previous["policy"]["path_mode"] == "single_boundary"
                     and row["policy"]["reason"] == "insufficient_forward_corridor"):
                 return previous, row
@@ -59,9 +61,9 @@ def sampled_arc(steer, target, pose, cones, walls):
 
 
 def audit(manifest):
-    run_meta = json.loads(manifest.read_text())
+    run_meta = decode_record(manifest.read_text())
     run = ROOT/run_meta["run"]
-    settings = json.loads((run/"setup.json").read_text())["settings"]
+    settings = decode_record((run/"setup.json").read_text())["settings"]
     if (settings["course"],settings["cone_layout"]) != ("double-turnaround-j08","smooth-outer"):
         raise ValueError(f"The J08 smooth-outer shuttle survey does not match {run}")
     source,current = first_row_loss(run)
@@ -75,8 +77,8 @@ def audit(manifest):
     transported = (np.asarray(p["path"][1:])-delta[:2]) @ trans
     first = next(i for i,v in enumerate(transported) if v[0]>REAR_X)
     path = np.vstack((rear,transported[first:]))
-    tracks = {t["id"]:t for t in current["policy"]["tracks"]}
-    previous = {t["id"]:t for t in p["tracks"]}
+    cone_estimates = {t["cone_id"]:t for t in current["policy"]["cone_estimates"]}
+    previous = {t["cone_id"]:t for t in p["cone_estimates"]}
     pose = np.array(current["truth_xy_yaw"])
     records = course_archive(settings["course"],settings["cone_layout"])
     placement = records["placements"]["j08"]
@@ -84,20 +86,20 @@ def audit(manifest):
     tree = KDTree(cones)
     walls = ShuttleClearance(placement["cones"],records["geometry"],wall_records=placement.get("wall_cones"))
     observed, surveyed = [], []
-    for i in p["boundary_track_ids"]:
-        old,now = previous[i],tracks[i]
+    for i in p["boundary_cone_ids"]:
+        old,now = previous[i],cone_estimates[i]
         predicted = (np.asarray(old["xy"])-delta[:2]) @ trans
         raw = np.asarray(current["observations"])
         nearest = np.linalg.norm(raw-predicted,axis=1).min() if len(raw) else None
-        observed.append(dict(id=i,hits=now["hits"],old_unseen_s=old["unseen_s"],unseen_s=now["unseen_s"],
+        observed.append(dict(cone_id=i,observation_count=now["observation_count"],old_unseen_s=old["unseen_s"],unseen_s=now["unseen_s"],
                              principal_sigma_m=math.sqrt(np.linalg.eigvalsh(now["covariance"])[-1]),
                              min_distance_to_current_observation_m=nearest))
         landmark = np.asarray(now["xy"]) @ rotation(pose[2]).T + pose[:2]
         ds,idx = tree.query(landmark,k=2)
         cone = placement["cones"][int(idx[0])]
-        surveyed.append(dict(id=i,row=cone["row"],index=cone["index"],
+        surveyed.append(dict(cone_id=i,row=cone["row"],index=cone["index"],
                              nearest_residual_m=ds[0],runner_up_residual_m=ds[1]))
-    positions = np.array([t["xy"] for t in tracks.values()])
+    positions = np.array([t["xy"] for t in cone_estimates.values()])
     steer,target = preferred_pursuit(path,current["policy"]["preferred_lookahead_m"])
     if target is None:
         raise ValueError("No target on the transported previous path")
@@ -107,7 +109,7 @@ def audit(manifest):
                     selected_ego_delta=delta.tolist(),support=observed,transported_path=path.tolist(),
                     endpoint_radius_m=math.dist(rear,path[-1]),
                     path_length_m=np.linalg.norm(np.diff(path,axis=0),axis=1).sum(),
-                    min_centerline_to_tracked_cone_m=minimum_cone_distance(path,positions),
+                    min_centerline_to_cone_estimate_m=minimum_cone_distance(path,positions),
                     footprint_clear_on_arc_to_target=clear_pursuit_arc(steer,arc["rear_arc_m"],positions)),
                 survey_only=dict(support=surveyed,hypothetical_arc_from_capture=arc))
 

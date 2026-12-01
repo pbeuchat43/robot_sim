@@ -43,7 +43,7 @@ class StereoCapture(unittest.TestCase):
         row = dict(sequence=1,camera_calibration=cal,imu_calibration={},imu_samples=[],
                    stereo_timestamp_ns=0,truth_xy_yaw=[0.,0.,0.])
         vo = MagicMock()
-        vo.return_value.update.return_value = dict(valid=False,gravity_rig_m_s2=None)
+        vo.return_value.update.return_value = dict(valid=False,gravity_rig_m_per_s2=None)
         with TemporaryDirectory() as temp, patch.dict("sys.modules", {"odometry":SimpleNamespace(StereoVO=vo)}):
             folder = Path(temp)
             (folder/"stereo").mkdir()
@@ -65,8 +65,8 @@ class StereoCapture(unittest.TestCase):
         rig = dict(left=eye,right=eye,baseline_m=.1,base_from_left=[],left_from_right=[])
         vo = MagicMock()
         vo.return_value.update.side_effect = [
-            dict(valid=False,gravity_rig_m_s2=None),
-            dict(valid=True,gravity_rig_m_s2=None,delta=[.03,0.,0.])]
+            dict(valid=False,gravity_rig_m_per_s2=None),
+            dict(valid=True,gravity_rig_m_per_s2=None,delta=[.03,0.,0.])]
         rows = [dict(sequence=i+1,camera_calibration=rig,imu_calibration={},imu_samples=[],
                      stereo_timestamp_ns=i*33_333_333,truth_xy_yaw=[i*.03,0.,0.]) for i in range(2)]
         with TemporaryDirectory() as temp, patch.dict("sys.modules", {"odometry":SimpleNamespace(StereoVO=vo)}):
@@ -88,7 +88,7 @@ class StereoCapture(unittest.TestCase):
             for row, matrix in zip(rows,[np.eye(4).tolist(),extrinsic]):
                 row.update(pan={"base_from_left":matrix}, imu_samples=["native"], chassis_imu_samples=["chassis"])
             (folder/"frames.jsonl").write_text("".join(json.dumps(row)+"\n" for row in rows))
-            vo.return_value.update.side_effect = [dict(valid=False,gravity_rig_m_s2=None)]*2
+            vo.return_value.update.side_effect = [dict(valid=False,gravity_rig_m_per_s2=None)]*2
             replay(folder)
             last = vo.return_value.update.call_args
             self.assertEqual(last.args[3],["native"])

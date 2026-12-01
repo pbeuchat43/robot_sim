@@ -14,7 +14,7 @@ def put(path, data):
 def make_run(folder, delay_ms):
     folder.mkdir()
     settings = dict(course="bend", fps=30, frames=4, camera_model="generic", plant="limited",
-                    speed_m_s=1.5, adaptive=False, odometry="vio", initial_y_m=0,
+                    speed_m_per_s=1.5, adaptive=False, odometry="vio", initial_y_m=0,
                     initial_yaw_deg=0, command_delay_ms=delay_ms)
     put(folder / "setup.json", dict(settings=settings, isaac_version="6.2.0",
         effective_imu_profile_sha256="imu-profile", engine={"engine_sha256":"engine"},
@@ -24,13 +24,13 @@ def make_run(folder, delay_ms):
     for i, offset in enumerate((0., .1, .2, .4), 1):
         t = round((i-1)*1e9/30)
         command = dict(source_sequence=i, capture_sim_ns=t, apply_sim_ns=t+delay_ms*1_000_000,
-                       speed_m_s=1.5 if i > 1 else 0., steering_rad=0.)
+                       speed_m_per_s=1.5 if i > 1 else 0., steering_rad=0.)
         applied = [event for event in events if round((i-2)*1e9/30) <= event["apply_sim_ns"] < t]
         events.append(command)
         rows.append(dict(sequence=i, simulation_time_s=(i-1)/30, truth_xy_yaw=[0., offset, 0.],
                          acquisition_ns=i*50_000_000, timing={"command_sent_ns":i*50_000_000+42_000_000},
-                         command={"speed_m_s": command["speed_m_s"]}, applied_commands=applied,
-                         plant={"speed_m_s":(i-1)*.5},
+                         command={"speed_m_per_s": command["speed_m_per_s"]}, applied_commands=applied,
+                         plant={"speed_m_per_s":(i-1)*.5},
                          detector_matched=i!=3, vo={"valid":i>1}, input_fresh=i!=3))
     total = sum(len(r["applied_commands"]) for r in rows)
     (folder/"frames.jsonl").write_text("".join(json.dumps(r)+"\n" for r in rows))
@@ -59,7 +59,7 @@ class CompareCommandLatency(unittest.TestCase):
         first = trial["applications"]["first_applications"][0]
         self.assertEqual((first["source_sequence"],first["reported_at_sequence"],first["apply_sim_ns"]), (1,3,50_000_000))
         self.assertEqual(trial["zero_target_frames"], 1)
-        self.assertAlmostEqual(trial["first_capture_at_1_m_s_s"],2/30)
+        self.assertAlmostEqual(trial["first_capture_at_1_m_per_s_s"],2/30)
         self.assertAlmostEqual(trial["host_capture_hz"],20.)
         self.assertAlmostEqual(trial["host_capture_to_command_p95_ms"],42.)
         self.assertEqual(trial["zero_target_frames_after_first_drive"], 0)
@@ -72,10 +72,10 @@ class CompareCommandLatency(unittest.TestCase):
             make_run(root/"b",50)
             path = root/"b"/"setup.json"
             settings = json.loads(path.read_text())
-            settings["settings"]["speed_m_s"] = 2.
+            settings["settings"]["speed_m_per_s"] = 2.
             settings["engine"]["engine_sha256"] = "other"
             put(path,settings)
-            with self.assertRaisesRegex(ValueError,"speed_m_s"):
+            with self.assertRaisesRegex(ValueError,"speed_m_per_s"):
                 comparison.compare_pair(root/"a",root/"b")
 
     def test_reject_incomplete_evidence(self):

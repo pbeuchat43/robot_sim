@@ -11,9 +11,11 @@ import sys
 
 import numpy as np
 import closed_loop as course
+from recorded_schema import decode_record
 from split_score import Scene, world_points
 from split_loop import load_policy, source_bytes
 from plant import Pose
+from _installed_policy import package_directory
 from motion_filter import MotionFilter
 
 HERE=Path(__file__).resolve().parent
@@ -27,10 +29,10 @@ class Endpoints:
         self.captures=0
 
     def observe(self, scene, decision, pose):
-        gates=decision['gate_track_ids'] if decision['state']=='driving' else []
+        gates=decision['gate_cone_ids'] if decision['state']=='driving' else []
         if not gates:
             return
-        pts={t['id']:t['xy'] for t in decision['tracks']}
+        pts={t['cone_id']:t['xy'] for t in decision['cone_estimates']}
         world=world_points([pts[i] for gate in gates for i in gate],pose)
         ds,ix=scene.tree.query(world)
         _,margin=np.sort(np.column_stack([tree.query(world)[0] for tree in scene.row_trees]),axis=1)[:,:2].T
@@ -51,19 +53,19 @@ class Endpoints:
 def run_case(job):
     key,record,policy_file=job
     folder=ROOT/record['run']
-    setup=json.loads((folder/'setup.json').read_text())
+    setup=decode_record((folder/'setup.json').read_text())
     cfg=setup['settings']
-    policy=load_policy(policy_file)(speed_m_s=cfg['speed_m_s'],adaptive=cfg['adaptive'],offset_mode=cfg['offset_mode'])
+    policy=load_policy(policy_file)(speed_m_per_s=cfg['speed_m_per_s'],adaptive=cfg['adaptive'],offset_mode=cfg['offset_mode'])
     scene=Scene(cfg['course'].split('-')[-1],record['result']['orientation'],.15,.05)
     raw,filtered=Endpoints(),Endpoints()
     states=Counter(); events=[]
     filter_=None
-    last=dict(speed_m_s=0.,steering_rad=0.)
+    last=dict(speed_m_per_s=0.,steering_rad=0.)
     previous_pose=None
     buckets={k:[] for k in ('all','turn','braking')}
     prior_speed=0.
     for line in (folder/'frames.jsonl').open():
-        row=json.loads(line);dt=1/cfg['fps']
+        row=decode_record(line);dt=1/cfg['fps']
         filter_=filter_ or MotionFilter(dt,row['imu_calibration'])
         v=row['vo']
         samples=row.get('chassis_imu_samples',row['imu_samples'])
@@ -81,12 +83,12 @@ def run_case(job):
             sample=[math.dist(x[:2],truth[:2]) for x in (v['delta'],used['delta'])]+[abs(x[2]-truth[2]) for x in (v['delta'],used['delta'])]
             buckets['all'].append(sample)
             if abs(truth[2])/dt>.25:buckets['turn'].append(sample)
-            if (row['plant']['speed_m_s']-prior_speed)/dt<-.5:buckets['braking'].append(sample)
+            if (row['plant']['speed_m_per_s']-prior_speed)/dt<-.5:buckets['braking'].append(sample)
             if used['source']!='native':
                 events.append(dict(sequence=row['sequence'],reason=used['reason'],gyro_yaw=used['delta'][2],pairs=len(used['cone_pairs']),
                                    raw_error_m=sample[0],delivered_error_m=sample[1]))
         previous_pose=pose
-        prior_speed=row['plant']['speed_m_s']
+        prior_speed=row['plant']['speed_m_per_s']
     def stats(vals):
         if not vals:return dict(frames=0)
         v=np.asarray(vals)
@@ -105,7 +107,7 @@ def main():
     p.add_argument('--output',type=Path,default=HERE/'split-motion-replay.json')
     args=p.parse_args()
     manifest=HERE/'split-stereo-imu-results.json'
-    data=json.loads(manifest.read_text())
+    data=decode_record(manifest.read_text())
     policy_bytes=source_bytes(args.policy_file)
     digest=hashlib.sha256(policy_bytes).hexdigest()
     if digest!=data['final_policy_sha256']:
@@ -116,7 +118,7 @@ def main():
     report=dict(method='Replay of recorded raw inputs and previous issued commands on a fixed trajectory; no steering feedback into the recorded poses. Ground truth is read only by the endpoint and maneuver evaluators.',
                 turn='absolute true yaw rate > 0.25 rad/s',braking='realized speed derivative < -0.5 m/s^2',
                 source_manifest_sha256=course.digest(manifest),policy_sha256=digest,
-                filter_sha256=course.digest(ROOT/'autonomy/motion_filter.py'),replay_sha256=course.digest(Path(__file__)),cases=results)
+                filter_sha256=course.digest(package_directory()/'motion_filter.py'),replay_sha256=course.digest(Path(__file__)),cases=results)
     args.output.write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
     for k,v in results.items():print(k,v['before']['unmatched_gates'],v['after']['unmatched_gates'],round(v['after']['max_error_m'],3))
 if __name__=='__main__':main()

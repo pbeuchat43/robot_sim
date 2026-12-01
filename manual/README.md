@@ -28,12 +28,12 @@ The orange RC truck waits 2 m ahead until you first apply throttle. It then driv
 
 | Driving-window control | What happens |
 | --- | --- |
-| **Reset to start** | Your car returns to the grid at rest. If the pace car is enabled, it waits 2 m ahead. The camera keeps streaming while VIO and the cone tracker reacquire at the new pose. |
+| **Reset to start** | Your car returns to the grid at rest. If the pace car is enabled, it waits 2 m ahead. The camera keeps streaming while VIO and the cone estimator reacquire at the new pose. |
 | **Reset pace car** | Your car keeps driving. The pace car parks 2 m farther along the centerline from the point nearest your current position. On the open S-bend it can park at the finish. |
 | **Pace car** | Uncheck to remove the car from the scene. Check to add it ahead, ready for a new chase. You can also launch with `./manual/run.py --no-pace-car` and add it later. |
 | **Show pace car on cone views** | Draw an orange arrow at the pace car's simulated position and heading in both raw and filtered cone views. The legend shows its distance, including when it is off the plot. The overlay starts off. |
 
-After a reset or after adding the pace car, release and reapply the throttle if you were already holding it. The reference arrow uses the exact capture displayed on screen. Blue dots and the cone count continue to come from the detector or Kalman tracker.
+After a reset or after adding the pace car, release and reapply the throttle if you were already holding it. The reference arrow uses the exact capture displayed on screen. Blue dots and the cone count continue to come from the detector or cone estimator.
 
 In a 630-frame test on the RTX 4090, resetting the pace car at a manual speed of 1.25 m/s parked it while the driver continued moving. After a reset to the start, the filtered view had ten cones again on the third capture. All 1,260 raw and filtered packets carried the pace-car position and heading for their own capture, or an empty reference while the car was removed. [Recorded control test](../.local/runs/manual-20261130T011632Z-zdhhuejy/reset-overlay-check.json)
 
@@ -62,9 +62,9 @@ In a repeatable straight-line test from 5 m/s, full braking took **12.50 m at 0%
 
 1. **Camera** shows the actual left-eye RGB image from the generic 640 × 480 stereo rig, mounted at the measured camera position on the Slash.
 2. **Raw cones** shows the pinned TensorRT detector's blue-cone positions from this RGB-D capture, projected into the car frame. An empty detection batch clears the plot.
-3. **Filtered cones** uses the same measurements plus native stereo-inertial cuVSLAM motion from the stereo pair and simulated 240 Hz IMU. The existing per-cone Kalman filters predict positions as the car moves, associate detections, and update estimates. A cone appears after two associated observations. A filled marker includes a measurement from this frame. A hollow marker is a prediction for a previously confirmed cone. An unusable VIO update clears the tracks. A numerically invalid pose or physically implausible motion estimate restarts native tracking. The motion check allows for the elapsed time between exposures. The display reports VIO loss and resumes drawing as soon as it has fresh confirmed tracks. View **2** continues to show raw detections during recovery.
+3. **Filtered cones** uses the same measurements plus native stereo-inertial cuVSLAM motion from the stereo pair and simulated 240 Hz IMU. The existing per-cone Kalman filters predict positions as the car moves, associate detections, and update estimates. A cone appears after two associated observations. A filled marker includes a measurement from this frame. A hollow marker is a prediction for a previously confirmed cone. An unusable VIO update clears the cone estimates. A numerically invalid pose or physically implausible motion estimate restarts native tracking. The motion check allows for the elapsed time between exposures. The display reports VIO loss and resumes drawing as soon as it has fresh confirmed cone estimates. View **2** continues to show raw detections during recovery.
 
-Both cone plots use the same scale. Forward is up, the car's left is left, and grid lines are one metre apart. The HUD gives the age of the displayed capture. Starting in the default configuration keeps the tracker running as you switch views. Rendering or detection delays can delay a new observation while the wall-clock vehicle continues moving under the current input.
+Both cone plots use the same scale. Forward is up, the car's left is left, and grid lines are one metre apart. The HUD gives the age of the displayed capture. Starting in the default configuration keeps the cone estimator running as you switch views. Rendering or detection delays can delay a new observation while the wall-clock vehicle continues moving under the current input.
 
 In the reported 278 m drive, the detector returned 2,479 results. All 264 frames painted while the filtered view was selected had lost usable motion. To verify recovery on the RTX 4090, we re-rendered the 2,479 recorded chassis poses with their original stereo exposure intervals and regenerated the 240 Hz IMU by interpolating the logged chassis states. The updated pipeline produced 2,446 usable motion estimates, published confirmed or predicted cones on 2,421 captures and finished with 15 cones visible. It recovered from 16 implausible estimates. Among accepted updates, the median frame-to-frame translation error against simulated motion was 1.1 mm and the 95th percentile was 0.24 m. A separate 360-frame run through the normal launcher displayed cones on all 91 filtered frames painted. [Recorded drive](../.local/runs/manual-20261130T001528Z-2kjkj6zp/report.json) · [Re-rendered drive](../.local/runs/manual-20261130T002641Z-l7nyd399/report.json) · [Normal launcher](../.local/runs/manual-20261130T002849Z-5fxy23dh/report.json)
 
@@ -84,13 +84,13 @@ The camera-only configuration renders one RGB image. The raw configuration adds 
 
 Each session prints its directory under `.local/runs/`. The timing report measures unique samples while each view is selected. It includes acquisition-to-availability times and acquisition-to-GTK-after-paint times on the same host monotonic clock. GTK reports a software paint event. Monitor scanout and pixel response require a separate measurement. Full per-frame evidence and, for demo runs, an image from each drawn view remain in the session directory.
 
-To measure how much the raw and filtered points move between consecutive frames for the same stationary cone, run `python3 manual/compare_jitter.py SESSION_DIRECTORY` on a filtered recording. This offline comparison uses the surveyed layout and logged poses only for scoring. Neither is passed to the live detector, VIO or tracker.
+To measure how much the raw and filtered points move between consecutive frames for the same stationary cone, run `python3 manual/compare_jitter.py SESSION_DIRECTORY` on a filtered recording. This offline comparison uses the surveyed layout and logged poses only for scoring. Neither is passed to the live detector, VIO or the cone estimator.
 
 ## Camera alignment during motion
 
 The original recording showed the LiDAR cap jumping vertically by up to 35 pixels. The renderer now waits for the updated chassis and cameras to finish rendering at the same fixed pose before it reads an image. This applies to the camera-only, raw and filtered pipelines. The live input and vehicle motion continue on the workstation clock during a capture.
 
-On the RTX 4090, each pipeline passed 30 moving-pose comparisons against settled reference images, covering straight motion at 1 and 5 m/s and turns in both directions at 5 m/s. The tracked cap shifted **0 pixels** in all three modes and in the filtered right eye. In both depth modes the measured hood depths agreed with their references. To repeat the moving-pose check, run this command from the repository root.
+On the RTX 4090, each pipeline passed 30 moving-pose comparisons against settled reference images, covering straight motion at 1 and 5 m/s and turns in both directions at 5 m/s. The LiDAR cap shifted **0 pixels** in all three modes and in the filtered right eye. In both depth modes the measured hood depths agreed with their references. To repeat the moving-pose check, run this command from the repository root.
 
 ```bash
 .local/isaac-sim-6.2.0/python.sh manual/check_camera_stability.py --pipeline filtered \

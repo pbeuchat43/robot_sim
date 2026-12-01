@@ -11,7 +11,7 @@ from verify_policy import validate_decision
 
 class SpeedEvaluation(unittest.TestCase):
     def test_limited_replay_matches_motion_and_actuator_state(self):
-        a = {"command":{"speed_m_s":7., "steering_rad":.43}, "truth_xy_yaw":[0.,.12,.2],
+        a = {"command":{"speed_m_per_s":7., "steering_rad":.43}, "truth_xy_yaw":[0.,.12,.2],
              "plant":Actuators(5.,-.05).telemetry("limited"), "simulation_time_s":0.}
         pose,state = step(Pose(*a["truth_xy_yaw"]),Actuators(5.,-.05),7.,.43,1/12,"limited")
         b = {"truth_xy_yaw":[pose.x,pose.y,pose.yaw],"plant":state.telemetry("limited"),"simulation_time_s":1/12}
@@ -26,7 +26,7 @@ class SpeedEvaluation(unittest.TestCase):
                                 "boundary_history","speed_bound","stopped_on_missing_input"),True)
         def row(i,x):
             return {"sequence":i,"simulation_time_s":(i-1)/12,"truth_xy_yaw":[x,0.,0.],
-                    "plant":{"speed_m_s":9.,"steering_rad":0.}, "command":{"speed_m_s":9.,"steering_rad":0.},
+                    "plant":{"speed_m_per_s":9.,"steering_rad":0.}, "command":{"speed_m_per_s":9.,"steering_rad":0.},
                     "policy":{"path_mode":"bilateral_delaunay"}}
         rows = [row(1,-.375),row(2,.375)]
         for r in rows:
@@ -66,14 +66,14 @@ class SpeedEvaluation(unittest.TestCase):
         lookahead = .75+.38*velocity
         cap = velocity+1.5*dt
         row["vo"]["delta"] = [velocity*dt,0.,0.]
-        row["command"]["speed_m_s"] = cap
-        p.update(adaptive=True,cruise_speed_m_s=3.,speed_m_s=cap,control_dt_s=dt,
-                 target=[lookahead-.16,0.],lookahead_m=lookahead,vo_speed_m_s=velocity,
+        row["command"]["speed_m_per_s"] = cap
+        p.update(adaptive=True,cruise_speed_m_per_s=3.,speed_m_per_s=cap,control_dt_s=dt,
+                 target=[lookahead-.16,0.],lookahead_m=lookahead,vo_speed_m_per_s=velocity,
                  path_length_m=1.46,preview_curvature_per_m=0.,pursuit_curvature_per_m=0.,
-                 curve_speed_limit_m_s=math.sqrt(1000),horizon_speed_limit_m_s=math.sqrt(3.2*.91),
-                 accel_speed_limit_m_s=cap)
+                 curve_speed_limit_m_per_s=math.sqrt(1000),horizon_speed_limit_m_per_s=math.sqrt(3.2*.91),
+                 accel_speed_limit_m_per_s=cap)
         self.assertTrue(validate_decision(row,3.,True,dt))
-        p["curve_speed_limit_m_s"]=1.1
+        p["curve_speed_limit_m_per_s"]=1.1
         self.assertFalse(validate_decision(row,3.,True,dt))
 
 

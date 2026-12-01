@@ -36,7 +36,7 @@ class PolicyParameterTests(unittest.TestCase):
     def run_with_profile(self, contents, script):
         self.profile.write_bytes(contents)
         output = subprocess.check_output(
-            [sys.executable, "-c", dedent(script)], text=True, cwd=DEFAULT_FILE.parent,
+            [sys.executable, "-c", dedent(script)], text=True, cwd=Path(__file__).resolve().parent,
             env={**os.environ, PROFILE_ENV: str(self.profile)},
         )
         return json.loads(output)
@@ -56,7 +56,7 @@ class PolicyParameterTests(unittest.TestCase):
         self.assertAlmostEqual(far, math.atan2(0.5, 1.))
 
     def test_explicit_runner_speed_overrides_profile_default(self):
-        speeds = self.run_with_profile(self.setting("modes.cruise_speed_m_s", "0.75"), """
+        speeds = self.run_with_profile(self.setting("modes.cruise_speed_m_per_s", "0.75"), """
             import json
             import sys
             from unittest.mock import patch
@@ -64,10 +64,10 @@ class PolicyParameterTests(unittest.TestCase):
 
             speeds = []
             with patch.object(run, "run_directory"), patch.object(run, "run", return_value={"passed": True}) as drive:
-                for options in ([], ["--speed-m-s", "1.25"]):
+                for options in ([], ["--speed-m-per-s", "1.25"]):
                     with patch.object(sys, "argv", ["run.py", *options]), patch("builtins.print"):
                         assert run.main() == 0
-                    speeds.append(drive.call_args.args[0].speed_m_s)
+                    speeds.append(drive.call_args.args[0].speed_m_per_s)
             print(json.dumps(speeds))
         """)
         self.assertEqual(speeds, [0.75, 1.25])
@@ -83,7 +83,7 @@ class PolicyParameterTests(unittest.TestCase):
                     patch.object(run, "run", return_value={"passed": True}) as drive, patch("builtins.print"):
                 assert run.main() == 0
             args = drive.call_args.args[0]
-            print(json.dumps([args.camera_model, args.odometry, args.vio_motion, args.fps, args.speed_m_s,
+            print(json.dumps([args.camera_model, args.odometry, args.vio_motion, args.fps, args.speed_m_per_s,
                               args.offset_mode, args.pan_rule, args.plant, args.command_delay_ms,
                               args.adaptive, args.auto_recover, run.PARAMS.continuation.enabled,
                               run.PARAMS.pursuit.lookahead_m, run.PARAMS.pan.pursuit_preview_radius_m, args.frames]))
@@ -156,7 +156,7 @@ class PolicyParameterTests(unittest.TestCase):
         for key, bad in (("pan.search_cycles", "-1"), ("pan.search_cycles", "1.5"),
                          ("pan.pursuit_preview_radius_m", "-0.1"), ("pan.pursuit_preview_radius_m", "inf"),
                          ("pan.max_lateral_width_fraction", "0.51"), ("pan.curvature_gain_m2", "-0.1"),
-                         ("pan.command_rate_deg_s", "0")):
+                         ("pan.command_rate_deg_per_s", "0")):
             with self.subTest(key=key), self.assertRaises(ValueError):
                 load_parameters(self.setting(key, bad), self.defaults)
         off = load_parameters(self.setting("pan.search_cycles", "0"), self.defaults)
@@ -169,7 +169,7 @@ class PolicyParameterTests(unittest.TestCase):
         for field in new_fields:
             before = re.sub(rf"^{field} = .*\n", "", before, flags=re.MULTILINE)
         before = before.replace("[pan]\n", "[pan]\nsearch_direction_deadband_deg = 3.0\n"
-                                "search_amplitude_deg = 40.0\nsearch_rate_deg_s = 42.0\n")
+                                "search_amplitude_deg = 40.0\nsearch_rate_deg_per_s = 42.0\n")
         profile = load_parameters(before.encode(), self.defaults)
         self.assertEqual(profile.pan.pursuit_preview_radius_m, 0.)
         self.assertEqual(profile.pan.search_cycles, load_parameters(self.defaults, self.defaults).pan.search_cycles)
@@ -208,7 +208,7 @@ class PolicyParameterTests(unittest.TestCase):
         source = recorded_parameter_file(self.folder, {})
         parameters = load_parameters(source.read_bytes(), self.defaults)
         self.assertEqual((parameters.modes.camera_model, parameters.modes.odometry,
-                          parameters.modes.cruise_speed_m_s, parameters.modes.offset_mode,
+                          parameters.modes.cruise_speed_m_per_s, parameters.modes.offset_mode,
                           parameters.modes.fps, parameters.modes.plant),
                          ("generic", "vo", 0.5, "fixed", 12, "ideal"))
         self.assertNotEqual(source, DEFAULT_FILE)

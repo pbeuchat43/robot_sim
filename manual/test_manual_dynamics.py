@@ -20,7 +20,7 @@ class ManualDynamicsTests(unittest.TestCase):
                 pose, state = step_motion(pose, state, speed, steer, dt, grip)
                 self.assertAlmostEqual(state.front_left_travel_m, pose.x)
                 self.assertAlmostEqual(state.front_right_travel_m, pose.x)
-            self.assertEqual(state.speed_m_s, 0.)
+            self.assertEqual(state.speed_m_per_s, 0.)
             self.assertAlmostEqual(state.steering_rad, .45)
 
     def test_outer_front_tire_rolls_farther_on_a_constant_radius_turn(self):
@@ -57,23 +57,23 @@ class ManualDynamicsTests(unittest.TestCase):
         expected = arc(start, 2.5, curvature)
         actual, state = step_motion(start, MotionState(5., .3), 5., .3, .5, 1.)
         self.assertLess(math.dist((actual.x,actual.y,actual.yaw), (expected.x,expected.y,expected.yaw)),1e-11)
-        self.assertEqual(state.rear_lateral_m_s, 0.)
-        self.assertAlmostEqual(state.yaw_rate_rad_s, 5.*curvature)
+        self.assertEqual(state.rear_lateral_m_per_s, 0.)
+        self.assertAlmostEqual(state.yaw_rate_rad_per_s, 5.*curvature)
 
     def test_low_grip_preserves_world_momentum_and_can_recover_after_turn(self):
         from manual_dynamics import MotionState, step_motion
         start, moving = Pose(0.,0.,0.), MotionState(5.,0.)
         left, state = step_motion(start,moving,5.,.45,.65,0.)
         right, other = step_motion(start,moving,5.,-.45,.65,0.)
-        self.assertGreater(abs(state.rear_lateral_m_s), .1)
+        self.assertGreater(abs(state.rear_lateral_m_per_s), .1)
         self.assertGreater(left.yaw, .1)
         self.assertAlmostEqual(right.y,-left.y)
-        self.assertAlmostEqual(other.yaw_rate_rad_s,-state.yaw_rate_rad_s)
+        self.assertAlmostEqual(other.yaw_rate_rad_per_s,-state.yaw_rate_rad_per_s)
         # Even with the wheel turned, 1 m/s² of total tire force cannot
         # deflect the midpoint more than half a*t² from the original straight.
         self.assertLessEqual(math.hypot(left.x-5.*.65,left.y), .5*.65**2 + 1e-9)
         _,recovered = step_motion(left,state,0.,0.,8.,0.)
-        self.assertEqual((recovered.speed_m_s,recovered.lateral_m_s,recovered.yaw_rate_rad_s), (0.,0.,0.))
+        self.assertEqual((recovered.speed_m_per_s,recovered.lateral_m_per_s,recovered.yaw_rate_rad_per_s), (0.,0.,0.))
 
     def test_straight_braking_and_grip_change_are_dissipative(self):
         from manual_dynamics import MotionState, step_motion
@@ -81,9 +81,9 @@ class ManualDynamicsTests(unittest.TestCase):
         low, slow = step_motion(x0, MotionState(5.,0.),0.,0.,1.,0.)
         nominal, normal = step_motion(x0, MotionState(5.,0.),0.,0.,1.,.5)
         self.assertAlmostEqual(low.x,4.5)
-        self.assertAlmostEqual(slow.speed_m_s,4.)
+        self.assertAlmostEqual(slow.speed_m_per_s,4.)
         self.assertAlmostEqual(nominal.x,3.5)
-        self.assertAlmostEqual(normal.speed_m_s,2.)
+        self.assertAlmostEqual(normal.speed_m_per_s,2.)
         rest,stopped = step_motion(low,slow,0.,0.,6.,1.)
         parked,_ = step_motion(rest,stopped,0.,.45,1.,.5)
         self.assertEqual(parked, rest)
@@ -101,8 +101,8 @@ class ManualDynamicsTests(unittest.TestCase):
         # The model's preceding sample came from stationary preroll. All
         # following samples have both endpoints on the prescribed trajectory.
         for row in samples[1:]:
-            self.assertAlmostEqual(body(row["specific_force_m_s2"])[1], -1., places=7)
-            self.assertEqual(row["angular_velocity_rad_s"],[0.,0.,0.])
+            self.assertAlmostEqual(body(row["specific_force_m_per_s2"])[1], -1., places=7)
+            self.assertEqual(row["angular_velocity_rad_per_s"],[0.,0.,0.])
 
 
 if __name__ == "__main__":

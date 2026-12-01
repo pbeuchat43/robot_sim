@@ -2,12 +2,13 @@
 # Copyright (c) 2026 Paul N. Beuchat. SPDX-License-Identifier: MIT
 """Make a side-by-side course replay from the poses and left-camera samples saved by --record-camera."""
 import argparse
-import json
 import math
 from pathlib import Path
 import shutil
 import subprocess
 import sys
+
+from recorded_schema import decode_record
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 from courses import get_course, legacy_missing_cones
@@ -26,11 +27,11 @@ def course_map(name, cone_layout="authored"):
 
 
 def render(run, output, speedup, first_event=False):
-    setup = json.loads((run / "setup.json").read_text())["settings"]
+    setup = decode_record((run / "setup.json").read_text())["settings"]
     cones, centerline = course_map(setup["course"], setup.get("cone_layout","authored"))
     samples = sorted((run / "camera").glob("*.jpg"))
     if first_event:
-        report = json.loads((run / "verification.json").read_text())
+        report = decode_record((run / "verification.json").read_text())
         events = [report.get("first_departure"), report.get("course_completion", {}).get("lap_crossing")]
         event_times = [event["simulation_time_s"] for event in events if event]
         if not event_times:
@@ -42,7 +43,7 @@ def render(run, output, speedup, first_event=False):
     if len(samples) < 2:
         raise ValueError("Run autonomy/run.py with --record-camera to save camera samples")
     with (run / "frames.jsonl").open() as stream:
-        frames = {f["sequence"]: f for f in map(json.loads, stream)}
+        frames = {f["sequence"]: f for f in map(decode_record, stream)}
     ids = [int(p.stem) for p in samples]
     step = frames[ids[1]]["simulation_time_s"] - frames[ids[0]]["simulation_time_s"]
     points = [(c.x, c.y) for c in cones]
@@ -94,15 +95,15 @@ def render(run, output, speedup, first_event=False):
                 canvas.paste(view, (508+(640-view.width)//2,61+(480-view.height)//2))
             command = frame["command"]
             steer = math.degrees(command["steering_rad"])
-            text = (f"{frame['simulation_time_s']:.1f} s     {command['speed_m_s']:.2f} m/s     "
+            text = (f"{frame['simulation_time_s']:.1f} s     {command['speed_m_per_s']:.2f} m/s     "
                     f"Steering {steer:+.1f}°     {speedup:g}× playback")
             if frame.get("plant", {}).get("mode") == "limited":
-                speed = frame["plant"]["speed_m_s"]
+                speed = frame["plant"]["speed_m_per_s"]
                 pursuit = frame["policy"]
                 lookahead = (f"Lookahead {pursuit['lookahead_m']:.2f} m"
                              if pursuit["target"] is not None else "No pursuit target")
                 draw.text((508,548), f"{frame['simulation_time_s']:.1f} s    Speed {speed:.2f} m/s    "
-                          f"Command {command['speed_m_s']:.2f} m/s", font=regular, fill=ink)
+                          f"Command {command['speed_m_per_s']:.2f} m/s", font=regular, fill=ink)
                 draw.text((508,575), f"{lookahead}    Steering command {steer:+.1f}°    "
                           f"{speedup:g}× playback", font=regular, fill=ink)
             else:

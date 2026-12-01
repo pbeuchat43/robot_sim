@@ -180,7 +180,7 @@ def shuttle_trial(variant,kind,end,offset,mode,source,course,*,adaptive=False,di
     gap_cone_index=cKDTree(fixed.cones) if diagnose_gap else None
 
     def observed_rows(points,base):
-        """Offline survey association for exact geometric observations and tracks."""
+        """Offline survey association for exact geometric observations and cone estimates."""
         if not len(points):
             return {}
         c,s=math.cos(base.yaw),math.sin(base.yaw)
@@ -196,7 +196,7 @@ def shuttle_trial(variant,kind,end,offset,mode,source,course,*,adaptive=False,di
     gap_wall=drive.Reference(row['points'])
     gap_seen=False
     gap_s_min,gap_s_max=math.inf,-math.inf
-    policy=drive.policy_class(source)(speed_m_s=drive.SPEED,adaptive=adaptive,offset_mode=mode)
+    policy=drive.policy_class(source)(speed_m_per_s=drive.SPEED,adaptive=adaptive,offset_mode=mode)
     old=pose
     motors=drive.Actuators()
     traveled=stalled=0.
@@ -216,15 +216,15 @@ def shuttle_trial(variant,kind,end,offset,mode,source,course,*,adaptive=False,di
         elif started and first_stop is None:
             first_stop=dict(frame=frame,distance_m=traveled,reason=command['reason'])
             if diagnose_gap:
-                tracks=command['tracks']
+                cone_estimates=command['cone_estimates']
                 b=PARAMS.boundary
-                fresh=[t['xy'] for t in tracks if t['unseen_s']<=PARAMS.row_evidence.fresh_age_s]
-                row_window=[t['xy'] for t in tracks if t['unseen_s']<=b.max_unseen_s
+                fresh=[t['xy'] for t in cone_estimates if t['unseen_s']<=PARAMS.row_evidence.fresh_age_s]
+                row_window=[t['xy'] for t in cone_estimates if t['unseen_s']<=b.max_unseen_s
                             and b.min_x_m<=t['xy'][0]<=b.max_x_m and abs(t['xy'][1])<b.max_abs_y_m]
                 first_stop.update(visible_by_row=observed_rows(obs,pose),fresh_by_row=observed_rows(fresh,pose),
                                   boundary_window_by_row=observed_rows(row_window,pose))
         old=pose
-        pose,motors,samples,bounds=drive.advance(pose,motors,command['speed_m_s'],command['steering_rad'])
+        pose,motors,samples,bounds=drive.advance(pose,motors,command['speed_m_per_s'],command['steering_rad'])
         centers,dirs,gaps,bounds=drive.clearance_samples(samples,bounds,fixed.cones)
         walls=fixed.wall_distances(centers,dirs)
         straight=chords.wall_distances(centers,dirs)
@@ -258,7 +258,7 @@ def shuttle_trial(variant,kind,end,offset,mode,source,course,*,adaptive=False,di
         if kind=='trunk' and state.round_trip or kind=='bulb' and state.visits:
             outcome='completed' if state.round_trip or state.visits[-1]['legal_return'] else 'wrong_arm_return'
             break
-        stalled=stalled+drive.DT if command['state']=='stopped' and motors.speed_m_s<.001 else 0.
+        stalled=stalled+drive.DT if command['state']=='stopped' and motors.speed_m_per_s<.001 else 0.
         if stalled>=3.-1e-8:
             outcome='stopped'
             break
@@ -328,7 +328,7 @@ def main():
     p.add_argument('mode',choices=('geometry','drive'))
     p.add_argument('--courses',nargs='+',choices=fixtures.PREFIX,default=list(fixtures.PREFIX))
     p.add_argument('--variants',nargs='+',choices=fixtures.JITTER,default=list(fixtures.JITTER))
-    p.add_argument('--policy',type=Path,default=drive.AUTONOMY/'policy.py')
+    p.add_argument('--policy',type=Path,default=drive.policy_source())
     p.add_argument('--jobs',type=int,default=8)
     p.add_argument('--output',type=Path,required=True)
     a=p.parse_args()
@@ -339,7 +339,7 @@ def main():
         modes={'s':list(product(drive.STARTS,('left','right'),MODES)),
                'split':list(product(('authored','mirrored'),split_loop.STARTS,OFFSETS,MODES)),
                'shuttle':[(*start,mode) for start in SHUTTLE_STARTS for mode in MODES]}
-        source=a.policy.resolve()
+        source=drive.policy_source(a.policy)
         with TemporaryDirectory(prefix='stress-verified-policy-') as root:
             if source.suffix=='.gz':
                 snapshot=Path(root)/'policy.py'
@@ -358,7 +358,7 @@ def main():
                  split_gate_scorer_sha256=drive.digest(HERE.parent/'split_score.py'),
                  records=data)
     if a.mode=='drive':
-        results.update(policy_sha256=initial,speed_m_s=drive.SPEED,control_hz=1/drive.DT,
+        results.update(policy_sha256=initial,speed_m_per_s=drive.SPEED,control_hz=1/drive.DT,
                        plant_substeps_per_s=drive.SUBSTEPS_PER_S)
         for k,v in cases:
             rows=[r for r in data if (r['course'],r['variant'])==(k,v)]

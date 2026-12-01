@@ -7,6 +7,8 @@ import json
 import math
 from pathlib import Path
 
+from recorded_schema import decode_record
+
 import numpy as np
 
 from evaluate import replay_steps
@@ -40,13 +42,13 @@ def rollout(row, next_row, previous_command, cfg, hold_s, walls, cones):
     positions, bounds, travel = [pose], [], 0.
     frames = round(hold_s * fps)
     for frame in range(frames + 5 * fps):
-        command = dict(speed_m_s=.2, steering_rad=previous_command["steering_rad"]) if frame < frames else dict(speed_m_s=0., steering_rad=0.)
+        command = dict(speed_m_per_s=.2, steering_rad=previous_command["steering_rad"]) if frame < frames else dict(speed_m_per_s=0., steering_rad=0.)
         sample = dict(truth_xy_yaw=pose, plant=state, command=command)
         for _, pose, speed, steering, ds, curvature in replay_steps(sample, fps, cfg["plant"]):
             positions.append(pose)
             bounds.append(.5 * ds * (1 + geometry.BODY_RADIUS * abs(curvature)))
             travel += ds
-        state = dict(speed_m_s=speed, steering_rad=steering)
+        state = dict(speed_m_per_s=speed, steering_rad=steering)
         if not hold_s and frame == 0 and math.dist(pose, next_row["truth_xy_yaw"]) > 1e-7:
             raise ValueError("Counterfactual stop disagrees with the recorded next pose")
         if frame >= frames and speed == 0:
@@ -64,7 +66,7 @@ def stop_rows(folder, requests):
     with (folder / "frames.jsonl").open() as stream:
         for number, line in enumerate(stream, 1):
             if number in wanted:
-                row = json.loads(line)
+                row = decode_record(line)
                 if number != row["sequence"]:
                     raise ValueError(f"{folder}: missing capture")
                 selected[number] = row
@@ -75,7 +77,7 @@ def stop_rows(folder, requests):
 
 def analyze(record):
     folder = ROOT / record["run"]
-    setup = json.loads((folder / "setup.json").read_text())
+    setup = decode_record((folder / "setup.json").read_text())
     cfg = setup["settings"]
     holds = record["controls"]["stopped_after_driving"]
     result = dict(case=record["case"], mode=record["mode"], repeat=record["repeat"], run=record["run"],
@@ -90,18 +92,18 @@ def analyze(record):
     for hold in holds:
         i = hold["first_sequence"]
         prev, row, after = (selected[k] for k in (i-1, i, i+1))
-        if (prev["command"]["speed_m_s"] <= 0 or row["command"]["speed_m_s"] or
+        if (prev["command"]["speed_m_per_s"] <= 0 or row["command"]["speed_m_per_s"] or
                 row["policy"]["reason"] != "insufficient_forward_corridor" or not row["input_fresh"] or not row["motion_used"]["valid"]):
             raise ValueError(f"{folder}: unexpected onset on capture {i}")
         plan = prev["policy"]
-        selected_ids = set(plan.get("boundary_track_ids", ()))
-        selected_ids.update(k for gate in plan["gate_track_ids"] for k in gate)
-        seen_now = {t["id"] for t in row["policy"]["tracks"] if t["unseen_s"] == 0}
+        selected_ids = set(plan.get("boundary_cone_ids", ()))
+        selected_ids.update(k for gate in plan["gate_cone_ids"] for k in gate)
+        seen_now = {t["cone_id"] for t in row["policy"]["cone_estimates"] if t["unseen_s"] == 0}
         result["events"].append(dict(sequence=i, stopped_captures=hold["captures"],
-            observations=row["policy"]["accepted_observations"], previous_mode=plan["path_mode"],
+            observations=row["policy"]["accepted_observation_count"], previous_mode=plan["path_mode"],
             previous_path_m=plan["path_length_m"], previous_target_radius_m=plan["lookahead_m"],
             previous_support_ids=len(selected_ids), previous_support_ids_seen_now=len(selected_ids & seen_now),
-            starting_speed_m_s=row["plant"]["speed_m_s"], prior_steering_rad=prev["command"]["steering_rad"],
+            starting_speed_m_per_s=row["plant"]["speed_m_per_s"], prior_steering_rad=prev["command"]["steering_rad"],
             rollouts=[rollout(row, after, prev["command"], cfg, t, walls, cones) for t in (0, .5, 1., 2.)]))
     return result
 
@@ -111,7 +113,7 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--input", type=Path, default=ROOT / "docs/preferred-lookahead-study/results.json")
     args = parser.parse_args()
-    suite = json.loads(args.input.read_text())
+    suite = decode_record(args.input.read_text())
     records = [analyze(record) for record in suite["runs"] if record["case"] != "circuit-2mps"]
     output = dict(method="Archived drive-to-stop transitions through each published task finish or timeout. "
         "At each fresh nominal geometry loss, use the actual pose and actuators at capture. Command 0.20 m/s "

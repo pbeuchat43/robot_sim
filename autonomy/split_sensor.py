@@ -5,6 +5,8 @@ import math
 from pathlib import Path
 import sys
 
+from recorded_schema import decode_record
+
 import numpy as np
 
 from variable_s import DESIGNS, SHUTTLE, VARIABLE_S, course_archive
@@ -77,10 +79,10 @@ def fixture_clearances(poses, directions, bounds, walls, cones):
 def score(run, expected, fps, name):
     run=Path(run)
     with (run/"frames.jsonl").open() as stream:
-        rows=[json.loads(line) for line in stream]
+        rows=[decode_record(line) for line in stream]
     if len(rows)<2:
         raise ValueError("At least two frames required to score")
-    setup=json.loads((run/"setup.json").read_text())
+    setup=decode_record((run/"setup.json").read_text())
     cfg=setup["settings"]
     if name in VARIABLE_S:
         from stress_series.shuttle import RowClearance, surveyed_walls
@@ -107,7 +109,7 @@ def score(run, expected, fps, name):
     fresh=sum(r["input_fresh"] for r in rows)
     valid=sum(r["vo"]["valid"] for r in rows[1:])
     invalid=[r["sequence"] for i,r in enumerate(rows) if not validate_decision(
-        r,cfg["speed_m_s"],cfg["adaptive"],1/fps,mode,rows[i-1]["command"]["speed_m_s"] if i else 0.,
+        r,cfg["speed_m_per_s"],cfg["adaptive"],1/fps,mode,rows[i-1]["command"]["speed_m_per_s"] if i else 0.,
         policy_sha256=setup.get("policy_sha256"))]
     checks=dict(complete=len(rows)==expected and all(r["sequence"]==i for i,r in enumerate(rows,1)),
                 fresh_exact_detections=matched==fresh==len(rows),odometry_inputs=odom_ok,
@@ -148,7 +150,7 @@ def score(run, expected, fps, name):
     for row,pose,station in zip(rows,frames,stations):
         policy=row["policy"]
         # Score the command sent after the sensor interlock.
-        if policy["state"]=="driving" and row["command"]["speed_m_s"]==0:
+        if policy["state"]=="driving" and row["command"]["speed_m_per_s"]==0:
             policy=dict(policy,state="stopped",reason="input_interlock",steering_rad=0.)
         timeline.observe(scene,policy,Pose(*pose),float(station),row["sequence"])
         if policy["state"]=="stopped" and timeline.started and first_stop is None:
@@ -190,7 +192,7 @@ if __name__=="__main__":
     folder=Path(sys.argv[1])
     from policy_parameters import select_recorded_profile_for_cli
     select_recorded_profile_for_cli(folder)
-    cfg=json.loads((folder/"setup.json").read_text())["settings"]
+    cfg=decode_record((folder/"setup.json").read_text())["settings"]
     if len(sys.argv)>2:
         score(folder,int(sys.argv[2]),int(sys.argv[3]),sys.argv[4])
     else:

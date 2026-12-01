@@ -9,6 +9,8 @@ import math
 from pathlib import Path
 import tomllib
 
+from recorded_schema import current_profile_bytes, decode_record
+
 import numpy as np
 
 from compare_preferred_lookahead import scope_and_goal
@@ -49,29 +51,29 @@ def episodes(rows):
     out = []
     for i, row in enumerate(rows):
         plan = row["policy"]
-        if plan["path_mode"] != "path_continuation" or row["command"]["speed_m_s"] <= 0.:
+        if plan["path_mode"] != "path_continuation" or row["command"]["speed_m_per_s"] <= 0.:
             continue
         seq = row["sequence"]
         if not out or out[-1]["last_sequence"]+1 != seq:
             out.append(dict(first_sequence=seq, source=plan["continuation_source_mode"], peak_age_s=0.,
-                            start_xy_yaw=row["truth_xy_yaw"], start_plant_speed_m_s=row["plant"]["speed_m_s"],
+                            start_xy_yaw=row["truth_xy_yaw"], start_plant_speed_m_per_s=row["plant"]["speed_m_per_s"],
                             traveled_m=0.,
-                            peak_speed_m_s=0., peak_residual_m=0., min_current_anchors=len(plan["continuation_current_ids"])))
+                            peak_speed_m_per_s=0., peak_residual_m=0., min_current_anchors=len(plan["continuation_current_ids"])))
         e = out[-1]
         e["last_sequence"] = seq
-        e["peak_speed_m_s"] = max(e["peak_speed_m_s"], row["command"]["speed_m_s"])
+        e["peak_speed_m_per_s"] = max(e["peak_speed_m_per_s"], row["command"]["speed_m_per_s"])
         e["peak_age_s"] = max(e["peak_age_s"], plan["continuation_age_s"])
         e["peak_residual_m"] = max(e["peak_residual_m"], plan["continuation_match_residual_m"])
         e["min_current_anchors"] = min(e["min_current_anchors"], len(plan["continuation_current_ids"]))
         if i+1 < len(rows):
-            e["next_capture"] = rows[i+1]["policy"]["path_mode"] if rows[i+1]["command"]["speed_m_s"] > 0. else "stop"
+            e["next_capture"] = rows[i+1]["policy"]["path_mode"] if rows[i+1]["command"]["speed_m_per_s"] > 0. else "stop"
             e["end_xy_yaw"] = rows[i+1]["truth_xy_yaw"]
-            e["end_plant_speed_m_s"] = rows[i+1]["plant"]["speed_m_s"]
+            e["end_plant_speed_m_per_s"] = rows[i+1]["plant"]["speed_m_per_s"]
             e["traveled_m"] += math.dist(row["truth_xy_yaw"][:2], e["end_xy_yaw"][:2])
         else:
             e["next_capture"] = "end_of_scored_window"
             e["end_xy_yaw"] = row["truth_xy_yaw"]
-            e["end_plant_speed_m_s"] = row["plant"]["speed_m_s"]
+            e["end_plant_speed_m_per_s"] = row["plant"]["speed_m_per_s"]
     return out
 
 
@@ -79,13 +81,13 @@ def analyze(entry):
     folder = ROOT / entry["run"]
     setup = checked_run(folder, entry["arguments"], entry["arm"])
     cfg = setup["settings"]
-    v = json.loads((folder / "verification.json").read_text())
-    profile = tomllib.loads((folder / "policy_parameters.toml").read_text())
+    v = decode_record((folder / "verification.json").read_text())
+    profile = tomllib.loads(current_profile_bytes((folder / "policy_parameters.toml").read_bytes()).decode())
     scene = str(course_scene(cfg["course"], cfg["cone_layout"]).relative_to(ROOT))
     if hashlib.sha256((ROOT/scene).read_bytes()).hexdigest() != setup["source_sha256"][scene]:
         raise ValueError(f"Survey for {folder} changed")
     with (folder / "frames.jsonl").open() as stream:
-        rows = [json.loads(line) for line in stream]
+        rows = [decode_record(line) for line in stream]
     if len(rows) != cfg["frames"] or any(r["sequence"] != i for i, r in enumerate(rows, 1)):
         raise ValueError("Incomplete frame log")
     if cfg["course"] in SHUTTLE:
@@ -102,12 +104,12 @@ def analyze(entry):
         metric["course_detail"]["full_window_progress_m"] = metric["progress_m"]
         metric["progress_m"] = float(scene_ref.stations(rear)[0] - v["start_station_m"])
     events = episodes(scope)
-    stop_onsets = [b["sequence"] for a, b in zip(scope, scope[1:]) if a["command"]["speed_m_s"] > 0. and b["command"]["speed_m_s"] == 0.]
-    last_moving = max((r["sequence"] for r in scope if r["command"]["speed_m_s"] > 0), default=0)
+    stop_onsets = [b["sequence"] for a, b in zip(scope, scope[1:]) if a["command"]["speed_m_per_s"] > 0. and b["command"]["speed_m_per_s"] == 0.]
+    last_moving = max((r["sequence"] for r in scope if r["command"]["speed_m_per_s"] > 0), default=0)
     fields = ("case", "mode", "arm", "run", "policy_sha256", "policy_parameters_sha256")
     metric.update({key:entry[key] for key in fields}, frames=len(rows), scored_captures=n,
         new_stop_sequences=stop_onsets, parked_at_finish_s=(n - last_moving)/cfg["fps"],
-        driving_commands_by_mode=dict(Counter(r["policy"]["path_mode"] for r in scope if r["command"]["speed_m_s"] > 0.)),
+        driving_commands_by_mode=dict(Counter(r["policy"]["path_mode"] for r in scope if r["command"]["speed_m_per_s"] > 0.)),
         actual_continuation_captures=sum(e["last_sequence"]-e["first_sequence"]+1 for e in events),
         continuation_episodes=events, continuation_parameters=profile.get("continuation"),
         scene_sha256=setup["source_sha256"][scene],
@@ -120,12 +122,12 @@ def analyze(entry):
         final_xy_yaw=scope[-1]["truth_xy_yaw"], final_reason=scope[-1]["policy"]["reason"])
     if events:
         limits = profile["continuation"]
-        if any(e["peak_age_s"] > limits["max_duration_s"]+1e-9 or e["peak_speed_m_s"] > limits["max_speed_m_s"]+1e-9
+        if any(e["peak_age_s"] > limits["max_duration_s"]+1e-9 or e["peak_speed_m_per_s"] > limits["max_speed_m_per_s"]+1e-9
                or e["min_current_anchors"] < 2 or e["peak_residual_m"] > limits["max_residual_m"]+1e-9 for e in events):
             raise ValueError(f"Continuation bound failed in {folder}")
     if entry["case"].startswith("single-row-"):
         side, = {cone.side for cone in get_course(entry["case"]).cones}
-        moving = [r["policy"] for r in scope if r["command"]["speed_m_s"] > 0.]
+        moving = [r["policy"] for r in scope if r["command"]["speed_m_per_s"] > 0.]
         metric.update(physical_row_side=side,
             false_bilateral_frames=sum(p["path_mode"]=="bilateral_delaunay" for p in moving),
             wrong_single_side_frames=sum(p["path_mode"]=="single_boundary" and p["boundary_side"]!=side for p in moving))
@@ -134,6 +136,7 @@ def analyze(entry):
     # The general camera-study matcher varies this setting. Here it must match too.
     effective["pursuit"] = profile["pursuit"]
     hashes.pop("autonomy/policy.py")
+    hashes.pop("cone_policy/policy.py", None)
     # This exact driver revision adds only the two-line cache reset on a zero issued
     # command when continuation is enabled. All other driver revisions must match.
     driver = hashes["autonomy/drive.py"]
@@ -156,8 +159,8 @@ def main():
         baseline = path.with_name(path.name.removesuffix("-enabled.json") + "-baseline.json")
         if not baseline.is_file():
             raise ValueError(f"Missing baseline for {path}")
-        off, before, baseline_poses = analyze(json.loads(baseline.read_text()))
-        on, after, enabled_poses = analyze(json.loads(path.read_text()))
+        off, before, baseline_poses = analyze(decode_record(baseline.read_text()))
+        on, after, enabled_poses = analyze(decode_record(path.read_text()))
         if before != after:
             raise ValueError(f"Configuration, vehicle, pan, detector, timing, VIO, or scene mismatch in {path}")
         previous_limits = off["continuation_parameters"]

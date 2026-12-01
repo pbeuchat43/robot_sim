@@ -7,6 +7,8 @@ import json
 import math
 from pathlib import Path
 
+from recorded_schema import decode_record
+
 from courses import get_course
 from evaluate import SurveyProjection
 
@@ -45,35 +47,35 @@ def associate(row, course, projection):
         identified[key] = dict(id=key,side=cone.side,delta_station_m=delta,
                                group=station_group(delta),residual_m=residual)
     return dict(sequence=row["sequence"],vehicle_station_m=station,
-                accepted_observations=len(row["observations"]),rejected=dict(rejected),
+                accepted_observation_count=len(row["observations"]),rejected=dict(rejected),
                 cones=sorted(identified.values(),key=lambda v:v["delta_station_m"]))
 
 
 def command_evidence(row,course,projection):
     """Associate the actual filter states whose IDs supplied the selected path."""
     policy = row["policy"]
-    tracks = {track["id"]:track for track in policy["tracks"]}
-    gates = policy["gate_track_ids"]
-    boundary = policy.get("boundary_track_ids",[])
+    cone_estimates = {cone_estimate["cone_id"]:cone_estimate for cone_estimate in policy["cone_estimates"]}
+    gates = policy["gate_cone_ids"]
+    boundary = policy.get("boundary_cone_ids",[])
     used = sorted({key for gate in gates for key in gate} | set(boundary))
     matches = {}
     for key in used:
-        track = tracks[key]
-        evidence = associate(dict(row,observations=[track["xy"]]),course,projection)
-        matches[key] = dict(track_xy=track["xy"],unseen_s=track["unseen_s"],
+        cone_estimate = cone_estimates[key]
+        evidence = associate(dict(row,observations=[cone_estimate["xy"]]),course,projection)
+        matches[key] = dict(cone_estimate_xy=cone_estimate["xy"],unseen_s=cone_estimate["unseen_s"],
                             survey_cone=evidence["cones"][0] if evidence["cones"] else None,
                             rejected=evidence["rejected"])
     return dict(sequence=row["sequence"],detector_matched=row["detector_matched"],input_fresh=row["input_fresh"],
-                odometry_valid=row["vo"]["valid"],path_mode=policy["path_mode"],gate_track_ids=gates,
-                boundary_track_ids=boundary,track_associations=matches,observations=associate(row,course,projection))
+                odometry_valid=row["vo"]["valid"],path_mode=policy["path_mode"],gate_cone_ids=gates,
+                boundary_cone_ids=boundary,cone_estimate_associations=matches,observations=associate(row,course,projection))
 
 
 def inspect(run, window=100):
     run = Path(run)
-    settings = json.loads((run/"setup.json").read_text())["settings"]
+    settings = decode_record((run/"setup.json").read_text())["settings"]
     course = get_course(settings["course"], settings.get("cone_layout", "authored"))
     projection = SurveyProjection(course)
-    verdict = json.loads((run/"verification.json").read_text())
+    verdict = decode_record((run/"verification.json").read_text())
     departure = verdict.get("first_departure")
     previous_command = departure["previous_command"]["sequence"] if departure else None
     contact_command = None
@@ -82,10 +84,10 @@ def inspect(run, window=100):
     stopped = 0
     healthy = 0
     with (run/"frames.jsonl").open() as stream:
-        for row in map(json.loads,stream):
+        for row in map(decode_record,stream):
             if row["sequence"] == previous_command:
                 contact_command = command_evidence(row,course,projection)
-            if row["command"]["speed_m_s"] == 0.:
+            if row["command"]["speed_m_per_s"] == 0.:
                 if not stopped:
                     first_stop = row
                 tail.append(row)

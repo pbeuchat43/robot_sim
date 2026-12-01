@@ -51,13 +51,13 @@ class CameraModels(unittest.TestCase):
             batch = sensor.stationary_preroll()
             self.assertEqual(len(batch),p.imu["gyro_rate_hz"])
             if name == "d455":
-                self.assertEqual(batch[1]["specific_force_m_s2"], batch[2]["specific_force_m_s2"])
+                self.assertEqual(batch[1]["specific_force_m_per_s2"], batch[2]["specific_force_m_per_s2"])
                 self.assertEqual(batch[1]["accel_timestamp_ns"], batch[2]["accel_timestamp_ns"])
                 self.assertEqual(batch[1]["timestamp_ns"], batch[1]["accel_timestamp_ns"])
                 self.assertLess(batch[2]["accel_timestamp_ns"], batch[2]["timestamp_ns"])
-            force = [sum(s["specific_force_m_s2"][i] for s in batch)/len(batch) for i in range(3)]
+            force = [sum(s["specific_force_m_per_s2"][i] for s in batch)/len(batch) for i in range(3)]
             base_force = imu.rotate([row[:3] for row in sensor.calibration["base_from_imu"][:3]],force)
-            self.assertLess(math.dist(base_force,(0,0,cfg["gravity_m_s2"])),.08)
+            self.assertLess(math.dist(base_force,(0,0,cfg["gravity_m_per_s2"])),.08)
 
     def test_rectified_stereo_accepts_roundoff_and_rejects_a_tilted_right_eye(self):
         try:

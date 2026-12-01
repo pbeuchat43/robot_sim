@@ -6,7 +6,7 @@ import math
 
 from courses import get_course
 from evaluate import SurveyProjection
-from plant import ACCEL_M_S2, BRAKE_M_S2, Pose
+from plant import ACCEL_M_PER_S2, BRAKE_M_PER_S2, Pose
 
 
 class PaceCar:
@@ -28,7 +28,7 @@ class PaceCar:
         length = self.course.length_m
         self.station_m = station % length if self.course.closed else min(station, length)
         self.distance_m = 0.
-        self.speed_m_s = 0.
+        self.speed_m_per_s = 0.
         self.laps = 0
         self._segment = min(bisect_right(self.starts, self.station_m)-1, len(self.course.segments)-1)
         self._offset = self.station_m - self.starts[self._segment]
@@ -50,14 +50,14 @@ class PaceCar:
         for _ in range(2 if self.course.closed else 1):
             for i in reversed(range(len(segments))):
                 self._exits[i] = min(self._caps[i], following)
-                following = min(self._caps[i], following + 2*BRAKE_M_S2*segments[i].length)
+                following = min(self._caps[i], following + 2*BRAKE_M_PER_S2*segments[i].length)
         self._settings = (max_speed, corner_accel)
 
     def _next_speed_event(self, remaining):
         """Constant acceleration and distance until its next switch or the segment end."""
-        speed_sq = self.speed_m_s**2
+        speed_sq = self.speed_m_per_s**2
         cap = self._caps[self._segment]
-        brake = BRAKE_M_S2
+        brake = BRAKE_M_PER_S2
         braking_envelope = self._exits[self._segment] + 2*brake*remaining
         # When a slider lowers a limit, decelerate continuously from the current speed.
         if speed_sq >= braking_envelope*(1.-1e-12):
@@ -67,33 +67,33 @@ class PaceCar:
         if speed_sq >= cap*(1.-1e-12):
             return 0., min(remaining, (braking_envelope-speed_sq)/(2*brake))
         # Intersections of v² + 2*a*s with the cruise and braking limits.
-        return ACCEL_M_S2, min(remaining, (cap-speed_sq)/(2*ACCEL_M_S2),
-                               (braking_envelope-speed_sq)/(2*(ACCEL_M_S2+brake)))
+        return ACCEL_M_PER_S2, min(remaining, (cap-speed_sq)/(2*ACCEL_M_PER_S2),
+                               (braking_envelope-speed_sq)/(2*(ACCEL_M_PER_S2+brake)))
 
-    def advance(self, dt, max_speed_m_s, corner_accel_m_s2):
+    def advance(self, dt, max_speed_m_per_s, corner_accel_m_per_s2):
         """Integrate elapsed seconds. Positive infinity allows full speed through bends."""
-        if (not math.isfinite(dt) or dt < 0 or not math.isfinite(max_speed_m_s)
-                or max_speed_m_s < 0 or not corner_accel_m_s2 >= 0):
+        if (not math.isfinite(dt) or dt < 0 or not math.isfinite(max_speed_m_per_s)
+                or max_speed_m_per_s < 0 or not corner_accel_m_per_s2 >= 0):
             raise ValueError("Invalid pace car timestep or speed/cornering limit")
-        if (max_speed_m_s, corner_accel_m_s2) != self._settings:
-            self._speed_profile(max_speed_m_s, corner_accel_m_s2)
+        if (max_speed_m_per_s, corner_accel_m_per_s2) != self._settings:
+            self._speed_profile(max_speed_m_per_s, corner_accel_m_per_s2)
         while dt > 0:
             segment = self.course.segments[self._segment]
             remaining = segment.length - self._offset
             if remaining <= 0:  # Parked at the end of the open course.
                 return
             accel, distance = self._next_speed_event(remaining)
-            v = self.speed_m_s
+            v = self.speed_m_per_s
             if v == 0 and accel <= 0:
                 return
             end_speed = math.sqrt(max(0., v*v + 2*accel*distance))
             duration = 2*distance/(v+end_speed)
             if dt < duration:
                 distance = (v + .5*accel*dt)*dt
-                self.speed_m_s = max(0., v + accel*dt)
+                self.speed_m_per_s = max(0., v + accel*dt)
                 dt = 0.
             else:
-                self.speed_m_s = end_speed
+                self.speed_m_per_s = end_speed
                 dt -= duration
             self._offset += distance
             self.distance_m += distance
@@ -105,5 +105,5 @@ class PaceCar:
                     self.laps += 1
                     self._segment, self._offset = 0, 0.
                 else:
-                    self._offset, self.speed_m_s = segment.length, 0.
+                    self._offset, self.speed_m_per_s = segment.length, 0.
             self.station_m = self.starts[self._segment] + self._offset

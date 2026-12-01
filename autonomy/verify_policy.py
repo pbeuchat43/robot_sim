@@ -11,7 +11,7 @@ TOL = 1e-6
 VEHICLE = PARAMS.vehicle
 GATES = PARAMS.gates
 ROWS = PARAMS.row_evidence
-TRACKING = PARAMS.tracking
+CONE_ESTIMATION = PARAMS.cone_estimation
 BOUNDARY = PARAMS.boundary
 PURSUIT = PARAMS.pursuit
 SPEED = PARAMS.speed
@@ -20,7 +20,7 @@ CONTINUATION = PARAMS.continuation
 WHEELBASE = VEHICLE.wheelbase_m
 REAR_X = -WHEELBASE/2
 LOOKAHEAD = PURSUIT.lookahead_m
-CRUISE = PARAMS.modes.cruise_speed_m_s
+CRUISE = PARAMS.modes.cruise_speed_m_per_s
 MAX_STEERING = PURSUIT.max_steering_rad
 CENTER_CLEARANCE = VEHICLE.half_width_m + VEHICLE.cone_radius_m + FOOTPRINT.centerline_margin_m
 
@@ -37,19 +37,19 @@ def close(a,b):
     return abs(a-b) <= TOL
 
 
-def track_positions(tracks):
+def cone_estimate_positions(cone_estimates):
     positions = {}
-    for tr in tracks:
-        i, xy, p = tr["id"], tr["xy"], tr["covariance"]
+    for cone_estimate in cone_estimates:
+        i, xy, p = cone_estimate["cone_id"], cone_estimate["xy"], cone_estimate["covariance"]
         if type(i) is not int or i < 1 or i in positions or not point(xy):
-            raise ValueError("invalid track identity or position")
+            raise ValueError("invalid cone estimate identity or position")
         if len(p)!=2 or not all(map(point,p)) or abs(p[0][1]-p[1][0]) > 1e-9:
-            raise ValueError("invalid track covariance")
+            raise ValueError("invalid cone estimate covariance")
         # Small eigenvalue of a symmetric 2x2 covariance. Use a tight numerical
         # tolerance in square metres, independent of the coordinate comparison.
         low = (p[0][0]+p[1][1] - math.hypot(p[0][0]-p[1][1],2*p[0][1]))/2
         if low < -1e-10:
-            raise ValueError("indefinite track covariance")
+            raise ValueError("indefinite cone estimate covariance")
         positions[i] = xy
     return positions
 
@@ -109,10 +109,10 @@ def local_landmark(xy):
             and abs(xy[1]) < GATES.local_max_abs_y_m)
 
 
-def unified_path_clear(path, gates, tracks, lookahead=LOOKAHEAD, policy_sha256=None):
+def unified_path_clear(path, gates, cone_estimates, lookahead=LOOKAHEAD, policy_sha256=None):
     """Rebuild gate and segment tests from the selected path and logged local landmarks."""
-    local = {t["id"]:t for t in tracks if local_landmark(t["xy"])}
-    stable = {i for i,t in local.items() if t["hits"]>=TRACKING.confirmed_hits}
+    local = {t["cone_id"]:t for t in cone_estimates if local_landmark(t["xy"])}
+    stable = {i for i,t in local.items() if t["observation_count"]>=CONE_ESTIMATION.min_confirmed_observation_count}
     previous_heading = previous_width = None
     previous_edge = None
     rows = {"left":[], "right":[]}
@@ -275,18 +275,18 @@ def check_measured_fit(points, fit, angles):
 
 def fitted_boundary_supported(p, positions):
     """Check a measured row fit, its signed normal offset, and the pursuit polyline."""
-    ids = p["boundary_track_ids"]
+    ids = p["boundary_cone_ids"]
     side = {"left": 1, "right": -1}[p["boundary_side"]]
     offset = p["boundary_offset_m"]
     if (not scalar(offset) or offset <= 0 or len(ids)<BOUNDARY.min_chain_points or len(set(ids))!=len(ids)
-            or p["gate_track_ids"] or any(i not in positions for i in ids)):
+            or p["gate_cone_ids"] or any(i not in positions for i in ids)):
         return False
-    fresh = {t["id"] for t in p["tracks"] if t["hits"]>=TRACKING.confirmed_hits and t["unseen_s"]<=ROWS.fresh_age_s}
+    fresh = {t["cone_id"] for t in p["cone_estimates"] if t["observation_count"]>=CONE_ESTIMATION.min_confirmed_observation_count and t["unseen_s"]<=ROWS.fresh_age_s}
     anchors = p["side_anchor_ids"]
-    required_hits = BOUNDARY.min_fresh_points if anchors else max(BOUNDARY.min_fresh_points, BOUNDARY.cold_min_fresh_points)
+    required_fresh_cones = BOUNDARY.min_fresh_points if anchors else max(BOUNDARY.min_fresh_points, BOUNDARY.cold_min_fresh_points)
     if (p["boundary_source"] != ("history" if anchors else "cold_geometry")
             or any(i not in ids for i in anchors)
-            or p["fresh_boundary_ids"] != [i for i in ids if i in fresh] or len(fresh.intersection(ids))<required_hits):
+            or p["fresh_boundary_ids"] != [i for i in ids if i in fresh] or len(fresh.intersection(ids))<required_fresh_cones):
         return False
     fit = p["boundary_fit_points"]
     angles = p["boundary_tangents_rad"]
@@ -317,14 +317,14 @@ def boundary_supported(p, positions):
     if "boundary_source" in p:
         return fitted_boundary_supported(p,positions)
     # Older logs used chord offsets and fixed evidence cutoffs.
-    ids = p["boundary_track_ids"]
+    ids = p["boundary_cone_ids"]
     if (p["boundary_side"] not in ("left","right") or len(ids)<3 or len(set(ids))!=len(ids) or
         any(i not in positions for i in ids) or not p["side_anchor_ids"] or
-        any(i not in ids for i in p["side_anchor_ids"]) or p["gate_track_ids"]):
+        any(i not in ids for i in p["side_anchor_ids"]) or p["gate_cone_ids"]):
         return False
     side = 1 if p["boundary_side"]=="left" else -1
     points = [positions[i] for i in ids]
-    fresh = {t["id"] for t in p["tracks"] if t["unseen_s"] <= .36 and t["hits"] >= 2}
+    fresh = {t["cone_id"] for t in p["cone_estimates"] if t["unseen_s"] <= .36 and t["observation_count"] >= 2}
     if len(fresh.intersection(ids))<2:
         return False
     chords = []
@@ -350,9 +350,9 @@ def boundary_supported(p, positions):
             all(point(v) and math.dist(v,c)<=TOL for v,c in zip(p["inferred_centers"],inferred)))
 
 
-def principal_sigma(track):
-    a,b = track["covariance"][0]
-    d = track["covariance"][1][1]
+def principal_sigma(cone_estimate):
+    a,b = cone_estimate["covariance"][0]
+    d = cone_estimate["covariance"][1][1]
     return math.sqrt((a+d+math.hypot(a-d,2*b))/2)
 
 
@@ -364,25 +364,25 @@ def inverse_motion(xy, delta):
 
 def original_anchors(p):
     """Rebuild the original row chain or the side labels of near bilateral gates."""
-    tracks = {t["id"]:t for t in p["tracks"]}
+    cone_estimates = {t["cone_id"]:t for t in p["cone_estimates"]}
     if p["path_mode"] == "single_boundary":
-        sides = dict.fromkeys(p["boundary_track_ids"], p["boundary_side"])
+        sides = dict.fromkeys(p["boundary_cone_ids"], p["boundary_side"])
     else:
         sides = {}
         path = p["path"]
         horizon = p["preferred_lookahead_m"]+ROWS.anchor_extension_m
-        for k,(a,b) in enumerate(p["gate_track_ids"],1):
+        for k,(a,b) in enumerate(p["gate_cone_ids"],1):
             if math.dist(path[k],(REAR_X,0.)) > horizon:
                 continue
             start,end = path[k-1],path[min(k+1,len(path)-1)]
-            ax,ay = tracks[a]["xy"]
-            bx,by = tracks[b]["xy"]
+            ax,ay = cone_estimates[a]["xy"]
+            bx,by = cone_estimates[b]["xy"]
             cross = (end[0]-start[0])*(ay-by)-(end[1]-start[1])*(ax-bx)
             sides[a],sides[b] = ("left","right") if cross>0 else ("right","left")
-    if any(tracks[i]["hits"] < TRACKING.confirmed_hits or principal_sigma(tracks[i])>CONTINUATION.max_sigma_m
+    if any(cone_estimates[i]["observation_count"] < CONE_ESTIMATION.min_confirmed_observation_count or principal_sigma(cone_estimates[i])>CONTINUATION.max_sigma_m
            for i in sides):
         raise ValueError("ineligible continuation origin")
-    return {i:tracks[i]["xy"] for i in sides},sides
+    return {i:cone_estimates[i]["xy"] for i in sides},sides
 
 
 def continuation_evidence(row):
@@ -391,7 +391,7 @@ def continuation_evidence(row):
     path = p["path"]
     if (not CONTINUATION.enabled or p["state"] != "driving" or p["reason"] != "supported_path_continuation"
             or p["continuation_source_mode"] not in ("single_boundary","bilateral_delaunay")
-            or p["gate_track_ids"] or "footprint_sweep_m" not in p or "preferred_lookahead_m" not in p
+            or p["gate_cone_ids"] or "footprint_sweep_m" not in p or "preferred_lookahead_m" not in p
             or len(path)<2 or not all(map(point,path)) or math.dist(path[0],(REAR_X,0.))>TOL
             or p["ego_compensation"] is not True or not row.get("motion_used",row["vo"])["valid"]):
         return False
@@ -405,20 +405,20 @@ def continuation_evidence(row):
     if (any(type(i) is not int or i<=0 for i in (*support,*current))
             or len(support)!=len(set(support)) or len(current)!=len(set(current)) or len(current)<2):
         return False
-    tracks = {t["id"]:t for t in p["tracks"]}
-    seen = set(support) & {i for i,t in tracks.items() if t["unseen_s"]==0.}
-    if seen!=set(current) or any(tracks[i]["hits"]<TRACKING.confirmed_hits for i in seen):
+    cone_estimates = {t["cone_id"]:t for t in p["cone_estimates"]}
+    seen = set(support) & {i for i,t in cone_estimates.items() if t["unseen_s"]==0.}
+    if seen!=set(current) or any(cone_estimates[i]["observation_count"]<CONE_ESTIMATION.min_confirmed_observation_count for i in seen):
         return False
-    if not close(max(principal_sigma(tracks[i]) for i in seen),p["continuation_max_sigma_m"]):
+    if not close(max(principal_sigma(cone_estimates[i]) for i in seen),p["continuation_max_sigma_m"]):
         return False
     pairs = p["continuation_observations"]
-    if len(pairs)!=len(seen) or {pair["id"] for pair in pairs}!=seen:
+    if len(pairs)!=len(seen) or {pair["cone_id"] for pair in pairs}!=seen:
         return False
     samples = [pair["xy"] for pair in pairs]
     if (not all(map(point,samples)) or len(set(map(tuple,samples)))!=len(samples)
             or any(q not in row["observations"] for q in samples)):
         return False
-    positions = [t["xy"] for t in tracks.values()]
+    positions = [t["xy"] for t in cone_estimates.values()]
     for a,b in zip(path,path[1:]):
         dx,dy = b[0]-a[0], b[1]-a[1]
         length2 = dx*dx + dy*dy
@@ -435,11 +435,11 @@ def continuation_history(previous, row, anchors, sides, source_mode, source_time
     """Trace transported anchor means from the source and every retained path vertex from the prior frame."""
     p,prior = row["policy"],previous["policy"]
     d = row.get("motion_used",row["vo"])["delta"]
-    if (prior["state"]!="driving" or previous["command"]["speed_m_s"]<=0.
+    if (prior["state"]!="driving" or previous["command"]["speed_m_per_s"]<=0.
             or previous.get("generation")!=row.get("generation")
             or ("sequence" in row and row["sequence"]!=previous["sequence"]+1)
-            or len(d)!=3 or not all(map(scalar,d)) or not 0<p["control_dt_s"]<=TRACKING.max_dt_s
-            or math.hypot(*d[:2])>TRACKING.max_delta_m or abs(d[2])>TRACKING.max_delta_yaw_rad):
+            or len(d)!=3 or not all(map(scalar,d)) or not 0<p["control_dt_s"]<=CONE_ESTIMATION.max_dt_s
+            or math.hypot(*d[:2])>CONE_ESTIMATION.max_delta_m or abs(d[2])>CONE_ESTIMATION.max_delta_yaw_rad):
         raise ValueError("interrupted continuation")
     if prior["path_mode"] != "path_continuation":
         source_mode = prior["path_mode"]
@@ -457,20 +457,20 @@ def continuation_history(previous, row, anchors, sides, source_mode, source_time
         raise ValueError("changed continuation geometry")
     # The Kalman identity K = P_posterior @ inv(R) verifies the logged raw
     # point was the one used for this ID without reusing the assignment solver.
-    old_tracks = {t["id"]:t for t in prior["tracks"]}
-    new_tracks = {t["id"]:t for t in p["tracks"]}
+    old_cone_estimates = {t["cone_id"]:t for t in prior["cone_estimates"]}
+    new_cone_estimates = {t["cone_id"]:t for t in p["cone_estimates"]}
     for match in p["continuation_observations"]:
-        i,z = match["id"],match["xy"]
-        predicted = inverse_motion(old_tracks[i]["xy"],d)
+        i,z = match["cone_id"],match["xy"]
+        predicted = inverse_motion(old_cone_estimates[i]["xy"],d)
         distance = math.hypot(*z)
-        rx = (TRACKING.observation_x_std_base_m+TRACKING.observation_x_std_per_m*distance)**2
-        ry = (TRACKING.observation_y_std_base_m+TRACKING.observation_y_std_per_m*distance)**2
+        rx = (CONE_ESTIMATION.observation_x_std_base_m+CONE_ESTIMATION.observation_x_std_per_m*distance)**2
+        ry = (CONE_ESTIMATION.observation_y_std_base_m+CONE_ESTIMATION.observation_y_std_per_m*distance)**2
         ix,iy = (z[0]-predicted[0])/rx, (z[1]-predicted[1])/ry
-        posterior = [m+c[0]*ix+c[1]*iy for m,c in zip(predicted,new_tracks[i]["covariance"])]
-        if (new_tracks[i]["hits"]!=old_tracks[i]["hits"]+1 or math.dist(posterior,new_tracks[i]["xy"])>TOL):
-            raise ValueError("observation does not reproduce the track update")
+        posterior = [m+c[0]*ix+c[1]*iy for m,c in zip(predicted,new_cone_estimates[i]["covariance"])]
+        if (new_cone_estimates[i]["observation_count"]!=old_cone_estimates[i]["observation_count"]+1 or math.dist(posterior,new_cone_estimates[i]["xy"])>TOL):
+            raise ValueError("observation does not reproduce the cone estimate update")
     anchors = {i:inverse_motion(q,d) for i,q in anchors.items()}
-    residual = max(math.dist(pair["xy"],anchors[pair["id"]]) for pair in p["continuation_observations"])
+    residual = max(math.dist(pair["xy"],anchors[pair["cone_id"]]) for pair in p["continuation_observations"])
     if (not close(residual,p["continuation_match_residual_m"])
             or (source_mode=="bilateral_delaunay" and len({sides[i] for i in p["continuation_current_ids"]})!=2)):
         raise ValueError("uncorroborated original anchors")
@@ -492,7 +492,7 @@ def validate_boundary_history(rows, odometry_mode=PARAMS.modes.odometry):
             if carrying and (not index or odometry_mode=="off" or not continuation_evidence(row)):
                 return False
             discontinuous = p.get("reason") == "missing_or_discontinuous_vo"
-            if odometry_mode == "off" and discontinuous and 0 < p["control_dt_s"] <= TRACKING.max_dt_s:
+            if odometry_mode == "off" and discontinuous and 0 < p["control_dt_s"] <= CONE_ESTIMATION.max_dt_s:
                 return False
             if discontinuous or (odometry_mode != "off" and not vo["valid"]):
                 labels.clear()
@@ -504,11 +504,11 @@ def validate_boundary_history(rows, odometry_mode=PARAMS.modes.odometry):
             if odometry_mode == "off":
                 # Off mode measures travel from the previous issued command.
                 if index:
-                    travel += rows[index-1]["command"]["speed_m_s"] * p["control_dt_s"]
+                    travel += rows[index-1]["command"]["speed_m_per_s"] * p["control_dt_s"]
             else:
                 travel += math.hypot(*vo["delta"][:2])
             now = row["simulation_time_s"]
-            pos = {t["id"]:t["xy"] for t in p["tracks"]}
+            pos = {t["cone_id"]:t["xy"] for t in p["cone_estimates"]}
             labels = {i:s for i,s in labels.items() if i in pos}
             previous_width = width
             if "boundary_offset_mode" in p:
@@ -537,7 +537,7 @@ def validate_boundary_history(rows, odometry_mode=PARAMS.modes.odometry):
                 continue
             if p.get("path_mode","bilateral_delaunay")=="bilateral_delaunay":
                 path = p["path"]
-                fresh_ids = {t["id"] for t in p["tracks"] if t.get("unseen_s", math.inf)<=ROWS.fresh_age_s}
+                fresh_ids = {t["cone_id"] for t in p["cone_estimates"] if t.get("unseen_s", math.inf)<=ROWS.fresh_age_s}
                 gate_labels = {}
                 close_gate_ids = set()
                 horizon = p.get("side_anchor_horizon_m",math.inf)
@@ -545,7 +545,7 @@ def validate_boundary_history(rows, odometry_mode=PARAMS.modes.odometry):
                         horizon,p.get("preferred_lookahead_m",p["lookahead_m"])+ROWS.anchor_extension_m):
                     return False
                 widths = []
-                for k,(u,v) in enumerate(p["gate_track_ids"],1):
+                for k,(u,v) in enumerate(p["gate_cone_ids"],1):
                     start,end = path[k-1],path[min(k+1,len(path)-1)]
                     cross = ((end[0]-start[0])*(pos[u][1]-pos[v][1])-
                              (end[1]-start[1])*(pos[u][0]-pos[v][0]))
@@ -570,9 +570,9 @@ def validate_boundary_history(rows, odometry_mode=PARAMS.modes.odometry):
                                < ROWS.width_jump_min_anchors_per_side for side in ("left","right")):
                             if not unified or abs(path[1][1])>ROWS.entrance_max_lateral_per_m*(path[1][0]-REAR_X)+TOL:
                                 return False
-                            entry_ids = {i for gate,mid in zip(p["gate_track_ids"],path[1:])
+                            entry_ids = {i for gate,mid in zip(p["gate_cone_ids"],path[1:])
                                          if math.dist(mid,path[1])<=ROWS.entrance_radius_m for i in gate}
-                            stable_ids = {t["id"] for t in p["tracks"] if t["hits"]>=TRACKING.confirmed_hits}
+                            stable_ids = {t["cone_id"] for t in p["cone_estimates"] if t["observation_count"]>=CONE_ESTIMATION.min_confirmed_observation_count}
                             corroborated = stable_ids & fresh_ids & entry_ids
                             if any(sum(gate_labels[i]==side for i in corroborated) < ROWS.entrance_min_confirmed_per_side
                                    for side in ("left","right")):
@@ -580,7 +580,7 @@ def validate_boundary_history(rows, odometry_mode=PARAMS.modes.odometry):
                 last_pair_s,last_pair_distance = now,travel
                 last_curve_side = None
             else:
-                side, ids = p["boundary_side"],p["boundary_track_ids"]
+                side, ids = p["boundary_side"],p["boundary_cone_ids"]
                 if "boundary_source" in p:
                     anchors = [i for i in ids if labels.get(i)==side]
                     if (any(labels.get(i,side)!=side for i in ids)
@@ -661,51 +661,51 @@ def validate_decision(row, cruise_speed=CRUISE, adaptive=PARAMS.modes.adaptive, 
     """Check logged marginal KFs, consecutive gate support, pursuit, and actuator interlock."""
     try:
         cmd, p = row["command"], row["policy"]
-        values = [cmd["speed_m_s"],cmd["steering_rad"],p["speed_m_s"],p["steering_rad"]]
+        values = [cmd["speed_m_per_s"],cmd["steering_rad"],p["speed_m_per_s"],p["steering_rad"]]
         fresh = row.get("input_fresh", row["detector_matched"])
         if (not all(map(scalar,values)) or type(row["vo"]["valid"]) is not bool or
             type(row["detector_matched"]) is not bool or type(fresh) is not bool):
             return False
         speed, steer, intended_speed, intended_steer = values
-        positions = track_positions(p["tracks"])
+        positions = cone_estimate_positions(p["cone_estimates"])
         lookahead = LOOKAHEAD
         # Historical decisions without speed metadata came from the fixed 0.5 m/s planner.
         if "adaptive" in p or adaptive or cruise_speed != .5:
-            if p["adaptive"] is not adaptive or not close(p["cruise_speed_m_s"],cruise_speed):
+            if p["adaptive"] is not adaptive or not close(p["cruise_speed_m_per_s"],cruise_speed):
                 return False
             if dt is not None and (adaptive or "control_dt_s" in p) and not close(p["control_dt_s"],dt):
                 return False
         reference = None
-        interval_ok = "control_dt_s" not in p or 0 < p["control_dt_s"] <= TRACKING.max_dt_s
+        interval_ok = "control_dt_s" not in p or 0 < p["control_dt_s"] <= CONE_ESTIMATION.max_dt_s
         if odometry_mode == "off":
             motion = row["vo"]
             if (motion["valid"] or motion["delta"] is not None or motion["backend"]!="disabled"
-                    or p["ego_compensation"] is not False or p["vo_speed_m_s"] is not None):
+                    or p["ego_compensation"] is not False or p["vo_speed_m_per_s"] is not None):
                 return False
             if interval_ok:
                 reference = previous_issued_speed
-                if not close(p["speed_reference_m_s"],reference):
+                if not close(p["speed_reference_m_per_s"],reference):
                     return False
-            elif p["state"] != "stopped" or p["speed_reference_m_s"] is not None:
+            elif p["state"] != "stopped" or p["speed_reference_m_per_s"] is not None:
                 return False
         else:
             if p.get("ego_compensation",True) is not True:
                 return False
-            if adaptive or "speed_reference_m_s" in p:
+            if adaptive or "speed_reference_m_per_s" in p:
                 used = row.get("motion_used",row["vo"])
                 delta = used.get("delta") or []
                 continuous = (used["valid"] and len(delta)==3 and all(map(scalar,delta))
                               and interval_ok
-                              and math.hypot(*delta[:2])<=TRACKING.max_delta_m and abs(delta[2])<=TRACKING.max_delta_yaw_rad)
+                              and math.hypot(*delta[:2])<=CONE_ESTIMATION.max_delta_m and abs(delta[2])<=CONE_ESTIMATION.max_delta_yaw_rad)
                 if continuous:
                     dx,dy,yaw = delta
                     reference = math.hypot(dx+REAR_X*(math.cos(yaw)-1),dy+REAR_X*math.sin(yaw))/p["control_dt_s"]
-                    if not close(reference,p["vo_speed_m_s"]):
+                    if not close(reference,p["vo_speed_m_per_s"]):
                         return False
-                    if "speed_reference_m_s" in p and not close(reference,p["speed_reference_m_s"]):
+                    if "speed_reference_m_per_s" in p and not close(reference,p["speed_reference_m_per_s"]):
                         return False
-                elif (p["state"] != "stopped" or p["vo_speed_m_s"] is not None
-                      or p.get("speed_reference_m_s") is not None):
+                elif (p["state"] != "stopped" or p["vo_speed_m_per_s"] is not None
+                      or p.get("speed_reference_m_per_s") is not None):
                     return False
         if adaptive and reference is not None:
             lookahead = max(PURSUIT.adaptive_min_lookahead_m,
@@ -724,13 +724,13 @@ def validate_decision(row, cruise_speed=CRUISE, adaptive=PARAMS.modes.adaptive, 
         elif mode=="single_boundary":
             if not boundary_supported(p,positions):
                 return False
-        elif not path_supported(p["path"],p["gate_track_ids"],positions):
+        elif not path_supported(p["path"],p["gate_cone_ids"],positions):
             return False
         if "gate_search" in p and (p["gate_search"]!="unified" or mode!="bilateral_delaunay"
-                or "footprint_sweep_m" not in p or not unified_path_clear(p["path"],p["gate_track_ids"],p["tracks"],lookahead,policy_sha256)):
+                or "footprint_sweep_m" not in p or not unified_path_clear(p["path"],p["gate_cone_ids"],p["cone_estimates"],lookahead,policy_sha256)):
             return False
         if p.get("wide_gate_recovery") and (mode != "bilateral_delaunay" or not p.get("relaxed_gate_width")
-                or not wide_path_clear(p["path"],p["gate_track_ids"],positions)):
+                or not wide_path_clear(p["path"],p["gate_cone_ids"],positions)):
             return False
         if p["state"]=="stopped":
             if p["target"] is not None or not close(intended_speed,0.) or not close(intended_steer,0.):
@@ -738,7 +738,7 @@ def validate_decision(row, cruise_speed=CRUISE, adaptive=PARAMS.modes.adaptive, 
         elif p["state"]=="driving":
             if not point(p["target"]) or mode=="none":
                 return False
-            if mode=="bilateral_delaunay" and (len(p["gate_track_ids"])<GATES.min_path_gates or p["candidate_paths"]<1):
+            if mode=="bilateral_delaunay" and (len(p["gate_cone_ids"])<GATES.min_path_gates or p["best_path_update_count"]<1):
                 return False
             if (preferred_target and mode=="bilateral_delaunay" and
                     sum(math.dist(a,b) for a,b in zip(p["path"][1:],p["path"][2:])) < GATES.min_length_after_root_m-TOL):
@@ -753,30 +753,30 @@ def validate_decision(row, cruise_speed=CRUISE, adaptive=PARAMS.modes.adaptive, 
                 if not scalar(p["lookahead_m"]) or not close(radius,p["lookahead_m"]):
                     return False
                 reach_limit = cruise_speed*min(1.,radius/lookahead)
-                target_limit = math.sqrt(SPEED.max_lateral_accel_m_s2/max(SPEED.curvature_floor_per_m,abs(curvature)))
-                metrics = {"lookahead_speed_limit_m_s":reach_limit, "target_speed_limit_m_s":target_limit,
+                target_limit = math.sqrt(SPEED.max_lateral_accel_m_per_s2/max(SPEED.curvature_floor_per_m,abs(curvature)))
+                metrics = {"lookahead_speed_limit_m_per_s":reach_limit, "target_speed_limit_m_per_s":target_limit,
                            "pursuit_curvature_per_m":curvature}
                 if not all(scalar(p[k]) and close(v,p[k]) for k,v in metrics.items()):
                     return False
                 expected_speed = min(expected_speed,reach_limit,target_limit)
             if adaptive:
                 length,curvature_ahead = preview(p["path"])
-                curve_limit = math.sqrt(SPEED.max_lateral_accel_m_s2/max(SPEED.curvature_floor_per_m,curvature_ahead,abs(curvature)))
+                curve_limit = math.sqrt(SPEED.max_lateral_accel_m_per_s2/max(SPEED.curvature_floor_per_m,curvature_ahead,abs(curvature)))
                 distance = max(SPEED.min_braking_distance_m, length-SPEED.horizon_reserve_m)
-                path_limit = math.sqrt(2*SPEED.horizon_brake_m_s2*distance)
-                acceleration_limit = reference+SPEED.max_accel_m_s2*p["control_dt_s"]
+                path_limit = math.sqrt(2*SPEED.horizon_brake_m_per_s2*distance)
+                acceleration_limit = reference+SPEED.max_accel_m_per_s2*p["control_dt_s"]
                 metrics = {"path_length_m":length, "preview_curvature_per_m":curvature_ahead,
-                           "pursuit_curvature_per_m":curvature, "curve_speed_limit_m_s":curve_limit,
-                           "horizon_speed_limit_m_s":path_limit, "accel_speed_limit_m_s":acceleration_limit}
+                           "pursuit_curvature_per_m":curvature, "curve_speed_limit_m_per_s":curve_limit,
+                           "horizon_speed_limit_m_per_s":path_limit, "accel_speed_limit_m_per_s":acceleration_limit}
                 if not all(scalar(p[k]) and close(v,p[k]) for k,v in metrics.items()):
                     return False
                 expected_speed = min(expected_speed,curve_limit,path_limit,acceleration_limit)
             if "footprint_sweep_m" in p:
                 control_dt = p["control_dt_s"]
-                next_speed = min(cruise_speed,reference+SPEED.max_accel_m_s2*control_dt) if adaptive else cruise_speed
+                next_speed = min(cruise_speed,reference+SPEED.max_accel_m_per_s2*control_dt) if adaptive else cruise_speed
                 sweep_speed = max(reference,next_speed)
                 distance = max(FOOTPRINT.min_sweep_m, sweep_speed*(control_dt+FOOTPRINT.command_transit_s)
-                               + sweep_speed**2/(2*VEHICLE.brake_m_s2))
+                               + sweep_speed**2/(2*VEHICLE.brake_m_per_s2))
                 local = [xy for xy in positions.values() if mode=="path_continuation" or local_landmark(xy)]
                 if (not close(p["footprint_sweep_m"],distance)
                         or not swept_body_clear(intended_steer,distance,local)):
@@ -784,13 +784,13 @@ def validate_decision(row, cruise_speed=CRUISE, adaptive=PARAMS.modes.adaptive, 
             if mode=="path_continuation":
                 d = math.dist((REAR_X,0.),p["path"][-1])
                 reaction = p["control_dt_s"]+FOOTPRINT.command_transit_s
-                brake = VEHICLE.brake_m_s2
-                if (reference <= PARAMS.recovery.still_max_speed_m_s
+                brake = VEHICLE.brake_m_per_s2
+                if (reference <= PARAMS.recovery.still_max_speed_m_per_s
                         or reference*reaction+reference**2/(2*brake) > d+TOL):
                     return False
                 limit = math.sqrt((brake*reaction)**2+2*brake*d)-brake*reaction
-                cap = min(CONTINUATION.max_speed_m_s,limit)
-                if not scalar(p["continuation_speed_limit_m_s"]) or not close(p["continuation_speed_limit_m_s"],cap):
+                cap = min(CONTINUATION.max_speed_m_per_s,limit)
+                if not scalar(p["continuation_speed_limit_m_per_s"]) or not close(p["continuation_speed_limit_m_per_s"],cap):
                     return False
                 expected_speed = min(expected_speed,cap)
             if not close(intended_speed,expected_speed):
@@ -808,11 +808,11 @@ def validate_decision(row, cruise_speed=CRUISE, adaptive=PARAMS.modes.adaptive, 
                     or not recovery["floor"]["grounded"] or not recovery.get("ride_height_returned",True)):
                 return close(speed,0.) and close(steer,0.)
             if recovery["state"] == "ramping":
-                cap = recovery["speed_cap_m_s"]
+                cap = recovery["speed_cap_m_per_s"]
                 if not scalar(cap) or cap < 0.:
                     return False
                 intended_speed = min(intended_speed,cap)
-            elif recovery["state"] != "driving" or recovery["speed_cap_m_s"] is not None:
+            elif recovery["state"] != "driving" or recovery["speed_cap_m_per_s"] is not None:
                 return False
         return close(speed,intended_speed) and close(steer,intended_steer)
     except (KeyError,TypeError,ValueError,IndexError,OverflowError,ZeroDivisionError):

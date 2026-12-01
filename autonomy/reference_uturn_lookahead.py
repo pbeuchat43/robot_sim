@@ -23,7 +23,7 @@ LOOKAHEADS = (0.5, 0.6, 0.7, 0.8, 0.9, 1.0)
 class SurveyedPassage:
     """Track progress on one continuous passage, even where outgoing and return straights coincide."""
 
-    def __init__(self, points, walls, pose, cruise_m_s, fps):
+    def __init__(self, points, walls, pose, cruise_m_per_s, fps):
         self.route = points
         self.walls = walls
         self.links = np.diff(points, axis=0)
@@ -32,7 +32,7 @@ class SurveyedPassage:
         heading = np.array([math.cos(pose[2]), math.sin(pose[2])])
         aligned = np.flatnonzero(self.links @ heading > 0)
         self.last = self.station[aligned[np.argmin(np.linalg.norm(points[aligned] - rear(pose), axis=1))]]
-        self.window = 2 * cruise_m_s / fps + np.max(self.lengths)
+        self.window = 2 * cruise_m_per_s / fps + np.max(self.lengths)
 
     def project(self, point):
         active = np.flatnonzero(np.abs(self.station[:-1] - self.last) <= self.window)
@@ -63,7 +63,7 @@ def run():
             # Include both approaches, ending several metres past the return mouth.
             local = points[np.abs(stations - stations[apex]) < 14.]
             pose = start_pose(COURSE, start, 0., 0.)
-            prefix = [dict(truth_xy_yaw=pose, plant=dict(speed_m_s=0., steering_rad=0.), sequence=1)]
+            prefix = [dict(truth_xy_yaw=pose, plant=dict(speed_m_per_s=0., steering_rad=0.), sequence=1)]
             for traversal in (local, local[::-1]):
                 for lookahead in LOOKAHEADS:
                     path = SurveyedPassage(traversal, walls, pose, speed, fps)
@@ -80,8 +80,8 @@ def run():
                                        clear_return=bool(visit["legal_return"] and min(row, flange) > 0)))
     identities = {(r["layout"], r["end"], r["entry_arm"], r["lookahead_m"]) for r in trials}
     assert len(identities) == len(trials) == 48
-    return dict(reference="Surveyed path fed directly to deployed pure pursuit; bypasses tracking, planning and pan.",
-                course=COURSE, cruise_m_s=speed, control_hz=fps, plant="limited", trials=trials)
+    return dict(reference="Surveyed path fed directly to deployed pure pursuit; bypasses cone estimation, planning and pan.",
+                course=COURSE, cruise_m_per_s=speed, control_hz=fps, plant="limited", trials=trials)
 
 
 if __name__ == "__main__":

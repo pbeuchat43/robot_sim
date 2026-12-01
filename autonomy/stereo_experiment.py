@@ -9,6 +9,8 @@ import math
 from pathlib import Path
 import random
 
+from recorded_schema import decode_record
+
 import numpy as np
 
 from pan_servo import recorded_pan_enabled, recorded_pan_pivot
@@ -46,14 +48,14 @@ def render(app, args):
     from render_sign import stream_header
     from variable_s import course_archive
 
-    setup = json.loads((args.source/"setup.json").read_text())
+    setup = decode_record((args.source/"setup.json").read_text())
     cfg = setup["settings"]
     if cfg["odometry"] != "vio" or cfg.get("camera_model") == "generic" or cfg.get("handling_event"):
         raise ValueError("fixed-pose experiment requires a planar calibrated VIO drive")
     if args.spacing == "perturbed" and cfg["course"] not in ("split-rejoin-clean", "split-rejoin-regular"):
         raise ValueError("the longitudinal spacing experiment requires a calibrated split/rejoin course")
     with (args.source/"frames.jsonl").open() as stream:
-        first = json.loads(next(stream))
+        first = decode_record(next(stream))
     cal = first["camera_calibration"]
     stage = omni.usd.get_context().get_stage()
     layout = cfg.get("cone_layout","authored")
@@ -65,7 +67,7 @@ def render(app, args):
         # The replayed estimator will independently use its logged capture-time estimate.
         with (args.source/"pan-truth.jsonl").open() as stream:
             for seq,line in enumerate(islice(stream,args.frames),1):
-                truth = json.loads(line)
+                truth = decode_record(line)
                 if truth["sequence"] != seq or not math.isfinite(truth["pan_angle_rad"]):
                     raise ValueError(f"invalid pan truth for exposure {seq}")
                 pan_angles.append(truth["pan_angle_rad"])
@@ -111,7 +113,7 @@ def render(app, args):
     count = 0
     with (args.source/"frames.jsonl").open() as original, (args.output/"frames.jsonl").open("w") as out:
         for count,line in enumerate(islice(original,args.frames),1):
-            row = json.loads(line)
+            row = decode_record(line)
             if not app.is_running() or row["sequence"] != count:
                 raise RuntimeError(f"stopped or missing source exposure {count}")
             place(translation, rotation, Pose(*row["truth_xy_yaw"]))
@@ -133,9 +135,9 @@ def replay(folder):
 
     manifest = folder/"capture.json"
     if manifest.is_file():
-        expected_count = json.loads(manifest.read_text())["frames"]
+        expected_count = decode_record(manifest.read_text())["frames"]
     else:
-        expected_count = json.loads((folder/"setup.json").read_text())["settings"]["frames"]
+        expected_count = decode_record((folder/"setup.json").read_text())["settings"]["frames"]
     pairs = sum(1 for _ in (folder/"stereo").glob("*.npy"))
     if pairs != expected_count:
         raise ValueError(f"expected {expected_count} stereo pairs, found {pairs}")
@@ -147,7 +149,7 @@ def replay(folder):
     digest = hashlib.sha256()
     with (folder/"frames.jsonl").open() as stream:
         for seq,line in enumerate(stream,1):
-            r = json.loads(line)
+            r = decode_record(line)
             if r["sequence"] != seq:
                 raise ValueError(f"missing exposure {seq}")
             if tracker is None:
@@ -165,7 +167,7 @@ def replay(folder):
             extrinsics = {"base_from_left":np.asarray(r["pan"]["base_from_left"])} if moving_mount else {}
             result = tracker.update(left,right,r["stereo_timestamp_ns"],r["imu_samples"],**extrinsics)
             truth = r["truth_xy_yaw"]
-            if result["gravity_rig_m_s2"] is not None and first_gravity is None:
+            if result["gravity_rig_m_per_s2"] is not None and first_gravity is None:
                 first_gravity = seq
             if previous is not None and result["valid"]:
                 dx,dy = truth[0]-previous[0],truth[1]-previous[1]

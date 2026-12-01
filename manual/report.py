@@ -4,6 +4,10 @@ from collections import Counter, defaultdict
 import json
 import math
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "autonomy"))
+from recorded_schema import decode_record
 
 
 def rows(folder, name):
@@ -12,7 +16,7 @@ def rows(folder, name):
         return []
     with path.open() as stream:
         # A signal during the final write can leave an incomplete last record.
-        return [json.loads(line) for line in stream if line.endswith("\n")]
+        return [decode_record(line) for line in stream if line.endswith("\n")]
 
 
 def milliseconds(values):

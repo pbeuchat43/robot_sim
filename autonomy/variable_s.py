@@ -8,6 +8,8 @@ import math
 from pathlib import Path
 import sys
 
+from recorded_schema import decode_record
+
 from courses import COURSE_NAMES, SINGLE_ROW_COURSES, get_course
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -180,14 +182,14 @@ class SReference:
         x,y,yaw = row["truth_xy_yaw"]
         cs,sn = math.cos(yaw),math.sin(yaw)
         sides = {}
-        for track in policy["tracks"]:
-            a,b = track["xy"]
+        for cone_estimate in policy["cone_estimates"]:
+            a,b = cone_estimate["xy"]
             tx,ty = x+a*cs-b*sn,y+a*sn+b*cs
             local = self.cone_cells.get((math.floor(tx),math.floor(ty)),())
             dist,side = min(((math.dist((tx,ty),c["xy"]),c["row"].split()[0]) for c in local),default=(math.inf,None))
             if dist<=.15:
-                sides[track["id"]] = side
-        return sum({sides.get(a),sides.get(b)} == {"left","right"} for a,b in policy["gate_track_ids"])
+                sides[cone_estimate["cone_id"]] = side
+        return sum({sides.get(a),sides.get(b)} == {"left","right"} for a,b in policy["gate_cone_ids"])
 
 
 def evaluate_variable_s(folder, expected, fps, name, *, rows=None, write_result=True):
@@ -197,11 +199,11 @@ def evaluate_variable_s(folder, expected, fps, name, *, rows=None, write_result=
     import statistics
 
     folder = Path(folder)
-    setup = json.loads((folder/"setup.json").read_text())
+    setup = decode_record((folder/"setup.json").read_text())
     cfg = setup["settings"]
     if rows is None:
         with (folder/"frames.jsonl").open() as log:
-            rows = [json.loads(line) for line in log]
+            rows = [decode_record(line) for line in log]
     if len(rows)<2:
         raise ValueError("Need two or more captured frames")
     survey = SReference(name, cfg.get("cone_layout","authored"))
@@ -227,13 +229,13 @@ def evaluate_variable_s(folder, expected, fps, name, *, rows=None, write_result=
         phase_stats[phase].append(offset)
         policy = row["policy"]
         mode = policy["path_mode"]
-        moving = row["command"]["speed_m_s"]>0
+        moving = row["command"]["speed_m_per_s"]>0
         modes[mode]+=1
         cross = survey.cross_row_gates(row) if moving else 0
         if 29 <= station <= 49 and moving and mode == "single_boundary":
             realized_left_distance.append(survey.left_row_distance(x-.16*cs,y-.16*sn))
             commanded_in_gap.append(policy.get("boundary_offset_m",.6))
-        if i and not moving and rows[i-1]["command"]["speed_m_s"]>0:
+        if i and not moving and rows[i-1]["command"]["speed_m_per_s"]>0:
             stop = dict(sequence=row["sequence"],station_m=station,time_s=row["simulation_time_s"],
                         reason=policy["reason"] if row["input_fresh"] else "stale_or_missing_detector_frame")
             if first_stop is None: first_stop=stop
@@ -276,7 +278,7 @@ def evaluate_variable_s(folder, expected, fps, name, *, rows=None, write_result=
             _,lat,w=survey.project(x+a*cs-b*sn,y+a*sn+b*cs)
             min_boundary=min(min_boundary,w/2-abs(lat))
         history.append(station)
-    mode, speed, adaptive = cfg["odometry"],cfg["speed_m_s"],cfg["adaptive"]
+    mode, speed, adaptive = cfg["odometry"],cfg["speed_m_per_s"],cfg["adaptive"]
     odom_ok, odom = check_odometry_inputs(rows,mode,fps,True,setup.get("imu_profile",{}),cfg["camera_model"],
                                             motion_filter_version=setup.get("motion_filter_version",0), pan_config=cfg,
                                             pan_truth_path=folder/"pan-truth.jsonl")
@@ -285,7 +287,7 @@ def evaluate_variable_s(folder, expected, fps, name, *, rows=None, write_result=
     fresh=sum(r["input_fresh"] for r in rows)
     valid=sum(r["vo"]["valid"] for r in rows[1:])
     invalid_decisions = [r["sequence"] for i,r in enumerate(rows) if not validate_decision(
-        r,speed,adaptive,1/fps,mode,rows[i-1]["command"]["speed_m_s"] if i else 0.,
+        r,speed,adaptive,1/fps,mode,rows[i-1]["command"]["speed_m_per_s"] if i else 0.,
         policy_sha256=setup.get("policy_sha256"))]
     checks = dict(complete=len(rows)==expected and all(r["sequence"]==i for i,r in enumerate(rows,1)),
                   fresh_exact_detections=matched==fresh==len(rows),odometry_inputs=odom_ok,

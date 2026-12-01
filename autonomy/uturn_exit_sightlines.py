@@ -5,6 +5,8 @@ import json
 import math
 from pathlib import Path
 
+from recorded_schema import decode_record
+
 import numpy as np
 
 from analyze_hairpin_apex import rear
@@ -34,10 +36,10 @@ def analyze(record, design, cones):
     xyz = np.array([[*c['xy'], HEIGHT_M / 2] for c in cones])
 
     directory = ROOT / record['run']
-    pivot = recorded_pan_pivot(directory, json.loads((directory/'setup.json').read_text()))
-    frames = [json.loads(line) for line in (directory/'frames.jsonl').read_text().splitlines()]
+    pivot = recorded_pan_pivot(directory, decode_record((directory/'setup.json').read_text()))
+    frames = [decode_record(line) for line in (directory/'frames.jsonl').read_text().splitlines()]
     pan = {v['sequence']:v['pan_angle_rad'] for v in
-           map(json.loads,(directory/'pan-truth.jsonl').read_text().splitlines())}
+           map(decode_record,(directory/'pan-truth.jsonl').read_text().splitlines())}
     rig = frames[0]['camera_calibration']
     assert abs(pan[frames[0]['sequence']]) < 1e-8
     rear_xy = np.array([rear(f['truth_xy_yaw']) for f in frames]) - center
@@ -49,7 +51,7 @@ def analyze(record, design, cones):
         endpoint = min((i for i in range(start,len(frames)) if axial[i] >= 0),
                        key=lambda i:abs(progress_deg[i]-90.))
     else:
-        endpoint = next(i for i in range(start,len(frames)) if frames[i]['command']['speed_m_s'] == 0.)
+        endpoint = next(i for i in range(start,len(frames)) if frames[i]['command']['speed_m_per_s'] == 0.)
     first = {}
     for i in range(start,endpoint+1):
         row = frames[i]
@@ -78,7 +80,7 @@ def main():
     parser.add_argument('--study',type=Path,default=ROOT/'docs/uturn-lookahead/results.json')
     parser.add_argument('--output',type=Path,default=ROOT/'docs/uturn-lookahead/exit-sightlines.json')
     args=parser.parse_args()
-    study=json.loads(args.study.read_text())
+    study=decode_record(args.study.read_text())
     archive=course_archive(study['course'],'smooth-outer')
     records=[r for r in study['runs'] if r['layout']=='marked' and r['lookahead_m'] in (.5,1.)]
     runs=[analyze(r,archive['geometry'],archive['placements']['j08']['cones']) for r in records]

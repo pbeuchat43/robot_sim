@@ -41,7 +41,7 @@ class CommandSchedule:
             raise ValueError("Submit one consecutive command per capture interval")
         capture, apply = self.times(sequence)
         command = dict(source_sequence=sequence, capture_sim_ns=capture, apply_sim_ns=apply,
-                       speed_m_s=speed, steering_rad=steering)
+                       speed_m_per_s=speed, steering_rad=steering)
         self._pending.append(command)
         self._sequence = sequence
         self._submitted = True
@@ -56,7 +56,7 @@ class CommandSchedule:
         if len(self._pending) > self._whole_frames:
             command = self._pending.popleft()
             self.active_sequence = command["source_sequence"]
-            self._speed, self._steering = command["speed_m_s"], command["steering_rad"]
+            self._speed, self._steering = command["speed_m_per_s"], command["steering_rad"]
             if self._offset_s:
                 change = (self._offset_s, self._speed, self._steering)
             else:

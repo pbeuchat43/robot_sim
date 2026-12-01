@@ -9,7 +9,6 @@ from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
 import gzip
 import hashlib
-import importlib.util
 from itertools import product
 import json
 import math
@@ -22,6 +21,7 @@ from scipy.spatial import cKDTree
 HERE = Path(__file__).resolve().parent
 AUTONOMY = HERE.parents[2] / 'autonomy'
 sys.path.insert(0, str(AUTONOMY))
+from _installed_policy import policy_source
 from plant import Actuators, Pose, SUBSTEPS_PER_S, WHEELBASE_M, arc, step
 
 DT = .1
@@ -148,11 +148,11 @@ class Reference:
 
 def verified_gates(decision, base, cone_tree, cone_rows):
     """Match every chosen gate to opposite surveyed rows, strictly for post-run scoring."""
-    gates = decision.get('gate_track_ids', [])
+    gates = decision.get('gate_cone_ids', [])
     if not gates:
         return False
-    tracks = {t['id']:t['xy'] for t in decision['tracks']}
-    local = np.asarray([tracks[i] for gate in gates for i in gate])
+    cone_estimates = {t['cone_id']:t['xy'] for t in decision['cone_estimates']}
+    local = np.asarray([cone_estimates[i] for gate in gates for i in gate])
     c, s = math.cos(base.yaw), math.sin(base.yaw)
     world = local @ [[c,s],[-s,c]] + [base.x,base.y]
     errors, matched = cone_tree.query(world)
@@ -184,9 +184,9 @@ def advance(base, actuators, speed, steer):
     h = DT/count
     poses, bounds = [base], []
     for _ in range(count):
-        previous, old_speed = base, actuators.speed_m_s
+        previous, old_speed = base, actuators.speed_m_per_s
         base, actuators = step(base,actuators,speed,steer,h,'limited')
-        dist = h*(old_speed+actuators.speed_m_s)/2.
+        dist = h*(old_speed+actuators.speed_m_per_s)/2.
         bounds.append(.5*(dist+BODY_RADIUS*abs(base.yaw-previous.yaw)))
         poses.append(base)
     return base, actuators, poses, np.asarray(bounds)
@@ -225,11 +225,13 @@ def digest(path):
 
 @lru_cache(maxsize=2)
 def policy_class(path):
-    sys.path.insert(0, str(Path(path).parent))
-    spec = importlib.util.spec_from_file_location('evaluated_cone_policy',path)
-    module = importlib.util.module_from_spec(spec)
-    sys.modules[spec.name] = module
-    spec.loader.exec_module(module)
+    path = policy_source(path)
+    if path == policy_source():
+        from cone_policy.policy import Policy
+        return Policy
+    sys.path.insert(0, str(path.parent))
+    from archived_policy import load_archived_module
+    module = load_archived_module(path, "cone_policy.evaluated_cone_policy")
     return module.Policy
 
 
@@ -249,7 +251,7 @@ def sample_summary(values):
 def simulate(job):
     level, start, marked_side, mode, source, end_station = job
     cls = policy_class(source)
-    policy = cls(speed_m_s=SPEED,adaptive=False,**({} if mode=='baseline' else {'offset_mode':mode}))
+    policy = cls(speed_m_per_s=SPEED,adaptive=False,**({} if mode=='baseline' else {'offset_mode':mode}))
     course = survey()
     geometry = course['geometry']
     side = 1 if marked_side=='left' else -1
@@ -306,9 +308,9 @@ def simulate(job):
                 if decision.get('remembered_width_m') is not None:
                     held_width.append(decision['remembered_width_m'])
         previous = base
-        speed, steer = decision['speed_m_s'], decision['steering_rad']
+        speed, steer = decision['speed_m_per_s'], decision['steering_rad']
         in_handover = 49.<=station<=64.
-        bilateral = driving and bool(decision.get('gate_track_ids'))
+        bilateral = driving and bool(decision.get('gate_cone_ids'))
         check_core = CORE[0]<=station<=CORE[1]
         grounded = (in_handover or check_core) and bilateral and verified_gates(decision,base,cone_tree,cone_rows)
         if check_core and bilateral and not grounded:
@@ -316,7 +318,7 @@ def simulate(job):
         change_deg = math.degrees(abs(steer-last_steer))
         last_steer = steer
         max_steer = max(max_steer,abs(steer))
-        old_speed = actuators.speed_m_s
+        old_speed = actuators.speed_m_per_s
         base, actuators, poses, bounds = advance(base,actuators,speed,steer)
         centers,directions,gaps,bounds = clearance_samples(poses,bounds,cones)
         contact = np.flatnonzero(gaps<=0)
@@ -369,7 +371,7 @@ def simulate(job):
         if station>=finish:
             outcome = 'completed'
             break
-        stop_age = stop_age+DT if not driving and max(old_speed,actuators.speed_m_s)<1e-5 else 0.
+        stop_age = stop_age+DT if not driving and max(old_speed,actuators.speed_m_per_s)<1e-5 else 0.
         if stop_age>=3.-1e-9:
             outcome = 'stopped'
             break
@@ -404,7 +406,7 @@ def simulate(job):
                 interior_unverified_bilateral_frames=unsupported_core_bilateral,correct_interior_side=correct_side,
                 transitions=state_changes,
                 last_decision={'state':decision['state'],'reason':decision['reason'],'detected_cones':len(visible),
-                               'tracks':len(decision['tracks']),'boundary_source':decision.get('boundary_source'),
+                               'cone_estimate_count':len(decision['cone_estimates']),'boundary_source':decision.get('boundary_source'),
                                'capture_body_xy_yaw':[previous.x,previous.y,previous.yaw],
                                'visible_cones_xy_base_m':visible.round(4).tolist()})
 
@@ -415,14 +417,14 @@ def main():
     p.add_argument('--starts',nargs='+',choices=tuple(STARTS),default=('cold','approach','wide_approach','entry'))
     p.add_argument('--sides',nargs='+',choices=('left','right'),default=('left','right'))
     p.add_argument('--modes',nargs='+',choices=('baseline','fixed','remembered'),default=('fixed','remembered'))
-    p.add_argument('--policy-file',type=Path,default=AUTONOMY/'policy.py')
+    p.add_argument('--policy-file',type=Path,default=policy_source())
     p.add_argument('--end-station',type=float,help='forward rear-axle station gate (default 4 m before the survey end)')
     p.add_argument('--jobs',type=int,default=1)
     p.add_argument('--output',type=Path,help='write metrics and transitions to this JSON file')
     args=p.parse_args()
     if args.jobs<1 or (args.end_station is not None and not max(STARTS[s] for s in args.starts)<args.end_station<=89.25):
         p.error('choose positive jobs and an end station ahead of the starts, within the 89.25 m course')
-    source=args.policy_file.resolve()
+    source=policy_source(args.policy_file)
     initial_hash=digest(source)
     jobs=list(product(args.levels,args.starts,args.sides,args.modes,[str(source)],[args.end_station]))
     if args.jobs==1:
@@ -440,7 +442,7 @@ def main():
         output=dict(policy_sha256=digest(source),plant_sha256=digest(AUTONOMY/'plant.py'),
                     survey_sha256=digest(HERE/'surveys.json.gz'),runner_sha256=digest(Path(__file__)),
                     settings=dict(control_hz=1./DT,plant='limited',plant_substeps_per_second=SUBSTEPS_PER_S,
-                                  speed_m_s=SPEED,adaptive=False,forward_fan_half_angle_deg=45.,
+                                  speed_m_per_s=SPEED,adaptive=False,forward_fan_half_angle_deg=45.,
                                   observation_x_min_m=.25,observation_x_max_m=4.,control_delay_s=0.,
                                   cone_flange_radius_m=FLANGE,body_length_m=2*HALF_LENGTH,body_width_m=2*HALF_WIDTH,
                                   rear_to_body_midpoint_m=MID,minimum_stationary_stop_duration_s=3.,
@@ -448,7 +450,7 @@ def main():
                                   observations='Exact anonymous cone centers sorted by measured range and exact relative body motion. No images, occlusion or detector.',
                                   right_hand_variant='Reflection of the entire S course and spawn through the world X axis.',
                                   minimum_clearance='Full body against physical cone disks at plant endpoints with a swept bound. Inconclusive intervals use up to 64 times finer spacing on the exact same subarcs.',
-                                  verified_rejoin='All selected gate track positions match physical cone centers within 0.1 mm, with opposite true rows for every gate, continuously for at least 3 m after station 55.',
+                                  verified_rejoin='All selected gate endpoint estimates match physical cone centers within 0.1 mm, with opposite true rows for every gate, continuously for at least 3 m after station 55.',
                                   offset_measurement='Signed perpendicular rear-axle distance to the realized piecewise-linear marked row.',
                                   progress='Rear axle projected onto the nominal centerline. Finish gate is four metres before the open survey end by default.'),
                     trials=rows)

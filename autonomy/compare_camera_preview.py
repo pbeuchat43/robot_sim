@@ -9,6 +9,8 @@ import math
 from pathlib import Path
 import tomllib
 
+from recorded_schema import current_profile_bytes, decode_record
+
 import numpy as np
 from scipy.spatial import cKDTree
 
@@ -27,32 +29,32 @@ DEST = ROOT / 'docs/camera-preview-study'
 
 
 def read(path):
-    return json.loads(path.read_text())
+    return decode_record(path.read_text())
 
 
 def lines(path):
     with path.open() as f:
-        return list(map(json.loads, f))
+        return list(map(decode_record, f))
 
 
 def selected(policy):
-    ids = set(policy.get('boundary_track_ids', ()))
-    ids.update(i for gate in policy['gate_track_ids'] for i in gate)
-    return [track for track in policy['tracks'] if track['id'] in ids]
+    ids = set(policy.get('boundary_cone_ids', ()))
+    ids.update(i for gate in policy['gate_cone_ids'] for i in gate)
+    return [cone_estimate for cone_estimate in policy['cone_estimates'] if cone_estimate['cone_id'] in ids]
 
 
-def track_statistics(rows, rear_x, near_m, fresh_age):
+def cone_estimate_statistics(rows, rear_x, near_m, fresh_age):
     """Count unique selected IDs separately on each positive drive command, including empty near windows."""
     ages = {k: [] for k in ('all', 'near', 'single_boundary_near')}
     empty_fresh = Counter()
     count_frames = Counter()
     for row in rows:
-        if row['command']['speed_m_s'] <= 0.:
+        if row['command']['speed_m_per_s'] <= 0.:
             continue
         p = row['policy']
-        tracks = selected(p)
-        near = [t for t in tracks if t['xy'][0] >= rear_x and math.dist(t['xy'], (rear_x, 0.)) <= near_m]
-        groups = [('all', tracks), ('near', near)]
+        cone_estimates = selected(p)
+        near = [t for t in cone_estimates if t['xy'][0] >= rear_x and math.dist(t['xy'], (rear_x, 0.)) <= near_m]
+        groups = [('all', cone_estimates), ('near', near)]
         if p['path_mode'] == 'single_boundary':
             groups.append(('single_boundary_near', near))
         for name, group in groups:
@@ -64,7 +66,7 @@ def track_statistics(rows, rear_x, near_m, fresh_age):
     for name, a in ages.items():
         updated = a.count(0.)
         n = count_frames[name]
-        result[name] = dict(drive_frames=n, track_selections=len(a), updated_this_capture=updated,
+        result[name] = dict(drive_frames=n, cone_estimate_selections=len(a), updated_this_capture=updated,
                             fresh_within_age_limit=sum(x <= fresh_age for x in a),
                             mean_updated_per_drive_frame=updated/n if n else None,
                             drive_frames_without_fresh=empty_fresh[name],
@@ -100,7 +102,7 @@ def bilateral_return(rows, stations, counts, start):
 
 
 class InstalledCones:
-    """Only the offline scorer associates sensor tracks with physical marker identities."""
+    """Only the offline scorer associates cone estimates with physical marker identities."""
     def __init__(self, cones):
         self.xy = np.array([c['xy'] for c in cones])
         self.rows = np.array([c['row'] for c in cones])
@@ -123,13 +125,13 @@ class InstalledCones:
 def cross_row_gates(row, survey, row_a, row_b):
     """Count selected gates between the requested physical rows; both endpoints must match."""
     p = row['policy']
-    if p['path_mode'] != 'bilateral_delaunay' or row['command']['speed_m_s'] <= 0.:
+    if p['path_mode'] != 'bilateral_delaunay' or row['command']['speed_m_per_s'] <= 0.:
         return 0, 0
     used = selected(p)
     labels = survey.rows_for([t['xy'] for t in used], row['truth_xy_yaw'])
-    by_id = {t['id']: (label,t['unseen_s']) for t,label in zip(used,labels)}
+    by_id = {t['cone_id']: (label,t['unseen_s']) for t,label in zip(used,labels)}
     supported, updated = 0, 0
-    for left, right in p['gate_track_ids']:
+    for left, right in p['gate_cone_ids']:
         (a,age_a), (b,age_b) = by_id[left], by_id[right]
         if a in row_a and b in row_b or b in row_a and a in row_b:
             supported += 1
@@ -160,15 +162,15 @@ def transition_metrics(rows, shaft, cfg, profile):
             if np.any((returns[visible]-[x,y]) @ [cs,sn] > 0.):
                 first_in_view = i
         observed = survey.ids_for(r['observations'],r['truth_xy_yaw']) if r['input_fresh'] else []
-        hits = {k for k in observed if k is not None and survey.rows[k]==returning}
-        if first_observed is None and hits:
+        observed_return_cones = {k for k in observed if k is not None and survey.rows[k]==returning}
+        if first_observed is None and observed_return_cones:
             first_observed = i
-        detected_cones.append(hits)
-        used = selected(r['policy']) if r['command']['speed_m_s']>0. else []
+        detected_cones.append(observed_return_cones)
+        used = selected(r['policy']) if r['command']['speed_m_per_s']>0. else []
         matches = survey.ids_for([t['xy'] for t in used], r['truth_xy_yaw'])
-        returning_tracks = [(t,k) for t,k in zip(used,matches) if k is not None and survey.rows[k]==returning]
-        selected_cones.append({k for _,k in returning_tracks})
-        updated_cones.append({k for t,k in returning_tracks if t['unseen_s']==0.})
+        returning_cone_estimates = [(t,k) for t,k in zip(used,matches) if k is not None and survey.rows[k]==returning]
+        selected_cones.append({k for _,k in returning_cone_estimates})
+        updated_cones.append({k for t,k in returning_cone_estimates if t['unseen_s']==0.})
         cross, updated = cross_row_gates(r, survey, {'left continuous outer'}, {returning})
         counts.append(cross)
         counts_updated.append(updated)
@@ -178,14 +180,14 @@ def transition_metrics(rows, shaft, cfg, profile):
     from_view = bilateral_return(rows, stations, counts, start)
     result = dict(first_returning_cone_route_station_m=min(c['route_station_m'] for c in reference.cones if c['row']==returning),
                   first_returning_cone_in_forward_rgb=None, first_observed_returning_cone=None,
-                  first_cross_row_gate_with_returning_track_updated_now=None, from_first_forward_rgb=from_view,
+                  first_cross_row_gate_with_returning_cone_estimate_updated_now=None, from_first_forward_rgb=from_view,
                   from_rear_station_55m=bilateral_return(rows, stations, counts,
                                            next((i for i,s in enumerate(stations) if s >= 55.), len(rows))),
-                  cross_row_driving_frames_with_returning_track_updated_now=sum(bool(n) for n in counts_updated[start:]),
+                  cross_row_driving_frames_with_returning_cone_estimate_updated_now=sum(bool(n) for n in counts_updated[start:]),
                   time_from_first_forward_rgb_to_sustained_start_s=None,
                   time_from_first_forward_rgb_to_sustained_confirmation_s=None)
     for key,idx in [('first_returning_cone_in_forward_rgb',first_in_view), ('first_observed_returning_cone',first_observed),
-                    ('first_cross_row_gate_with_returning_track_updated_now', first_selected)]:
+                    ('first_cross_row_gate_with_returning_cone_estimate_updated_now', first_selected)]:
         if idx is not None:
             result[key] = event(rows[idx], stations[idx])
     if from_view['sustained_confirmed']:
@@ -209,7 +211,7 @@ def transition_metrics(rows, shaft, cfg, profile):
 
 
 def single_row_evidence(rows, shaft, side, profile):
-    drive = [r['command']['speed_m_s'] > 0. for r in rows]
+    drive = [r['command']['speed_m_per_s'] > 0. for r in rows]
     signed = np.degrees(shaft)[drive] * (1. if side=='left' else -1.)
     decisions = [r['policy'] for r,active in zip(rows,drive) if active]
     modes = Counter(p['path_mode'] for p in decisions)
@@ -218,7 +220,7 @@ def single_row_evidence(rows, shaft, side, profile):
                 inferred_sides_on_single_row_commands=dict(declared),
                 mean_signed_shaft_angle_toward_known_side_deg=float(np.mean(signed)) if len(signed) else None,
                 drive_frames_shaft_turned_toward_known_side=int(np.sum(signed>0.)),
-                selected_tracks=track_statistics(rows,-profile['vehicle']['wheelbase_m']/2,
+                selected_cone_estimates=cone_estimate_statistics(rows,-profile['vehicle']['wheelbase_m']/2,
                     1.+profile['row_evidence']['anchor_extension_m'],profile['row_evidence']['fresh_age_s'])['near'])
 
 
@@ -238,23 +240,23 @@ def turn_landmarks(end, rows, shaft, metric, layout):
     arc = np.degrees(np.arctan2(q, lateral*(1 if arm=='left' else -1)))
     def snapshot(i):
         r = rows[i]
-        tracks = selected(r['policy'])
+        cone_estimates = selected(r['policy'])
         return dict(capture=r['sequence'], time_s=r['simulation_time_s'], polar_angle_deg=float(arc[i]),
                     physical_pan_deg=math.degrees(shaft[i]), path_mode=r['policy']['path_mode'],
-                    fresh_observations=r['policy']['accepted_observations'], selected=len(tracks),
-                    updated_selected=sum(t['unseen_s']==0. for t in tracks),
-                    oldest_selected_s=max((t['unseen_s'] for t in tracks),default=None))
+                    fresh_observations=r['policy']['accepted_observation_count'], selected=len(cone_estimates),
+                    updated_selected=sum(t['unseen_s']==0. for t in cone_estimates),
+                    oldest_selected_s=max((t['unseen_s'] for t in cone_estimates),default=None))
     def first(predicate):
         return next((i for i in range(len(rows)) if predicate(i)), None)
     entered = first(lambda i: q[i]>=0.) if arm else None
     nose = first(lambda i: q[i]>=0. and arc[i]>=90.) if entered is not None else None
-    stop = first(lambda i: i>=entered and rows[i]['command']['speed_m_s']==0.) if entered is not None else None
+    stop = first(lambda i: i>=entered and rows[i]['command']['speed_m_per_s']==0.) if entered is not None else None
     result = dict(turn_in=snapshot(entered) if entered is not None else None,
                   first_zero_in_or_after_arc=snapshot(stop) if stop is not None else None,
                   first_nose_crossing=snapshot(nose) if nose is not None else None, post_nose_cross_row=None)
     if entered is not None:
         arc_rows = [r for i,r in enumerate(rows) if i>=entered and q[i]>=0.]
-        result['arc_selected_near_tracks'] = track_statistics(arc_rows,-.16,1.75,.36)['near']
+        result['arc_selected_near_cone_estimates'] = cone_estimate_statistics(arc_rows,-.16,1.75,.36)['near']
         if stop is not None and stop>entered:
             result['last_supported_before_first_arc_stop'] = snapshot(stop-1)
     if nose is not None:
@@ -296,7 +298,7 @@ def camera_metrics(rows, shaft, requested, wheel_radius):
         target_error.append(math.dist(target, row['policy']['target']))
     if requested==wheel_radius and max(target_error, default=0.)>1e-6:
         raise ValueError('Equal-radius camera and wheel targets disagree')
-    is_driving = [r['command']['speed_m_s'] > 0. for r in rows]
+    is_driving = [r['command']['speed_m_per_s'] > 0. for r in rows]
     pan_deg = np.degrees(shaft)
     driving = pan_deg[is_driving]
     return dict(target_source_frames=dict(sources), pan_mode_frames=dict(modes), supported_target_frames=len(actual),
@@ -320,7 +322,7 @@ def archived_turn_control(end, rows, shaft, old_batch, setup, profile):
     pans = np.degrees(shaft-np.array([r['pan_angle_rad'] for r in old_shaft]))
     delta = np.array([r['truth_xy_yaw'] for r in rows])-np.array([r['truth_xy_yaw'] for r in old])
     old_setup = read(run/'setup.json')
-    old_profile = tomllib.loads(recorded_parameter_file(run,old_setup).read_text())
+    old_profile = tomllib.loads(current_profile_bytes(recorded_parameter_file(run,old_setup).read_bytes()).decode())
     without_radius = {**profile,'pan':{k:v for k,v in profile['pan'].items() if k!='pursuit_preview_radius_m'}}
     def conditions(archive):
         settings = {k:v for k,v in archive['settings'].items() if k!='timeout'}
@@ -389,7 +391,7 @@ def route_score(case, record, rows, cfg, v):
                        curve_responses=v['course_completion']['turns'],
                        first_departure=v['first_departure'], rms_center_offset_m=v['rms_center_offset_m'],
                        false_bilateral_drive_frames=v['driving_commands_by_mode'].get('bilateral_delaunay',0),
-                       full_recording_false_bilateral_drive_frames=sum(r['command']['speed_m_s']>0. and
+                       full_recording_false_bilateral_drive_frames=sum(r['command']['speed_m_per_s']>0. and
                            r['policy']['path_mode']=='bilateral_delaunay' for r in rows))
     return dict(goal_reached=goal, positive_swept_clearance=min(row,flange)>0.,
                 clear_completion=bool(goal and min(row,flange)>0.), progress_m=progress,
@@ -411,9 +413,9 @@ def analyze(record, historical):
                  next(k for k in ('independent_steering','steering_from_cones') if k in checks)]
     if not all(checks[k] for k in required):
         raise ValueError(f'{folder} failed input, actuation, or planner verification')
-    profile = tomllib.loads(recorded_parameter_file(folder,setup).read_text())
+    profile = tomllib.loads(current_profile_bytes(recorded_parameter_file(folder,setup).read_bytes()).decode())
     fixed = dict(pan_rule='pursuit-preview', camera_model='d455', odometry='vio', vio_motion='screened',
-                 plant='limited', adaptive=False, command_delay_ms=0., speed_m_s=1., fps=30)
+                 plant='limited', adaptive=False, command_delay_ms=0., speed_m_per_s=1., fps=30)
     if (any(cfg[k]!=value for k,value in fixed.items()) or cfg['course']!=record['course']
             or profile['pursuit']['lookahead_m']!=1. or profile['pan']['pursuit_preview_radius_m']!=radius):
         raise ValueError(f'{folder}: mismatch in the recorded study settings')
@@ -442,9 +444,9 @@ def analyze(record, historical):
     metric.update(case=case,course=cfg['course'],camera_radius_m=radius,run=record['run'],frames=len(rows),
                   scored_exposures=n, matched_detector_frames=sum(r['detector_matched'] for r in rows),
                   fresh_detector_frames=sum(r['input_fresh'] for r in rows),
-                  drive_frames=sum(r['command']['speed_m_s']>0. for r in scope),
-                  positive_commands_by_mode=dict(Counter(r['policy']['path_mode'] for r in scope if r['command']['speed_m_s']>0.)),
-                  selected_tracks=track_statistics(scope,-profile['vehicle']['wheelbase_m']/2,
+                  drive_frames=sum(r['command']['speed_m_per_s']>0. for r in scope),
+                  positive_commands_by_mode=dict(Counter(r['policy']['path_mode'] for r in scope if r['command']['speed_m_per_s']>0.)),
+                  selected_cone_estimates=cone_estimate_statistics(scope,-profile['vehicle']['wheelbase_m']/2,
                       1.+profile['row_evidence']['anchor_extension_m'], profile['row_evidence']['fresh_age_s']),
                   camera=camera_metrics(scope,shaft[:n],radius,1.), native_verifier_passed=v['passed'], native_verifier_failed_checks=[k for k in checks if not checks[k]],
                   profile_sha256=setup['policy_parameters_sha256'], scene_sha256=scene_hash)
@@ -531,7 +533,7 @@ def plot_single_rows(runs, dest):
         ax.plot(*np.array([[x,y]-span,[x,y]+span]).T,c='#486675',lw=1.8,ls='--',zorder=1)
         for j,r in enumerate(row for row in runs if row['case']==case):
             with (ROOT/r['run']/'frames.jsonl').open() as stream:
-                trace = np.array([json.loads(line)['truth_xy_yaw'][:2] for line in stream][:r['scored_exposures']])
+                trace = np.array([decode_record(line)['truth_xy_yaw'][:2] for line in stream][:r['scored_exposures']])
             ax.plot(*trace.T,color=colors[r['camera_radius_m']],lw=[3.2,1.95,1.2][j],ls=['-','--',':'][j],zorder=4)
             if not r['goal_reached']:
                 ax.scatter(*trace[-1],s=48,marker='x',lw=1.8,c=colors[r['camera_radius_m']],zorder=6)
@@ -577,8 +579,8 @@ def compare(folder, dest, cases, historical):
             scoring_scope='Hairpins stop at the first whole-body exit or recording end. Pure one-row drives are scored through the finish-crossing exposure or recording end. Other drives use the whole recording.',
             progress='Hairpins: rear-axle distance traveled; bend: net angular station; fork and transition: maximum station minus start; single-row courses: reported route progress.',
             clearance='Conservative signed lower bounds to physical cone flanges and surveyed row lines from replayed vehicle motion. Nonpositive bounds count as lost clearance.',
-            selected_tracks='Per positive command, count each endpoint of selected gates or selected single-row chain once. Near means ahead of the rear axle and within 1.75 m. Fresh age is at most 0.36 s; age zero means updated on this exposure.',
-            returning_row='Project surveyed cone centers at 40 mm height through the calibrated RGB lens and measured pan with the detector optical depth range 0.10–5.0 m and positive chassis X. The geometric opportunity ignores occlusion. Match observed points and selected tracks to the nearest physical cone within 0.15 m and a 0.05 m advantage over the runner-up. A cross-row gate must match opposite installed rows on a positive drive command; sustained support spans 3 unbroken metres.',
+            selected_cone_estimates='Per positive command, count each endpoint of selected gates or selected single-row chain once. Near means ahead of the rear axle and within 1.75 m. Fresh age is at most 0.36 s; age zero means updated on this exposure.',
+            returning_row='Project surveyed cone centers at 40 mm height through the calibrated RGB lens and measured pan with the detector optical depth range 0.10–5.0 m and positive chassis X. The geometric opportunity ignores occlusion. Match observed points and selected cone estimates to the nearest physical cone within 0.15 m and a 0.05 m advantage over the runner-up. A cross-row gate must match opposite installed rows on a positive drive command; sustained support spans 3 unbroken metres.',
             physical_pan='Recorded shaft angle at exposure, positive left, distinct from the camera command. Search and stopped exposures enter full range and travel only.',
             target_source='Counts from the controller before curvature bias and motion prediction. A short target has measured radius at least one micrometre below the request.'),
         runs=runs)

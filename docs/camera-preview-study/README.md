@@ -35,7 +35,7 @@ Let the rear axle be $a$, the selected path $p(s)$, and the camera radius $L_c$.
 
 ## Matched Isaac drives
 
-We tested three independent camera radii, 0.5, 1.0 and 1.5 m. Wheel and planner lookahead were fixed at **1.0 m** on every capture, with adaptive wheel lookahead off. Each condition started from rest, using D455 RGB/stereo, the same cone detector, screened stereo-inertial odometry, command-only pan estimation and the rate-limited 1 m/s plant at 30 Hz. Within each course we held spawn, cone placement, offset behavior, observation window and speed fixed. The survey was used to score the drives. The policy received anonymous tracked cones.
+We tested three independent camera radii, 0.5, 1.0 and 1.5 m. Wheel and planner lookahead were fixed at **1.0 m** on every capture, with adaptive wheel lookahead off. Each condition started from rest, using D455 RGB/stereo, the same cone detector, screened stereo-inertial odometry, command-only pan estimation and the rate-limited 1 m/s plant at 30 Hz. Within each course we held spawn, cone placement, offset behavior, observation window and speed fixed. The survey was used to score the drives. The policy received the estimated cone positions.
 
 | Case | What earns a pass |
 |---|---|
@@ -57,7 +57,7 @@ None of the six drives cleared a U-turn with wheel/planner lookahead held at 1.0
 
 At the first stop commands, detector data and stereo-inertial odometry were fresh. At all three east stops, the policy accepted eight outer-arc observations and one inner-divider observation. The west runs accepted seven to eight outer-arc observations and two divider observations. The planner generated 22 candidate gates in each east case and 25 in each west case. None led to an admissible 1.0 m path; the single-row alternative also failed. On the last supported path, the 1.5 m camera request could reach only about 1.06 m in the east and 1.08 m in the west. This is where the supported-endpoint fallback matters.
 
-We replayed each exact first-stop capture and its complete tracking history. With the same camera evidence and vehicle pose, each of the six cases admitted a path at every tested shorter planner/pursuit radius from 0.5 to 0.9 m. Some east cases produced genuine gates across the divider, while the west cases could follow the marked outer row. This isolates a local planner limitation. Completing the maneuver after such a fallback would require separate closed-loop tests. [Frozen-capture evidence and reproduction commands](frozen-stops.json)
+We replayed each exact first-stop capture and its complete cone-estimate history. With the same camera evidence and vehicle pose, each of the six cases admitted a path at every tested shorter planner/pursuit radius from 0.5 to 0.9 m. Some east cases produced genuine gates across the divider, while the west cases could follow the marked outer row. This isolates a local planner limitation. Completing the maneuver after such a fallback would require separate closed-loop tests. [Frozen-capture evidence and reproduction commands](frozen-stops.json)
 
 ## Would a periodic check find the second row earlier?
 

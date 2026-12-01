@@ -4,6 +4,10 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "autonomy"))
+from recorded_schema import decode_record
 
 import cv2
 import numpy as np
@@ -23,7 +27,7 @@ def digest(path):
 
 def read_rows(path):
     with path.open() as data:
-        return [json.loads(line) for line in data]
+        return [decode_record(line) for line in data]
 
 
 def relative_step(previous, current):
@@ -111,8 +115,8 @@ def archive_context():
         rows = read_rows(path)
         if not all("frame_number" in r for r in rows):
             continue
-        assert any("gravity_rig_m_s2" in r for r in rows)
-        reported = [r["frame_number"] for r in rows if r.get("gravity_rig_m_s2") is not None]
+        assert any("gravity_rig_m_per_s2" in r for r in rows)
+        reported = [r["frame_number"] for r in rows if r.get("gravity_rig_m_per_s2") is not None]
         captures.append({"path": str(path.relative_to(ROOT)), "poses_sha256": digest(path),
             "frames": len(rows), "frames_with_gravity": len(reported),
             "first_gravity_frame_number": reported[0] if reported else None,
@@ -127,7 +131,7 @@ def check():
     eyes, records = read_eyes(CASE, packet)
     backend = {mode: {r["frame_number"]: r for r in read_rows(CASE / f"tracking-hardware/{mode}-poses.jsonl")}
                for mode in ("vo", "vio")}
-    first = next(n for n,r in backend["vio"].items() if r.get("gravity_rig_m_s2") is not None)
+    first = next(n for n,r in backend["vio"].items() if r.get("gravity_rig_m_per_s2") is not None)
     intr = packet["intrinsics"]["ir_left"]
     K = np.array([[intr["fx"], 0., intr["cx"]], [0., intr["fy"], intr["cy"]], [0., 0., 1.]])
     baseline = -packet["extrinsics"]["ir_left -> ir_right"]["translation"][0]
@@ -141,7 +145,7 @@ def check():
         result = {"frame_number": frame, "relative_to_first_gravity": frame-first,
             "timestamp_ns": row["timestamp_ns"], "dt_ms": (row["timestamp_ns"]-backend["vio"][prev]["timestamp_ns"])*1e-6,
             "imu_samples": row["imu_registered"], "native_warming_up": row["warming_up"],
-            "native_gravity_rig_m_s2": row["gravity_rig_m_s2"], "gyro_rotation_deg": row["gyro_step_deg"],
+            "native_gravity_rig_m_per_s2": row["gravity_rig_m_per_s2"], "gyro_rotation_deg": row["gyro_step_deg"],
             "emitter_mode": meta["frame_emitter_mode"], "exposure_us": meta["actual_exposure"]}
         for mode, rows in backend.items():
             result[mode] = relative_step(rows[prev], rows[frame])

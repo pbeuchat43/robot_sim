@@ -10,6 +10,8 @@ import re
 import subprocess
 import sys
 
+from recorded_schema import decode_record
+
 from policy_parameters import DEFAULT_FILE, PROFILE_ENV
 from variable_s import ROOT
 
@@ -26,7 +28,7 @@ def trial(output, task, domain, frames, initial_y):
     label = f"{layout}-{end}-{lookahead:.1f}"
     manifest = output / (label + ".json")
     if manifest.exists():
-        previous = json.loads(manifest.read_text())
+        previous = decode_record(manifest.read_text())
         arguments = previous["arguments"]
         if (int(arguments[arguments.index("--frames") + 1]) != frames or
                 float(arguments[arguments.index("--initial-y-m") + 1]) != initial_y):
@@ -45,7 +47,7 @@ def trial(output, task, domain, frames, initial_y):
             "--start-station-m", str(STATIONS[end]), "--initial-y-m", f"{initial_y:g}", "--no-adaptive",
             "--offset-mode", "remembered", "--pan-rule", "pursuit-preview", "--camera-model", "d455",
             "--plant", "limited", "--odometry", "vio", "--vio-motion", "screened",
-            "--fps", "30", "--speed-m-s", "1", "--frames", str(frames), "--timeout", "480"]
+            "--fps", "30", "--speed-m-per-s", "1", "--frames", str(frames), "--timeout", "480"]
     env = dict(os.environ, **{PROFILE_ENV: str(profile), "ROS_DOMAIN_ID": str(domain)})
     log = output / (label + ".log")
     print(f"Starting {label}", flush=True)
@@ -56,7 +58,7 @@ def trial(output, task, domain, frames, initial_y):
     if run_line is None:
         raise RuntimeError(f"Simulator failed to start; see {log}")
     run = Path(run_line.removeprefix("Run directory: "))
-    report = json.loads((run / "verification.json").read_text())
+    report = decode_record((run / "verification.json").read_text())
     if result.returncode not in (0, 1) or report.get("error") or report.get("frames") != frames:
         raise RuntimeError(f"Trial {label} incomplete; see {log} and {run}")
     if (run / "policy_parameters.toml").read_bytes() != profile.read_bytes():

@@ -2,10 +2,11 @@
 """Plot capture 33 of the hairpin and the full finite search on the 35° start."""
 import argparse
 from itertools import groupby
-import json
 import math
 from pathlib import Path
 import tomllib
+
+from recorded_schema import current_profile_bytes, decode_record
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -18,15 +19,15 @@ INK, TEAL, AMBER, BLUE = "#17394d", "#007c71", "#b55e13", "#316796"
 
 
 def run_folder(batch, name):
-    return ROOT / json.loads((batch / f"{name}-1.json").read_text())["run"]
+    return ROOT / decode_record((batch / f"{name}-1.json").read_text())["run"]
 
 
 def geometry(ax, folder):
     with (folder / "frames.jsonl").open() as stream:
-        row = next(r for r in map(json.loads, stream) if r["sequence"] == 33)
+        row = next(r for r in map(decode_record, stream) if r["sequence"] == 33)
     pan, policy = row["pan"], row["policy"]
-    setup = json.loads((folder / "setup.json").read_text())
-    config = tomllib.loads(recorded_parameter_file(folder, setup).read_text())
+    setup = decode_record((folder / "setup.json").read_text())
+    config = tomllib.loads(current_profile_bytes(recorded_parameter_file(folder, setup).read_bytes()).decode())
     pivot = np.array(config["pan"]["pivot_xyz_m"][:2])
     dx, dy, yaw = row["motion_used"]["delta"]
     rotation = np.array([[math.cos(yaw), -math.sin(yaw)], [math.sin(yaw), math.cos(yaw)]])
@@ -37,9 +38,9 @@ def geometry(ax, folder):
     if not math.isclose(math.atan2(ray[1], ray[0]) - yaw, pan["preview_rad"], abs_tol=1e-10):
         raise ValueError("Predicted shaft and recorded gaze bearing disagree")
     ax.plot(*np.array(policy["path"]).T, color=INK, lw=1.7, label="Selected path")
-    cone = next(t["xy"] for t in policy["tracks"] if t["id"] == pan["boundary_track_id"])
+    cone = next(t["xy"] for t in policy["cone_estimates"] if t["cone_id"] == pan["boundary_cone_id"])
     ax.scatter(*cone, marker="^", color=INK, s=54)
-    ax.annotate(f"Inside cone {pan['boundary_track_id']}", cone, xytext=(8, 0),
+    ax.annotate(f"Inside cone {pan['boundary_cone_id']}", cone, xytext=(8, 0),
                 textcoords="offset points", va="center", color=INK)
     ax.plot(*np.array([next_pivot, wheel]).T, "--", color=AMBER, lw=2, label="Ray to wheel target")
     ax.plot(*np.array([next_pivot, gaze]).T, color=TEAL, lw=2.5, label="Ray to gaze target")
@@ -60,12 +61,12 @@ def geometry(ax, folder):
 
 
 def search(ax, folder):
-    setup = json.loads((folder / "setup.json").read_text())["settings"]
+    setup = decode_record((folder / "setup.json").read_text())["settings"]
     delay_ns = round(setup["command_delay_ms"] * 1e6)
     with (folder / "frames.jsonl").open() as stream, (folder / "pan-truth.jsonl").open() as truth_stream:
-        rows = list(map(json.loads, stream))
+        rows = list(map(decode_record, stream))
         angles = []
-        for row, truth in zip(rows, map(json.loads, truth_stream), strict=True):
+        for row, truth in zip(rows, map(decode_record, truth_stream), strict=True):
             renderer_angle_error(row, truth, delay_ns)
             angles.append(math.degrees(truth["pan_angle_rad"]))
     times = [r["simulation_time_s"] for r in rows]

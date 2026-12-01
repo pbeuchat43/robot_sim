@@ -28,7 +28,7 @@ class DriveKinematics(unittest.TestCase):
         omni = MagicMock()
         peer = MagicMock()
         peer.__enter__.return_value = peer
-        replies = [dict(sequence=i, speed_m_s=1., steering_rad=0.) for i in range(1, 4)]
+        replies = [dict(sequence=i, speed_m_per_s=1., steering_rad=0.) for i in range(1, 4)]
         peer.makefile.return_value = io.BytesIO("".join(json.dumps(cmd)+"\n" for cmd in replies).encode())
         headers = []
         with ExitStack() as stack:
@@ -65,7 +65,7 @@ class DriveKinematics(unittest.TestCase):
         self.assertEqual(drive.advance(base, 0, -.3, .1), base)
 
     def test_commands_require_current_frame_and_bounded_finite_inputs(self):
-        cmd = b'{"sequence":2,"speed_m_s":0.4,"steering_rad":-0.12}\n'
+        cmd = b'{"sequence":2,"speed_m_per_s":0.4,"steering_rad":-0.12}\n'
         self.assertEqual(drive.read_command(io.BytesIO(cmd), 2), (.4, -.12))
         for bad in (cmd.replace(b'2,', b'1,'), cmd.replace(b'0.4', b'Infinity'),
                     cmd.replace(b'0.4', b'-1'), cmd.replace(b'-0.12', b'0.56'), cmd[:-1]):

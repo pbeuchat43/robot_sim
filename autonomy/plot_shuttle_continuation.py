@@ -2,8 +2,9 @@
 # Copyright (c) 2026 Paul N. Beuchat. SPDX-License-Identifier: MIT
 """Plot the archived shuttle evidence and measured travel through the same return-trunk approach."""
 import argparse
-import json
 from pathlib import Path
+
+from recorded_schema import decode_record
 
 import matplotlib
 matplotlib.use('Agg')
@@ -16,7 +17,7 @@ from policy_parameters import PARAMS
 def trajectory(run):
     poses, times, reused = [], [], []
     with (run/'frames.jsonl').open() as src:
-        for row in map(json.loads, src):
+        for row in map(decode_record, src):
             poses.append(row['truth_xy_yaw'])
             times.append(row['simulation_time_s'])
             reused.append(row['policy']['path_mode'] == 'path_continuation')
@@ -27,8 +28,8 @@ def trajectory(run):
 
 
 def evidence(ax, audit):
-    tracks = audit['tracks']
-    by_id = {t['id']: np.array(t['xy']) for t in tracks}
+    cone_estimates = audit['cone_estimates']
+    by_id = {t['cone_id']: np.array(t['xy']) for t in cone_estimates}
     bilateral = audit['candidates'][0]
     for j, (a, b) in enumerate(bilateral['gates']):
         gate = np.array([by_id[a], by_id[b]])
@@ -39,11 +40,11 @@ def evidence(ax, audit):
     ax.scatter(*vertices[-1], s=46, color='#00756b', zorder=4)
     ax.scatter(*vertices[0], color='#24344e', marker='P', s=60, label='Rear axle', zorder=4)
     for fresh, label in [(True, 'Seen on this capture'), (False, 'Remembered cone')]:
-        group = [t for t in tracks if (t['unseen_s'] == 0.) == fresh]
+        group = [t for t in cone_estimates if (t['unseen_s'] == 0.) == fresh]
         ax.scatter(*np.array([t['xy'] for t in group]).T, marker='^', s=65, edgecolors='#225cab',
                    facecolors='#447dbe' if fresh else 'white', lw=1.4, label=label, zorder=3)
         for t in group:
-            ax.annotate(str(t['id']), t['xy'], xytext=(3, 6), textcoords='offset points', fontsize=8)
+            ax.annotate(str(t['cone_id']), t['xy'], xytext=(3, 6), textcoords='offset points', fontsize=8)
     ax.set_aspect('equal')
     ax.set(xlabel='Forward in vehicle frame (m)', ylabel='Left (m)', xlim=(-.86, 1.42), ylim=(-.78, .98),
            title=f"Original fixed-mode stop · capture {audit['stop_sequence']}")
@@ -86,13 +87,13 @@ def main():
     parser.add_argument('output', type=Path)
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
-    runs = json.loads(args.evidence.read_text())['runs']
+    runs = decode_record(args.evidence.read_text())['runs']
     fig, axes = plt.subplots(1, 3, figsize=(12.2, 4.4), gridspec_kw={'width_ratios':[1.22, 1., 1.]})
     evidence(axes[0], next(r for r in runs if not r['adaptive']))
     for ax, mode in zip(axes[1:], ('fixed', 'adaptive')):
         case = next(r for r in runs if r['adaptive'] == (mode == 'adaptive'))
         def recording(arm):
-            manifest = json.loads((args.study/f'round-trip-{mode}-{arm}.json').read_text())
+            manifest = decode_record((args.study/f'round-trip-{mode}-{arm}.json').read_text())
             return root/manifest['run']
         trace(ax, case, mode, recording('baseline'), recording('enabled'))
     ymax = max(ax.get_ylim()[1] for ax in axes[1:])

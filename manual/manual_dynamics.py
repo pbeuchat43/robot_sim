@@ -9,12 +9,12 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.extend((str(ROOT / "autonomy"), str(ROOT / "models")))
 from campus_dimensions import WHEEL_CENTRE_Y
-from plant import (ACCEL_M_S2, BRAKE_M_S2, LATERAL_ACCEL_M_S2, Pose, STEER_RATE_RAD_S,
+from plant import (ACCEL_M_PER_S2, BRAKE_M_PER_S2, LATERAL_ACCEL_M_PER_S2, Pose, STEER_RATE_RAD_PER_S,
                    SUBSTEPS_PER_S, WHEELBASE_M, arc)
 
 
 HALF_WHEELBASE_M = WHEELBASE_M / 2
-MIN_TRACTION_M_S2 = 1.
+MIN_TRACTION_M_PER_S2 = 1.
 # A provisional rear lateral-force limit makes throttle-on oversteer possible.
 # Full straight-line drive/braking grip remains available on both axles.
 REAR_LATERAL_GRIP = .80
@@ -23,16 +23,16 @@ REAR_LATERAL_GRIP = .80
 @dataclass(frozen=True)
 class MotionState:
     # Velocity at the axle midpoint, expressed in chassis-forward and chassis-left axes.
-    speed_m_s: float = 0.
+    speed_m_per_s: float = 0.
     steering_rad: float = 0.
-    lateral_m_s: float = 0.
-    yaw_rate_rad_s: float = 0.
+    lateral_m_per_s: float = 0.
+    yaw_rate_rad_per_s: float = 0.
     front_left_travel_m: float = 0.
     front_right_travel_m: float = 0.
 
     @property
-    def rear_lateral_m_s(self):
-        return self.lateral_m_s - HALF_WHEELBASE_M*self.yaw_rate_rad_s
+    def rear_lateral_m_per_s(self):
+        return self.lateral_m_per_s - HALF_WHEELBASE_M*self.yaw_rate_rad_per_s
 
 
 def traction_limit(grip):
@@ -41,7 +41,7 @@ def traction_limit(grip):
         raise ValueError("grip must be in [0, 1]")
     if grip == 1:
         return math.inf
-    return MIN_TRACTION_M_S2 + (LATERAL_ACCEL_M_S2-MIN_TRACTION_M_S2)*grip/(1-grip)
+    return MIN_TRACTION_M_PER_S2 + (LATERAL_ACCEL_M_PER_S2-MIN_TRACTION_M_PER_S2)*grip/(1-grip)
 
 
 def corner_accel_limit(grip):
@@ -63,7 +63,7 @@ def dynamic_step(pose, state, drive_delta, steer_mid, steer_end, h, max_accel):
     # The lateral impulse at one axle then produces no lateral velocity at the
     # other axle. All impulses below are divided by total vehicle mass (m/s).
     a = HALF_WHEELBASE_M
-    u, v, r = state.speed_m_s, state.lateral_m_s, state.yaw_rate_rad_s
+    u, v, r = state.speed_m_per_s, state.lateral_m_per_s, state.yaw_rate_rad_per_s
     c, s = math.cos(steer_mid), math.sin(steer_mid)
     drive = drive_delta/2
     # Account for the wheel normals rotating during the step. The body-frame
@@ -95,7 +95,7 @@ def dynamic_step(pose, state, drive_delta, steer_mid, steer_end, h, max_accel):
 
 
 def trace_point(t, pose, state):
-    return (t, pose.yaw, state.speed_m_s, state.rear_lateral_m_s, state.yaw_rate_rad_s)
+    return (t, pose.yaw, state.speed_m_per_s, state.rear_lateral_m_per_s, state.yaw_rate_rad_per_s)
 
 
 def step_motion(pose, state, target_speed, target_steering, dt, grip, trace=None):
@@ -110,19 +110,19 @@ def step_motion(pose, state, target_speed, target_steering, dt, grip, trace=None
         trace.append(trace_point(0., pose, state))
     for i in range(count):
         previous = pose
-        du = min(ACCEL_M_S2*h, max(-BRAKE_M_S2*h, target_speed-state.speed_m_s))
-        steer = state.steering_rad + min(STEER_RATE_RAD_S*h,
-                                         max(-STEER_RATE_RAD_S*h, target_steering-state.steering_rad))
+        du = min(ACCEL_M_PER_S2*h, max(-BRAKE_M_PER_S2*h, target_speed-state.speed_m_per_s))
+        steer = state.steering_rad + min(STEER_RATE_RAD_PER_S*h,
+                                         max(-STEER_RATE_RAD_PER_S*h, target_steering-state.steering_rad))
         steer_mid = (state.steering_rad+steer)/2
         if grip == 1.:
-            pose = arc(pose, (state.speed_m_s+du/2)*h, math.tan(steer_mid)/WHEELBASE_M)
-            u = state.speed_m_s + du
+            pose = arc(pose, (state.speed_m_per_s+du/2)*h, math.tan(steer_mid)/WHEELBASE_M)
+            u = state.speed_m_per_s + du
             r = u*math.tan(steer)/WHEELBASE_M
             state = MotionState(u, steer, HALF_WHEELBASE_M*r, r)
         else:
             pose, state = dynamic_step(pose,state,du,steer_mid,steer,h,max_accel)
-            if target_speed == 0 and max(abs(state.speed_m_s),abs(state.lateral_m_s),
-                                        abs(HALF_WHEELBASE_M*state.yaw_rate_rad_s)) < 1e-8:
+            if target_speed == 0 and max(abs(state.speed_m_per_s),abs(state.lateral_m_per_s),
+                                        abs(HALF_WHEELBASE_M*state.yaw_rate_rad_per_s)) < 1e-8:
                 state = MotionState(0.,steer)
         # Project each hub's displacement onto the steered tire's rolling direction.
         # A sideways skid contributes only its component along the tire.
@@ -149,5 +149,5 @@ def sample_imu(sensor, trace, start_ns, end_ns):
         start, end = trace[i-1], trace[i]
         f = (t-start[0])/(end[0]-start[0])
         yaw, forward, sideways, yaw_rate = (a+(b-a)*f for a,b in zip(start[1:],end[1:]))
-        samples.append(sensor.measure(stamp, yaw, forward, yaw_rate, rear_lateral_m_s=sideways))
+        samples.append(sensor.measure(stamp, yaw, forward, yaw_rate, rear_lateral_m_per_s=sideways))
     return samples

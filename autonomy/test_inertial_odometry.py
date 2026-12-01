@@ -13,14 +13,14 @@ from odometry import StereoVO, base_from_left_camera, imu_extrinsic_quaternion, 
 
 def calibration():
     return dict(rate_hz=200.,gyro_noise_density=.0003,gyro_random_walk=.00002,
-                accel_noise_density=.003,accel_random_walk=.0002,gravity_m_s2=9.80665,
+                accel_noise_density=.003,accel_random_walk=.0002,gravity_m_per_s2=9.80665,
                 left_from_imu=[[0,-1,0,.0325],[0,0,-1,0],[1,0,0,0],[0,0,0,1]])
 
 
 def samples(first,last):
     pitch=math.radians(20.)
-    return [dict(timestamp_ns=t,angular_velocity_rad_s=[0.,0.,0.],
-                 specific_force_m_s2=[-9.80665*math.sin(pitch),0.,9.80665*math.cos(pitch)])
+    return [dict(timestamp_ns=t,angular_velocity_rad_per_s=[0.,0.,0.],
+                 specific_force_m_per_s2=[-9.80665*math.sin(pitch),0.,9.80665*math.cos(pitch)])
             for t in range(first,last+1,5_000_000)]
 
 
@@ -47,20 +47,20 @@ class InertialContract(unittest.TestCase):
         self.assertTrue(out['valid'])
         self.assertEqual(out['imu']['registered_count'],10)
         self.assertEqual(out['imu']['registered_total'],210)
-        self.assertEqual(out['gravity_rig_m_s2'],[0.,9.2,3.4])
+        self.assertEqual(out['gravity_rig_m_per_s2'],[0.,9.2,3.4])
         self.assertEqual(out['native_mode'],'Multisensor')
         self.assertEqual(out['backend'],'nvidia_cuvslam_stereo_inertial')
         self.assertIs(self.api.Tracker.OdometryConfig.call_args.kwargs['odometry_mode'],self.api.Tracker.OdometryMode.Multisensor)
         registered=self.tracker.register_imu_measurement.call_args_list
         self.assertTrue(all(call.args[0]==0 for call in registered))
-        np.testing.assert_allclose(registered[0].args[1].linear_accelerations,samples(5,5)[0]['specific_force_m_s2'])
+        np.testing.assert_allclose(registered[0].args[1].linear_accelerations,samples(5,5)[0]['specific_force_m_per_s2'])
         self.assertEqual([c[0] for c in self.tracker.mock_calls if c[0] in ('register_imu_measurement','track')][-11:],
                          ['register_imu_measurement']*10+['track'])
 
     def test_inertial_mode_rejects_missing_and_bad_measurement_batches(self):
         for batch in ([],None,[samples(5,5)[0],samples(4,4)[0]],samples(2_010_000_000,2_010_000_000),
-                      [dict(timestamp_ns=2_000_000_000,specific_force_m_s2=[0,0,float('nan')],
-                            angular_velocity_rad_s=[0,0,0])]):
+                      [dict(timestamp_ns=2_000_000_000,specific_force_m_per_s2=[0,0,float('nan')],
+                            angular_velocity_rad_per_s=[0,0,0])]):
             with self.subTest(batch=batch),self.assertRaises(ValueError):
                 self.vo.update(self.img,self.img,2_000_000_000,imu_samples=batch)
         self.tracker.register_imu_measurement.assert_not_called()
@@ -127,8 +127,8 @@ def inertial_sample(stamp):
         return p+rotation@[-.08,0,.34]
     h = .0001
     acc = (housing(t+h)+housing(t-h)-2*housing(t))/h**2 if t>h else np.zeros(3)
-    return dict(timestamp_ns=stamp,specific_force_m_s2=(imu_rotation.T@(acc+[0,0,9.80665])).tolist(),
-                angular_velocity_rad_s=(imu_rotation.T@[0,0,yaw_rate]).tolist())
+    return dict(timestamp_ns=stamp,specific_force_m_per_s2=(imu_rotation.T@(acc+[0,0,9.80665])).tolist(),
+                angular_velocity_rad_per_s=(imu_rotation.T@[0,0,yaw_rate]).tolist())
 
 
 def synthetic_rig_sequence():
@@ -168,16 +168,16 @@ def replay_native(sequence,perturb):
     first_gravity=None
     for i,(stamp,images,batch) in enumerate(sequence):
         if perturb and i>=60:
-            batch=[dict(sample,angular_velocity_rad_s=(np.asarray(sample["angular_velocity_rad_s"])+[0,.22,.4]).tolist(),
-                        specific_force_m_s2=(np.asarray(sample["specific_force_m_s2"])+[.4,-.25,0]).tolist())
+            batch=[dict(sample,angular_velocity_rad_per_s=(np.asarray(sample["angular_velocity_rad_per_s"])+[0,.22,.4]).tolist(),
+                        specific_force_m_per_s2=(np.asarray(sample["specific_force_m_per_s2"])+[.4,-.25,0]).tolist())
                    for sample in batch]
         row=vo.update(*images,stamp,imu_samples=batch)
         valid+=row["valid"]
-        if first_gravity is None and row["gravity_rig_m_s2"] is not None:
+        if first_gravity is None and row["gravity_rig_m_per_s2"] is not None:
             first_gravity=i+1
         deltas.append(row["delta"])
     return np.asarray(deltas),dict(valid_deltas=valid,first_gravity_sequence=first_gravity,
-                                  final_gravity_rig_m_s2=row["gravity_rig_m_s2"],imu_registered=row["imu"]["registered_total"],
+                                  final_gravity_rig_m_per_s2=row["gravity_rig_m_per_s2"],imu_registered=row["imu"]["registered_total"],
                                   final_warming_up=row["native_warming_up"],version=row["version"])
 
 
@@ -192,7 +192,7 @@ class NativeStereoInertial(unittest.TestCase):
         effect=np.max(abs(a[60:]-ab[60:]),axis=0)
         expected=[0,9.80665*math.cos(math.radians(20)),9.80665*math.sin(math.radians(20))]
         evidence=dict(native_mode="Multisensor",stereo_frames=len(sequence),image_hz=20,imu_hz=200,
-                      first_changed_sequence=61,gyro_offset_rad_s=[0,.22,.4],accel_offset_m_s2=[.4,-.25,0],
+                      first_changed_sequence=61,gyro_offset_rad_per_s=[0,.22,.4],accel_offset_m_per_s2=[.4,-.25,0],
                       baseline=baseline,repeat=repeat,perturbed=perturbed,
                       after_change_aa_peak_delta_difference_m_m_rad=noise.tolist(),
                       after_change_ab_peak_delta_difference_m_m_rad=effect.tolist())
@@ -201,7 +201,7 @@ class NativeStereoInertial(unittest.TestCase):
             self.assertEqual(r["imu_registered"],1490)
         for r in (baseline,repeat):
             self.assertIsNotNone(r["first_gravity_sequence"])
-            np.testing.assert_allclose(r["final_gravity_rig_m_s2"],expected,atol=.65)
+            np.testing.assert_allclose(r["final_gravity_rig_m_per_s2"],expected,atol=.65)
         self.assertGreater(effect[0],max(.02,5*noise[0]))
         self.assertGreater(effect[2],max(.01,3*noise[2]))
         if dst:=os.getenv("ROBOT_SIM_VIO_EVIDENCE"):

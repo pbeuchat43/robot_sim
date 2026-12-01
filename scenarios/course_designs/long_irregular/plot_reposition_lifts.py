@@ -1,7 +1,10 @@
 """Plot vehicle ride height, depth fit and applied commands from two recorded lift trials."""
 import argparse
-import json
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "autonomy"))
+from recorded_schema import decode_record
 
 import matplotlib
 matplotlib.use("Agg")
@@ -11,7 +14,7 @@ import numpy as np
 
 def rows(path):
     with path.open() as inp:
-        return [json.loads(line) for line in inp]
+        return [decode_record(line) for line in inp]
 
 
 def plot_lifts(initial, revised, output):
@@ -50,7 +53,7 @@ def plot_lifts(initial, revised, output):
                      ha="center",va="center",fontsize=9,color="#314c52")
         applied = [e for r in frames for e in r["applied_commands"]]
         t_cmd = np.array([e["apply_sim_ns"]*1e-9-t0 for e in applied])
-        speed = np.array([e["speed_m_s"] for e in applied])
+        speed = np.array([e["speed_m_per_s"] for e in applied])
         bottom.step(t_cmd,speed,where="post",color="#ad4817",lw=2.)
         restart = next((t for t,v in zip(t_cmd,speed) if t>=start-t0 and v>0), None)
         if restart is not None:

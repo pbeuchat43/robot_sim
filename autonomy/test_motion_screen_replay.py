@@ -18,10 +18,10 @@ class MotionScreenReplay(unittest.TestCase):
         self.assertTrue(path.is_file(), f"Missing portable motion fixture: {path.name}")
         with gzip.open(path, "rt") as stream:
             trace = json.load(stream)
-        self.assertEqual(trace["schema_version"], 1)
+        self.assertEqual(trace["schema_version"], 2)
         self.assertEqual(len(trace["captures"]), capture_count)
         screen = MotionFilter(trace["period_s"], trace["calibration"], mode="screened")
-        previous_command = {"speed_m_s": 0.0, "steering_rad": 0.0}
+        previous_command = {"speed_m_per_s": 0.0, "steering_rad": 0.0}
         for sequence, capture in enumerate(trace["captures"], start=1):
             context = f"{name}, capture {sequence}"
             self.assertEqual(capture["sequence"], sequence, context)
@@ -31,7 +31,7 @@ class MotionScreenReplay(unittest.TestCase):
                                    capture["gyro"], capture["fresh_cones_xy_m"])
             previous_command = capture["issued_command"]
             expected = capture["expected"]
-            for field in ("valid", "source", "reason", "rejection_rule", "gravity_first_capture",
+            for field in ("valid", "source", "reason", "rejection_rule", "first_gravity_sequence",
                           "latched", "bridge_steps", "native_confirmations"):
                 self.assertEqual(actual[field], expected[field], f"{context}: {field}")
             if expected["delta"] is None:

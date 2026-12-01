@@ -6,6 +6,8 @@ import csv
 import json
 from pathlib import Path
 
+from recorded_schema import recorded_object
+
 from camera_setup import CAMERA_MODELS
 from run import default_frames, run, run_directory
 
@@ -34,7 +36,7 @@ def sweep(drive):
 
 def drive(speed, adaptive, odometry="vo", imu_profile=None, camera_model="generic"):
     folder = run_directory()
-    args = Namespace(course="circuit", fps=12, speed_m_s=speed, adaptive=adaptive, odometry=odometry, imu_profile=imu_profile, camera_model=camera_model,
+    args = Namespace(course="circuit", fps=12, speed_m_per_s=speed, adaptive=adaptive, odometry=odometry, imu_profile=imu_profile, camera_model=camera_model,
                      plant="limited", initial_y_m=0., initial_yaw_deg=0., timeout=240,
                      record_camera=False, frames=default_frames("circuit", 12, speed, adaptive, "limited"))
     print(f"{odometry} {'adaptive' if adaptive else 'fixed'} {speed:g} m/s → {folder}", flush=True)
@@ -59,8 +61,8 @@ if __name__ == "__main__":
     if args.match_reference:
         reference = Path(__file__).resolve().parents[1] / "docs/speed-trials.csv"
         with reference.open() as stream:
-            for row in csv.DictReader(stream):
-                outcome = trial(float(row["target_m_s"]), row["mode"] == "adaptive")
+            for row in map(recorded_object, csv.DictReader(stream)):
+                outcome = trial(float(row["target_m_per_s"]), row["mode"] == "adaptive")
                 if outcome not in {"completed_lap","left_course","safe_stop","incomplete"}:
                     raise RuntimeError(f"Review the trial verifier ({outcome})")
     else:

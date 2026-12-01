@@ -34,13 +34,13 @@ class IMUTests(unittest.TestCase):
         self.assertEqual(len(samples),240)
         self.assertEqual(samples[-1]["timestamp_ns"],imu.image_stamp(1,12))
         for row in samples:
-            self.assertLess(math.dist(body(row["specific_force_m_s2"]),(0,0,9.80665)),1e-10)
-            self.assertEqual(row["angular_velocity_rad_s"],[0,0,0])
+            self.assertLess(math.dist(body(row["specific_force_m_per_s2"]),(0,0,9.80665)),1e-10)
+            self.assertEqual(row["angular_velocity_rad_per_s"],[0,0,0])
         a = sensor(noise=True).stationary_preroll()
         b = sensor(noise=True).stationary_preroll()
         self.assertEqual(a,b)
         self.assertNotEqual(a[0],sensor(noise=True,seed=53).stationary_preroll()[0])
-        self.assertNotEqual(a[0]["specific_force_m_s2"],samples[0]["specific_force_m_s2"])
+        self.assertNotEqual(a[0]["specific_force_m_per_s2"],samples[0]["specific_force_m_per_s2"])
         self.assertLess(len(json.dumps(a)),1_048_576)
 
     def test_native_grid_no_dropped_or_duplicated_samples_and_forward_accel(self):
@@ -56,7 +56,7 @@ class IMUTests(unittest.TestCase):
             self.assertTrue(all(previous < r["timestamp_ns"] <= end for r in batch))
             self.assertLess(end-batch[-1]["timestamp_ns"],5_000_000)
             for row in batch:
-                self.assertLess(math.dist(body(row["specific_force_m_s2"]),(2.5,0,9.80665)),5e-6)
+                self.assertLess(math.dist(body(row["specific_force_m_per_s2"]),(2.5,0,9.80665)),5e-6)
             stamps.extend(r["timestamp_ns"] for r in batch)
             previous = end
         self.assertEqual(stamps,list(range(2_005_000_000,3_000_000_001,5_000_000)))
@@ -72,14 +72,14 @@ class IMUTests(unittest.TestCase):
         # The IMU is .080 m forward of rear axle. During steering slew the
         # angular-acceleration cross lever adds about 1.5 m/s² to lateral force.
         early = angular_ramp[2]
-        wz = body(early["angular_velocity_rad_s"])[2]
-        self.assertGreater(body(early["specific_force_m_s2"])[1]-2*wz,1.45)
+        wz = body(early["angular_velocity_rad_per_s"])[2]
+        self.assertGreater(body(early["specific_force_m_per_s2"])[1]-2*wz,1.45)
         trace = []
         p,state = step(p,state,2.,.3,.1,"limited",trace)
         steady = s.sample_motion(trace,2_100_000_000,2_200_000_000,"limited")[-1]
         w = 3.2/2.  # clipped lateral acceleration at 2 m/s
-        self.assertLess(math.dist(body(steady["angular_velocity_rad_s"]),(0,0,w)),1e-7)
-        self.assertLess(math.dist(body(steady["specific_force_m_s2"]),(-.08*w*w,2*w,9.80665)),1e-5)
+        self.assertLess(math.dist(body(steady["angular_velocity_rad_per_s"]),(0,0,w)),1e-7)
+        self.assertLess(math.dist(body(steady["specific_force_m_per_s2"]),(-.08*w*w,2*w,9.80665)),1e-5)
 
     def test_container_mount_and_emitted_extrinsics_agree_with_usd(self):
         try:

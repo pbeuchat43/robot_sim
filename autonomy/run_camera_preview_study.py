@@ -12,6 +12,8 @@ import subprocess
 import sys
 import tomllib
 
+from recorded_schema import current_profile_bytes, decode_record
+
 from policy_parameters import DEFAULT_FILE, PROFILE_ENV
 from run_pan_trials import CASES as PAN_CASES
 from run_uturn_lookahead import STATIONS
@@ -37,7 +39,7 @@ def arguments(case):
             '--initial-y-m', str(lateral_offset), '--offset-mode', offset_mode,
             '--pan-rule', 'pursuit-preview', '--camera-model', 'd455', '--odometry', 'vio',
             '--vio-motion', 'screened', '--plant', 'limited', '--no-adaptive',
-            '--fps', '30', '--speed-m-s', '1', '--timeout', '600']
+            '--fps', '30', '--speed-m-per-s', '1', '--timeout', '600']
     if station is not None:
         args.extend(['--start-station-m', str(station)])
     if case in ('transition', 'fork'):
@@ -60,8 +62,9 @@ def trial(output, case, radius, domain):
     profile = output / (stem+'.toml')
     wanted = profile_at_radius(radius)
     if metadata.exists():
-        saved = json.loads(metadata.read_text())
-        if (saved['arguments'] != args or (ROOT/saved['run']/'policy_parameters.toml').read_text() != wanted):
+        saved = decode_record(metadata.read_text())
+        saved_profile = (ROOT / saved['run'] / 'policy_parameters.toml').read_bytes()
+        if saved['arguments'] != args or current_profile_bytes(saved_profile) != wanted.encode():
             raise ValueError(f'Different trial already archived at {metadata}. Choose a new output directory.')
         return
     profile.write_text(wanted)
@@ -77,7 +80,7 @@ def trial(output, case, radius, domain):
     report_file = folder/'verification.json'
     if not report_file.is_file():
         raise RuntimeError(f'No verification report for {stem}; see {logfile} and {folder}')
-    report = json.loads(report_file.read_text())
+    report = decode_record(report_file.read_text())
     section = report.get('course_completion') or {}
     captures = section.get('recorded_frames', report.get('frames'))
     if run.returncode not in (0,1) or report.get('error') or captures != CASES[case][4]:

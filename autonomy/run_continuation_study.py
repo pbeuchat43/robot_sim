@@ -13,6 +13,9 @@ import subprocess
 import sys
 import tomllib
 
+from recorded_schema import decode_record
+
+from _installed_policy import policy_source
 from policy_parameters import DEFAULT_FILE, PROFILE_ENV
 from run_preferred_lookahead import arguments
 from variable_s import ROOT
@@ -63,7 +66,7 @@ def profile_for(output, arm):
 
 
 def checked_run(folder, args, arm):
-    setup = json.loads((folder / "setup.json").read_text())
+    setup = decode_record((folder / "setup.json").read_text())
     check_settings(setup["settings"], args)
     profile = folder / "policy_parameters.toml"
     digest = hashlib.sha256(profile.read_bytes()).hexdigest()
@@ -72,7 +75,7 @@ def checked_run(folder, args, arm):
     enabled = tomllib.loads(profile.read_text()).get("continuation", {}).get("enabled", False)
     if enabled != (arm == "enabled"):
         raise ValueError(f"{folder}: wrong experimental arm")
-    v = json.loads((folder / "verification.json").read_text())
+    v = decode_record((folder / "verification.json").read_text())
     count = (v.get("course_completion") or {}).get("recorded_frames", v.get("frames"))
     if v.get("error") or not v["checks"]["complete"] or count != int(args[args.index("--frames")+1]):
         raise RuntimeError(f"Incomplete native trial in {folder}")
@@ -96,10 +99,10 @@ def trial(output, case, mode, arm, domain, profile, archive):
     previous_manifest = PREVIOUS / f"{case}-{mode}-1.json"
     saved = None
     if manifest.exists():
-        saved = json.loads(manifest.read_text())
+        saved = decode_record(manifest.read_text())
         folder = ROOT / saved["run"]
     elif archive and arm == "baseline" and previous_manifest.is_file() and case not in ("regular", "seeded"):
-        old = json.loads(previous_manifest.read_text())
+        old = decode_record(previous_manifest.read_text())
         if old["arguments"] != args:
             raise ValueError("Archived trial differs on launch arguments")
         folder = ROOT / old["run"]
@@ -107,7 +110,7 @@ def trial(output, case, mode, arm, domain, profile, archive):
         folder = log_run(log)
         if folder and not (folder / "verification.json").exists():
             raise RuntimeError(f"Unfinished drive for {stem}, see {log}")
-        if folder and json.loads((folder/"verification.json").read_text()).get("error"):
+        if folder and decode_record((folder/"verification.json").read_text()).get("error"):
             # Preserve the launch log and the complete failed run directory for diagnosis.
             failed = output / f"{stem}-{folder.name}-failed.log"
             if failed.exists():
@@ -123,7 +126,7 @@ def trial(output, case, mode, arm, domain, profile, archive):
             if code not in (0, 1) or folder is None:
                 raise RuntimeError(f"Isaac drive failed. See {log}")
     setup = checked_run(folder, args, arm)
-    if arm == "enabled" and (setup["policy_sha256"] != hashlib.sha256((ROOT / "autonomy/policy.py").read_bytes()).hexdigest()
+    if arm == "enabled" and (setup["policy_sha256"] != hashlib.sha256(policy_source().read_bytes()).hexdigest()
                              or setup["policy_parameters_sha256"] != hashlib.sha256(profile.read_bytes()).hexdigest()):
         raise ValueError(f"{folder}: existing candidate differs from current source or profile")
     entry = dict(case=case, mode=mode, arm=arm, run=str(folder.relative_to(ROOT)), arguments=args,

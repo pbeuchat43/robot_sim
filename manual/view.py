@@ -16,7 +16,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from gamepad import Gamepad
 from manual_dynamics import corner_accel_limit
-from manual_ipc import CAMERA_HEADER, DEFAULT_GRIP, MAX_SPEED_M_S, MAX_STEERING_RAD, write_json
+from manual_ipc import CAMERA_HEADER, DEFAULT_GRIP, MAX_SPEED_M_PER_S, MAX_STEERING_RAD, write_json
 
 VIEWS = ('camera', 'raw', 'filtered')
 TITLES = {'camera':'Camera', 'raw':'Raw cones', 'filtered':'Filtered cones'}
@@ -215,7 +215,7 @@ class Driver:
         scale.get_accessible().set_name('Tire grip')
         settings.pack_start(scale,True,True,0)
         settings.pack_start(Gtk.Label(label='Max speed'),False,False,0)
-        self.max_speed = Gtk.Adjustment(value=args.max_speed, lower=0., upper=MAX_SPEED_M_S,
+        self.max_speed = Gtk.Adjustment(value=args.max_speed, lower=0., upper=MAX_SPEED_M_PER_S,
                                         step_increment=.1, page_increment=.5)
         speed_scale = Gtk.Scale(orientation=Gtk.Orientation.HORIZONTAL, adjustment=self.max_speed)
         speed_scale.set_digits(2)
@@ -298,9 +298,9 @@ class Driver:
         self.speed, self.steer = speed, steer
         self.last_command_ns = now
         accel = corner_accel_limit(self.pace_corner.get_value())
-        command = dict(stamp_ns=now, speed_m_s=speed, steering_rad=steer, grip=self.grip.get_value(),
-                       pace_speed_m_s=self.pace_speed.get_value(), pace_enabled=self.pace_enabled,
-                       pace_corner_accel_m_s2=None if math.isinf(accel) else accel,
+        command = dict(stamp_ns=now, speed_m_per_s=speed, steering_rad=steer, grip=self.grip.get_value(),
+                       pace_speed_m_per_s=self.pace_speed.get_value(), pace_enabled=self.pace_enabled,
+                       pace_corner_accel_m_per_s2=None if math.isinf(accel) else accel,
                        throttle_pressed=throttle_pressed, reset_car_id=self.reset_car_id, reset_pace_id=self.reset_pace_id)
         write_json(self.args.ipc/'command.json', command)
 
@@ -482,15 +482,15 @@ def main():
     parser.add_argument('--run',required=True,type=Path)
     parser.add_argument('--pipeline',required=True,choices=VIEWS)
     parser.add_argument('--view',required=True,choices=VIEWS)
-    parser.add_argument('--max-speed',type=float,default=MAX_SPEED_M_S)
+    parser.add_argument('--max-speed',type=float,default=MAX_SPEED_M_PER_S)
     parser.add_argument('--grip',type=float,default=DEFAULT_GRIP)
     parser.add_argument('--demo',action='store_true')
     parser.add_argument('--no-pace-car',action='store_true')
     args = parser.parse_args()
     if VIEWS.index(args.view)>VIEWS.index(args.pipeline):
         parser.error('view must be available in the pipeline')
-    if not 0 < args.max_speed <= MAX_SPEED_M_S or not 0 <= args.grip <= 1:
-        parser.error(f'use a positive max speed up to {MAX_SPEED_M_S:g} m/s and a grip from 0 to 1')
+    if not 0 < args.max_speed <= MAX_SPEED_M_PER_S or not 0 <= args.grip <= 1:
+        parser.error(f'use a positive max speed up to {MAX_SPEED_M_PER_S:g} m/s and a grip from 0 to 1')
     if not Gtk.init_check()[0]:
         parser.exit(1,'Cannot open the local GTK display. Run from a terminal in the workstation desktop.\n')
     window = Driver(args)

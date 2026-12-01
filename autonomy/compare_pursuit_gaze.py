@@ -8,6 +8,8 @@ from pathlib import Path
 from statistics import mean, median
 import tomllib
 
+from recorded_schema import current_profile_bytes, decode_record
+
 from compare_pan_trials import compare
 from policy_parameters import recorded_parameter_file
 from run_pan_trials import ROOT
@@ -49,7 +51,7 @@ def evidence_bins(rows, wheelbase):
         travel += math.dist(old_rear, new_rear)
         plan = before['policy']
         if (plan['path_mode'] != 'bilateral_delaunay' or not before['input_fresh']
-                or before['command']['speed_m_s'] <= 0 or before['plant']['speed_m_s'] <= 0.05):
+                or before['command']['speed_m_per_s'] <= 0 or before['plant']['speed_m_per_s'] <= 0.05):
             continue
         target = plan['target']
         tx, ty = target_axes(plan['path'], target)
@@ -74,7 +76,7 @@ def searches(rows, truth, limit, hold):
         phase = pan['search_phase']
         now = r['simulation_time_s']
         angle = physical['pan_angle_rad']
-        stopped = r['command']['speed_m_s'] == 0 and r['command']['steering_rad'] == 0
+        stopped = r['command']['speed_m_per_s'] == 0 and r['command']['steering_rad'] == 0
         if phase in ('move', 'hold', 'recenter', 'parked'):
             if event is None:
                 event = dict(start_frame=r['sequence'], start_s=now, extrema=[], hold_s=[],
@@ -105,7 +107,7 @@ def searches(rows, truth, limit, hold):
             if r['input_fresh'] and r['policy']['state'] == 'driving':
                 event['reacquired_frame'] = r['sequence']
                 event['resume_mode'] = pan['mode']
-                event['resume_speed_m_s'] = r['command']['speed_m_s']
+                event['resume_speed_m_per_s'] = r['command']['speed_m_per_s']
                 if hold_start is not None:
                     event['interrupted_hold_s'] = round(now - hold_start, 6)
             episodes.append(event)
@@ -151,17 +153,17 @@ def pursuit_usage(rows, pivot):
 
 
 def summarize(batch):
-    records = [json.loads(f.read_text()) for f in sorted(batch.glob('*.json'))]
+    records = [decode_record(f.read_text()) for f in sorted(batch.glob('*.json'))]
     metrics = compare(records)
     by_case = defaultdict(list)
     next_evidence = {}
     for m in metrics:
         folder = ROOT/m['run']
-        rows = [json.loads(line) for line in (folder/'frames.jsonl').read_text().splitlines()]
-        setup = json.loads((folder/'setup.json').read_text())
-        profile = tomllib.loads(recorded_parameter_file(folder, setup).read_text())
+        rows = [decode_record(line) for line in (folder/'frames.jsonl').read_text().splitlines()]
+        setup = decode_record((folder/'setup.json').read_text())
+        profile = tomllib.loads(current_profile_bytes(recorded_parameter_file(folder, setup).read_bytes()).decode())
         truth_path = folder/'pan-truth.jsonl'
-        m['searches'] = (searches(rows, [json.loads(line) for line in truth_path.read_text().splitlines()],
+        m['searches'] = (searches(rows, [decode_record(line) for line in truth_path.read_text().splitlines()],
                                   math.radians(profile['pan']['limit_deg']), profile['pan']['search_hold_s'])
                          if truth_path.exists() else [])
         m['pursuit_usage'] = pursuit_usage(rows, profile['pan']['pivot_xyz_m'])

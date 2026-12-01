@@ -1,0 +1,651 @@
+{
+  "recording": "autonomy-20261128T160028Z-b1cwbss6",
+  "conditions": {
+    "transport": "rmw_fastrtps_cpp 8.4.4 and Fast DDS 2.14.7, ROS Jazzy workstation",
+    "image": "640x480 mono8 per eye at 30 Hz, 307200 bytes each, left and right published consecutively",
+    "consumer_deadline_ns": 400000000,
+    "estimator_profile": "SHM only, 134217728 byte segment, 8388608 byte message limit",
+    "full_runs": "1020 forward captures, split-final publisher used DDS built-ins, both shared publishers used the estimator profile",
+    "segment_controls": "First 160 original forward captures, publisher SHM only, 65500 byte message limit, segment size is the only XML change",
+    "historical_transport": "Archived invocation omitted camera-side profile launcher. Effective publisher environment was not saved.",
+    "historical_attribution": "All 159 post-start timeout captures are skipped native frame times. Missing-eye and health-epoch causes were directly observed on the split replay.",
+    "possible_increments": 1019
+  },
+  "versions": {
+    "wrapper": "6e23c6c4438ee599fa02cfaa53da928f26bc9b9c",
+    "cuvslam": "33da60662b27c0c5b63e0597bd778066af2731ed",
+    "cuvslam_library_sha256": "714a3d7e4410504cbd9ea202b5cc293f5e6ab940c3ad092a8f2b1df930fa75df",
+    "delivery_probe_patch_sha256": "8c84414a76f4ab3c2c9e57bb25c0ae91420f2a1167f6fc4ac3aac60258cf6fa8",
+    "estimator_dds_profile": "rgbd_camera/tools/fastdds_local_frames.xml",
+    "estimator_profile_sha256": "3bdb61173ece7c2e742c1b41fabf35ffe48118729c265cbd19bd0cd19e7efe90"
+  },
+  "archived": {
+    "report_sha256": "39f396a098db6ca75b67d85183eb364fddc9b78ba562aa37b969d50883cdac87",
+    "launch_log_sha256": "0ddfab481a6a4cca1602d7c55f3cf0cb6e09182299a44fc51491fb1ad0a1858d",
+    "input_sha256": "b1aaf23e0cd5fd7e2fea0f3b42786da5bef068700438697f1f1c4a8ee1d530e0",
+    "reasons": {
+      "estimate_timeout": 160,
+      "initializing": 87,
+      "tracked": 746,
+      "pose_gap_new_epoch": 12,
+      "fresh_upstream_success_unqualified": 15
+    },
+    "post_start_missing": 159,
+    "matching_native_gap_warnings": 103,
+    "warning_time_after_successor_exposure_ms": {
+      "min": 0.476,
+      "median": 0.894,
+      "max": 3.435
+    },
+    "accepted_tracking_epochs": 1,
+    "original_anchor_predecessors": {
+      "estimate_timeout": 87
+    },
+    "examples": {
+      "1": "estimate_timeout",
+      "2": "initializing",
+      "3": "tracked",
+      "14": "tracked",
+      "15": "estimate_timeout",
+      "16": "estimate_timeout",
+      "17": "initializing",
+      "18": "tracked",
+      "110": "tracked",
+      "111": "estimate_timeout",
+      "112": "pose_gap_new_epoch",
+      "113": "pose_gap_new_epoch",
+      "114": "pose_gap_new_epoch",
+      "115": "pose_gap_new_epoch",
+      "116": "estimate_timeout",
+      "117": "initializing",
+      "118": "tracked"
+    },
+    "limitation": "Original report did not record individual eye callbacks or the rejected estimate/status pair."
+  },
+  "runs": {
+    "split-final": {
+      "report_sha256": "23a2f773fdd3e6e02c65ce0ca928bbb4dfb41fcb6f51a377349fb3626850ab66",
+      "launch_log_sha256": "e8bc0b71ead761e4e62ba68b3738313430311dd19a5f6880fd66fdbc622239f8",
+      "input_sha256": "b1aaf23e0cd5fd7e2fea0f3b42786da5bef068700438697f1f1c4a8ee1d530e0",
+      "captures": 1020,
+      "reasons": {
+        "initializing": 43,
+        "estimate_timeout": 60,
+        "fresh_upstream_success_unqualified": 3,
+        "tracked": 912,
+        "pose_gap_new_epoch": 2
+      },
+      "publisher_transport": {
+        "rmw": "rmw_fastrtps_cpp",
+        "rmw_version": "8.4.4",
+        "profile": null,
+        "profile_sha256": null
+      },
+      "prefix_manifest_sha256": "sha256:34c966b0769fa278ea1db2f90cba1d8b30f13fe3f6dffd8e0f52c27ba5f77e95",
+      "effective_preset_sha256": "169a61951df0639a4b2ce9b117d393a66de1255282722770c73616d991836c45",
+      "loaded_component_sha256": "2f85af011dbed9da923f88dde54b462f4702db6d8a560ee5a969260bd0c91470",
+      "native_success_statuses": 960,
+      "native_callbacks": {
+        "right": 1020,
+        "left": 960,
+        "pair": 960,
+        "track": 960
+      },
+      "paired_eyes_without_sync": 0,
+      "sync_without_track": 0,
+      "track_success_vs_native_status_disagreements": 0,
+      "track_success_vs_pose_disagreements": 0,
+      "pose_vs_adapter_estimate_disagreements": 0,
+      "counts": {
+        "adapter_health": 173,
+        "capture": 1020,
+        "decision": 1020,
+        "estimate": 960,
+        "left": 1020,
+        "native_pose": 960,
+        "public_health": 188,
+        "right": 1020
+      },
+      "verified_source_eye_payloads": 2040,
+      "verified_source_to_ros_stamps": 1020,
+      "consumer_outcomes": {
+        "initializing": 43,
+        "timeout_without_native_pair": 60,
+        "consumer_rejected_candidate_after_health_epoch_advanced": 5,
+        "tracked": 912
+      },
+      "rejected_health_reasons": {
+        "fresh_upstream_success_unqualified": 3,
+        "pose_gap_new_epoch": 2
+      },
+      "adapter_association_epochs": 47,
+      "final_adapter_health": {
+        "estimates": 960,
+        "unmatched": 60,
+        "rejected": 0,
+        "pending": 0
+      },
+      "examples": [
+        {
+          "seq": 1,
+          "left": true,
+          "right": true,
+          "sync": true,
+          "native_pose": true,
+          "atomic_estimate": true,
+          "candidate_epoch": 1,
+          "public_health_epoch": 1,
+          "entered_ms": 8.104,
+          "outcome": "initializing"
+        },
+        {
+          "seq": 2,
+          "left": false,
+          "right": true,
+          "sync": false,
+          "native_pose": false,
+          "atomic_estimate": false,
+          "candidate_epoch": null,
+          "public_health_epoch": 3,
+          "entered_ms": 16.303,
+          "outcome": "timeout_without_native_pair"
+        },
+        {
+          "seq": 3,
+          "left": true,
+          "right": true,
+          "sync": true,
+          "native_pose": true,
+          "atomic_estimate": true,
+          "candidate_epoch": 2,
+          "public_health_epoch": 3,
+          "entered_ms": 367.018,
+          "outcome": "consumer_rejected_candidate_after_health_epoch_advanced"
+        },
+        {
+          "seq": 4,
+          "left": true,
+          "right": true,
+          "sync": true,
+          "native_pose": true,
+          "atomic_estimate": true,
+          "candidate_epoch": 2,
+          "public_health_epoch": 3,
+          "entered_ms": 333.829,
+          "outcome": "consumer_rejected_candidate_after_health_epoch_advanced"
+        },
+        {
+          "seq": 5,
+          "left": false,
+          "right": true,
+          "sync": false,
+          "native_pose": false,
+          "atomic_estimate": false,
+          "candidate_epoch": null,
+          "public_health_epoch": 3,
+          "entered_ms": 300.61,
+          "outcome": "timeout_without_native_pair"
+        },
+        {
+          "seq": 6,
+          "left": true,
+          "right": true,
+          "sync": true,
+          "native_pose": true,
+          "atomic_estimate": true,
+          "candidate_epoch": 3,
+          "public_health_epoch": 3,
+          "entered_ms": 366.939,
+          "outcome": "initializing"
+        },
+        {
+          "seq": 7,
+          "left": true,
+          "right": true,
+          "sync": true,
+          "native_pose": true,
+          "atomic_estimate": true,
+          "candidate_epoch": 3,
+          "public_health_epoch": 3,
+          "entered_ms": 334.567,
+          "outcome": "tracked"
+        },
+        {
+          "seq": 8,
+          "left": true,
+          "right": true,
+          "sync": true,
+          "native_pose": true,
+          "atomic_estimate": true,
+          "candidate_epoch": 3,
+          "public_health_epoch": 3,
+          "entered_ms": 301.801,
+          "outcome": "tracked"
+        }
+      ],
+      "adapter_publish_age_ms": {
+        "min": 0.819,
+        "median": 1.545,
+        "max": 48.262
+      },
+      "native_pose_receipt_age_ms": {
+        "min": 0.945,
+        "median": 2.398,
+        "max": 50.208
+      },
+      "consumer_entry_age_ms": {
+        "min": 0.639,
+        "median": 2.405,
+        "max": 369.68
+      },
+      "right_minus_left_publish_return_ms": {
+        "min": 0.036,
+        "median": 0.077,
+        "max": 0.747
+      },
+      "timeout_return_minus_deadline_ms": {
+        "min": 0.181,
+        "median": 0.838,
+        "max": 2.91
+      },
+      "raw_trace_sha256": "df1a61b51665c5d256a4e6dfa7a091442d0acb81150792b175780080180d976c"
+    },
+    "shared-final": {
+      "report_sha256": "894b5785981b6f5467aa5fb06251ebbed83d3e6d34109a52349e1bdb1dc21e93",
+      "launch_log_sha256": "a8677ffbd3dbd923cc8f7d3348ce2cadbdb439aeee0ab12c7df787da1d32fc67",
+      "input_sha256": "b1aaf23e0cd5fd7e2fea0f3b42786da5bef068700438697f1f1c4a8ee1d530e0",
+      "captures": 1020,
+      "reasons": {
+        "initializing": 1,
+        "tracked": 1019
+      },
+      "publisher_transport": {
+        "rmw": "rmw_fastrtps_cpp",
+        "rmw_version": "8.4.4",
+        "profile": "/home/pbeuchat/git_repos/robot_workspace/rgbd_camera/tools/fastdds_local_frames.xml",
+        "profile_sha256": "3bdb61173ece7c2e742c1b41fabf35ffe48118729c265cbd19bd0cd19e7efe90"
+      },
+      "prefix_manifest_sha256": "sha256:34c966b0769fa278ea1db2f90cba1d8b30f13fe3f6dffd8e0f52c27ba5f77e95",
+      "effective_preset_sha256": "169a61951df0639a4b2ce9b117d393a66de1255282722770c73616d991836c45",
+      "loaded_component_sha256": "2f85af011dbed9da923f88dde54b462f4702db6d8a560ee5a969260bd0c91470",
+      "native_success_statuses": 1020,
+      "native_callbacks": {
+        "right": 1020,
+        "left": 1020,
+        "pair": 1020,
+        "track": 1020
+      },
+      "paired_eyes_without_sync": 0,
+      "sync_without_track": 0,
+      "track_success_vs_native_status_disagreements": 0,
+      "track_success_vs_pose_disagreements": 0,
+      "pose_vs_adapter_estimate_disagreements": 0,
+      "counts": {
+        "adapter_health": 172,
+        "capture": 1020,
+        "decision": 1020,
+        "estimate": 1020,
+        "left": 1020,
+        "native_pose": 1020,
+        "public_health": 187,
+        "right": 1020
+      },
+      "verified_source_eye_payloads": 2040,
+      "verified_source_to_ros_stamps": 1020,
+      "consumer_outcomes": {
+        "initializing": 1,
+        "tracked": 1019
+      },
+      "rejected_health_reasons": {},
+      "adapter_association_epochs": 1,
+      "final_adapter_health": {
+        "estimates": 1020,
+        "unmatched": 0,
+        "rejected": 0,
+        "pending": 0
+      },
+      "examples": [
+        {
+          "seq": 1,
+          "left": true,
+          "right": true,
+          "sync": true,
+          "native_pose": true,
+          "atomic_estimate": true,
+          "candidate_epoch": 1,
+          "public_health_epoch": 1,
+          "entered_ms": 9.023,
+          "outcome": "initializing"
+        },
+        {
+          "seq": 2,
+          "left": true,
+          "right": true,
+          "sync": true,
+          "native_pose": true,
+          "atomic_estimate": true,
+          "candidate_epoch": 1,
+          "public_health_epoch": 1,
+          "entered_ms": 14.785,
+          "outcome": "tracked"
+        }
+      ],
+      "adapter_publish_age_ms": {
+        "min": 0.858,
+        "median": 1.34,
+        "max": 44.83
+      },
+      "native_pose_receipt_age_ms": {
+        "min": 0.86,
+        "median": 1.859,
+        "max": 49.257
+      },
+      "consumer_entry_age_ms": {
+        "min": 0.616,
+        "median": 1.122,
+        "max": 14.785
+      },
+      "right_minus_left_publish_return_ms": {
+        "min": 0.035,
+        "median": 0.045,
+        "max": 0.473
+      },
+      "raw_trace_sha256": "9b83e6b76b754451dbd36baebd27f7a740facfea404dc71a931193d323cbfc5b"
+    },
+    "shared-uninstrumented": {
+      "report_sha256": "a16c25f2aa968afa79292e3cb4a03e2274b3d9f83e34f194178b20681e228187",
+      "launch_log_sha256": "7c1e801176ddf6560cdf04bd2fc6a642cd6a4ded9f38ac59a729157b03eabf5b",
+      "input_sha256": "b1aaf23e0cd5fd7e2fea0f3b42786da5bef068700438697f1f1c4a8ee1d530e0",
+      "captures": 1020,
+      "reasons": {
+        "initializing": 1,
+        "tracked": 1019
+      },
+      "publisher_transport": {
+        "rmw": "rmw_fastrtps_cpp",
+        "rmw_version": "8.4.4",
+        "profile": "/home/pbeuchat/git_repos/robot_workspace/rgbd_camera/tools/fastdds_local_frames.xml",
+        "profile_sha256": "3bdb61173ece7c2e742c1b41fabf35ffe48118729c265cbd19bd0cd19e7efe90"
+      },
+      "prefix_manifest_sha256": "sha256:e8cdcbf1d4238c67757f940435aae13532933a4ff02a54e0a1794b9bb4d0cd56",
+      "effective_preset_sha256": "169a61951df0639a4b2ce9b117d393a66de1255282722770c73616d991836c45",
+      "loaded_component_sha256": "c7b0a5f1c91e8df6cfa1ff85531947c6f2dc5f9a9795aa79a6986e9c3c5194f2",
+      "native_success_statuses": 1020
+    },
+    "segment-524288": {
+      "report_sha256": "699f7469294e62fa26eee09ef611494058e647347ca16263af172f6cab3d2692",
+      "launch_log_sha256": "19d9fc296a12d4ae54d5525d7caf4af2a80eac738935aa68c76bde2ced9182b7",
+      "input_sha256": "a93dcea90e4153752c6cb57f92e0a72beb2146f8d5cfc8405aa2beff44829770",
+      "captures": 160,
+      "reasons": {
+        "initializing": 7,
+        "estimate_timeout": 10,
+        "fresh_upstream_success_unqualified": 2,
+        "tracked": 141
+      },
+      "publisher_transport": {
+        "rmw": "rmw_fastrtps_cpp",
+        "rmw_version": "8.4.4",
+        "profile": "/home/pbeuchat/git_repos/robot_workspace/robot_sim/.local/runs/vo-delivery-20261201/segment-524288.xml",
+        "profile_sha256": "cc86810c5154b8bc276f9a2e3d0d3aa08a0202bb114b0b92219ccd9f842308f2"
+      },
+      "prefix_manifest_sha256": "sha256:34c966b0769fa278ea1db2f90cba1d8b30f13fe3f6dffd8e0f52c27ba5f77e95",
+      "effective_preset_sha256": "169a61951df0639a4b2ce9b117d393a66de1255282722770c73616d991836c45",
+      "loaded_component_sha256": "2f85af011dbed9da923f88dde54b462f4702db6d8a560ee5a969260bd0c91470",
+      "native_success_statuses": 150,
+      "native_callbacks": {
+        "right": 160,
+        "left": 150,
+        "pair": 150,
+        "track": 150
+      },
+      "paired_eyes_without_sync": 0,
+      "sync_without_track": 0,
+      "track_success_vs_native_status_disagreements": 0,
+      "track_success_vs_pose_disagreements": 0,
+      "pose_vs_adapter_estimate_disagreements": 0,
+      "counts": {
+        "adapter_health": 28,
+        "capture": 160,
+        "decision": 160,
+        "estimate": 150,
+        "left": 160,
+        "native_pose": 150,
+        "public_health": 44,
+        "right": 160
+      },
+      "verified_source_eye_payloads": 320,
+      "verified_source_to_ros_stamps": 160,
+      "consumer_outcomes": {
+        "initializing": 7,
+        "timeout_without_native_pair": 10,
+        "consumer_rejected_candidate_after_health_epoch_advanced": 2,
+        "tracked": 141
+      },
+      "rejected_health_reasons": {
+        "fresh_upstream_success_unqualified": 2
+      },
+      "adapter_association_epochs": 9,
+      "final_adapter_health": {
+        "estimates": 150,
+        "unmatched": 10,
+        "rejected": 0,
+        "pending": 0
+      },
+      "examples": [
+        {
+          "seq": 1,
+          "left": true,
+          "right": true,
+          "sync": true,
+          "native_pose": true,
+          "atomic_estimate": true,
+          "candidate_epoch": 1,
+          "public_health_epoch": 1,
+          "entered_ms": 6.715,
+          "outcome": "initializing"
+        },
+        {
+          "seq": 2,
+          "left": false,
+          "right": true,
+          "sync": false,
+          "native_pose": false,
+          "atomic_estimate": false,
+          "candidate_epoch": null,
+          "public_health_epoch": 3,
+          "entered_ms": 22.104,
+          "outcome": "timeout_without_native_pair"
+        },
+        {
+          "seq": 3,
+          "left": true,
+          "right": true,
+          "sync": true,
+          "native_pose": true,
+          "atomic_estimate": true,
+          "candidate_epoch": 2,
+          "public_health_epoch": 3,
+          "entered_ms": 368.391,
+          "outcome": "consumer_rejected_candidate_after_health_epoch_advanced"
+        },
+        {
+          "seq": 4,
+          "left": false,
+          "right": true,
+          "sync": false,
+          "native_pose": false,
+          "atomic_estimate": false,
+          "candidate_epoch": null,
+          "public_health_epoch": 3,
+          "entered_ms": 335.217,
+          "outcome": "timeout_without_native_pair"
+        },
+        {
+          "seq": 5,
+          "left": true,
+          "right": true,
+          "sync": true,
+          "native_pose": true,
+          "atomic_estimate": true,
+          "candidate_epoch": 3,
+          "public_health_epoch": 3,
+          "entered_ms": 367.535,
+          "outcome": "initializing"
+        },
+        {
+          "seq": 6,
+          "left": true,
+          "right": true,
+          "sync": true,
+          "native_pose": true,
+          "atomic_estimate": true,
+          "candidate_epoch": 3,
+          "public_health_epoch": 3,
+          "entered_ms": 334.56,
+          "outcome": "tracked"
+        },
+        {
+          "seq": 7,
+          "left": true,
+          "right": true,
+          "sync": true,
+          "native_pose": true,
+          "atomic_estimate": true,
+          "candidate_epoch": 3,
+          "public_health_epoch": 3,
+          "entered_ms": 301.413,
+          "outcome": "tracked"
+        }
+      ],
+      "adapter_publish_age_ms": {
+        "min": 0.817,
+        "median": 1.624,
+        "max": 52.94
+      },
+      "native_pose_receipt_age_ms": {
+        "min": 1.191,
+        "median": 2.168,
+        "max": 56.343
+      },
+      "consumer_entry_age_ms": {
+        "min": 0.615,
+        "median": 2.995,
+        "max": 369.009
+      },
+      "right_minus_left_publish_return_ms": {
+        "min": 0.036,
+        "median": 0.081,
+        "max": 0.493
+      },
+      "timeout_return_minus_deadline_ms": {
+        "min": 0.298,
+        "median": 1.652,
+        "max": 2.221
+      },
+      "raw_trace_sha256": "ac2e78e21195e68bece7e8e9a6508a122f0810770c2fc316d6aea00c73e1d3ff"
+    },
+    "segment-134217728": {
+      "report_sha256": "9696b3ad7433f49018b42eccfa7c49c1cb7e17b240bce4b90497e298b92a6061",
+      "launch_log_sha256": "16aa98f1ee55338754bf46595acff42d311db032c7ffe7a3e0d25a8554b3156c",
+      "input_sha256": "a93dcea90e4153752c6cb57f92e0a72beb2146f8d5cfc8405aa2beff44829770",
+      "captures": 160,
+      "reasons": {
+        "initializing": 1,
+        "tracked": 159
+      },
+      "publisher_transport": {
+        "rmw": "rmw_fastrtps_cpp",
+        "rmw_version": "8.4.4",
+        "profile": "/home/pbeuchat/git_repos/robot_workspace/robot_sim/.local/runs/vo-delivery-20261201/segment-134217728.xml",
+        "profile_sha256": "69763d1db8633de46c3aa9c53da9e02ca09f4db5d8e3b8ca7030e39dbd8276ea"
+      },
+      "prefix_manifest_sha256": "sha256:34c966b0769fa278ea1db2f90cba1d8b30f13fe3f6dffd8e0f52c27ba5f77e95",
+      "effective_preset_sha256": "169a61951df0639a4b2ce9b117d393a66de1255282722770c73616d991836c45",
+      "loaded_component_sha256": "2f85af011dbed9da923f88dde54b462f4702db6d8a560ee5a969260bd0c91470",
+      "native_success_statuses": 160,
+      "native_callbacks": {
+        "right": 160,
+        "left": 160,
+        "pair": 160,
+        "track": 160
+      },
+      "paired_eyes_without_sync": 0,
+      "sync_without_track": 0,
+      "track_success_vs_native_status_disagreements": 0,
+      "track_success_vs_pose_disagreements": 0,
+      "pose_vs_adapter_estimate_disagreements": 0,
+      "counts": {
+        "adapter_health": 30,
+        "capture": 160,
+        "decision": 160,
+        "estimate": 160,
+        "left": 160,
+        "native_pose": 160,
+        "public_health": 32,
+        "right": 160
+      },
+      "verified_source_eye_payloads": 320,
+      "verified_source_to_ros_stamps": 160,
+      "consumer_outcomes": {
+        "initializing": 1,
+        "tracked": 159
+      },
+      "rejected_health_reasons": {},
+      "adapter_association_epochs": 1,
+      "final_adapter_health": {
+        "estimates": 160,
+        "unmatched": 0,
+        "rejected": 0,
+        "pending": 0
+      },
+      "examples": [
+        {
+          "seq": 1,
+          "left": true,
+          "right": true,
+          "sync": true,
+          "native_pose": true,
+          "atomic_estimate": true,
+          "candidate_epoch": 1,
+          "public_health_epoch": 1,
+          "entered_ms": 9.815,
+          "outcome": "initializing"
+        },
+        {
+          "seq": 2,
+          "left": true,
+          "right": true,
+          "sync": true,
+          "native_pose": true,
+          "atomic_estimate": true,
+          "candidate_epoch": 1,
+          "public_health_epoch": 1,
+          "entered_ms": 13.827,
+          "outcome": "tracked"
+        }
+      ],
+      "adapter_publish_age_ms": {
+        "min": 1.023,
+        "median": 1.358,
+        "max": 43.222
+      },
+      "native_pose_receipt_age_ms": {
+        "min": 1.281,
+        "median": 2.035,
+        "max": 48.399
+      },
+      "consumer_entry_age_ms": {
+        "min": 0.683,
+        "median": 1.169,
+        "max": 13.827
+      },
+      "right_minus_left_publish_return_ms": {
+        "min": 0.037,
+        "median": 0.045,
+        "max": 0.89
+      },
+      "raw_trace_sha256": "ef52dd4e2dbeb1b61e6d47a5c9bfe9362086ed57d3a0db0cc618075c3e9f61e1"
+    }
+  }
+}

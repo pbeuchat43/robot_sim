@@ -2,10 +2,11 @@
 # Copyright (c) 2026 Paul N. Beuchat. SPDX-License-Identifier: MIT
 """Plot a recorded closed-loop run, its stereo trajectory and one camera/controller decision."""
 import argparse
-import json
 import math
 from pathlib import Path
 import sys
+
+from recorded_schema import decode_record
 
 import matplotlib
 matplotlib.use("Agg")
@@ -141,8 +142,8 @@ def world_panel(ax, rows, frame, course_name="bend", title="World trajectory", *
 def local_panel(ax, row):
     decision = row["policy"]
     command = row["command"]
-    tracks = {t["id"]: np.asarray(t["xy"]) for t in decision["tracks"]}
-    gates = [(tracks[a], tracks[b]) for a,b in decision["gate_track_ids"]]
+    cone_estimates = {t["cone_id"]: np.asarray(t["xy"]) for t in decision["cone_estimates"]}
+    gates = [(cone_estimates[a], cone_estimates[b]) for a,b in decision["gate_cone_ids"]]
     path = np.asarray(decision["path"])
     inferred = decision.get("path_mode") == "single_boundary"
     target = decision["target"]
@@ -151,13 +152,13 @@ def local_panel(ax, row):
     if gates:
         ax.add_collection(LineCollection(gates, colors="#899aab", linewidths=1.3,
                                          linestyles="--", label="Selected gates"))
-    if tracks:
-        ax.scatter(*np.array(list(tracks.values())).T, marker="^", s=28, color=BLUE,
-                   linewidths=0, zorder=3, label="Tracked cones")
+    if cone_estimates:
+        ax.scatter(*np.array(list(cone_estimates.values())).T, marker="^", s=28, color=BLUE,
+                   linewidths=0, zorder=3, label="Cone estimates")
     if len(path):
         ax.plot(*path.T, color=ORANGE if inferred else TEAL, ls=":" if inferred else "-",
                 marker=".", markersize=5, lw=2.2, label="Inferred center path" if inferred else "Midpoint path")
-    boundary = [tracks[k] for k in decision["boundary_track_ids"]] if inferred else []
+    boundary = [cone_estimates[k] for k in decision["boundary_cone_ids"]] if inferred else []
     if boundary:
         ax.plot(*np.asarray(boundary).T, color=BLUE, lw=1.2, label="Observed boundary")
     if target is not None:
@@ -170,7 +171,7 @@ def local_panel(ax, row):
     # Show the complete selected route and both sides of each selected gate.
     selected = [p for edge in gates for p in edge] + list(path) + boundary
     if not selected:
-        selected = list(tracks.values()) or [(1.,0.)]
+        selected = list(cone_estimates.values()) or [(1.,0.)]
     xy = np.asarray(selected)
     ax.set_xlim(min(-.53, xy[:,0].min()-.18), max(2.3, xy[:,0].max()+.35))
     ax.set_ylim(min(-.94, xy[:,1].min()-.2), max(.94, xy[:,1].max()+.2))
@@ -182,21 +183,21 @@ def local_panel(ax, row):
 
 def recorded_course(run):
     if (run/"verification.json").is_file():
-        report = json.loads((run/"verification.json").read_text())
+        report = decode_record((run/"verification.json").read_text())
         if "course" in report:
             return report["course"]
     if (run/"setup.json").is_file():
-        return json.loads((run/"setup.json").read_text()).get("settings", {}).get("course", "bend")
+        return decode_record((run/"setup.json").read_text()).get("settings", {}).get("course", "bend")
     return "bend"
 
 
 def plot(run, output, sequence=None, course_name=None):
     course_name = course_name or recorded_course(run)
-    settings = json.loads((run/"setup.json").read_text())["settings"] if (run/"setup.json").is_file() else {}
+    settings = decode_record((run/"setup.json").read_text())["settings"] if (run/"setup.json").is_file() else {}
     mirror = course_name in SPLIT_REJOIN and settings.get("mirror_course",False)
     cone_layout = settings.get("cone_layout","authored")
     with (run / "frames.jsonl").open() as stream:
-        rows = [json.loads(line) for line in stream if line.strip()]
+        rows = [decode_record(line) for line in stream if line.strip()]
     if not rows:
         raise ValueError("empty frames.jsonl")
     frames = {r["sequence"]:i for i,r in enumerate(rows)}
@@ -241,7 +242,7 @@ def plot(run, output, sequence=None, course_name=None):
                      loc="left", weight="bold", pad=10)
     local_panel(fig.add_subplot(grid[1,1]), row)
     steering = math.degrees(row["command"]["steering_rad"])
-    speed = row["command"]["speed_m_s"]
+    speed = row["command"]["speed_m_per_s"]
     caption = ("Odometry disabled for this run." if row.get("odometry_mode") == "off" else
                "Odometry is aligned to the initial simulated pose once.")
     fig.text(.068,.065,caption, fontsize=9, color=MUTED)

@@ -48,7 +48,7 @@ def plot(index, output):
         for folder,(delay,color,line) in zip(folders,styles):
             trial = read_trial(folder, adaptive, course)
             settings = trial.settings
-            if (settings["command_delay_ms"], settings["speed_m_s"], settings["camera_model"],
+            if (settings["command_delay_ms"], settings["speed_m_per_s"], settings["camera_model"],
                 settings["fps"], settings["odometry"]) != (delay, speed, "d455", 30, "vio"):
                 raise ValueError(f"{folder}: settings differ from the expected latency comparison")
             # The verifier unwraps the station at the start gate. read_trial clips at the

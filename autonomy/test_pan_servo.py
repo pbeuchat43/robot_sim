@@ -9,7 +9,7 @@ import imu
 from handling_fixture import BodyPose
 from plant import Pose
 from test_imu import body, sensor
-from pan_servo import PAN_LIMIT_RAD, PAN_PIVOT_M, PAN_RATE_RAD_S, PanServo, panned_transform
+from pan_servo import PAN_LIMIT_RAD, PAN_PIVOT_M, PAN_RATE_RAD_PER_S, PanServo, panned_transform
 
 
 def optical_transform(camera):
@@ -28,7 +28,7 @@ class PanServoTests(unittest.TestCase):
         self.assertAlmostEqual(math.degrees(pan.angle_at(200_000_000)), 0.)
         self.assertEqual(pan.angle_at(400_000_000), -PAN_LIMIT_RAD)
         self.assertEqual(pan.rate_at(400_000_000), 0.)
-        self.assertEqual(pan.rate_at(151_000_000), -PAN_RATE_RAD_S)
+        self.assertEqual(pan.rate_at(151_000_000), -PAN_RATE_RAD_PER_S)
         for invalid in (1.1, -1.01, float("nan"), True):
             with self.assertRaises(ValueError):
                 pan.submit(500_000_000, invalid)
@@ -41,7 +41,7 @@ class PanServoTests(unittest.TestCase):
     def test_protocol_requires_finite_normalized_pan_only_when_enabled(self):
         import render_drive
         def reply(value):
-            return io.BytesIO(('{"sequence":1,"speed_m_s":0,"steering_rad":0'+value+'}\n').encode())
+            return io.BytesIO(('{"sequence":1,"speed_m_per_s":0,"steering_rad":0'+value+'}\n').encode())
         self.assertEqual(render_drive.read_command(reply(',"pan_command":-0.7'), 1, pan_enabled=True),
                          (0., 0., -.7))
         for invalid in ('',' ,"pan_command":true', ',"pan_command":1.01', ',"pan_command":NaN'):
@@ -58,16 +58,16 @@ class PanServoTests(unittest.TestCase):
         rows = p.sample_motion([(0.,0.,0.,0.),(.2,0.,0.,0.)], stamp,
                                stamp+200_000_000, "limited", pan=pan)
         steady = rows[5]
-        self.assertLess(math.dist(body(steady["angular_velocity_rad_s"]), (0,0,PAN_RATE_RAD_S)), 1e-9)
+        self.assertLess(math.dist(body(steady["angular_velocity_rad_per_s"]), (0,0,PAN_RATE_RAD_PER_S)), 1e-9)
         # Acceleration is averaged over the 10 ms native accelerometer interval.
         dt = .01
-        radial_accel = 2*PAN_RATE_RAD_S*math.sin(PAN_RATE_RAD_S*dt/2)/dt
+        radial_accel = 2*PAN_RATE_RAD_PER_S*math.sin(PAN_RATE_RAD_PER_S*dt/2)/dt
         expected = ((PAN_PIVOT_M[0] + .08)*radial_accel,
                     (PAN_PIVOT_M[1] - .04)*radial_accel, 9.80665)
-        self.assertLess(math.dist(body(steady["specific_force_m_s2"]), expected), 1e-8)
+        self.assertLess(math.dist(body(steady["specific_force_m_per_s2"]), expected), 1e-8)
         self.assertEqual(steady["accel_timestamp_ns"], rows[6]["accel_timestamp_ns"])
-        self.assertLess(math.dist(body(rows[-1]["specific_force_m_s2"]), (0,0,9.80665)), 1e-10)
-        self.assertLess(math.dist(rows[-1]["angular_velocity_rad_s"], (0,0,0)), 1e-10)
+        self.assertLess(math.dist(body(rows[-1]["specific_force_m_per_s2"]), (0,0,9.80665)), 1e-10)
+        self.assertLess(math.dist(rows[-1]["angular_velocity_rad_per_s"], (0,0,0)), 1e-10)
 
     def test_tilted_body_lift_and_pan_compose_on_native_imu_clock(self):
         stamp = imu.INITIAL_IMAGE_NS
@@ -79,15 +79,15 @@ class PanServoTests(unittest.TestCase):
         batch = p.sample_prescribed(lambda t: BodyPose(0.,0.,0., max(0.,t)**2, roll, pitch),
                                     stamp, stamp+50_000_000, pan=pan)
         row = batch[-1]
-        self.assertLess(math.dist(body(row["angular_velocity_rad_s"]), (0.,0.,-PAN_RATE_RAD_S)), 1e-9)
+        self.assertLess(math.dist(body(row["angular_velocity_rad_per_s"]), (0.,0.,-PAN_RATE_RAD_PER_S)), 1e-9)
         mid = (pan.angle_at(row["timestamp_ns"])+pan.angle_at(row["timestamp_ns"]-5_000_000))/2
         world_R = imu.compose(imu.rot_rpy(roll,pitch,0),imu.rot_rpy(0,0,mid))
         gx, gy, gz = imu.rotate(tuple(zip(*world_R)), (0,0,9.80665+2.))
         dt = .005
-        radial_accel = 2*PAN_RATE_RAD_S*math.sin(PAN_RATE_RAD_S*dt/2)/dt
+        radial_accel = 2*PAN_RATE_RAD_PER_S*math.sin(PAN_RATE_RAD_PER_S*dt/2)/dt
         expected = (gx + (PAN_PIVOT_M[0] + .08)*radial_accel,
                     gy + PAN_PIVOT_M[1]*radial_accel, gz)
-        self.assertLess(math.dist(body(row["specific_force_m_s2"]), expected), 1e-7)
+        self.assertLess(math.dist(body(row["specific_force_m_per_s2"]), expected), 1e-7)
 
     def test_authored_oak_shaft_matches_drive_and_sensor_kinematics(self):
         import render_drive as drive

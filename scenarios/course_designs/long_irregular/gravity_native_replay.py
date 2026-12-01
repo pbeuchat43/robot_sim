@@ -14,6 +14,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "autonomy"))
+from recorded_schema import recorded_tree
 from odometry import imu_extrinsic_quaternion, pose_matrix
 from gravity_probe import Probe
 
@@ -66,9 +67,11 @@ def run(folder, mode, pace, frames, landmarks):
     tracker = None
     with (folder / "frames.jsonl").open() as log:
         for seq, line in enumerate(islice(log, frames), 1):
-            r = json.loads(line)
+            original = json.loads(line)
+            r = recorded_tree(original)
             assert r["sequence"] == seq
             if tracker is None:
+                source_cal, source_imu = original["camera_calibration"], original["imu_calibration"]
                 cal, imu = r["camera_calibration"], r["imu_calibration"]
                 moving_mount = "pan" in r
                 rig_from_imu = np.array(imu["left_from_imu"])
@@ -77,7 +80,7 @@ def run(folder, mode, pace, frames, landmarks):
             pair = np.load(folder / "stereo" / f"{seq:06d}.npy", allow_pickle=False)
             digest.update(pair.tobytes())
             stamp = r["stereo_timestamp_ns"]
-            digest.update(json.dumps([stamp, r["imu_samples"], cal, imu], sort_keys=True,
+            digest.update(json.dumps([stamp, original["imu_samples"], source_cal, source_imu], sort_keys=True,
                                      separators=(",", ":")).encode())
             if moving_mount != ("pan" in r):
                 raise ValueError(f"missing or inconsistent pan estimate at exposure {seq}")
@@ -95,7 +98,7 @@ def run(folder, mode, pace, frames, landmarks):
             state = tracker.step(stamp, pair, r["imu_samples"])
             truth = transform2d(r["truth_xy_yaw"])
             sample = dict(sequence=seq, valid=bool(state))
-            if r["vo"]["gravity_rig_m_s2"] is not None and live_gravity is None:
+            if r["vo"]["gravity_rig_m_per_s2"] is not None and live_gravity is None:
                 live_gravity = seq
             if state:
                 if state["gravity"] is not None and first_gravity is None:
@@ -124,10 +127,10 @@ def run(folder, mode, pace, frames, landmarks):
                         finite_difference = (world_imu[:3, 3] - previous_imu_pose[:3, 3]) / dt
                         visual_formula = (previous_imu_pose @ np.linalg.inv(world_imu))[:3, 3] / dt
                         project = world_base[:3, :3].T
-                        sample.update(imu_velocity_in_current_base_m_s=(project @ measured).tolist(),
-                                      imu_velocity_from_pose_m_s=(project @ finite_difference).tolist(),
-                                      velocity_error_visual_formula_m_s=float(np.linalg.norm(measured - visual_formula)),
-                                      velocity_error_forward_difference_m_s=float(np.linalg.norm(measured - finite_difference)))
+                        sample.update(imu_velocity_in_current_base_m_per_s=(project @ measured).tolist(),
+                                      imu_velocity_from_pose_m_per_s=(project @ finite_difference).tolist(),
+                                      velocity_error_visual_formula_m_per_s=float(np.linalg.norm(measured - visual_formula)),
+                                      velocity_error_forward_difference_m_per_s=float(np.linalg.norm(measured - finite_difference)))
                 previous, previous_imu_pose = world_base, world_imu
             else:
                 previous = previous_imu_pose = None
@@ -149,10 +152,10 @@ def run(folder, mode, pace, frames, landmarks):
                    reverse_events=jumps, median_host_interval_ms=median((np.diff(schedule)*1e-6).tolist()),
                    max_delta_difference_m=max(s["native_delta_difference_m"] for s in pairs),
                    max_delta_rotation_element_difference=max(s["native_rotation_difference"] for s in pairs),
-                   pre_gravity_median_velocity_error_visual_formula_m_s=median(
-                       [s["velocity_error_visual_formula_m_s"] for s in visual]),
-                   pre_gravity_median_velocity_error_forward_difference_m_s=median(
-                       [s["velocity_error_forward_difference_m_s"] for s in visual]),
+                   pre_gravity_median_velocity_error_visual_formula_m_per_s=median(
+                       [s["velocity_error_visual_formula_m_per_s"] for s in visual]),
+                   pre_gravity_median_velocity_error_forward_difference_m_per_s=median(
+                       [s["velocity_error_forward_difference_m_per_s"] for s in visual]),
                    peak_raw_planar_error_m=max(s["planar_error_m"] for s in pairs),
                    diagnostic_window=window)
     if mode == "stereo":

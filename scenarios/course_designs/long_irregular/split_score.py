@@ -1,7 +1,7 @@
 """Independent survey geometry and decision metrics for the winding split course.
 
 The policy receives no object from this module. Inputs are logged policy decisions,
-body poses, and optionally noisy physical track locations to match against the survey.
+body poses, and optionally noisy physical course locations to match against the survey.
 """
 from collections import Counter
 from functools import lru_cache
@@ -142,12 +142,12 @@ class Scene:
         return drive.Pose(pose.x-offset*math.sin(pose.yaw),pose.y+offset*math.cos(pose.yaw),pose.yaw)
 
     def gates(self,decision,pose):
-        """Match logged track endpoints to actual cone IDs. Nothing here enters the planner."""
-        gates=decision.get('gate_track_ids',[])
+        """Match logged gate endpoints to actual cone IDs. Nothing here enters the planner."""
+        gates=decision.get('gate_cone_ids',[])
         if not gates:
             return []
-        tracks={t['id']:t['xy'] for t in decision['tracks']}
-        local=np.array([tracks[i] for gate in gates for i in gate])
+        cone_estimates={t['cone_id']:t['xy'] for t in decision['cone_estimates']}
+        local=np.array([cone_estimates[i] for gate in gates for i in gate])
         positions=world_points(local,pose)
         distances,indices=self.tree.query(positions)
         certain=distances<=self.match_tolerance_m

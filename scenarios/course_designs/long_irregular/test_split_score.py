@@ -33,13 +33,13 @@ class SplitTruth(unittest.TestCase):
                              for row in (scene.rows['left outer'],scene.rows['right outer'],scene.divider)]
                 c,s = math.cos(pose.yaw),math.sin(pose.yaw)
                 local=(np.array(endpoints)-centers[0])@[[c,-s],[s,c]]
-                gates=dict(tracks=[dict(id=i,xy=xy) for i,xy in enumerate(local)],
-                           gate_track_ids=[(0,1),(0,2),(1,2)])
+                gates=dict(cone_estimates=[dict(cone_id=i,xy=xy) for i,xy in enumerate(local)],
+                           gate_cone_ids=[(0,1),(0,2),(1,2)])
                 outer,upper,lower = scene.gates(gates,pose)
                 self.assertEqual(outer[2:], ('both_outer',True))
                 self.assertEqual(upper[2:], ('upper',False))
                 self.assertEqual(lower[2:], ('lower',False))
-                gates['tracks'][0]['xy'] = local[0]+[.25,.25]
+                gates['cone_estimates'][0]['xy'] = local[0]+[.25,.25]
                 self.assertEqual(scene.gates(gates,pose)[0][2], 'unmatched')
 
 

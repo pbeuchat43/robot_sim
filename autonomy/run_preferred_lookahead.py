@@ -12,6 +12,9 @@ import subprocess
 import sys
 import tomllib
 
+from recorded_schema import decode_record
+
+from _installed_policy import policy_source
 from policy_parameters import DEFAULT_FILE, PROFILE_ENV
 from run_camera_preview_study import CASES as CAMERA_CASES, arguments as camera_arguments
 from variable_s import ROOT
@@ -24,7 +27,7 @@ MODES = ('fixed', 'adaptive')
 def arguments(case, mode):
     if case == 'circuit-2mps':
         args = camera_arguments('bend')
-        for key, value in [('--course', 'circuit'), ('--initial-y-m', '0'), ('--speed-m-s', '2'), ('--frames', '1900')]:
+        for key, value in [('--course', 'circuit'), ('--initial-y-m', '0'), ('--speed-m-per-s', '2'), ('--frames', '1900')]:
             args[args.index(key)+1] = value
     elif case == 'round-trip':
         args = camera_arguments('east')
@@ -56,10 +59,10 @@ def trial(output, case, mode, repeat, domain, profile):
     args = arguments(case, mode)
     course = args[args.index('--course')+1]
     profile_digest = hashlib.sha256(profile.read_bytes()).hexdigest()
-    policy_digest = hashlib.sha256((ROOT/'autonomy/policy.py').read_bytes()).hexdigest()
+    policy_digest = hashlib.sha256(policy_source().read_bytes()).hexdigest()
     if manifest.exists():
-        previous = json.loads(manifest.read_text())
-        setup = json.loads((ROOT/previous['run']/'setup.json').read_text())
+        previous = decode_record(manifest.read_text())
+        setup = decode_record((ROOT/previous['run']/'setup.json').read_text())
         if (previous['arguments'] != args or setup['policy_parameters_sha256'] != profile_digest or
                 setup['policy_sha256'] != policy_digest):
             raise ValueError(f'Existing {manifest} used different arguments or policy. Use another output folder.')
@@ -78,7 +81,7 @@ def trial(output, case, mode, repeat, domain, profile):
     if folder and (folder/'verification.json').exists():
         # An interrupted batch may finish and verify a child before writing its manifest.
         # Reconstruct only when the archived launch settings reproduce the expected arguments.
-        cfg = json.loads((folder/'setup.json').read_text())['settings']
+        cfg = decode_record((folder/'setup.json').read_text())['settings']
         for i, arg in enumerate(args):
             if arg.startswith('--'):
                 if arg in ('--no-adaptive', '--adaptive', '--mirror-course'):
@@ -100,8 +103,8 @@ def trial(output, case, mode, repeat, domain, profile):
         folder = logged_folder()
         if folder is None:
             raise RuntimeError(f'Isaac did not create a recording for {stem}. See {log}')
-    report = json.loads((folder/'verification.json').read_text())
-    setup = json.loads((folder/'setup.json').read_text())
+    report = decode_record((folder/'verification.json').read_text())
+    setup = decode_record((folder/'setup.json').read_text())
     n = (report.get('speed_trial') or {}).get('recorded_frames')
     if n is None:
         n = (report.get('course_completion') or {}).get('recorded_frames', report.get('frames'))

@@ -19,7 +19,7 @@ From the repository root on the configured simulation workstation, this example 
 ```bash
 python3 autonomy/run.py --course single-row-left --cone-layout authored \
   --camera-model d455 --odometry vio --plant limited --no-adaptive \
-  --speed-m-s 1 --fps 30 --frames 650 --pan-rule pursuit-preview
+  --speed-m-per-s 1 --fps 30 --frames 650 --pan-rule pursuit-preview
 ```
 
 ## Read the score

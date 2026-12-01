@@ -1,0 +1,27 @@
+--- a/isaac_ros_visual_slam/src/impl/visual_slam_impl.cpp
++++ b/isaac_ros_visual_slam/src/impl/visual_slam_impl.cpp
+@@ -683,6 +683,8 @@
+   NvtxRangeScoped trace(
+     "VisualSlamNode::VisualSlamImpl::CallbackImage", nvidia::isaac_ros::nitros::CLR_YELLOW);
+
++  const auto trace_stamp = NitrosTimeStamp::value(*nitros_image).nanoseconds();
++  RCLCPP_INFO(node.get_logger(), "VO_TRACE eye %ld %d %d", static_cast<long>(trace_stamp), index, IsInitialized());
+   if (IsInitialized()) {
+     const rclcpp::Time timestamp = NitrosTimeStamp::value(*nitros_image);
+     sync.AddMessage(index, timestamp.nanoseconds(), nitros_image);
+@@ -704,6 +706,7 @@
+ void VisualSlamNode::VisualSlamImpl::CallbackSynchronizedImages(
+   int64_t latest_ts, const std::vector<std::pair<int, ImageType>> & idx_and_image_msgs)
+ {
++  RCLCPP_INFO(node.get_logger(), "VO_TRACE pair %ld %zu", static_cast<long>(latest_ts), idx_and_image_msgs.size());
+   sequencer.CallbackStream2(latest_ts, idx_and_image_msgs);
+ }
+
+@@ -831,6 +834,7 @@
+     }
+   }
+   bool vo_success = vo_pose_estimate.world_from_rig != std::nullopt;
++  RCLCPP_INFO(node.get_logger(), "VO_TRACE track %ld %d", static_cast<long>(latest_ts), vo_success);
+
+   // Read the optional on the tracking callback, even before DDS discovery.
+   // Repeat its acquisition origin so a dropped first result cannot move g.

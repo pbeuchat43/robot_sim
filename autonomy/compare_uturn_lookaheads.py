@@ -8,6 +8,8 @@ import math
 from pathlib import Path
 import tomllib
 
+from recorded_schema import current_profile_bytes, decode_record
+
 import numpy as np
 
 from policy_parameters import PARAMS, recorded_parameter_file
@@ -27,7 +29,7 @@ COLORS = {'returned': '#cce8dd', 'clearance': '#f5d3cc', 'wrong_arm': '#f5d3cc',
 
 
 def read(path):
-    return json.loads(path.read_text())
+    return decode_record(path.read_text())
 
 
 def lookahead_matches(decision, pursuit, adaptive):
@@ -35,7 +37,7 @@ def lookahead_matches(decision, pursuit, adaptive):
     if decision['adaptive'] is not adaptive:
         return False
     expected = pursuit['lookahead_m']
-    speed = decision.get('speed_reference_m_s')
+    speed = decision.get('speed_reference_m_per_s')
     if adaptive and speed is not None:
         expected = min(pursuit['adaptive_max_lookahead_m'], max(pursuit['adaptive_min_lookahead_m'],
                        pursuit['adaptive_min_lookahead_m'] + pursuit['adaptive_lookahead_time_s']*speed))
@@ -48,7 +50,7 @@ def matched_conditions(setup, profile):
                   if k not in ('cone_layout','start_station_m','timeout','frames')}
     # Compare each applied mode once. A CLI override supersedes the default recorded in the TOML.
     for name, default in profile['modes'].items():
-        setting = 'speed_m_s' if name == 'cruise_speed_m_s' else name
+        setting = 'speed_m_per_s' if name == 'cruise_speed_m_per_s' else name
         if normalized.get(setting) is None:
             normalized[setting] = default
     if 'effective_vio_motion' in setup:
@@ -64,6 +66,7 @@ def matched_conditions(setup, profile):
     # Earlier runs performed the final command checks entirely inside drive.py.
     if 'autonomy/command_output.py' in setup['source_sha256']:
         files.append('autonomy/command_output.py')
+    files.extend(name for name in setup['source_sha256'] if name.startswith('cone_policy/'))
     sources = {name:setup['source_sha256'][name] for name in files}
     return (normalized, effective, sources, setup['engine'], setup['effective_imu_profile_sha256'], setup['isaac_version'])
 
@@ -74,7 +77,7 @@ def analyze(record):
     folder = ROOT/record['run']
     setup = read(folder/'setup.json')
     cfg = setup['settings']
-    profile = tomllib.loads(recorded_parameter_file(folder, setup).read_text())
+    profile = tomllib.loads(current_profile_bytes(recorded_parameter_file(folder, setup).read_bytes()).decode())
     full = read(folder/'verification.json')
     if (cfg['cone_layout'] != LAYOUTS[layout] or cfg['course']!='double-turnaround-j08' or end not in ENDS
             or cfg['adaptive'] is not adaptive or look not in LOOKAHEADS or profile['pursuit']['lookahead_m']!=look
@@ -86,7 +89,7 @@ def analyze(record):
         if not full['checks'][key]:
             raise ValueError(f"{folder}: failed {key}")
     with (folder/'frames.jsonl').open() as stream:
-        rows = [json.loads(line) for line in stream]
+        rows = [decode_record(line) for line in stream]
     if len(rows)!=cfg['frames'] or any(not lookahead_matches(row['policy'],profile['pursuit'],adaptive) for row in rows):
         raise ValueError(f"Unexpected lookahead or recording length in {folder}")
 
@@ -165,7 +168,7 @@ def analyze(record):
     terminal = scope[-1]
     zero_tail = 0
     for row in reversed(scope):
-        if row['command']['speed_m_s']!=0.: break
+        if row['command']['speed_m_per_s']!=0.: break
         zero_tail+=1
     if min(row_gap,flange) <= 0.:
         outcome = 'clearance'
@@ -180,9 +183,9 @@ def analyze(record):
     else:
         outcome = 'window'
     failed_checks = [k for k,v in full['checks'].items() if not v]
-    interlocked = [r['policy']['state']=='driving' and r['command']['speed_m_s']==0. for r in rows]
+    interlocked = [r['policy']['state']=='driving' and r['command']['speed_m_per_s']==0. for r in rows]
     semicircle = [r for r,pos in zip(scope,xy[::substeps]) if pos[0]>=center_q]
-    active_modes = Counter(r['policy']['path_mode'] for r in semicircle if r['command']['speed_m_s']>0.)
+    active_modes = Counter(r['policy']['path_mode'] for r in semicircle if r['command']['speed_m_per_s']>0.)
     metric = dict(layout=layout,end=end,lookahead_m=look,run=record['run'], outcome=outcome,visit=visit,
                   rear_mouth_exit_s=rear_mouth_exit_s,whole_body_exited=whole_body_exited,
                   start_station_m=cfg['start_station_m'],frames=len(rows),fps=cfg['fps'],fresh=full['fresh_results'],
@@ -307,7 +310,7 @@ def compare(folder, report, assets):
     assets.mkdir(parents=True,exist_ok=True)
     settings,_,_,engine,_,isaac_version=reference
     conditions = {key:settings[key] for key in ('camera_model','pan_rule','odometry','vio_motion','offset_mode',
-                                                'plant','adaptive','speed_m_s','fps','command_delay_ms')}
+                                                'plant','adaptive','speed_m_per_s','fps','command_delay_ms')}
     report.write_text(json.dumps(dict(course='double-turnaround-j08',pan='pursuit-preview',settings=conditions,
                      isaac_version=isaac_version,detector_engine_sha256=engine['engine_sha256'],
                      target='first opposite-arm return at the specified end, with positive swept row and cone clearance from spawn until the whole chassis clears the exit mouth',

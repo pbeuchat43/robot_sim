@@ -48,7 +48,7 @@ public:
             for (const auto entry : samples) {
                 auto s = py::cast<py::dict>(entry);
                 odometry->RegisterImuMeasurement(0, {s["timestamp_ns"].cast<int64_t>(),
-                    s["specific_force_m_s2"].cast<Array<3>>(), s["angular_velocity_rad_s"].cast<Array<3>>()});
+                    s["specific_force_m_per_s2"].cast<Array<3>>(), s["angular_velocity_rad_per_s"].cast<Array<3>>()});
             }
         }
         Odometry::ImageSet images;

@@ -1,8 +1,8 @@
 # Copyright (c) 2026 Paul N. Beuchat. SPDX-License-Identifier: MIT
-import json
 from pathlib import Path
 import unittest
 
+from recorded_schema import decode_record
 from check_hairpin import CONTROL_HZ, DT, SUBSTEPS, check
 from plant import Actuators, Pose, step
 
@@ -15,9 +15,9 @@ class HairpinFeasibility(unittest.TestCase):
         self.assertAlmostEqual(measured["survey_arc_yaw_deg"], -180.)
         self.assertGreater(measured["swept_lane_margin_lower_bound_m"], .33)
         self.assertGreater(measured["swept_cone_flange_clearance_lower_bound_m"], .33)
-        self.assertEqual(measured["achieved_arc_speed_range_m_s"], [.5,.5])
+        self.assertEqual(measured["achieved_arc_speed_range_m_per_s"], [.5,.5])
         path = Path(__file__).resolve().parents[1] / "docs/technical-hairpin-feasibility.json"
-        recorded = json.loads(path.read_text())
+        recorded = decode_record(path.read_bytes())
         self.assertEqual(measured.keys(), recorded.keys())
         for key, value in measured.items():
             if isinstance(value, float):

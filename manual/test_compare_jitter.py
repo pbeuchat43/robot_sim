@@ -21,7 +21,7 @@ class OfflineJitter(unittest.TestCase):
                 x = cone.x-seq*.1
                 packets.append(dict(ref, event="raw", points=[[x, cone.y+.003*seq]]))
                 packets.append(dict(ref, event="filtered", points=[[x, cone.y+.001*seq]],
-                                    predicted=[seq==3], track_ids=[4]))
+                                    predicted=[seq==3], cone_ids=[4]))
             for name, data in (("render", poses), ("perception", packets)):
                 run.joinpath(name+".jsonl").write_text("".join(json.dumps(p)+"\n" for p in data))
             result = compare(run)

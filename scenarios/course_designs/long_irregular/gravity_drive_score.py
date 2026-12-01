@@ -21,8 +21,10 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT/'autonomy'))
+from recorded_schema import decode_record
 from closed_loop import MID, unit_vector
 from gravity_motion_audit import delta
+from _installed_policy import package_directory
 from motion_filter import MotionFilter, rotate
 from plant import Pose
 from split_score import Decisions, Scene
@@ -98,7 +100,7 @@ def gate_violation_ranges(rows, poses, rear, cfg, verdict):
     ranges = {}
     for row, pose, station in zip(rows,poses,scene.ref.stations(rear)):
         decision = row['policy']
-        if decision['state']=='driving' and row['command']['speed_m_s']==0.:
+        if decision['state']=='driving' and row['command']['speed_m_per_s']==0.:
             decision = dict(decision,state='stopped',reason='input_interlock',steering_rad=0.)
         before = timeline.bad.copy()
         seq = row['sequence']
@@ -115,7 +117,7 @@ def gate_violation_ranges(rows, poses, rear, cfg, verdict):
 
 
 def motion_summary(rows):
-    gravity = next((r['sequence'] for r in rows if r['vo']['gravity_rig_m_s2'] is not None), None)
+    gravity = next((r['sequence'] for r in rows if r['vo']['gravity_rig_m_per_s2'] is not None), None)
     window, stops, episodes, reversals = [], [], [], []
     source_counts, rejections, reason_counts = Counter(), Counter(), Counter()
     first_latch = active_bridge = None
@@ -154,12 +156,12 @@ def motion_summary(rows):
         if previous:
             last_command = previous['command']
             steer_step = math.degrees(command['steering_rad'] - last_command['steering_rad'])
-            speed_step = command['speed_m_s'] - last_command['speed_m_s']
+            speed_step = command['speed_m_per_s'] - last_command['speed_m_per_s']
             if abs(steer_step) > peak_steering:
                 peak_steering, peak_steering_seq = abs(steer_step), seq
             if abs(speed_step) > peak_speed:
                 peak_speed, peak_speed_seq = abs(speed_step), seq
-            if last_command['speed_m_s']>0 and command['speed_m_s']==0:
+            if last_command['speed_m_per_s']>0 and command['speed_m_per_s']==0:
                 cause = ('detector_interlock' if not row['input_fresh'] else
                          'motion_interlock' if not used['valid'] else 'planner')
                 stops.append(dict(sequence=seq, attribution=cause, policy_reason=row['policy']['reason'],
@@ -170,7 +172,7 @@ def motion_summary(rows):
                           used_delta=used_value, truth_delta=truth, source=source, reason=used['reason'], rejection_rule=rule,
                           confirmations=used['native_confirmations'], latched=used['latched'], fresh=row['input_fresh'],
                           cone_matches=len(used.get('cone_pairs',[])), issued_steering_step_deg=steer_step,
-                          speed_step_m_s=speed_step, command=command, policy_reason=row['policy']['reason'])
+                          speed_step_m_per_s=speed_step, command=command, policy_reason=row['policy']['reason'])
             for label, value in [('raw',raw_value),('used',used_value)]:
                 sample[label+'_displacement_error_m'] = math.dist(value[:2], truth[:2]) if truth and value else None
             if reverse:
@@ -182,7 +184,7 @@ def motion_summary(rows):
                 source_counts=dict(source_counts), motion_reason_counts=dict(reason_counts), rejection_rule_counts=dict(rejections),
                 bridge_episodes=episodes, first_latch=first_latch, stops_after_motion=stops,
                 peak_steering_step_deg=peak_steering, peak_steering_step_sequence=peak_steering_seq,
-                peak_speed_step_m_s=peak_speed, peak_speed_step_sequence=peak_speed_seq)
+                peak_speed_step_m_per_s=peak_speed, peak_speed_step_sequence=peak_speed_seq)
 
 
 def witness_availability(previous, row, state):
@@ -213,7 +215,7 @@ def fixed_input_comparison(rows, fps, recorded_mode):
     """Replay both filter versions with each original closed-loop exposure and prior command."""
     modes = ('screened-legacy','screened')
     filters = [MotionFilter(1/fps,rows[0]['imu_calibration'],mode=mode) for mode in modes]
-    prior_command = dict(speed_m_s=0.,steering_rad=0.)
+    prior_command = dict(speed_m_per_s=0.,steering_rad=0.)
     previous = None
     first_latches = [None,None]
     events, gravity_starts = [], []
@@ -225,7 +227,7 @@ def fixed_input_comparison(rows, fps, recorded_mode):
         points = row['observations'] if applied['fresh_cones'] else []
         samples = row.get('chassis_imu_samples',row['imu_samples'])
         states = [f.update(row['vo'],row['stereo_timestamp_ns'],prior_command,samples,points) for f in filters]
-        if states[1]['gravity_first_capture']==seq:
+        if states[1]['first_gravity_sequence']==seq:
             gravity_starts.append(seq)
         replay = states[modes.index(recorded_mode)]
         if any(replay.get(k)!=applied.get(k) for k in ('delta','source','reason','latched','rejection_rule')):
@@ -239,7 +241,7 @@ def fixed_input_comparison(rows, fps, recorded_mode):
                 first_latches[i]=dict(sequence=seq,reason=state['reason'])
         if states[1]['rejection_rule']:
             truth = delta(previous['truth_xy_yaw'],row['truth_xy_yaw'])
-            g = seq-1 if states[1]['rejection_rule']=='gravity_g_plus_1' else states[1]['gravity_first_capture']
+            g = seq-1 if states[1]['rejection_rule']=='gravity_g_plus_1' else states[1]['first_gravity_sequence']
             event = dict(sequence=seq,reference_gravity_capture=g,relative_to_g=seq-g if g is not None else None,
                          rule=states[1]['rejection_rule'],truth_delta=truth)
             if states[1]['reason']=='insufficient_recovery_support':
@@ -277,6 +279,9 @@ def validate_pair(first, second):
                    'autonomy/plant.py','autonomy/camera_setup.py','autonomy/policy.py','perception/adapter.py'):
         if first['source_sha256'][source]!=second['source_sha256'][source]:
             raise ValueError('unmatched runtime source '+source)
+    for key in first['source_sha256'].keys() | second['source_sha256'].keys():
+        if key.startswith('cone_policy/') and first['source_sha256'].get(key) != second['source_sha256'].get(key):
+            raise ValueError('unmatched runtime source '+key)
     return a
 
 
@@ -289,7 +294,7 @@ def read_drive(folder, setup, allow_partial, scope):
         for line in log:
             if not line.endswith(b'\n') and allow_partial:
                 break
-            row = json.loads(line)
+            row = decode_record(line)
             if row['sequence'] != len(rows)+1:
                 raise ValueError(f'{folder}: noncontiguous frame {row["sequence"]}')
             rows.append(row)
@@ -334,7 +339,7 @@ def read_drive(folder, setup, allow_partial, scope):
 
 def paired(entry, allow_partial):
     folders=[(ROOT/entry[k]).resolve() for k in ('baseline','candidate')]
-    setups=[json.loads((folder/'setup.json').read_text()) for folder in folders]
+    setups=[decode_record((folder/'setup.json').read_text()) for folder in folders]
     settings=validate_pair(*setups)
     if [(s['motion_filter_version'],s['effective_vio_motion']) for s in setups] != [(1,'screened-legacy'),(2,'screened')]:
         raise ValueError(f'{entry["case"]}: expected baseline version 1 and candidate version 2')
@@ -352,7 +357,7 @@ def paired(entry, allow_partial):
     placement=course_archive(settings['course'],settings['cone_layout'])['placements'][settings['course'].rsplit('-',1)[1]]
     return dict(case=entry['case'], repeat_of=entry.get('repeat_of'), settings=settings, initial_truth_xy_yaw=baseline[3]['truth_xy_yaw'],
                 physical_cones=len(placement['cones']), policy_sha256=setups[0]['policy_sha256'],
-                recorded_motion_filter_sha256=setups[0]['source_sha256']['autonomy/motion_filter.py'],
+                recorded_motion_filter_sha256=setups[0]['source_sha256'].get('cone_policy/motion_filter.py', setups[0]['source_sha256']['autonomy/motion_filter.py']),
                 baseline=a,candidate=b,common_distance_m=float(common),common_distance_centerline=dict(baseline=matched[0],candidate=matched[1]),
                 candidate_minus_baseline=dict(travel_m=b['path']['travel_m']-a['path']['travel_m'],
                     common_distance_centerline_rms_m=difference(matched[0]['rear_centerline_rms_m'],matched[1]['rear_centerline_rms_m']),
@@ -407,7 +412,7 @@ def main():
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--allow-partial',action='store_true',help='Score complete records in interrupted files; never award a strict course pass.')
     args=parser.parse_args()
-    manifest=json.loads(args.manifest.read_text())
+    manifest=decode_record(args.manifest.read_text())
     entries=manifest['inputs'] if 'inputs' in manifest else manifest['pairs']
     if not entries or len(set(p['case'] for p in entries))!=len(entries):
         parser.error('expected distinct case names')
@@ -416,7 +421,7 @@ def main():
         parser.error('each live drive must be unique')
     pairs=[paired(p,args.allow_partial) for p in entries]
     report=dict(protocol='Fresh closed-loop trajectories compare screened-legacy v1 and screened v2. The independent verifier checks actuator replay, physical swept clearance, and course-specific completion. Rear-axle distance to the nominal surveyed centerline uses finite segments including their end points. RMS is weighted by traveled distance. Common-distance results end at the shorter actual rear-axle travel. g denotes first reported native gravity in each drive. Raw reversals require a native-valid forward increment below -0.05 m during true forward motion. Stop attribution identifies the command interlock or planner that issued a zero-speed command. Downstream paths and detections can diverge between drives. Each fixed-input comparison runs both filters over one original drive using the recorded native increments, IMU, fresh cone observations and issued command history. The original filter must reproduce its logged decisions. Counterfactuals measure the direct effect on delivered motion, with no alternative trajectory or route verdict inferred.',
-                scorer_sha256=sha(Path(__file__)),replay_motion_filter_sha256=sha(ROOT/'autonomy/motion_filter.py'),
+                scorer_sha256=sha(Path(__file__)),replay_motion_filter_sha256=sha(package_directory()/'motion_filter.py'),
                 inputs=entries,group_summary=group_summary(pairs),pairs=pairs)
     args.output.write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
 

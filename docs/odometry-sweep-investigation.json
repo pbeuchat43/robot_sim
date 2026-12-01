@@ -1,0 +1,696 @@
+{
+  "method": {
+    "pose_truth": "OpenUSD XformCache samples each left/right/RGB Camera leaf in drive.usda at its original exposure. World poses combine the chassis history, shaft pivot, renderer pan time samples and the CAD camera hierarchy. Camera right/up/back is converted to optical right/down/forward.",
+    "cross_checks": "The sweep's timestamped renderer pan-truth and the first original live USD RGB origin/axes check the authored scene. Issued-command mount transforms are checked against this independent USD path at every exposure.",
+    "oracle": "The desktop Track pose and ROS odometry message carry these world poses through the existing StereoVO.update and ROS motion-history update with the recorded camera mount on each end. These rows test conversion only. Native-GPU results come from separate image/IMU replays.",
+    "units": "Delta contains chassis forward metres, left metres and yaw radians. Optical translations are current origins relative to previous origins, expressed in the previous left optical frame. Rotation errors are SO(3) geodesic angles in degrees.",
+    "native_features": "Desktop SDK 17.0.1 labels Observation.id as the unique observed landmark ID. Counts and disparities summarize exported observations by eye and their ID intersection. Solver inlier membership and triangulation decisions are unavailable. ROS exposes no per-eye support on this configuration.",
+    "repeats": "Original and new native probe results are independently measured estimator runs. Each includes the first capture crossing each listed threshold. Missing thresholds were never reached on that run."
+  },
+  "sweep": {
+    "run": "autonomy-20261201T030429Z-97k4fy38",
+    "source_sha256": "e80ddfba87399b4c03ad2e317e21e4071f2d1229bab02b31f8450956c6844bc5",
+    "geometry": {
+      "captures": 160,
+      "world_from_left_camera_prim": "/World/Robot/front_camera_mount/front_camera_left_optical/Camera",
+      "drive_sha256": "3b43c4d99d19fcf76bdac1fe0ef933b2397a9ac26769997ae037563f6f8abfb7",
+      "verified_scene_assets_sha256": {
+        "scenarios/blue_cone_track.usda": "1e7776c6649db49e333c3328d66fe45c2a1e8a33b5a3a411d7be87cdd58e0df8",
+        "models/slash_campus.usda": "0b0676095d187d8a8b63df470f63a8a30fa8c378a48701a1c87d9ff9159f059c",
+        "models/blue_cone.usda": "ab54acc2e2ff3db744a42eb41cbde42b9db69b04a0931846975afac8a60df75e",
+        "models/cameras/d455/sensor.usda": "9bcab299e553e2b61fab745e53ed609f2fcf443fe5dbc3c9123e4faa7224dc88",
+        "models/cameras/housings/d455.usdc": "a0546dc67490b52fcae88633fcb95215f1b9d812fc07a7be3efede8a4b606bb0"
+      },
+      "max_true_optical_translation_step_m": 0.003171403927199007,
+      "max_true_camera_rotation_step_deg": 2.5000002384185795,
+      "pivot_in_chassis_m": [
+        -0.135,
+        0.0,
+        0.34
+      ],
+      "renderer_pan_truth_captures": 160,
+      "max_pan_vs_renderer_truth_deg": 2.384185791015625e-07,
+      "max_left_origin_vs_issued_command_mount_m": 3.0247136844278534e-10,
+      "max_left_rotation_vs_issued_command_mount_deg": 2.384185797686791e-07,
+      "max_right_vs_left_calibration_matrix_abs": 4.922740067123927e-15,
+      "max_rgb_origin_vs_issued_command_mount_m": 2.327957965905434e-10,
+      "max_rgb_rotation_vs_issued_command_mount_deg": 2.3841857968381274e-07,
+      "first_rgb_origin_vs_original_live_usd_m": 0.0,
+      "first_rgb_axes_vs_original_live_usd_abs": 0.0
+    },
+    "exact_poses_through_chassis_transforms": {
+      "desktop": {
+        "valid_increments": 159,
+        "max_false_planar_chassis_step_m": 5.617586396056181e-10,
+        "max_false_chassis_yaw_deg": 2.384185808328087e-07
+      },
+      "ros": {
+        "valid_increments": 159,
+        "max_false_planar_chassis_step_m": 5.617586396056182e-10,
+        "max_false_chassis_yaw_deg": 2.384185798885815e-07
+      }
+    },
+    "measured": {
+      "desktop": {
+        "report": "desktop-stationary.json",
+        "report_sha256": "ed4d2217bea539e59c5820c50bb993e4ef1da03e75202a667bc7da04ccdfb523",
+        "valid_increments": 111,
+        "first_false_planar_chassis_step_at_least_m": {
+          "0.01": 17,
+          "0.1": 18,
+          "1.0": 35
+        },
+        "max_false_planar_chassis_step_m": 1.149132905154182,
+        "unchanged_camera_steps": 46,
+        "max_false_step_at_unchanged_camera_pose_m": 0.1643242249465021,
+        "new_probe": {
+          "report": "desktop-sweep-poses.json",
+          "report_sha256": "60f1b4974c1f81e49796063a0679a72b5da83dc2f533400494b1159ba164ea40",
+          "first_false_planar_chassis_step_at_least_m": {
+            "0.01": 17,
+            "0.1": 18
+          },
+          "raw_pose_frame": "left_optical",
+          "version": {
+            "cuvslam": "17.0.1+51631ba",
+            "binary_sha256": "f6cbc60d6414caaf67a7ae191ace3d350a27003ba3b35496debb0366b18bdeac"
+          },
+          "samples": [
+            {
+              "sequence": 2,
+              "exposure_ns": 2033333333,
+              "pan_prior_deg": 0.0,
+              "pan_deg": 0.0,
+              "true_previous_optical_from_current_xyz_m": [
+                -0.0,
+                -0.0,
+                0.0
+              ],
+              "true_optical_rotation_vector_deg": [
+                0.0,
+                -0.0,
+                0.0
+              ],
+              "true_camera_rotation_deg": 0.0,
+              "chassis_delta": [
+                0.0005236529642830509,
+                -0.0006589905612478103,
+                -6.10939966088379e-05
+              ],
+              "reason": "tracked",
+              "exported_features": {
+                "left": 394,
+                "right": 417,
+                "common_stereo_ids": 0,
+                "positive_disparity_gt_one_px": 0,
+                "median_disparity_px": null,
+                "median_vertical_mismatch_px": null
+              },
+              "estimated_previous_optical_from_current_xyz_m": [
+                0.0007011648267507553,
+                0.0003797612152993679,
+                0.0006740428507328033
+              ],
+              "estimated_optical_rotation_vector_deg": [
+                0.0038839526282060197,
+                0.0005766018461744859,
+                0.008649580790362684
+              ],
+              "camera_translation_error_m": 0.001044118987252925,
+              "estimated_camera_rotation_deg": 0.009499094986164284,
+              "camera_rotation_error_deg": 0.009499094986164284
+            },
+            {
+              "sequence": 3,
+              "exposure_ns": 2066666667,
+              "pan_prior_deg": 0.0,
+              "pan_deg": 0.0,
+              "true_previous_optical_from_current_xyz_m": [
+                -0.0,
+                -0.0,
+                0.0
+              ],
+              "true_optical_rotation_vector_deg": [
+                0.0,
+                -0.0,
+                0.0
+              ],
+              "true_camera_rotation_deg": 0.0,
+              "chassis_delta": [
+                -0.0012675412063544585,
+                -0.002187335743223794,
+                0.0017401325625871424
+              ],
+              "reason": "tracked",
+              "exported_features": {
+                "left": 385,
+                "right": 364,
+                "common_stereo_ids": 0,
+                "positive_disparity_gt_one_px": 0,
+                "median_disparity_px": null,
+                "median_vertical_mismatch_px": null
+              },
+              "estimated_previous_optical_from_current_xyz_m": [
+                0.0019443212243372982,
+                0.0002651578347136523,
+                -0.0012961591634178021
+              ],
+              "estimated_optical_rotation_vector_deg": [
+                -0.007040485363708563,
+                -0.07165940647493553,
+                -0.09463891351202901
+              ],
+              "camera_translation_error_m": 0.0023517487700922607,
+              "estimated_camera_rotation_deg": 0.11891662171973237,
+              "camera_rotation_error_deg": 0.11891662171973237
+            },
+            {
+              "sequence": 16,
+              "exposure_ns": 2500000000,
+              "pan_prior_deg": 0.0,
+              "pan_deg": 0.0,
+              "true_previous_optical_from_current_xyz_m": [
+                -0.0,
+                -0.0,
+                0.0
+              ],
+              "true_optical_rotation_vector_deg": [
+                0.0,
+                -0.0,
+                0.0
+              ],
+              "true_camera_rotation_deg": 0.0,
+              "chassis_delta": [
+                -0.0015511005943993732,
+                0.0027850149223878603,
+                -9.980990182747333e-05
+              ],
+              "reason": "tracked",
+              "exported_features": {
+                "left": 367,
+                "right": 349,
+                "common_stereo_ids": 0,
+                "positive_disparity_gt_one_px": 0,
+                "median_disparity_px": null,
+                "median_vertical_mismatch_px": null
+              },
+              "estimated_previous_optical_from_current_xyz_m": [
+                -0.0028597611826234473,
+                -0.0002210654320318175,
+                -0.0017528860988714433
+              ],
+              "estimated_optical_rotation_vector_deg": [
+                0.0042487990500710855,
+                0.009222070988475025,
+                -0.008615892421926922
+              ],
+              "camera_translation_error_m": 0.003361504666439721,
+              "estimated_camera_rotation_deg": 0.013316624531410932,
+              "camera_rotation_error_deg": 0.013316624531410932
+            },
+            {
+              "sequence": 17,
+              "exposure_ns": 2533333333,
+              "pan_prior_deg": 0.0,
+              "pan_deg": 2.5,
+              "true_previous_optical_from_current_xyz_m": [
+                -0.0023538326283762956,
+                0.0007269255628143096,
+                -0.0019972115694566576
+              ],
+              "true_optical_rotation_vector_deg": [
+                8.699589409970905e-17,
+                -2.349231776004951,
+                -0.8550504398581287
+              ],
+              "true_camera_rotation_deg": 2.5000002384185795,
+              "chassis_delta": [
+                -0.0760825509286251,
+                0.002486549923330653,
+                -0.0020903968487842573
+              ],
+              "reason": "tracked",
+              "exported_features": {
+                "left": 252,
+                "right": 245,
+                "common_stereo_ids": 0,
+                "positive_disparity_gt_one_px": 0,
+                "median_disparity_px": null,
+                "median_vertical_mismatch_px": null
+              },
+              "estimated_previous_optical_from_current_xyz_m": [
+                -0.0009006602269401285,
+                -0.023650004023825204,
+                -0.09217310713643978
+              ],
+              "estimated_optical_rotation_vector_deg": [
+                0.08539241704899908,
+                -2.473267576416199,
+                -0.16522105317472638
+              ],
+              "camera_translation_error_m": 0.09342397201686364,
+              "estimated_camera_rotation_deg": 2.4802504643388934,
+              "camera_rotation_error_deg": 0.7060201816493388
+            },
+            {
+              "sequence": 18,
+              "exposure_ns": 2566666667,
+              "pan_prior_deg": 2.5,
+              "pan_deg": 5.0,
+              "true_previous_optical_from_current_xyz_m": [
+                -0.002353832188333259,
+                0.0007269254208362142,
+                -0.0019972111793750465
+              ],
+              "true_optical_rotation_vector_deg": [
+                -5.623663153621825e-16,
+                -2.3492313279245916,
+                -0.8550502767702156
+              ],
+              "true_camera_rotation_deg": 2.499999761581421,
+              "chassis_delta": [
+                -0.1855417386043118,
+                0.04758246549448439,
+                0.0025138329628393505
+              ],
+              "reason": "tracked",
+              "exported_features": {
+                "left": 209,
+                "right": 211,
+                "common_stereo_ids": 0,
+                "positive_disparity_gt_one_px": 0,
+                "median_disparity_px": null,
+                "median_vertical_mismatch_px": null
+              },
+              "estimated_previous_optical_from_current_xyz_m": [
+                -0.055286609940019694,
+                -0.06681240471692823,
+                -0.22077857555746397
+              ],
+              "estimated_optical_rotation_vector_deg": [
+                -0.14880907941598923,
+                -2.6287052724071964,
+                -0.5064350518406447
+              ],
+              "camera_translation_error_m": 0.23500792640910112,
+              "estimated_camera_rotation_deg": 2.681177355758262,
+              "camera_rotation_error_deg": 0.47090389671417643
+            },
+            {
+              "sequence": 28,
+              "exposure_ns": 2900000000,
+              "pan_prior_deg": 27.5,
+              "pan_deg": 29.999999999999996,
+              "true_previous_optical_from_current_xyz_m": [
+                -0.002353832408355449,
+                0.0007269254918249385,
+                -0.0019972113744149635
+              ],
+              "true_optical_rotation_vector_deg": [
+                -1.3204733925049417e-15,
+                -2.349231551964766,
+                -0.8550503583141688
+              ],
+              "true_camera_rotation_deg": 2.4999999999999942,
+              "chassis_delta": [
+                -0.8929736373720863,
+                -0.031612206055151616,
+                0.005689101748020814
+              ],
+              "reason": "tracked",
+              "exported_features": {
+                "left": 206,
+                "right": 238,
+                "common_stereo_ids": 0,
+                "positive_disparity_gt_one_px": 0,
+                "median_disparity_px": null,
+                "median_vertical_mismatch_px": null
+              },
+              "estimated_previous_optical_from_current_xyz_m": [
+                -0.38105074285515617,
+                -0.3392616013211781,
+                -0.9889090047571119
+              ],
+              "estimated_optical_rotation_vector_deg": [
+                0.6603648061769173,
+                -2.951242744167815,
+                -0.15843489734604504
+              ],
+              "camera_translation_error_m": 1.1104046272707437,
+              "estimated_camera_rotation_deg": 3.0283687075614334,
+              "camera_rotation_error_deg": 1.1329543680463925
+            },
+            {
+              "sequence": 35,
+              "exposure_ns": 3133333333,
+              "pan_prior_deg": 44.99999999999998,
+              "pan_deg": 47.49999999999998,
+              "true_previous_optical_from_current_xyz_m": [
+                -0.002353832408355152,
+                0.0007269254918254392,
+                -0.001997211374416339
+              ],
+              "true_optical_rotation_vector_deg": [
+                -2.38928009137953e-15,
+                -2.3492315519647677,
+                -0.8550503583141713
+              ],
+              "true_camera_rotation_deg": 2.499999999999997,
+              "chassis_delta": [
+                -0.002103319345077602,
+                -0.06231556292042026,
+                0.0796931631303208
+              ],
+              "reason": "tracked",
+              "exported_features": {
+                "left": 293,
+                "right": 352,
+                "common_stereo_ids": 14,
+                "positive_disparity_gt_one_px": 6,
+                "median_disparity_px": -0.317626953125,
+                "median_vertical_mismatch_px": 0.0
+              },
+              "estimated_previous_optical_from_current_xyz_m": [
+                0.022037465150390075,
+                0.035842435047229136,
+                -0.032040052773365996
+              ],
+              "estimated_optical_rotation_vector_deg": [
+                -3.0754289008731464,
+                -5.404144945686618,
+                -5.768451698909845
+              ],
+              "camera_translation_error_m": 0.05225520765681965,
+              "estimated_camera_rotation_deg": 8.481631949157658,
+              "camera_rotation_error_deg": 6.552003218793824
+            }
+          ]
+        }
+      },
+      "ros": {
+        "report": "ros-stationary.json",
+        "report_sha256": "b5430ea599c457b59ed2acbec1c5ea2e37a8c39e9bf089520e246f6faddad426",
+        "valid_increments": 120,
+        "first_false_planar_chassis_step_at_least_m": {
+          "0.01": 2,
+          "0.1": 2,
+          "1.0": 3
+        },
+        "max_false_planar_chassis_step_m": 7.022653636884591,
+        "unchanged_camera_steps": 50,
+        "max_false_step_at_unchanged_camera_pose_m": 4.37773068303132,
+        "new_probe": {
+          "report": "ros-sweep-poses.json",
+          "report_sha256": "2a3f96b884fb703a1034c2c350bd314482a1e50be0f69583ab51a63362a121fc",
+          "first_false_planar_chassis_step_at_least_m": {
+            "0.01": 2,
+            "0.1": 2,
+            "1.0": 3
+          },
+          "raw_pose_frame": "front_camera_stereo_body",
+          "version": {
+            "cuvslam_commit": "33da60662b27c0c5b63e0597bd778066af2731ed",
+            "patch_sha256": "c97871fc57f44e25d233be64207bf48ec7f28f003da7485220011344287b407d",
+            "wrapper_commit": "6e23c6c4438ee599fa02cfaa53da928f26bc9b9c"
+          },
+          "samples": [
+            {
+              "sequence": 2,
+              "exposure_ns": 2033333333,
+              "pan_prior_deg": 0.0,
+              "pan_deg": 0.0,
+              "true_previous_optical_from_current_xyz_m": [
+                -0.0,
+                -0.0,
+                0.0
+              ],
+              "true_optical_rotation_vector_deg": [
+                0.0,
+                -0.0,
+                0.0
+              ],
+              "true_camera_rotation_deg": 0.0,
+              "chassis_delta": [
+                0.11255998928198865,
+                -0.11064215858491311,
+                0.0023118647663559035
+              ],
+              "reason": "tracked",
+              "estimated_previous_optical_from_current_xyz_m": [
+                0.11094411462545395,
+                -0.032750941812992096,
+                0.1076066717505455
+              ],
+              "estimated_optical_rotation_vector_deg": [
+                0.022208488979759272,
+                -0.131202937167634,
+                -0.026821432467190494
+              ],
+              "camera_translation_error_m": 0.15798865960850958,
+              "estimated_camera_rotation_deg": 0.13574541223838935,
+              "camera_rotation_error_deg": 0.13574541223838935
+            },
+            {
+              "sequence": 3,
+              "exposure_ns": 2066666667,
+              "pan_prior_deg": 0.0,
+              "pan_deg": 0.0,
+              "true_previous_optical_from_current_xyz_m": [
+                -0.0,
+                -0.0,
+                0.0
+              ],
+              "true_optical_rotation_vector_deg": [
+                0.0,
+                -0.0,
+                0.0
+              ],
+              "true_camera_rotation_deg": 0.0,
+              "chassis_delta": [
+                -3.9285527597655596,
+                -1.0465258908222144,
+                0.10376814816144406
+              ],
+              "reason": "tracked",
+              "estimated_previous_optical_from_current_xyz_m": [
+                1.0542841529644178,
+                1.3057681733789483,
+                -3.710317484450995
+              ],
+              "estimated_optical_rotation_vector_deg": [
+                0.011962043127031918,
+                -5.541428161548768,
+                -2.1584378485091347
+              ],
+              "camera_translation_error_m": 4.07222315611805,
+              "estimated_camera_rotation_deg": 5.946967555482229,
+              "camera_rotation_error_deg": 5.946967555482229
+            },
+            {
+              "sequence": 16,
+              "exposure_ns": 2500000000,
+              "pan_prior_deg": 0.0,
+              "pan_deg": 0.0,
+              "true_previous_optical_from_current_xyz_m": [
+                -0.0,
+                -0.0,
+                0.0
+              ],
+              "true_optical_rotation_vector_deg": [
+                0.0,
+                -0.0,
+                0.0
+              ],
+              "true_camera_rotation_deg": 0.0,
+              "chassis_delta": [
+                0.30927837293764265,
+                -0.19187852627669466,
+                0.0025025428643772295
+              ],
+              "reason": "tracked",
+              "estimated_previous_optical_from_current_xyz_m": [
+                0.19239592883443563,
+                -0.07794652241756121,
+                0.3000243651962465
+              ],
+              "estimated_optical_rotation_vector_deg": [
+                0.09608187095633645,
+                -0.15301116742236878,
+                0.0010342666067650484
+              ],
+              "camera_translation_error_m": 0.36483759880317607,
+              "estimated_camera_rotation_deg": 0.18067986326605442,
+              "camera_rotation_error_deg": 0.18067986326605442
+            },
+            {
+              "sequence": 17,
+              "exposure_ns": 2533333333,
+              "pan_prior_deg": 0.0,
+              "pan_deg": 2.5,
+              "true_previous_optical_from_current_xyz_m": [
+                -0.0023538326283762956,
+                0.0007269255628143096,
+                -0.0019972115694566576
+              ],
+              "true_optical_rotation_vector_deg": [
+                8.699589409970905e-17,
+                -2.349231776004951,
+                -0.8550504398581287
+              ],
+              "true_camera_rotation_deg": 2.5000002384185795,
+              "chassis_delta": [
+                1.3702758890340545,
+                -0.2956923737254137,
+                -0.021698528657661975
+              ],
+              "reason": "tracked",
+              "estimated_previous_optical_from_current_xyz_m": [
+                0.2947254050925345,
+                -0.39161762528190786,
+                1.3121487449169944
+              ],
+              "estimated_optical_rotation_vector_deg": [
+                0.39225586025795983,
+                -1.3629957846271545,
+                0.06513945262216427
+              ],
+              "camera_translation_error_m": 1.4032711480722724,
+              "estimated_camera_rotation_deg": 1.4198117188930441,
+              "camera_rotation_error_deg": 1.4047088637061602
+            },
+            {
+              "sequence": 20,
+              "exposure_ns": 2633333333,
+              "pan_prior_deg": 7.499999999999999,
+              "pan_deg": 10.0,
+              "true_previous_optical_from_current_xyz_m": [
+                -0.002353832408354567,
+                0.0007269254918253517,
+                -0.001997211374416099
+              ],
+              "true_optical_rotation_vector_deg": [
+                -3.1163172063116633e-15,
+                -2.349231551964768,
+                -0.8550503583141708
+              ],
+              "true_camera_rotation_deg": 2.4999999999999973,
+              "chassis_delta": [
+                -3.1158937241198053,
+                6.293557849391645,
+                -0.1517116474911455
+              ],
+              "reason": "tracked",
+              "estimated_previous_optical_from_current_xyz_m": [
+                -6.663919109788186,
+                0.4524518114339067,
+                -2.2320757999340755
+              ],
+              "estimated_optical_rotation_vector_deg": [
+                -1.0690510975381278,
+                6.044924964517081,
+                1.4759772228297148
+              ],
+              "camera_translation_error_m": 7.039443005559762,
+              "estimated_camera_rotation_deg": 6.313675382699163,
+              "camera_rotation_error_deg": 8.777138971222335
+            }
+          ]
+        }
+      },
+      "vo-desktop": {
+        "report": "vo-desktop-stationary.json",
+        "report_sha256": "cb751a69a0b0d37e30a742e155cb0bbf30d6f5ea4a8d40bdc82487d74b5bfb02",
+        "valid_increments": 159,
+        "first_false_planar_chassis_step_at_least_m": {
+          "0.01": 17,
+          "0.1": 19,
+          "1.0": 20
+        },
+        "max_false_planar_chassis_step_m": 9.373382086912978,
+        "unchanged_camera_steps": 77,
+        "max_false_step_at_unchanged_camera_pose_m": 0.03954229923905022
+      },
+      "vo-ros": {
+        "report": "vo-ros-stationary.json",
+        "report_sha256": "0df2ee443f6a63902d54a0b818a877da6e4f7d32f7ed42a151c731eb810a1f4d",
+        "valid_increments": 75,
+        "first_false_planar_chassis_step_at_least_m": {
+          "0.01": 14,
+          "0.1": 14,
+          "1.0": 19
+        },
+        "max_false_planar_chassis_step_m": 5.074013302809807,
+        "unchanged_camera_steps": 25,
+        "max_false_step_at_unchanged_camera_pose_m": 0.6903990254276685
+      }
+    }
+  },
+  "matched_locked": {
+    "run": "autonomy-20261201T053425Z-7yapvit5",
+    "source_sha256": "198e2cbe77764a555c76a9a5e0abd23266f394f3bf1c435b3475c00d01a4b88e",
+    "geometry": {
+      "captures": 160,
+      "world_from_left_camera_prim": "/World/Robot/front_camera_mount/front_camera_left_optical/Camera",
+      "drive_sha256": "33bfd422cffb45a3cc6f3abbd46ba04b3d81d8b6f4f82bcd5576ce872c4cb61c",
+      "verified_scene_assets_sha256": {
+        "scenarios/blue_cone_track.usda": "1e7776c6649db49e333c3328d66fe45c2a1e8a33b5a3a411d7be87cdd58e0df8",
+        "models/slash_campus.usda": "0b0676095d187d8a8b63df470f63a8a30fa8c378a48701a1c87d9ff9159f059c",
+        "models/blue_cone.usda": "ab54acc2e2ff3db744a42eb41cbde42b9db69b04a0931846975afac8a60df75e",
+        "models/cameras/d455/sensor.usda": "9bcab299e553e2b61fab745e53ed609f2fcf443fe5dbc3c9123e4faa7224dc88",
+        "models/cameras/housings/d455.usdc": "a0546dc67490b52fcae88633fcb95215f1b9d812fc07a7be3efede8a4b606bb0"
+      },
+      "max_true_optical_translation_step_m": 0.0,
+      "max_true_camera_rotation_step_deg": 0.0,
+      "pivot_in_chassis_m": [
+        -0.135,
+        0.0,
+        0.34
+      ],
+      "renderer_pan_truth_captures": 0,
+      "max_pan_vs_renderer_truth_deg": null,
+      "max_left_origin_vs_issued_command_mount_m": 0.0,
+      "max_left_rotation_vs_issued_command_mount_deg": 6.3611093629270335e-15,
+      "max_right_vs_left_calibration_matrix_abs": 0.0,
+      "max_rgb_origin_vs_issued_command_mount_m": 0.0,
+      "max_rgb_rotation_vs_issued_command_mount_deg": 1.1131969117323754e-14,
+      "first_rgb_origin_vs_original_live_usd_m": 0.0,
+      "first_rgb_axes_vs_original_live_usd_abs": 0.0
+    },
+    "exact_poses_through_chassis_transforms": {
+      "desktop": {
+        "valid_increments": 159,
+        "max_false_planar_chassis_step_m": 0.0,
+        "max_false_chassis_yaw_deg": 0.0
+      },
+      "ros": {
+        "valid_increments": 159,
+        "max_false_planar_chassis_step_m": 0.0,
+        "max_false_chassis_yaw_deg": 0.0
+      }
+    },
+    "measured": {
+      "desktop": {
+        "report": "desktop-locked.json",
+        "report_sha256": "91ae0244c7178f3d546361b1459315f4fe143456ab9623113ac0eb0b130f47bb",
+        "valid_increments": 159,
+        "first_false_planar_chassis_step_at_least_m": {},
+        "max_false_planar_chassis_step_m": 0.00995358777346868,
+        "unchanged_camera_steps": 159,
+        "max_false_step_at_unchanged_camera_pose_m": 0.00995358777346868
+      },
+      "ros": {
+        "report": "ros-locked.json",
+        "report_sha256": "037aecf604eac7bd511d018d47b5d94a6afda1af554efdd53017486e07f4a788",
+        "valid_increments": 159,
+        "first_false_planar_chassis_step_at_least_m": {
+          "0.01": 2,
+          "0.1": 2,
+          "1.0": 3
+        },
+        "max_false_planar_chassis_step_m": 1.9831251700042287,
+        "unchanged_camera_steps": 159,
+        "max_false_step_at_unchanged_camera_pose_m": 1.9831251700042287
+      }
+    }
+  }
+}

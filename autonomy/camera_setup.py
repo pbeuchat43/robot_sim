@@ -79,3 +79,8 @@ def from_left(left_in_mount, sensor_in_mount):
     delta = [b[3]-a[3] for a,b in zip(left_in_mount[:3],sensor_in_mount[:3])]
     sensor_axes = list(zip(*(row[:3] for row in sensor_in_mount[:3])))
     return [[*(dot(axis,other) for other in sensor_axes), dot(axis,delta)] for axis in axes]+[[0,0,0,1]]
+
+
+STEREO_BODY = "front_camera_stereo_body"
+# Optical (right, down, forward) from camera body (forward, left, up), same origin.
+OPTICAL_FROM_BODY = [[0.,-1.,0.,0.],[0.,0.,-1.,0.],[1.,0.,0.,0.],[0.,0.,0.,1.]]

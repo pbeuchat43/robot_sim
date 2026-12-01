@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Paul N. Beuchat. SPDX-License-Identifier: MIT
-"""Publish exact source RGB-D frames and produce independent raw and tracked cone views."""
+"""Publish exact source RGB-D frames and produce independent raw and estimated cone positions."""
 import argparse
 from collections import OrderedDict
 from dataclasses import dataclass
@@ -23,7 +23,7 @@ from adapter import key, make_frame, read_capture, read_exact, require, Verifica
 from camera_setup import FRAMES, GRID, stereo_pair
 from odometry import StereoVO, base_from_left_camera
 from policy import Policy, WHEELBASE
-from manual_ipc import MAX_SPEED_M_S, MAX_STEERING_RAD, write_json
+from manual_ipc import MAX_SPEED_M_PER_S, MAX_STEERING_RAD, write_json
 
 
 @dataclass
@@ -44,9 +44,9 @@ class LiveViews:
         # Wall-clock captures can be delayed while the car continues at full
         # throttle. Allow the full-lock bicycle rates plus margin for slip and
         # odometry noise. Both the native tracker and the map use this gate.
-        max_speed = 1.25 * MAX_SPEED_M_S
+        max_speed = 1.25 * MAX_SPEED_M_PER_S
         rates = (max_speed, max_speed * math.tan(MAX_STEERING_RAD) / WHEELBASE)
-        self.tracker = Policy(max_motion_rates=rates) if filtered else None
+        self.cone_estimator = Policy(max_motion_rates=rates) if filtered else None
         self.pending = OrderedDict()
         self.last_raw = self.last_filtered = 0
         self.reset_epoch = 0
@@ -61,8 +61,8 @@ class LiveViews:
             reset = manual_reset_epoch != self.reset_epoch
             if reset:
                 self.pending.clear()
-                if self.tracker is not None:
-                    self.tracker.step(None, [], tracking_only=True)
+                if self.cone_estimator is not None:
+                    self.cone_estimator.step(None, [], estimation_only=True)
                 self.reset_epoch = manual_reset_epoch
             # UI metadata stays with this capture through the detector and VIO joins.
             context = dict(manual_reset_epoch=manual_reset_epoch, pace_reset_epoch=pace_reset_epoch,
@@ -115,7 +115,7 @@ class LiveViews:
 
     def finish(self, identity, item):
         seq, acq = item.frame.capture.sequence, item.frame.capture.acquisition_ns
-        if self.tracker is None:
+        if self.cone_estimator is None:
             del self.pending[identity]
             return
         if item.motion is None:
@@ -125,23 +125,24 @@ class LiveViews:
         if seq > self.last_filtered and (not m["valid"] or raw is not None):
             if self.last_filtered != seq - 1:
                 # We have no chained ego displacement bridging an omitted capture.
-                self.tracker.step(None, [], tracking_only=True)
+                self.cone_estimator.step(None, [], estimation_only=True)
             status = "ok"
             if not m["valid"]:
                 status = "initializing" if m["reason"].startswith(("initializing", "awaiting")) else "tracking_lost"
             elif raw["status"] != "ok" or time.monotonic_ns() - acq > raw["max_age_ns"]:
                 status = "stale"
-            reply = self.tracker.step(m["delta"] if status == "ok" else None,
-                                      raw["points"] if status == "ok" else [], item.dt, tracking_only=True)
+            reply = self.cone_estimator.step(
+                m["delta"] if status == "ok" else None,
+                raw["points"] if status == "ok" else [], item.dt, estimation_only=True)
             if status == "ok" and reply["reason"] == "missing_or_discontinuous_vo":
                 status = "discontinuous"
             # A filter that has only one observation still equals that raw point.
             # Retain confirmed predictions, identifying them for hollow rendering.
-            tracks = [t for t in reply["tracks"] if t["hits"] >= 2]
+            cone_estimates = [t for t in reply["cone_estimates"] if t["observation_count"] >= 2]
             self.publish("filtered", dict(
-                sequence=seq, acquisition_ns=acq, status=status, points=[t["xy"] for t in tracks],
-                point_count=len(tracks), track_ids=[t["id"] for t in tracks],
-                predicted=[t["unseen_s"] > 0 for t in tracks], unseen_s=[t["unseen_s"] for t in tracks],
+                sequence=seq, acquisition_ns=acq, status=status, points=[t["xy"] for t in cone_estimates],
+                point_count=len(cone_estimates), cone_ids=[t["cone_id"] for t in cone_estimates],
+                predicted=[t["unseen_s"] > 0 for t in cone_estimates], unseen_s=[t["unseen_s"] for t in cone_estimates],
                 vio_valid=m["valid"], vio_reason=m["reason"], vio_backend=m["backend"],
                 vio_delta=m["delta"] if m["valid"] else None, rejected_delta=m.get("rejected_delta"),
                 native_tracker_restarted=m.get("native_tracker_restarted", False), dt_s=item.dt,
@@ -231,7 +232,7 @@ def main(args):
                             if vo is None:
                                 vo = StereoVO(**{k: meta[k] for k in ("fx", "fy", "cx", "cy")}, **rig,
                                               inertial=True, imu_calibration=meta["imu_calibration"],
-                                              accepts_delta=views.tracker.accepts_delta)
+                                              accepts_delta=views.cone_estimator.accepts_delta)
                             motion = vo.update(left, right, meta["stereo_timestamp_ns"], imu_samples=meta["imu_samples"])
                         views.motion(key(frame.capture), motion)
                     previous = meta

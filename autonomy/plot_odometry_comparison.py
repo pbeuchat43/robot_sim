@@ -3,8 +3,9 @@
 """Plot the three odometry modes in the matched circuit-trial CSV."""
 import argparse
 import csv
-import json
 from pathlib import Path
+
+from recorded_schema import decode_record, recorded_object
 
 import matplotlib
 matplotlib.use("Agg")
@@ -29,10 +30,10 @@ CASES = [("fixed", speed, repeat) for speed in (.5, 1., 1.5, 2., 2.5)
 
 def read_manifest(path):
     with path.open(newline="") as source:
-        rows = list(csv.DictReader(source))
+        rows = [recorded_object(row) for row in csv.DictReader(source)]
     trials = {}
     for row in rows:
-        key = (row["odometry"], row["mode"], float(row["target_m_s"]), int(row["repeat"]))
+        key = (row["odometry"], row["mode"], float(row["target_m_per_s"]), int(row["repeat"]))
         if key in trials or row["outcome"] not in EVENTS:
             raise ValueError(f"Duplicate condition or unknown outcome in {row}")
         row["progress"] = float(row["first_event_progress_m"])
@@ -46,10 +47,10 @@ def read_manifest(path):
 
 def driven_path(row, runs):
     run = runs / row["run_directory"]
-    report = json.loads((run / "verification.json").read_text())
-    setup = json.loads((run / "setup.json").read_text())["settings"]
-    expected = ("circuit", row["odometry"], row["mode"] == "adaptive", float(row["target_m_s"]))
-    actual = (setup["course"], setup.get("odometry", "vo"), setup["adaptive"], setup["speed_m_s"])
+    report = decode_record((run / "verification.json").read_text())
+    setup = decode_record((run / "setup.json").read_text())["settings"]
+    expected = ("circuit", row["odometry"], row["mode"] == "adaptive", float(row["target_m_per_s"]))
+    actual = (setup["course"], setup.get("odometry", "vo"), setup["adaptive"], setup["speed_m_per_s"])
     if actual != expected or report["trial_outcome"] != row["outcome"]:
         raise ValueError(f"Manifest differs from the run in {run}")
     samples = report["speed_trial"]["capture_progress"]

@@ -13,19 +13,19 @@ class NextExposureEvidence(unittest.TestCase):
 
     def test_uses_next_observations_and_only_supported_bilateral_motion(self):
         plan = dict(path_mode="bilateral_delaunay", target=[1, 0], path=[(0, 0), (1, 0)])
-        moving = dict(policy=plan, input_fresh=True, command=dict(speed_m_s=1.),
-                      plant=dict(speed_m_s=1.), truth_xy_yaw=[0, 0, 0], observations=[])
+        moving = dict(policy=plan, input_fresh=True, command=dict(speed_m_per_s=1.),
+                      plant=dict(speed_m_per_s=1.), truth_xy_yaw=[0, 0, 0], observations=[])
         next_view = dict(moving, truth_xy_yaw=[0.1, 0, 0], observations=[[.9, .5], [.9, -.5]])
         self.assertEqual(evidence_bins([moving, next_view], .32), {0: 1.})
         self.assertEqual(evidence_bins([moving, dict(next_view, input_fresh=False)], .32), {0: 0.})
-        self.assertEqual(evidence_bins([dict(moving, plant=dict(speed_m_s=0.)), next_view], .32), {})
+        self.assertEqual(evidence_bins([dict(moving, plant=dict(speed_m_per_s=0.)), next_view], .32), {})
 
     def test_reacquisition_can_interrupt_a_physical_dwell(self):
         def row(seq, phase, driving=False):
             return dict(sequence=seq, simulation_time_s=seq/10, input_fresh=True,
                         pan=dict(mode="preview" if driving else "search", search_phase=phase),
                         policy=dict(state="driving" if driving else "stopped"),
-                        command=dict(speed_m_s=float(driving), steering_rad=0.))
+                        command=dict(speed_m_per_s=float(driving), steering_rad=0.))
         rows = [row(1, "hold"), row(2, "hold"), row(3, "idle", True)]
         shaft = [dict(pan_angle_rad=1.) for _ in rows]
         event, = searches(rows, shaft, 1., 1.)

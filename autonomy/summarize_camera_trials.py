@@ -8,6 +8,8 @@ import math
 from pathlib import Path
 import sys
 
+from recorded_schema import decode_record
+
 from courses import get_course
 from evaluate import RADIUS_M, SurveyProjection, lateral
 
@@ -106,7 +108,7 @@ class CourseLocation:
 
 
 def stop_causes(row, odometry):
-    if row["command"]["speed_m_s"] != 0:
+    if row["command"]["speed_m_per_s"] != 0:
         return None
     causes = []
     if row["detector_matched"] is False:
@@ -116,7 +118,7 @@ def stop_causes(row, odometry):
     if odometry != "off" and row["vo"].get("valid") is False:
         causes.append("odometry:" + row["vo"].get("reason", "invalid"))
     policy = row["policy"]
-    if policy.get("speed_m_s") == 0 and not policy.get("reason", "").startswith("missing_or_discontinuous_vo"):
+    if policy.get("speed_m_per_s") == 0 and not policy.get("reason", "").startswith("missing_or_discontinuous_vo"):
         causes.append("policy:" + policy.get("reason", "stopped"))
     return "+".join(causes) or "unspecified_stop"
 
@@ -147,8 +149,8 @@ def tracking_summary(rows, location, mode, report):
     first_valid = next((i for i, m in enumerate(motions) if m.get("valid") is True), None)
     losses = [m.get("reason", "invalid") if first_valid is not None and i > first_valid and m.get("valid") is False else None
               for i, m in enumerate(motions)]
-    gravity_reported = [r for r in rows if "gravity_rig_m_s2" in r["vo"]]
-    gravity = [r for r in gravity_reported if r["vo"]["gravity_rig_m_s2"] is not None]
+    gravity_reported = [r for r in rows if "gravity_rig_m_per_s2" in r["vo"]]
+    gravity = [r for r in gravity_reported if r["vo"]["gravity_rig_m_per_s2"] is not None]
     registered = [m["imu"]["registered_count"] for m in motions if (m.get("imu") or {}).get("registered_count") is not None]
     valid_flags = [m["valid"] for m in motions[1:] if type(m.get("valid")) is bool]
     result = dict(backend=metrics.get("backend") or next((m["backend"] for m in motions if m.get("backend")), None),
@@ -160,7 +162,7 @@ def tracking_summary(rows, location, mode, report):
                   loss_after_first_valid=episodes(rows, losses, location), gravity_field_frames=len(gravity_reported),
                   native_gravity_frames=len(gravity) if gravity_reported else None,
                   first_native_gravity=location.at(gravity[0]) if gravity else None,
-                  last_gravity_rig_m_s2=gravity[-1]["vo"]["gravity_rig_m_s2"] if gravity else None,
+                  last_gravity_rig_m_per_s2=gravity[-1]["vo"]["gravity_rig_m_per_s2"] if gravity else None,
                   registered_imu_samples=sum(registered) if registered else None, imu_count_frames=len(registered))
     for key in ("final_position_error_m", "max_position_error_m", "final_yaw_error_deg"):
         result[key] = metrics.get(key, report.get("vo_" + key))
@@ -189,7 +191,7 @@ def exit_gate(course, completion):
 
 
 def read_object(path):
-    return json.loads(path.read_text()) if path.is_file() else {}
+    return decode_record(path.read_text()) if path.is_file() else {}
 
 
 def read_frames(path):
@@ -201,7 +203,7 @@ def read_frames(path):
             if not line.strip():
                 continue
             try:
-                rows.append(json.loads(line))
+                rows.append(decode_record(line))
             except json.JSONDecodeError:
                 if line.endswith(b"\n"):
                     raise
@@ -247,13 +249,13 @@ def summarize(folder, index_row=None):
     location = CourseLocation(course)
     reasons = [stop_causes(row, mode) for row in rows]
     stops = episodes(rows, reasons, location)
-    first_drive = next((r["sequence"] for r in rows if r["command"]["speed_m_s"] > 0), None)
+    first_drive = next((r["sequence"] for r in rows if r["command"]["speed_m_per_s"] > 0), None)
     first_stop = next((e for e in stops if first_drive is not None and e["start"]["sequence"] > first_drive), None)
     completion = report.get("course_completion") or {}
     return dict(
         run=folder.name, camera=settings.get("camera_model", report.get("camera_model", index_row.get("camera", "generic"))),
         course=course, plant=settings.get("plant"), odometry=mode, target_hz=settings.get("fps", report.get("target_hz")),
-        target_m_s=settings.get("speed_m_s"), adaptive=settings.get("adaptive"),
+        target_m_per_s=settings.get("speed_m_per_s"), adaptive=settings.get("adaptive"),
         requested_frames=settings.get("frames"), recorded_frames=len(recorded), analysis_frames=n, archive_issue=read_issue,
         verified=report.get("passed"), outcome=report.get("trial_outcome"), verifier_error=report.get("error"),
         failed_checks=[k for k, value in report.get("checks", {}).items() if value is False] if "checks" in report else None,
@@ -269,7 +271,7 @@ def summarize(folder, index_row=None):
                       min_lane_margin_m=report.get("min_body_to_boundary_margin_m"),
                       min_cone_clearance_m=report.get("min_body_to_cone_clearance_m"),
                       swept_clearance_checked=bool(trial), lap=completion.get("lap_crossing"),
-                      exit_gate=exit_gate(location.course, completion), peak_speed_m_s=trial.get("peak_speed_m_s"),
+                      exit_gate=exit_gate(location.course, completion), peak_speed_m_per_s=trial.get("peak_speed_m_per_s"),
                       first_departure=departure_details(trial.get("first_departure"), rows, location),
                       first_boundary_exit=trial.get("first_boundary_exit"),
                       first_cone_contact=trial.get("first_cone_contact")),
@@ -302,7 +304,7 @@ def main(argv=None):
     folders = list(args.directories)
     retry_links, index_rows = {}, {}
     for index in args.index:
-        for row in json.loads(index.read_text()):
+        for row in decode_record(index.read_text()):
             current = args.runs_root / row["run"]
             index_rows[current.resolve()] = row
             failed_start = row.get("startup_timeout")

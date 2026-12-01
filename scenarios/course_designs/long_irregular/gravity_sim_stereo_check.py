@@ -15,6 +15,7 @@ from gravity_hardware_check import describe, digest, stereo_motion
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[2]/'autonomy'))
+from recorded_schema import decode_record
 from stereo_recording import read_pair
 
 
@@ -35,11 +36,11 @@ def check(run):
     g = None
     with (run/'frames.jsonl').open('rb') as stream:
         for line in stream:
-            r=json.loads(line)
+            r=decode_record(line)
             seq=r['sequence']
             if seq==1:
                 cal=r['camera_calibration']
-            if g is None and r['vo']['gravity_rig_m_s2'] is not None:
+            if g is None and r['vo']['gravity_rig_m_per_s2'] is not None:
                 g=seq
             rows[seq]=(r,hashlib.sha256(line).hexdigest())
             if g is not None and seq>=g+4:
@@ -82,7 +83,7 @@ def check(run):
                            motion_used_xy_yaw=curr['motion_used']['delta'],source=curr['motion_used']['source'],
                            reason=curr['motion_used']['reason'],rule=curr['motion_used'].get('rejection_rule'),
                            paired_cones=len(curr['motion_used']['cone_pairs']),stereo_fit=fit))
-    return dict(run=run.name,settings=json.loads((run/'setup.json').read_text())['settings'],
+    return dict(run=run.name,settings=decode_record((run/'setup.json').read_text())['settings'],
                 first_gravity_sequence=g,calibration=cal,hood_rows_excluded=bottom,frames=frames,intervals=output)
 
 

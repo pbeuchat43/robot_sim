@@ -31,7 +31,7 @@ from render_route import CAMERA, ROBOT, optical_pose
 from render_sign import HEIGHT, WIDTH, capture_pair, connect, run_headless, send_capture, stream_header
 
 BASELINE_M = .065  # Provisional; the surveyed optical mount is the rig midpoint.
-MAX_SPEED_M_S = PARAMS.vehicle.max_command_speed_m_s
+MAX_SPEED_M_PER_S = PARAMS.vehicle.max_command_speed_m_per_s
 MAX_STEERING_RAD = PARAMS.vehicle.max_command_steering_rad
 # Two subframes and the Isaac zero-delay render fence are both required. With one
 # subframe the settled RGB, depth and stereo views can correspond to an earlier pose.
@@ -45,9 +45,9 @@ def read_command(stream, sequence, *, pan_enabled=False):
     command = json.loads(line)
     if type(command.get("sequence")) is not int or command["sequence"] != sequence:
         raise ValueError(f"Command sequence does not match capture {sequence}")
-    speed, steering = command["speed_m_s"], command["steering_rad"]
+    speed, steering = command["speed_m_per_s"], command["steering_rad"]
     if (type(speed) not in (float, int) or type(steering) not in (float, int)
-            or not 0 <= speed <= MAX_SPEED_M_S or not abs(steering) <= MAX_STEERING_RAD):
+            or not 0 <= speed <= MAX_SPEED_M_PER_S or not abs(steering) <= MAX_STEERING_RAD):
         raise ValueError(f"Command {sequence} exceeds forward speed or steering limits")
     if pan_enabled:
         pan = command.get("pan_command")
@@ -311,6 +311,8 @@ def stream(app, args):
                   stereo_baseline_m=profile.baseline_m if profile else BASELINE_M,
                   optical_frame=FRAMES["rgb" if profile or pan is not None else "left"],
                   route_sequence_count=args.frames, dt_s=dt)
+    if getattr(args, "camera_generation", None):
+        common["generation"] = args.camera_generation
     if profile:
         for label, camera in (("stereo_left", left), ("stereo_right", right)):
             info = stream_header(camera, eye_size)
@@ -351,8 +353,7 @@ def stream(app, args):
                           command_schedule=dict(source_sequence=sequence, capture_sim_ns=capture_ns, apply_sim_ns=due_ns),
                           applied_commands=applied, active_command_sequence=schedule.active_sequence,
                           pending_command_count=schedule.pending_count)
-            if sensor or pan is not None:
-                header["stereo_timestamp_ns"] = stereo_ns
+            header["stereo_timestamp_ns"] = stereo_ns
             if sensor:
                 header.update(imu_samples=samples, imu_calibration=sensor.calibration)
             send_capture(peer, header, rgb, depth)
@@ -371,7 +372,7 @@ def stream(app, args):
             if handling:
                 station = survey.project(base.x-.5*WHEELBASE_M*math.cos(base.yaw),
                                          base.y-.5*WHEELBASE_M*math.sin(base.yaw))[0]
-                handling.observe(sequence,base,station,speed,actuators.speed_m_s)
+                handling.observe(sequence,base,station,speed,actuators.speed_m_per_s)
                 truth.write(json.dumps(handling.record(sequence,base,station),allow_nan=False)+"\n")
             schedule.submit(sequence, speed, steering)
             if sequence < args.frames:
@@ -400,6 +401,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--socket", type=Path, required=True)
     parser.add_argument("--camera-model", choices=CAMERA_MODELS, default="generic")
+    parser.add_argument("--camera-generation", help="camera session identity allocated by the driving launcher")
     parser.add_argument("--mirror-course", action="store_true")
     parser.add_argument("--cone-layout", choices=CONE_LAYOUTS,
                         help="defaults to smooth-outer on double-turnaround courses and missing elsewhere")

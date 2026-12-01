@@ -8,6 +8,8 @@ from itertools import combinations
 import json
 import math
 
+from recorded_schema import decode_record
+
 import numpy as np
 
 from analyze_hairpin_apex import EastBulb, survey_drive
@@ -49,7 +51,7 @@ def points_at(row, bulb):
 def probe(prefix, bulb, design, target, frames, fps, speed, steering_limit):
     row = prefix[-1]
     pose = Pose(*row['truth_xy_yaw'])
-    state = Actuators(row['plant']['speed_m_s'], row['plant']['steering_rad'])
+    state = Actuators(row['plant']['speed_m_per_s'], row['plant']['steering_rad'])
     dx, dy = target + [geometry.MID, 0.]
     if dx <= 0.:
         return dict(behind_rear_axle=True)
@@ -80,14 +82,14 @@ def probe(prefix, bulb, design, target, frames, fps, speed, steering_limit):
 
 
 def main():
-    meta = json.loads((ROOT/'.local/pan-pursuit-search/hairpin-pursuit-preview-1.json').read_text())
+    meta = decode_record((ROOT/'.local/pan-pursuit-search/hairpin-pursuit-preview-1.json').read_text())
     run = ROOT/meta['run']
     select_recorded_profile_for_cli(run)
-    cfg = json.loads((run/'setup.json').read_text())['settings']
+    cfg = decode_record((run/'setup.json').read_text())['settings']
     data = course_archive(cfg['course'], cfg['cone_layout'])
     bulb = EastBulb(data)
-    rows = [json.loads(line) for line in (run/'frames.jsonl').read_text().splitlines()]
-    report = dict(run=meta['run'], speed_m_s=cfg['speed_m_s'], fps=cfg['fps'], captures={})
+    rows = [decode_record(line) for line in (run/'frames.jsonl').read_text().splitlines()]
+    report = dict(run=meta['run'], speed_m_per_s=cfg['speed_m_per_s'], fps=cfg['fps'], captures={})
     for seq in (348, 410):
         points = points_at(rows[seq-1], bulb)
         outcomes = {}
@@ -96,7 +98,7 @@ def main():
             pulses = {}
             for n in (3, 6):
                 pulses[f'{n}_frames'] = probe(rows[:seq], bulb, data['geometry'], target, n, cfg['fps'],
-                                              cfg['speed_m_s'], PARAMS.pursuit.max_steering_rad)
+                                              cfg['speed_m_per_s'], PARAMS.pursuit.max_steering_rad)
             outcomes[f'{a}–{b}'] = pulses
         report['captures'][seq] = outcomes
     print(json.dumps(report, indent=2, allow_nan=False))

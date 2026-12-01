@@ -52,11 +52,11 @@ The car enters the east bulb of `double-turnaround-j08` through the right arm an
 
 ![First stop at capture 348 and leftward search at 410, with four physical cones identified in each view](policy-tutorial-assets/hairpin-gate-pairs.jpg)
 
-The labels identify physical cones from the survey for this investigation. The running planner receives anonymous tracked cone positions. Capture 410 is the original RGB. Capture 348 was re-rendered at the recorded vehicle and shaft poses. Across the three checkpoints with original images, the 99th percentile RGB-channel error was at most one level out of 255. [Six camera views from the approach through the search](policy-tutorial-assets/hairpin-apex-views.jpg)
+The labels identify physical cones from the survey for this investigation. The running planner receives estimated cone positions. Capture 410 is the original RGB. Capture 348 was re-rendered at the recorded vehicle and shaft poses. Across the three checkpoints with original images, the 99th percentile RGB-channel error was at most one level out of 255. [Six camera views from the approach through the search](policy-tutorial-assets/hairpin-apex-views.jpg)
 
 **The planner mistook an opening for part of a boundary.** At capture 334 the reachable two-sided path just crossed the 1.00 m steering lookahead circle. At 335 its last gate was 0.98 m from the rear axle. The planner switched to following a single row. In every one of the next 13 captures that row joined two east-divider cones to cone L51 on the outer boundary. The dashed segment D3–L51 in the image shows the problem: the planner fitted a boundary *along* a gap the car could have steered *through*. On capture 347 the resulting command was 9.8° left. Applying the same pursuit controller and lookahead to the surveyed path at that pose gives 22.8° left.
 
-Captures 347 and 348 admitted the same four cones. At 348 the alternative single-row path passed 0.19999 m from a tracked outer cone, just inside the 0.200 m centerline exclusion distance. Relaxing that check by 0.02 mm in a replay restored the mixed-row path for one frame. The full path check had spotted a real problem with the inferred geometry. Both archived drives reproduced the sequence. [Replay the planner decisions](../autonomy/inspect_apex_decision.py)
+Captures 347 and 348 admitted the same four cones. At 348 the alternative single-row path passed 0.19999 m from an estimated outer cone position, just inside the 0.200 m centerline exclusion distance. Relaxing that check by 0.02 mm in a replay restored the mixed-row path for one frame. The full path check had spotted a real problem with the inferred geometry. Both archived drives reproduced the sequence. [Replay the planner decisions](../autonomy/inspect_apex_decision.py)
 
 ### Would aiming for one pair help?
 
@@ -135,10 +135,10 @@ The left eye, right eye, RGB camera and housing IMU all move. Native VIO receive
 | Fixed | Hold 0° during normal driving. With search disabled, fixed runs the stationary mount without a pan actuator command. |
 | Preview | Look toward a point 2 m along the selected path, measured along its segments. Use the endpoint of a shorter path. |
 | Pursuit preview | Look toward the curvature-offset path point from the predicted next camera pose. The archived comparison used the wheel target as that point. |
-| Coverage | Evaluate angles from −60° to +60° in 3° increments. Favor views that keep distinct, recently tracked cones in the RGB field. Penalize large pan angles and movement from the current view. |
+| Coverage | Evaluate angles from −60° to +60° in 3° increments. Favor views that keep distinct cones with recent observations in the RGB field. Penalize large pan angles and movement from the current view. |
 | Hybrid | Combine the coverage score with a preference for the 2 m preview direction. With only bearings use coverage, with only a usable path bearing use preview. |
 
-Coverage considers tracks in front of the pan pivot, 0.30–4.5 m away and unseen for at most 1.2 s. A repeat sighting gets twice the weight of a singleton. Age reduces weight by $\exp(-t/0.8)$, and tracks within 1.8 m longitudinally get a factor of 1.35. Write $h$ for the calibrated horizontal RGB half field of view, $e_i=|\theta-\beta_i|$ for the angular distance from candidate view to cone bearing and $w_i$ for the weight. In a view, the contribution tapers over the outermost 12° and favors points nearer the optical axis. Outside the field it is zero.
+Coverage scores cone estimates in front of the pan pivot, 0.30–4.5 m away and unseen for at most 1.2 s. A repeat sighting gets twice the weight of a singleton. Age reduces weight by $\exp(-t/0.8)$, and cone estimates within 1.8 m longitudinally get a factor of 1.35. Write $h$ for the calibrated horizontal RGB half field of view, $e_i=|\theta-\beta_i|$ for the angular distance from candidate view to cone bearing and $w_i$ for the weight. In a view, the contribution tapers over the outermost 12° and favors points nearer the optical axis. Outside the field it is zero.
 
 $$
 v_i(\theta)=\begin{cases}
@@ -163,7 +163,7 @@ Each rule gets the same vehicle pose, cone layout, speed target and time budget.
 
 Visibility is the number of fresh, usable chassis-frame cone observations at equal 25 cm intervals of rear-axle travel. For each section the comparison ends at the shortest distance driven among the rules and repeats. A stopped car accumulating more detections while it waits cannot inflate this metric. If a rule never advances to the first bin, the comparison is undefined. Detection counts before geometric filtering are also retained.
 
-On capture 100 of the first 35° coverage drive, the stationary car panned 40.8° left and observed five cones. The highest-scoring four-cone chain (track IDs 6, 5, 4, 1) fitted the remaining boundary. Offsetting that row by 0.6 m gave a pursuit target at chassis coordinates (0.632 m, 0.611 m). The single-boundary planner accepts a target only when its lateral displacement is at most 0.54 times lookahead. Here the limit was 0.540 m. Across the 455 stopped frames with a geometrically plausible fresh chain in this drive, even the candidate with the smallest lateral displacement required at least 0.585 m. The camera acquired the row while the controller held the wheels stopped. [Frame recording](../.local/runs/autonomy-20261129T151026Z-s4359jh8/frames.jsonl) · [Single-boundary pursuit criteria](../autonomy/policy.py)
+On capture 100 of the first 35° coverage drive, the stationary car panned 40.8° left and observed five cones. The highest-scoring four-cone chain (local cone IDs 6, 5, 4, 1) fitted the remaining boundary. Offsetting that row by 0.6 m gave a pursuit target at chassis coordinates (0.632 m, 0.611 m). The single-boundary planner accepts a target only when its lateral displacement is at most 0.54 times lookahead. Here the limit was 0.540 m. Across the 455 stopped frames with a geometrically plausible fresh chain in this drive, even the candidate with the smallest lateral displacement required at least 0.585 m. The camera acquired the row while the controller held the wheels stopped. [Frame recording](../.local/runs/autonomy-20261129T151026Z-s4359jh8/frames.jsonl) · [Single-boundary pursuit criteria](../autonomy/policy.py)
 
 ## Exposure alignment
 
@@ -183,7 +183,10 @@ The fourteen published pursuit-preview comparisons shared one archived parameter
 
 ```bash
 (
-export ROBOT_SIM_POLICY_PARAMETERS="$PWD/.local/runs/autonomy-20261130T032454Z-z2ukyyn_/policy_parameters.toml"
+recorded_profile="$PWD/.local/runs/autonomy-20261130T032454Z-z2ukyyn_/policy_parameters.toml"
+export CONE_POLICY_PARAMETERS
+CONE_POLICY_PARAMETERS=$(PYTHONPATH=autonomy python3 -c \
+    'import sys; from recorded_schema import replay_profile_path; print(replay_profile_path(sys.argv[1]))' "$recorded_profile")
 python3 autonomy/run_pan_trials.py .local/pan-pursuit-search \
     --cases angled-start hairpin fork adaptive-fork one-row --rules preview pursuit-preview
 python3 autonomy/run_pan_trials.py .local/pan-pursuit-search \

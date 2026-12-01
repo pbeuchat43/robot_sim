@@ -12,13 +12,13 @@ def inertial_rows():
     rows = []
     total = 0
     for sequence, stamps in enumerate(([1_500_000_000,2_000_000_000],[2_500_000_000]),1):
-        samples = [dict(timestamp_ns=t,angular_velocity_rad_s=[0,0,.2],
-                        specific_force_m_s2=[0,0,9.8]) for t in stamps]
+        samples = [dict(timestamp_ns=t,angular_velocity_rad_per_s=[0,0,.2],
+                        specific_force_m_per_s2=[0,0,9.8]) for t in stamps]
         total += len(samples)
         valid = sequence>1
         motion = dict(backend="nvidia_cuvslam_stereo_inertial",native_mode="Multisensor",
                       valid=valid,reason="tracked" if valid else "initializing",delta=[0,0,0],
-                      observations_left=15,observations_right=0 if valid else 12,gravity_rig_m_s2=None,
+                      observations_left=15,observations_right=0 if valid else 12,gravity_rig_m_per_s2=None,
                       timestamp_ns=stamps[-1],image_timestamp_ns=stamps[-1],
                       imu=dict(registered_count=len(samples),registered_total=total,
                                first_timestamp_ns=stamps[0],last_timestamp_ns=stamps[-1]))
@@ -41,9 +41,9 @@ def off_row():
     row = driving_row()
     row.update(sequence=1,odometry_mode="off",
                vo=dict(backend="disabled",valid=False,delta=None,reason="odometry_disabled"))
-    row["policy"].update(ego_compensation=False,vo_speed_m_s=None,speed_reference_m_s=0.)
-    for track in row["policy"]["tracks"]:
-        track.update(hits=1,unseen_s=0.)
+    row["policy"].update(ego_compensation=False,vo_speed_m_per_s=None,speed_reference_m_per_s=0.)
+    for cone_estimate in row["policy"]["cone_estimates"]:
+        cone_estimate.update(observation_count=1,unseen_s=0.)
     return row
 
 
@@ -54,6 +54,27 @@ class OdometryEvaluation(unittest.TestCase):
         self.assertEqual(evidence["imu_registered_samples"],3)
         self.assertEqual(evidence["supported_visual_deltas"],1)
         self.assertEqual(evidence["native_gravity_frames"],0)
+
+    def test_ros_uses_capture_identity_and_does_not_claim_imu_registration(self):
+        rows = inertial_rows()
+        for i,row in enumerate(rows,1):
+            capture = dict(sequence=i, generation="camera", source_id="source", calibration_id="cal",
+                           clock_domain="domain", exposure_midpoint_ns=row["stereo_timestamp_ns"]+100,
+                           imu_published_samples=i+1)
+            row.update(generation="camera", acquisition_ns=10+i, stereo_capture=capture)
+            row["vo"].update(backend="isaac_ros_visual_slam", mode="vio", capture_sequence=i, source_id="source",
+                             camera_generation="camera", clock_domain="domain", calibration_id="cal",
+                             configuration_id="cfg", association_epoch=1, estimator_generation="est",
+                             tracking_epoch=1, estimate_sequence=i, gravity_state="unavailable",
+                             first_gravity_sequence=None, acquisition_ns=10+i,
+                             exposure_midpoint_ns=capture["exposure_midpoint_ns"])
+        config = dict(imu_profile={"rate_hz":2},backend="isaac-ros",ros_configuration_id="cfg")
+        passed, evidence = check_odometry_inputs(rows,"vio",2,**config)
+        self.assertTrue(passed,evidence)
+        self.assertEqual(evidence["imu_published_samples"],3)
+        self.assertNotIn("imu_registered_samples",evidence)
+        rows[-1]["vo"]["association_epoch"] += 1
+        self.assertFalse(check_odometry_inputs(rows,"vio",2,**config)[0])
 
     def test_vio_rejects_sensor_and_backend_substitutions(self):
         for field in ("backend","native_mode","receipt","missing","duplicate","visual","anchor","clock","nan"):
@@ -76,7 +97,7 @@ class OdometryEvaluation(unittest.TestCase):
                 elif field=="clock":
                     b["vo"]["image_timestamp_ns"]-=1
                 elif field=="nan":
-                    b["imu_samples"][0]["angular_velocity_rad_s"][0]=float("nan")
+                    b["imu_samples"][0]["angular_velocity_rad_per_s"][0]=float("nan")
                 ok, evidence = check_odometry_inputs([a,b],"vio",2,imu_profile={"rate_hz":2})
                 self.assertFalse(ok,evidence)
 
@@ -118,12 +139,12 @@ class OdometryEvaluation(unittest.TestCase):
     def test_off_uses_no_estimates_or_imu_and_leaves_unseen_landmarks_fixed(self):
         a,b = off_row(),off_row()
         b["sequence"] = 2
-        for track in b["policy"]["tracks"]:
-            track["unseen_s"] = .08
+        for cone_estimate in b["policy"]["cone_estimates"]:
+            cone_estimate["unseen_s"] = .08
         ok,evidence = check_odometry_inputs([a,b],"off",12)
         self.assertTrue(ok,evidence)
-        self.assertEqual(evidence["unchanged_unobserved_track_updates"],4)
-        b["policy"]["tracks"][0]["xy"][0] += .01
+        self.assertEqual(evidence["unchanged_unobserved_cone_estimate_updates"],4)
+        b["policy"]["cone_estimates"][0]["xy"][0] += .01
         self.assertFalse(check_odometry_inputs([a,b],"off",12)[0])
         for extra in (dict(imu_samples=[{}]),dict(vo=dict(a["vo"],delta=[0,0,0]))):
             self.assertFalse(check_odometry_inputs([dict(a,**extra)],"off",12)[0])
@@ -133,17 +154,17 @@ class OdometryEvaluation(unittest.TestCase):
         p = row["policy"]
         dt, previous = 1/12,.4
         lookahead, cap = .75+.38*previous,previous+1.5*dt
-        p.update(adaptive=True,cruise_speed_m_s=3.,control_dt_s=dt,speed_m_s=cap,
-                 speed_reference_m_s=previous,target=[lookahead-.16,0.],lookahead_m=lookahead,
+        p.update(adaptive=True,cruise_speed_m_per_s=3.,control_dt_s=dt,speed_m_per_s=cap,
+                 speed_reference_m_per_s=previous,target=[lookahead-.16,0.],lookahead_m=lookahead,
                  path_length_m=1.46,preview_curvature_per_m=0.,pursuit_curvature_per_m=0.,
-                 curve_speed_limit_m_s=math.sqrt(1000),horizon_speed_limit_m_s=math.sqrt(3.2*.91),
-                 accel_speed_limit_m_s=cap)
-        row["command"]["speed_m_s"]=cap
+                 curve_speed_limit_m_per_s=math.sqrt(1000),horizon_speed_limit_m_per_s=math.sqrt(3.2*.91),
+                 accel_speed_limit_m_per_s=cap)
+        row["command"]["speed_m_per_s"]=cap
         self.assertTrue(validate_decision(row,3.,True,dt,"off",previous))
         self.assertFalse(validate_decision(row,3.,True,dt,"off",0.))
         row["input_fresh"]=False
         self.assertFalse(validate_decision(row,3.,True,dt,"off",previous))
-        row["command"]["speed_m_s"]=0.
+        row["command"]["speed_m_per_s"]=0.
         self.assertTrue(validate_decision(row,3.,True,dt,"off",previous))
 
 

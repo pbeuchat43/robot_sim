@@ -30,13 +30,13 @@ Both original J08 shuttle drives cleared the east U-turn. They stopped on the sh
 | At the first stop | Fixed | Adaptive |
 |---|---:|---:|
 | Age of the third cone in the last accepted row | 0.867 s | 0.867 s |
-| Prior hits for that cone | 140 | 150 |
+| Prior observations of that cone | 140 | 150 |
 | Its principal position uncertainty | 2.11 cm | 2.11 cm |
 | Largest error between a current observation and one of the two transported row anchors | 2.15 cm | 2.07 cm |
 | Rear-axle distance to the transported endpoint | 0.937 m | 0.953 m |
 | Minimum surveyed body-to-row gap along the hypothetical pursuit arc to that endpoint | 0.335 m | 0.333 m |
 
-The one-row fit requires three cones. Its third cone had aged from 0.833 s to 0.867 s, across the 0.85 s cutoff. A **different** remembered cone prevented bilateral acquisition. The same three gate pairs seen four captures earlier were still the only candidate. Three of their four cones were updated, but the fourth had last been seen 0.467 s earlier. The freshness limit is 0.36 s and each side needs two fresh tracks. That cone had 128 or 134 prior hits and approximately 1.7 cm uncertainty. Changing only its age on a diagnostic copy made the gate evidence pass in both replays. The short-lived one-row fit and bilateral rejection therefore have distinct, reproducible explanations. [Gate and track replay](shuttle-evidence.json) · [Previous-path geometry](previous-path-geometry.json)
+The one-row fit requires three cones. Its third cone had aged from 0.833 s to 0.867 s, across the 0.85 s cutoff. A **different** remembered cone prevented bilateral acquisition. The same three gate pairs seen four captures earlier were still the only candidate. Three of their four cones were updated, but the fourth had last been seen 0.467 s earlier. The freshness limit is 0.36 s and each side needs two fresh cone estimates. That cone had 128 or 134 prior observations and approximately 1.7 cm uncertainty. Changing only its age on a diagnostic copy made the gate evidence pass in both replays. The short-lived one-row fit and bilateral rejection therefore have distinct, reproducible explanations. [Gate and cone estimate replay](shuttle-evidence.json) · [Previous-path geometry](previous-path-geometry.json)
 
 ## What the experiment lets the car do
 
@@ -55,7 +55,7 @@ The paired replay covers 9,064 captures across 14 archived drives. Each comparis
 
 Two controls explain the value of keeping the evidence and clearance checks separate.
 
-- On the upstream fork, the rule accepted the first loss of support in each controller mode. At the later loss it stopped in both. A cone in the last accepted row then had only a single hit, so the original path had never qualified for continued use.
+- On the upstream fork, the rule accepted the first loss of support in each controller mode. At the later loss it stopped in both. A cone in the last accepted row then had only one associated observation, so the original path had never qualified for continued use.
 - At the fixed controller's final stop on the S-course, four original landmarks agreed within 3.2 mm. The candidate still stopped because the steering arc failed the swept-body check. The original brake-to-rest trajectory itself just intersected the interpolated row there. On the adaptive recording the final loss had only one matched original anchor.
 
 One candidate command followed immediately by braking stayed clear in all eight accepted replay cases. The minimum surveyed body-to-row and body-to-flange margins across those maneuvers were 17.0 cm and 13.6 cm respectively. These are local counterfactuals. The downstream detector, VIO and planner outcomes come from the rendered drives. [Matched decisions](matched-onsets.json) · [Steering-hold comparison](steering-hold.json)
@@ -77,7 +77,7 @@ The near confirming cone was authored outer-row cone 65, on the car's left as it
 
 ![Original cone evidence and rear-axle travel with each controller at the same return-trunk approach](shuttle-comparison.png)
 
-The two travel traces in each panel are aligned at the same surveyed cross-section 0.60 m before the original loss, facing the same direction. They almost coincide. The orange markers show actual captures using the previous path. Track IDs in the schematic belong to the archived fixed-mode run.
+The two travel traces in each panel are aligned at the same surveyed cross-section 0.60 m before the original loss, facing the same direction. They almost coincide. The orange markers show actual captures using the previous path. Local cone IDs in the schematic belong to the archived fixed-mode run.
 
 ## Reproduction
 

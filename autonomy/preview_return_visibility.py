@@ -6,6 +6,8 @@ import math
 import tomllib
 from pathlib import Path
 
+from recorded_schema import current_profile_bytes, decode_record
+
 import numpy as np
 
 from pan_servo import PAN_LIMIT_RAD
@@ -16,10 +18,10 @@ from variable_s import ROOT, SReference
 
 def inspect(record, far_m=None):
     folder = ROOT / record['run']
-    cfg = json.loads((folder/'setup.json').read_text())['settings']
-    profile = tomllib.loads((folder/'policy_parameters.toml').read_text())
+    cfg = decode_record((folder/'setup.json').read_text())['settings']
+    profile = tomllib.loads(current_profile_bytes((folder/'policy_parameters.toml').read_bytes()).decode())
     detector = profile['detector']
-    tracking = profile['tracking']
+    cone_estimation = profile['cone_estimation']
     depth_range = detector['min_depth_m'], detector['max_depth_m']
     survey = SReference(cfg['course'], cfg['cone_layout'])
     xyz = np.array([[*cone['xy'], HEIGHT_M/2] for cone in survey.cones])
@@ -28,12 +30,12 @@ def inspect(record, far_m=None):
     if not (np.any(known) and np.any(returning)):
         raise ValueError('Expected a continuous left row and a returning right row')
     with (folder/'pan-truth.jsonl').open() as fh:
-        pans = {row['sequence']:row['pan_angle_rad'] for row in map(json.loads, fh)}
+        pans = {row['sequence']:row['pan_angle_rad'] for row in map(decode_record, fh)}
     first = {}
     near_m = 2.
     grid = np.deg2rad(np.arange(-round(math.degrees(PAN_LIMIT_RAD)),round(math.degrees(PAN_LIMIT_RAD))+1,5))
     with (folder/'frames.jsonl').open() as stream:
-        for row in map(json.loads,stream):
+        for row in map(decode_record,stream):
             seq = row['sequence']
             if seq == 1:
                 rig = row['camera_calibration']
@@ -46,9 +48,9 @@ def inspect(record, far_m=None):
             longitudinal = delta @ heading
             lateral = delta @ [-heading[1], heading[0]]
             foreground = ((longitudinal > profile['observation']['min_forward_m'])
-                          & (longitudinal >= tracking['observation_min_x_m'])
-                          & (longitudinal <= tracking['observation_max_x_m'])
-                          & (np.abs(lateral) <= tracking['observation_max_abs_y_m']))
+                          & (longitudinal >= cone_estimation['observation_min_x_m'])
+                          & (longitudinal <= cone_estimation['observation_max_x_m'])
+                          & (np.abs(lateral) <= cone_estimation['observation_max_abs_y_m']))
             if far_m is not None:
                 foreground &= dist <= far_m
             if not np.any(returning & foreground):
@@ -84,7 +86,7 @@ def main():
     parser.add_argument('--batch',type=Path,default=ROOT/'.local/camera-preview-study')
     parser.add_argument('--output',type=Path,default=ROOT/'docs/camera-preview-study/return-visibility.json')
     args=parser.parse_args()
-    records = [json.loads((args.batch/f'transition-{radius:.1f}.json').read_text()) for radius in (.5,1.,1.5)]
+    records = [decode_record((args.batch/f'transition-{radius:.1f}.json').read_text()) for radius in (.5,1.,1.5)]
     runs = [inspect(record, cap) for record in records for cap in (None,4.)]
     method=('Earliest forward, projected returning right-row cone center, with and without a 4 m planar cap from the '
             'chassis origin. The paired measure also needs two continuous left-row centers within 2 m in '

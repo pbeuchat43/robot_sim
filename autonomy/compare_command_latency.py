@@ -6,6 +6,8 @@ import json
 import math
 from pathlib import Path
 
+from recorded_schema import decode_record
+
 from summarize_camera_trials import CourseLocation, percentile
 
 
@@ -23,7 +25,7 @@ def experiment(setup):
 
 
 def summarize(folder, config):
-    report = json.loads((folder/"verification.json").read_text())
+    report = decode_record((folder/"verification.json").read_text())
     if report.get("checks", {}).get("command_timing") is not True:
         raise ValueError(f"{folder}: verifier did not confirm the command timing")
     audit = report["command_timing"]
@@ -38,10 +40,10 @@ def summarize(folder, config):
     count = matched = fresh = valid = stops = stops_after_driving = applications = 0
     min_age = max_age = first_moving_application = None
     driving = False
-    first_at_1_m_s = None
+    first_at_1_m_per_s = None
     with (folder/"frames.jsonl").open() as frames:
         for count, line in enumerate(frames, 1):
-            row = json.loads(line)
+            row = decode_record(line)
             if row["sequence"] != count:
                 raise ValueError(f"{folder}: unexpected sequence at row {count}")
             coverage["captures"] = count
@@ -54,24 +56,24 @@ def summarize(folder, config):
                 age = (event["apply_sim_ns"]-event["capture_sim_ns"])/1e6
                 min_age = age if min_age is None else min(min_age, age)
                 max_age = age if max_age is None else max(max_age, age)
-                if len(examples)<3 or (first_moving_application is None and event["speed_m_s"]>0):
+                if len(examples)<3 or (first_moving_application is None and event["speed_m_per_s"]>0):
                     switch = dict(event, reported_at_sequence=count)
                     if len(examples)<3:
                         examples.append(switch)
-                    if first_moving_application is None and event["speed_m_s"]>0:
+                    if first_moving_application is None and event["speed_m_per_s"]>0:
                         first_moving_application = switch
             if count <= scored:
                 last_capture_ns = row["acquisition_ns"]
                 if first_capture_ns is None:
                     first_capture_ns = last_capture_ns
                 host_command_ages_ms.append((row["timing"]["command_sent_ns"]-last_capture_ns)/1e6)
-                if first_at_1_m_s is None and row["plant"]["speed_m_s"] >= 1.0:
-                    first_at_1_m_s = row["simulation_time_s"]
+                if first_at_1_m_per_s is None and row["plant"]["speed_m_per_s"] >= 1.0:
+                    first_at_1_m_per_s = row["simulation_time_s"]
                 offsets.append(abs(projection.at(row)["center_offset_m"]))
                 matched += int(row["detector_matched"])
                 fresh += int(row["input_fresh"])
                 valid += int(count > 1 and row["vo"]["valid"])
-                stopped = row["command"]["speed_m_s"] == 0
+                stopped = row["command"]["speed_m_per_s"] == 0
                 stops += int(stopped)
                 stops_after_driving += int(stopped and driving)
                 driving |= not stopped
@@ -95,8 +97,8 @@ def summarize(folder, config):
                 first_boundary_exit=speed.get("first_boundary_exit"), first_cone_contact=speed.get("first_cone_contact"),
                 settled_stop=speed.get("settled_stop"), zero_target_frames=stops,
                 zero_target_frames_after_first_drive=stops_after_driving,
-                reported_mean_speed_m_s=speed.get("mean_speed_m_s"), peak_speed_m_s=speed.get("peak_speed_m_s"),
-                first_capture_at_1_m_s_s=first_at_1_m_s,
+                reported_mean_speed_m_per_s=speed.get("mean_speed_m_per_s"), peak_speed_m_per_s=speed.get("peak_speed_m_per_s"),
+                first_capture_at_1_m_per_s_s=first_at_1_m_per_s,
                 host_capture_hz=(scored-1)*1e9/(last_capture_ns-first_capture_ns) if scored>1 else None,
                 host_capture_to_command_p95_ms=percentile(sorted(host_command_ages_ms),.95),
                 detector_matches=matched, fresh_frames=fresh,
@@ -108,7 +110,7 @@ def summarize(folder, config):
 
 def compare_pair(zero_folder, delayed_folder):
     folders = (zero_folder, delayed_folder)
-    setups = [json.loads((folder/"setup.json").read_text()) for folder in folders]
+    setups = [decode_record((folder/"setup.json").read_text()) for folder in folders]
     configs = [s["settings"] for s in setups]
     if configs[0]["command_delay_ms"] != 0 or not configs[1]["command_delay_ms"] > 0:
         raise ValueError("Each pair needs a zero-delay run followed by a positive-delay run")
@@ -130,7 +132,7 @@ def indexed_pairs(index, course=None):
     runs_root = Path(__file__).resolve().parents[1]/".local/runs"
     groups = {}
     seen_runs = set()
-    for entry in json.loads(index.read_text()):
+    for entry in decode_record(index.read_text()):
         if course is not None and entry.get("course") != course:
             continue
         number = entry.get("pair")
@@ -149,7 +151,7 @@ def indexed_pairs(index, course=None):
         if not folder.is_dir():
             folder = runs_root/name
         setup = folder/"setup.json"
-        if not setup.is_file() or json.loads(setup.read_text())["settings"].get("command_delay_ms") != delay:
+        if not setup.is_file() or decode_record(setup.read_text())["settings"].get("command_delay_ms") != delay:
             raise ValueError(f"{index}: missing or inconsistent {name}/setup.json for pair {number}, delay {delay}")
         group[delay] = folder
     if not groups or (course is None and sorted(groups) != list(range(1,len(groups)+1))):

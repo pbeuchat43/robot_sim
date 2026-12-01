@@ -5,8 +5,11 @@
 set -euo pipefail
 sim=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 cache="$sim/.local/odometry"
-name=cuvslam-17.0.1+cu12-cp312-abi3-manylinux_2_39_x86_64.whl
-sha=a02e41dae6e2b6547a0cad81ff59743e5224a8f23d0c4fd42fac095e4a37ac2b
+requirement=$(sed -n 's/^cuvslam @ //p' "$sim/../visual_odometry/python/requirements-desktop-cu12.txt")
+url=${requirement%%#*}
+sha=${requirement##*#sha256=}
+[[ $url == https://github.com/nvidia-isaac/cuVSLAM/releases/download/* && $sha =~ ^[0-9a-f]{64}$ ]]
+name=${url##*/}
 site="$cache/site-17.0.1-cu12"
 mkdir -p "$cache"
 exec 9>"$cache/install.lock"
@@ -15,7 +18,7 @@ if [[ ! -d "$site" ]]; then
     stage=$(mktemp -d "$cache/install.XXXXXXXX")
     trap 'rm -rf -- "$stage"' EXIT
     if [[ ! -f "$cache/$name" ]]; then
-        wget -q --show-progress -O "$stage/$name" "https://github.com/nvidia-isaac/cuVSLAM/releases/download/v17.0.1/$name"
+        wget -q --show-progress -O "$stage/$name" "$url"
         printf '%s  %s\n' "$sha" "$stage/$name" | sha256sum --check
         mv "$stage/$name" "$cache/$name"
     fi

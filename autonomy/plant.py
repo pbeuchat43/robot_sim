@@ -6,10 +6,10 @@ import math
 from policy_parameters import PARAMS
 
 WHEELBASE_M = PARAMS.vehicle.wheelbase_m
-ACCEL_M_S2 = PARAMS.vehicle.accel_m_s2
-BRAKE_M_S2 = PARAMS.vehicle.brake_m_s2
-STEER_RATE_RAD_S = PARAMS.vehicle.steer_rate_rad_s
-LATERAL_ACCEL_M_S2 = PARAMS.vehicle.lateral_accel_m_s2
+ACCEL_M_PER_S2 = PARAMS.vehicle.accel_m_per_s2
+BRAKE_M_PER_S2 = PARAMS.vehicle.brake_m_per_s2
+STEER_RATE_RAD_PER_S = PARAMS.vehicle.steer_rate_rad_per_s
+LATERAL_ACCEL_M_PER_S2 = PARAMS.vehicle.lateral_accel_m_per_s2
 SUBSTEPS_PER_S = PARAMS.vehicle.integration_rate_hz
 
 
@@ -22,20 +22,20 @@ class Pose:
 
 @dataclass(frozen=True)
 class Actuators:
-    speed_m_s: float = 0.
+    speed_m_per_s: float = 0.
     steering_rad: float = 0.
 
     def telemetry(self, mode):
         """Realized endpoint state. Steering is road-wheel angle before the lateral-force cap."""
-        curvature = effective_curvature(self.speed_m_s, self.steering_rad, mode)
-        return dict(mode=mode, speed_m_s=self.speed_m_s, steering_rad=self.steering_rad,
-                    curvature_m_inv=curvature, lateral_accel_m_s2=self.speed_m_s**2 * curvature)
+        curvature = effective_curvature(self.speed_m_per_s, self.steering_rad, mode)
+        return dict(mode=mode, speed_m_per_s=self.speed_m_per_s, steering_rad=self.steering_rad,
+                    curvature_m_inv=curvature, lateral_accel_m_per_s2=self.speed_m_per_s**2 * curvature)
 
 
 def effective_curvature(speed, steering, mode):
     curvature = math.tan(steering) / WHEELBASE_M
     if mode == "limited" and speed:
-        limit = LATERAL_ACCEL_M_S2 / speed**2
+        limit = LATERAL_ACCEL_M_PER_S2 / speed**2
         curvature = max(-limit, min(curvature, limit))
     return curvature
 
@@ -102,12 +102,12 @@ def step(base, state, speed, steering, dt, mode, trace=None, *, change=None):
     if mode != "limited":
         raise ValueError(f"Unknown plant mode {mode!r}")
     n = math.ceil(dt * SUBSTEPS_PER_S)
-    v0, s0 = state.speed_m_s, state.steering_rad
+    v0, s0 = state.speed_m_per_s, state.steering_rad
     if trace is not None:
         trace.append((0.,base.yaw,v0,s0))
     for end, h, speed, steering in _target_intervals(dt, n, speed, steering, change):
-        v1 = max(v0 - BRAKE_M_S2*h, min(speed, v0 + ACCEL_M_S2*h))
-        s1 = max(s0 - STEER_RATE_RAD_S*h, min(steering, s0 + STEER_RATE_RAD_S*h))
+        v1 = max(v0 - BRAKE_M_PER_S2*h, min(speed, v0 + ACCEL_M_PER_S2*h))
+        s1 = max(s0 - STEER_RATE_RAD_PER_S*h, min(steering, s0 + STEER_RATE_RAD_PER_S*h))
         v_mid = (v0 + v1) * .5
         curvature = effective_curvature(v_mid, (s0 + s1) * .5, mode)
         base = arc(base, v_mid*h, curvature)

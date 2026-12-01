@@ -12,6 +12,8 @@ from pathlib import Path
 import shutil
 import tomllib
 
+from recorded_schema import current_profile_bytes, decode_record
+
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
@@ -21,7 +23,7 @@ from stress_series.shuttle import ShuttleProgress
 
 
 def read(path):
-    return json.loads(path.read_text())
+    return decode_record(path.read_text())
 
 
 def sample_frames(run, end, settings, wheelbase):
@@ -34,7 +36,7 @@ def sample_frames(run, end, settings, wheelbase):
     center = np.array(design['landmarks'][end + '_center'])
     poses, shaft, seconds, states, observations = [], [], [], [], []
     with (run / 'frames.jsonl').open() as frames, (run / 'pan-truth.jsonl').open() as pans:
-        for n, (r, p) in enumerate(zip(map(json.loads, frames), map(json.loads, pans), strict=True), 1):
+        for n, (r, p) in enumerate(zip(map(decode_record, frames), map(decode_record, pans), strict=True), 1):
             if n != r['sequence'] or n != p['sequence'] or r['stereo_timestamp_ns'] != p['stereo_timestamp_ns']:
                 raise ValueError(f'Inconsistent exposure and physical pan timestamps at capture {n}')
             if n == 1:
@@ -43,7 +45,7 @@ def sample_frames(run, end, settings, wheelbase):
             shaft.append(math.degrees(p['pan_angle_rad']))
             seconds.append(r['simulation_time_s'])
             states.append(r['policy']['path_mode'])
-            observations.append(r['policy']['accepted_observations'])
+            observations.append(r['policy']['accepted_observation_count'])
     poses = np.array(poses)
     rear = poses[:, :2] - wheelbase / 2 * np.column_stack((np.cos(poses[:, 2]), np.sin(poses[:, 2])))
     dx, dy = (rear - center).T
@@ -63,7 +65,7 @@ def sample_frames(run, end, settings, wheelbase):
         samples.append(dict(target_deg=requested, capture=i+1, simulation_time_s=seconds[i],
                             rear_axle_progress_deg=float(polar[i]), chassis_heading_from_entry_axis_deg=float(heading[i]),
                             physical_pan_deg=shaft[i], truth_xy_yaw=poses[i].tolist(),
-                            path_mode=states[i], accepted_observations=observations[i],
+                            path_mode=states[i], accepted_observation_count=observations[i],
                             image=f'views-{end}/{requested:03d}.png'))
     return samples, poses, shaft, calibration
 
@@ -189,7 +191,7 @@ def main():
     select_recorded_profile_for_cli(args.run)
     setup = read(args.run / 'setup.json')
     args.settings = setup['settings']
-    profile = tomllib.loads(recorded_parameter_file(args.run, setup).read_text())
+    profile = tomllib.loads(current_profile_bytes(recorded_parameter_file(args.run, setup).read_bytes()).decode())
     if (args.settings['course'] != 'double-turnaround-j08' or args.settings['cone_layout'] != 'smooth-outer'
             or args.settings['camera_model'] != 'd455' or args.settings['initial_y_m'] != 0
             or args.settings['adaptive'] or profile['pursuit']['lookahead_m'] != .5):

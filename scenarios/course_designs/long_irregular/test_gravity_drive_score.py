@@ -12,13 +12,13 @@ class DriveComparison(unittest.TestCase):
     def test_veto_window_stop_and_reacquisition(self):
         rows = []
         for i in range(10):
-            raw = dict(valid=i>0, delta=[-.1 if i==5 else .03, 0., 0.], gravity_rig_m_s2=[0,9.8,0] if i>=4 else None)
+            raw = dict(valid=i>0, delta=[-.1 if i==5 else .03, 0., 0.], gravity_rig_m_per_s2=[0,9.8,0] if i>=4 else None)
             source = 'stop' if i in (0,9) else 'cone_gyro' if i in (5,6) else 'native'
             used = dict(valid=source!='stop', source=source, delta=[.03,0,0] if source!='stop' else None,
                         reason='native_inconsistent' if i==5 else 'confirming_native' if i==6 else 'ordinary',
                         rejection_rule='gravity_g_plus_1' if i==5 else None, latched=i==9, native_confirmations=1)
             rows.append(dict(sequence=i+1,truth_xy_yaw=[i*.03,0.,0.],vo=raw,motion_used=used,input_fresh=True,
-                             policy=dict(state='driving',reason='tracking',speed_m_s=1.),command=dict(steering_rad=0.,speed_m_s=float(source!='stop'))))
+                             policy=dict(state='driving',reason='tracking',speed_m_per_s=1.),command=dict(steering_rad=0.,speed_m_per_s=float(source!='stop'))))
         out=motion_summary(rows)
         self.assertEqual(out['first_gravity_sequence'],5)
         self.assertEqual([r['sequence'] for r in out['gravity_window']],list(range(2,9)))

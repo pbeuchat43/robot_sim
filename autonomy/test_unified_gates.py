@@ -33,7 +33,7 @@ class UnifiedGates(unittest.TestCase):
             self.assertEqual(result['path_mode'],'bilateral_delaunay')
             self.assertLess(abs(result['target'][1]),.15)
             self.assertTrue(all(min(g)<=len(home)<max(g)<=len(home)+len(divider)
-                                for g in result['gate_track_ids']))
+                                for g in result['gate_cone_ids']))
 
     def test_visible_return_on_curved_hairpin_is_not_an_entrance_row(self):
         import math
@@ -53,7 +53,7 @@ class UnifiedGates(unittest.TestCase):
             result = policy.Policy().step((0,0,0),points)
             self.assertEqual(result['path_mode'],'bilateral_delaunay')
             self.assertAlmostEqual(result['target'][1],0.,places=5)
-            selected = {labels[i-1] for gate in result['gate_track_ids'] for i in gate}
+            selected = {labels[i-1] for gate in result['gate_cone_ids'] for i in gate}
             self.assertEqual(selected,{'approach','near arc'})
 
     def test_outer_front_corner_can_hit_beyond_centerline_margin(self):
@@ -83,14 +83,14 @@ class UnifiedGates(unittest.TestCase):
         for _ in range(2):
             result = driver.step((0,0,0),observations)
         row = dict(vo=dict(valid=True,delta=[0.,0.,0.]),detector_matched=True,policy=result,
-                   command={k:result[k] for k in ('speed_m_s','steering_rad')})
+                   command={k:result[k] for k in ('speed_m_per_s','steering_rad')})
         self.assertTrue(validate_decision(row))
-        for changed in ('one_hit','horizon'):
+        for changed in ('one_observation','horizon'):
             copy = deepcopy(row)
             result = copy['policy']
-            if changed=='one_hit':
-                endpoint = result['gate_track_ids'][0][0]
-                next(t for t in result['tracks'] if t['id']==endpoint)['hits']=1
+            if changed=='one_observation':
+                endpoint = result['gate_cone_ids'][0][0]
+                next(t for t in result['cone_estimates'] if t['cone_id']==endpoint)['observation_count']=1
             else:
                 result['footprint_sweep_m']+=.1
             self.assertFalse(validate_decision(copy))
@@ -99,7 +99,7 @@ class UnifiedGates(unittest.TestCase):
         from verify_policy import unified_path_clear
 
         # Rounded ego estimates at capture 2 of the regular fork. No survey
-        # information enters the planner. Tracks 6 and 3 form the divider;
+        # information enters the planner. Cone estimates 6 and 3 form the divider;
         # id 12 is on the opposite outer row, beyond a gap in that divider.
         points = [(3.461,.579),(2.652,.672),(2.411,-.243),(1.785,.795),
                   (4.302,.431),(1.820,-.215),(1.512,-1.147),(2.056,-1.196),
@@ -114,9 +114,9 @@ class UnifiedGates(unittest.TestCase):
             decision = planner.step((0,0,0),local)
             self.assertEqual(decision['path_mode'],'bilateral_delaunay')
             self.assertGreater(decision['target'][1]*sign,.1)
-            self.assertTrue(all({3,6}.intersection(pair) for pair in decision['gate_track_ids']))
+            self.assertTrue(all({3,6}.intersection(pair) for pair in decision['gate_cone_ids']))
             old_path = [[policy.REAR_X,0.]]+[np.mean([local[a-1],local[b-1]],axis=0).tolist()
                                               for a,b in archived_gates]
-            self.assertTrue(unified_path_clear(old_path,archived_gates,decision['tracks'],
+            self.assertTrue(unified_path_clear(old_path,archived_gates,decision['cone_estimates'],
                                                policy_sha256=previous_hash))
-            self.assertFalse(unified_path_clear(old_path,archived_gates,decision['tracks']))
+            self.assertFalse(unified_path_clear(old_path,archived_gates,decision['cone_estimates']))

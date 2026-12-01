@@ -13,20 +13,20 @@ from variable_s import SReference, evaluate_variable_s
 class VariableSDrive(unittest.TestCase):
     def test_fixed_search_verifies_renderer_receipts_from_the_run_directory(self):
         name, fps = "variable-s-clean", 10
-        cfg = dict(odometry="off", camera_model="generic", speed_m_s=.5, adaptive=False,
+        cfg = dict(odometry="off", camera_model="generic", speed_m_per_s=.5, adaptive=False,
                    plant="ideal", pan_rule="fixed", pan_enabled=True)
         rows, receipts = [], []
         for i in (1, 2):
             elapsed = (i-1)*100_000_000
             stamp = elapsed+2_000_000_000
             schedule = dict(source_sequence=i, capture_sim_ns=elapsed, apply_sim_ns=elapsed,
-                            speed_m_s=0., steering_rad=0.)
+                            speed_m_per_s=0., steering_rad=0.)
             rows.append(dict(sequence=i, odometry_mode="off", truth_xy_yaw=[.16, 0., 0.],
                 simulation_time_s=(i-1)/fps, detector_matched=True, input_fresh=True,
                 vo=dict(backend="disabled", valid=False, reason="odometry_disabled", delta=None),
-                policy=dict(state="stopped", reason="no_cones", path_mode="none", tracks=[], path=[],
-                            ego_compensation=False, vo_speed_m_s=None, speed_m_s=0., steering_rad=0.),
-                command=dict(sequence=i, speed_m_s=0., steering_rad=0., pan_command=0.),
+                policy=dict(state="stopped", reason="no_cones", path_mode="none", cone_estimates=[], path=[],
+                            ego_compensation=False, vo_speed_m_per_s=None, speed_m_per_s=0., steering_rad=0.),
+                command=dict(sequence=i, speed_m_per_s=0., steering_rad=0., pan_command=0.),
                 command_schedule=schedule, applied_commands=[rows[0]["command_schedule"]] if rows else [],
                 active_command_sequence=i-1, pending_command_count=0, stereo_timestamp_ns=stamp,
                 pan=dict(rule="fixed", command=0., estimated_angle_rad=0.)))
@@ -65,8 +65,8 @@ class VariableSDrive(unittest.TestCase):
         left=[c["xy"] for c in survey.cones if c["row"].startswith("left ")]
         right=[c["xy"] for c in survey.cones if c["row"].startswith("right ")]
         policy=dict(path_mode="bilateral_delaunay",
-                    tracks=[{"id":i,"xy":p} for i,p in enumerate([left[0],left[1],right[0],[-10.,-10.]])],
-                    gate_track_ids=[[0,1],[0,2],[1,3]])
+                    cone_estimates=[{"cone_id":i,"xy":p} for i,p in enumerate([left[0],left[1],right[0],[-10.,-10.]])],
+                    gate_cone_ids=[[0,1],[0,2],[1,3]])
         self.assertEqual(survey.cross_row_gates(dict(truth_xy_yaw=[0.,0.,0.],policy=policy)),1)
         self.assertAlmostEqual(survey.left_row_distance(*left[0]),0.)
 

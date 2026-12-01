@@ -10,7 +10,7 @@ from audit_pan import check_pan_inputs
 def captures():
     config = dict(pan_rule="preview", command_delay_ms=20.)
     def sample(stamp, deg_s):
-        return dict(timestamp_ns=stamp, angular_velocity_rad_s=[0.,0.,math.radians(deg_s)])
+        return dict(timestamp_ns=stamp, angular_velocity_rad_per_s=[0.,0.,math.radians(deg_s)])
     def row(i, target, angle, raw):
         return dict(sequence=i, stereo_timestamp_ns=2_000_000_000+(i-1)*100_000_000,
                     command=dict(pan_command=target), imu_samples=raw, motion_used={"valid":True},

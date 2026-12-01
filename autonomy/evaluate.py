@@ -13,6 +13,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "perception"))
 from cone_track import CONES, FLANGE_RADIUS_M, RADIUS_M, WIDTH_M
 from courses import SINGLE_ROW_COURSES
+from recorded_schema import decode_record, replay_profile_path
 from policy_parameters import PARAMETER_BYTES, PARAMS, PROFILE_ENV, recorded_parameter_file
 from verify_policy import validate_boundary_history, validate_decision
 
@@ -159,7 +160,7 @@ def course_progress(course, rows, stations, cruise_speed=.5):
                     yaw_change += math.remainder(poses[i+1][2]-poses[i][2], math.tau)
                     dt = rows[i+1]["simulation_time_s"]-rows[i]["simulation_time_s"]
                     for t0,t1,cmd in applied_segments(rows[i],dt):
-                        if cmd["speed_m_s"] > 0 and sign*cmd["steering_rad"] > math.radians(1):
+                        if cmd["speed_m_per_s"] > 0 and sign*cmd["steering_rad"] > math.radians(1):
                             steered_time += t1-t0
                             peak = max(peak, sign*cmd["steering_rad"])
             legs.append(dict(start_station_m=start, end_station_m=finish, direction="left" if sign==1 else "right",
@@ -192,7 +193,7 @@ def arc_pose(pose, distance, curvature):
 
 def effective_curvature(speed, steer, mode):
     k = math.tan(steer)/PARAMS.vehicle.wheelbase_m
-    return math.copysign(min(abs(k),PARAMS.vehicle.lateral_accel_m_s2/speed**2),k) if speed > 0 and mode=="limited" else k
+    return math.copysign(min(abs(k),PARAMS.vehicle.lateral_accel_m_per_s2/speed**2),k) if speed > 0 and mode=="limited" else k
 
 
 def audit_command_timing(rows, fps, delay_ms):
@@ -203,7 +204,7 @@ def audit_command_timing(rows, fps, delay_ms):
     delay_ns = round(delay_ms*1_000_000)
     lag_frames, remainder = divmod(delay_ns*fps, ns)
     offset = remainder/(ns*fps)
-    neutral = dict(sequence=0, speed_m_s=0., steering_rad=0.)
+    neutral = dict(sequence=0, speed_m_per_s=0., steering_rad=0.)
     active = neutral
     previous_events = []
     schedules = []
@@ -213,7 +214,7 @@ def audit_command_timing(rows, fps, delay_ms):
         capture_ns = round((sequence-1)*ns/fps)
         target = row["command"]
         schedule = dict(source_sequence=sequence, capture_sim_ns=capture_ns, apply_sim_ns=capture_ns+delay_ns,
-                        speed_m_s=target["speed_m_s"], steering_rad=target["steering_rad"])
+                        speed_m_per_s=target["speed_m_per_s"], steering_rad=target["steering_rad"])
         schedules.append(schedule)
         for field,expected in (("sequence",sequence),("command_schedule",schedule),
                                ("active_command_sequence",active["sequence"]),
@@ -256,22 +257,22 @@ def replay_steps(first, fps, mode):
     n = math.ceil(dt*PARAMS.vehicle.integration_rate_hz) if mode=="limited" else 1
     h = dt/n
     state = first.get("plant", {})
-    v,s = state.get("speed_m_s",0.),state.get("steering_rad",0.)
+    v,s = state.get("speed_m_per_s",0.),state.get("steering_rad",0.)
     grid = [i*h for i in range(1,n)]
     segments = applied_segments(first,dt)
     if len(segments) == 2:
         old, new = (segment[2] for segment in segments)
-        if (old["speed_m_s"],old["steering_rad"]) == (new["speed_m_s"],new["steering_rad"]):
+        if (old["speed_m_per_s"],old["steering_rad"]) == (new["speed_m_per_s"],new["steering_rad"]):
             segments = [(0.,dt,new)]
     for start,finish,cmd in segments:
-        target_v,target_s = cmd["speed_m_s"],cmd["steering_rad"]
+        target_v,target_s = cmd["speed_m_per_s"],cmd["steering_rad"]
         previous = start
         boundaries = [t for t in grid if start+1e-15 < t < finish-1e-15]
         for end in [*boundaries,finish]:
             interval = end-previous
             if mode == "limited":
-                v_next = v + min(PARAMS.vehicle.accel_m_s2*interval,max(-PARAMS.vehicle.brake_m_s2*interval,target_v-v))
-                s_next = s + min(PARAMS.vehicle.steer_rate_rad_s*interval,max(-PARAMS.vehicle.steer_rate_rad_s*interval,target_s-s))
+                v_next = v + min(PARAMS.vehicle.accel_m_per_s2*interval,max(-PARAMS.vehicle.brake_m_per_s2*interval,target_v-v))
+                s_next = s + min(PARAMS.vehicle.steer_rate_rad_per_s*interval,max(-PARAMS.vehicle.steer_rate_rad_per_s*interval,target_s-s))
                 ds = (v+v_next)*interval/2
                 k = effective_curvature((v+v_next)/2,(s+s_next)/2,mode)
             else:
@@ -288,7 +289,7 @@ def state_matches(row, mode, v, s):
     if state is None:
         return mode == "ideal"
     k = effective_curvature(v,s,mode)
-    expected = {"speed_m_s":v,"steering_rad":s,"curvature_m_inv":k,"lateral_accel_m_s2":v*v*k}
+    expected = {"speed_m_per_s":v,"steering_rad":s,"curvature_m_inv":k,"lateral_accel_m_per_s2":v*v*k}
     return state.get("mode")==mode and all(abs(state.get(key,math.inf)-val)<1e-7 for key,val in expected.items())
 
 
@@ -304,7 +305,7 @@ def follows_command(first, second, fps, mode="ideal"):
             and state_matches(second,mode,v,s))
 
 
-def score_track_ids(rows, cones=CONES):
+def score_cone_ids(rows, cones=CONES):
     """Associate observed, confirmed filter positions to the surveyed cones for scoring only."""
     by_filter = defaultdict(set)
     by_cone = defaultdict(set)
@@ -318,10 +319,10 @@ def score_track_ids(rows, cones=CONES):
     for row in rows:
         x, y, yaw = row["truth_xy_yaw"]
         c, s = math.cos(yaw), math.sin(yaw)
-        for track in row["policy"]["tracks"]:
-            if track["hits"] < PARAMS.tracking.confirmed_hits or track["unseen_s"] != 0:
+        for cone_estimate in row["policy"]["cone_estimates"]:
+            if cone_estimate["observation_count"] < PARAMS.cone_estimation.min_confirmed_observation_count or cone_estimate["unseen_s"] != 0:
                 continue
-            u, v = track["xy"]
+            u, v = cone_estimate["xy"]
             position = (x+c*u-s*v, y+s*u+c*v)
             ix, iy = (math.floor(value/gate) for value in position)
             candidates = (p for i in range(ix-1,ix+2) for j in range(iy-1,iy+2) for p in cells.get((i,j), ()))
@@ -330,13 +331,13 @@ def score_track_ids(rows, cones=CONES):
                 misses += 1
                 continue
             errors.append(distance)
-            by_filter[track["id"]].add(cone)
-            by_cone[cone].add(track["id"])
+            by_filter[cone_estimate["cone_id"]].add(cone)
+            by_cone[cone].add(cone_estimate["cone_id"])
     return dict(survey_gate_m=gate, associated_filter_ids=len(by_filter), associated_updates=len(errors), unmatched_updates=misses,
                 unique_cones=len(by_cone), ids_associated_to_multiple_cones=sum(len(v)>1 for v in by_filter.values()),
                 cones_with_multiple_ids=sum(len(v)>1 for v in by_cone.values()),
                 median_survey_error_m=statistics.median(errors) if errors else None,
-                survey_cone_to_track_ids={c: sorted(ids) for c, ids in sorted(by_cone.items())})
+                survey_cone_to_local_cone_ids={c: sorted(ids) for c, ids in sorted(by_cone.items())})
 
 
 def perimeter(nx, ny):
@@ -409,7 +410,7 @@ def score_speed_trial(report, rows, recorded, fps, course, projection, cruise, a
     def sample_row(row, when, pose, speed, station, sample, lane, flange):
         return dict(sequence=row["sequence"], simulation_time_s=when, sample=sample,
                     x_m=pose[0],y_m=pose[1],yaw_rad=pose[2],station_m=station,forward_progress_m=progress,
-                    speed_m_s=speed,lane_margin_m=lane,cone_clearance_m=flange)
+                    speed_m_per_s=speed,lane_margin_m=lane,cone_clearance_m=flange)
 
     def departure(row, when, pose, speed, station, sample, lane, flange, cone_id):
         value = sample_row(row,when,pose,speed,station,sample,lane,flange)
@@ -418,7 +419,7 @@ def score_speed_trial(report, rows, recorded, fps, course, projection, cruise, a
         return value
 
     initial = rows[0]
-    initial_speed = initial.get("plant",{}).get("speed_m_s",0.)
+    initial_speed = initial.get("plant",{}).get("speed_m_per_s",0.)
     telemetry.append(sample_row(initial,start,pose,initial_speed,prior_station,"capture",raw_lane,raw_cone))
     if raw_lane < 0 or raw_cone < 0:
         first = departure(initial,start,pose,initial_speed,prior_station,"capture",raw_lane,raw_cone,cone_id)
@@ -427,7 +428,7 @@ def score_speed_trial(report, rows, recorded, fps, course, projection, cruise, a
     for a,b in zip(rows,rows[1:]):
         prev_t = a["simulation_time_s"]
         prev_pose = tuple(a["truth_xy_yaw"])
-        prev_v = a.get("plant",{}).get("speed_m_s",0.)
+        prev_v = a.get("plant",{}).get("speed_m_per_s",0.)
         for elapsed,p,v,s,ds,k in replay_steps(a,fps,"limited"):
             t = a["simulation_time_s"]+elapsed
             h = t-prev_t
@@ -475,18 +476,18 @@ def score_speed_trial(report, rows, recorded, fps, course, projection, cruise, a
             if t>=cutoff-1e-10:
                 break
     elapsed = cutoff-start
-    view = dict(evaluator_sha256=VALIDATOR_SHA256,plant="limited",odometry_mode=report.get("odometry_mode","vo"),adaptive=adaptive,configured_speed_m_s=cruise,scored_frames=len(rows),
+    view = dict(evaluator_sha256=VALIDATOR_SHA256,plant="limited",odometry_mode=report.get("odometry_mode","vo"),adaptive=adaptive,configured_speed_m_per_s=cruise,scored_frames=len(rows),
                 recorded_frames=recorded,scored_time_s=elapsed,lap_completed=lap is not None,
                 stop_at="first_forward_lap_crossing" if lap else "end_of_recording",
                 max_scored_substep_s=max_dt,replayed_substeps=substeps,
-                rear_axle_travel_m=distance,mean_speed_m_s=distance/elapsed,peak_speed_m_s=max_speed,
-                nominal_lap_speed_m_s=course.length_m/elapsed if lap else None,
-                peak_lateral_accel_m_s2=max_lateral,minimum_sampled_lane_margin_m=min_lane,
+                rear_axle_travel_m=distance,mean_speed_m_per_s=distance/elapsed,peak_speed_m_per_s=max_speed,
+                nominal_lap_speed_m_per_s=course.length_m/elapsed if lap else None,
+                peak_lateral_accel_m_per_s2=max_lateral,minimum_sampled_lane_margin_m=min_lane,
                 minimum_sampled_cone_clearance_m=min_cone,certified_lane_margin_m=min_lower,
                 certified_cone_clearance_m=min_cone_lower,max_between_sample_allowance_m=max_sweep_motion,
                 first_departure=first,first_boundary_exit=first_lane,first_cone_contact=first_cone,
                 settled_stop=bool(not lap and report["trailing_stop_frames"]>=math.ceil(fps/2)
-                                                       and telemetry[-1]["speed_m_s"]<.005),
+                                                       and telemetry[-1]["speed_m_per_s"]<.005),
                 capture_progress=telemetry)
     report["checks"]["inside_boundary"] = min_lower>0
     report["checks"]["cone_clearance"] = min_cone_lower>0
@@ -544,7 +545,7 @@ def check_imu_calibration(cal, saved_profile, fps, camera_model="generic"):
             or cal["rate_hz"]%cal["accel_rate_hz"]):
         raise ValueError("invalid native accelerometer sample rate")
     for key in ("gyro_noise_density","accel_noise_density","gyro_random_walk",
-                "accel_random_walk","gravity_m_s2","gyro_bias_std","accel_bias_std"):
+                "accel_random_walk","gravity_m_per_s2","gyro_bias_std","accel_bias_std"):
         value = cal[key]
         if (type(value) not in (float,int) or not math.isfinite(value) or
             (value<0 if key.endswith("bias_std") else value<=0)):
@@ -595,7 +596,7 @@ def check_imu_calibration(cal, saved_profile, fps, camera_model="generic"):
             raise ValueError(f"{frame} disagrees with the camera mount and IMU profile")
 
 
-def check_imu_batch(row, evidence, fps):
+def check_imu_batch(row, evidence, fps, ros=False):
     """Match every native registration receipt to the complete calibrated sensor clock."""
     motion, samples, seq = row["vo"], row["imu_samples"], row["sequence"]
     if "vo_before_test_dropout" in row:
@@ -606,21 +607,24 @@ def check_imu_batch(row, evidence, fps):
     stamp = row["stereo_timestamp_ns"]
     ns = 1_000_000_000
     if (type(stamp) is not int or stamp != 2*ns + round((seq-1)*ns/fps)
-            or motion["timestamp_ns"]!=stamp or motion["image_timestamp_ns"]!=stamp):
+            or motion["timestamp_ns"]!=stamp or (not ros and motion["image_timestamp_ns"]!=stamp)):
         raise ValueError("stereo and native pose timestamps do not agree with the capture clock")
-    if motion["native_mode"]!="Multisensor":
+    if not ros and motion["native_mode"]!="Multisensor":
         raise ValueError("native VIO fusion mode was not Multisensor")
     if seq==1:
         rate = row["imu_calibration"]["rate_hz"]
         if type(rate) is not int or not 1<=rate<=2000:
             raise ValueError("invalid sensor rate in IMU calibration")
-        evidence.update(imu_rate_hz=rate, accel_rate_hz=row["imu_calibration"].get("accel_rate_hz",rate), native_mode=motion["native_mode"],
+        evidence.update(imu_rate_hz=rate, accel_rate_hz=row["imu_calibration"].get("accel_rate_hz",rate))
+        if not ros:
+            evidence.update(native_mode=motion["native_mode"],
                         stereo_anchor_available=False, stereo_anchors=0, supported_visual_deltas=0,
                         native_gravity_frames=0, first_native_gravity_sequence=None,
                         native_warming_up_frames=0, native_warmup_status_frames=0,
                         first_stereo_timestamp_ns=stamp)
     rate = evidence["imu_rate_hz"]
-    total = evidence["imu_registered_samples"]
+    count_field = "imu_published_samples" if ros else "imu_registered_samples"
+    total = evidence[count_field]
     if not isinstance(samples,list) or not samples:
         raise ValueError("VIO capture has no native IMU batch")
     previous = evidence.get("last_stereo_timestamp_ns",ns)
@@ -629,7 +633,7 @@ def check_imu_batch(row, evidence, fps):
         t = sample["timestamp_ns"]
         if type(t) is not int or t!=ns+round(total*ns/rate) or not previous<t<=stamp:
             raise ValueError("missing, duplicated or future IMU observation on the calibrated clock")
-        if not all(finite_vector3(sample[key]) for key in ("angular_velocity_rad_s","specific_force_m_s2")):
+        if not all(finite_vector3(sample[key]) for key in ("angular_velocity_rad_per_s","specific_force_m_per_s2")):
             raise ValueError("non-finite or malformed inertial observation")
         accel_rate = evidence["accel_rate_hz"]
         if accel_rate != rate:
@@ -638,12 +642,19 @@ def check_imu_batch(row, evidence, fps):
             if sample.get("accel_timestamp_ns") != accel_stamp:
                 raise ValueError("accelerometer sample misses its calibrated native clock")
             if (accel_stamp == evidence.get("last_accel_timestamp_ns") and
-                    sample["specific_force_m_s2"] != evidence["last_accel_measurement_m_s2"]):
+                    sample["specific_force_m_per_s2"] != evidence["last_accel_measurement_m_per_s2"]):
                 raise ValueError("held accelerometer sample changed before its next sensor tick")
-            evidence.update(last_accel_timestamp_ns=accel_stamp,last_accel_measurement_m_s2=sample["specific_force_m_s2"])
+            evidence.update(last_accel_timestamp_ns=accel_stamp,last_accel_measurement_m_per_s2=sample["specific_force_m_per_s2"])
         previous = t
     if ns+round((total+1)*ns/rate)<=stamp:
         raise ValueError("IMU batch ended before its final scheduled sample")
+    evidence.setdefault("first_imu_timestamp_ns", samples[0]["timestamp_ns"])
+    evidence.update(last_imu_timestamp_ns=samples[-1]["timestamp_ns"],last_stereo_timestamp_ns=stamp)
+    evidence[count_field] = total
+    if ros:
+        if row["stereo_capture"]["imu_published_samples"] != total:
+            raise ValueError("ROS IMU publication count differs from the calibrated sensor batch")
+        return
     receipt = motion["imu"]
     if (receipt["registered_count"]!=len(samples) or receipt["registered_total"]!=total
             or receipt["first_timestamp_ns"]!=samples[0]["timestamp_ns"]
@@ -662,8 +673,8 @@ def check_imu_batch(row, evidence, fps):
         evidence["supported_visual_deltas"] += 1
     else:
         evidence["stereo_anchor_available"] = False
-    if motion["gravity_rig_m_s2"] is not None:
-        if not finite_vector3(motion["gravity_rig_m_s2"]):
+    if motion["gravity_rig_m_per_s2"] is not None:
+        if not finite_vector3(motion["gravity_rig_m_per_s2"]):
             raise ValueError("malformed native gravity estimate")
         if evidence["native_gravity_frames"]==0:
             evidence["first_native_gravity_sequence"] = seq
@@ -673,18 +684,22 @@ def check_imu_batch(row, evidence, fps):
             raise ValueError("invalid native tracker warmup status")
         evidence["native_warmup_status_frames"] += 1
         evidence["native_warming_up_frames"] += int(motion["native_warming_up"])
-    evidence.setdefault("first_imu_timestamp_ns", samples[0]["timestamp_ns"])
-    evidence.update(last_imu_timestamp_ns=samples[-1]["timestamp_ns"],last_stereo_timestamp_ns=stamp,
-                    imu_registered_samples=total)
+
 
 
 def check_odometry_inputs(rows, mode, fps, explicit=True, imu_profile=None, camera_model="generic", motion_filter_version=0,
-                          pan_config=None, pan_truth_path=None):
+                          pan_config=None, pan_truth_path=None, backend="desktop-reference", ros_configuration_id=None):
     """Audit the source mode throughout the recording, including captures after the first lap."""
     backends = {"vo":"nvidia_cuvslam_stereo","vio":"nvidia_cuvslam_stereo_inertial","off":"disabled"}
+    ros = backend == "isaac-ros" and mode != "off"
+    if ros:
+        backends[mode] = "isaac_ros_visual_slam"
     evidence = dict(scope="entire_recording", recorded_frames=len(rows), expected_backend=backends[mode],
-                    imu_registered_samples=0, unchanged_unobserved_track_updates=0)
-    tracks = {}
+                    unchanged_unobserved_cone_estimate_updates=0)
+    count_field = "imu_published_samples" if ros else "imu_registered_samples"
+    evidence[count_field] = 0
+    previous_ros_epoch = None
+    cone_estimates = {}
     try:
         for row in rows:
             m,p = row["vo"],row["policy"]
@@ -695,6 +710,20 @@ def check_odometry_inputs(rows, mode, fps, explicit=True, imu_profile=None, came
                 raise ValueError("mode does not match run settings")
             if (explicit or "backend" in m) and m.get("backend")!=backends[mode]:
                 raise ValueError("estimator backend differs from selected mode")
+            if ros:
+                capture = row["stereo_capture"]
+                if (m["mode"] != mode or m["configuration_id"] != ros_configuration_id or
+                        not ros_configuration_id or m["timestamp_ns"] != row["stereo_timestamp_ns"] or
+                        m["capture_sequence"] != capture["sequence"] or capture["sequence"] != row["sequence"] or
+                        m["acquisition_ns"] != row["acquisition_ns"] or m["camera_generation"] != row["generation"] or
+                        capture["generation"] != row["generation"] or
+                        any(m[k] != capture[k] for k in ("source_id","calibration_id","clock_domain","exposure_midpoint_ns"))):
+                    raise ValueError("ROS estimate and renderer capture identities differ")
+                epoch = (m["estimator_generation"],m["association_epoch"],m["tracking_epoch"],
+                         m["camera_generation"],m["clock_domain"],m["calibration_id"])
+                if m["valid"] and (m["reason"] != "tracked" or previous_ros_epoch != epoch or not finite_vector3(m["delta"])):
+                    raise ValueError("ROS delta lacks consecutive accepted poses in one continuity epoch")
+                previous_ros_epoch = epoch if "estimate_sequence" in m else None
             if row["sequence"]==1 and camera_model!="generic":
                 check_camera_calibration(row,camera_model)
                 evidence["camera_calibration_verified"] = True
@@ -704,20 +733,20 @@ def check_odometry_inputs(rows, mode, fps, explicit=True, imu_profile=None, came
                     evidence["imu_calibration_verified"] = True
                 elif "imu_calibration" in row and row["imu_calibration"]!=rows[0]["imu_calibration"]:
                     raise ValueError("IMU calibration changed during recording")
-                check_imu_batch(row,evidence,fps)
+                check_imu_batch(row,evidence,fps,ros=ros)
             elif row.get("imu_samples") or m.get("imu"):
                 raise ValueError("IMU input found outside VIO mode")
             if mode=="off":
                 if (m["valid"] is not False or m["delta"] is not None or m.get("reason")!="odometry_disabled"
-                        or p.get("ego_compensation") is not False or p["vo_speed_m_s"] is not None):
+                        or p.get("ego_compensation") is not False or p["vo_speed_m_per_s"] is not None):
                     raise ValueError("off mode reported an estimate or ego compensation")
-                for tr in p["tracks"]:
-                    prior = tracks.get(tr["id"])
-                    if prior and tr["hits"]==prior["hits"] and tr["unseen_s"]>0:
-                        if math.dist(prior["xy"],tr["xy"])>1e-8:
-                            raise ValueError("unobserved track moved with odometry disabled")
-                        evidence["unchanged_unobserved_track_updates"] += 1
-                tracks = {tr["id"]:tr for tr in p["tracks"]}
+                for cone_estimate in p["cone_estimates"]:
+                    prior = cone_estimates.get(cone_estimate["cone_id"])
+                    if prior and cone_estimate["observation_count"]==prior["observation_count"] and cone_estimate["unseen_s"]>0:
+                        if math.dist(prior["xy"],cone_estimate["xy"])>1e-8:
+                            raise ValueError("unobserved cone estimate moved with odometry disabled")
+                        evidence["unchanged_unobserved_cone_estimate_updates"] += 1
+                cone_estimates = {cone_estimate["cone_id"]:cone_estimate for cone_estimate in p["cone_estimates"]}
             elif (explicit and p.get("ego_compensation") is not True):
                 raise ValueError("enabled estimator did not select ego compensation")
         if motion_filter_version not in (0,1,2) or any(("motion_used" in row)!=bool(motion_filter_version) for row in rows):
@@ -730,8 +759,8 @@ def check_odometry_inputs(rows, mode, fps, explicit=True, imu_profile=None, came
             if mode!="vio":
                 raise ValueError("motion screening requires stereo-inertial inputs")
             evidence["motion_sources"]=audit_screened_motion(rows,fps,version=motion_filter_version)
-        if mode=="vio" and not evidence["imu_registered_samples"]:
-            raise ValueError("VIO did not register inertial observations")
+        if mode=="vio" and not evidence[count_field]:
+            raise ValueError("VIO has no inertial observations")
     except (KeyError,IndexError,ValueError,TypeError,OverflowError) as error:
         evidence["error"] = str(error)
         return False,evidence
@@ -742,8 +771,8 @@ def evaluate(run, expected, fps, course_name="bend"):
     from variable_s import DESIGN_COURSES
     run = Path(run)
     config_path = run/"setup.json"
-    setup = json.loads(config_path.read_text()) if config_path.is_file() else {}
-    source = recorded_parameter_file(run, setup)
+    setup = decode_record(config_path.read_bytes()) if config_path.is_file() else {}
+    source = replay_profile_path(recorded_parameter_file(run, setup))
     if source.read_bytes() != PARAMETER_BYTES:
         # Module-level defaults and independent verifiers bind once per process.
         env = dict(os.environ, **{PROFILE_ENV: str(source)})
@@ -798,11 +827,11 @@ def evaluate(run, expected, fps, course_name="bend"):
             subprocess.run([interpreter,Path(__file__).with_name("split_sensor.py"),run.resolve(),
                             str(expected),str(fps),course_name],env=env,check=True)
         return json.loads((Path(run)/"verification.json").read_text())
-    cruise, adaptive, mode = config.get("speed_m_s",.5), config.get("adaptive",False), config.get("plant","ideal")
+    cruise, adaptive, mode = config.get("speed_m_per_s",.5), config.get("adaptive",False), config.get("plant","ideal")
     odometry_mode = config.get("odometry","vo")
     if odometry_mode not in ("vo","vio","off"):
         raise ValueError(f"unsupported odometry mode {odometry_mode}")
-    if mode not in ("ideal","limited") or type(adaptive) is not bool or not 0 < cruise <= PARAMS.vehicle.max_command_speed_m_s:
+    if mode not in ("ideal","limited") or type(adaptive) is not bool or not 0 < cruise <= PARAMS.vehicle.max_command_speed_m_per_s:
         raise ValueError("unsupported logged speed, controller or plant configuration")
     layout = config.get("cone_layout", "authored")
     if course_name == "bend":
@@ -816,7 +845,7 @@ def evaluate(run, expected, fps, course_name="bend"):
     trial = course is not None and course.closed and mode == "limited"
     projection = SurveyProjection(course) if course else None
     with (run / "frames.jsonl").open() as f:
-        rows = [json.loads(line) for line in f]
+        rows = [decode_record(line) for line in f]
     if len(rows) < 2:
         raise ValueError("two or more captures required to evaluate the drive")
     recorded = len(rows)
@@ -831,7 +860,9 @@ def evaluate(run, expected, fps, course_name="bend"):
     input_check, input_evidence = check_odometry_inputs(rows, odometry_mode, fps, explicit="odometry" in config,
                                                         imu_profile=imu_profile,camera_model=config.get("camera_model","generic"),
                                                         motion_filter_version=setup.get("motion_filter_version",0), pan_config=config,
-                                                        pan_truth_path=run/"pan-truth.jsonl")
+                                                        pan_truth_path=run/"pan-truth.jsonl",
+                                                        backend=config.get("odometry_backend","desktop-reference"),
+                                                        ros_configuration_id=setup.get("ros_odometry_configuration_id"))
     complete = recorded==expected and all(r["sequence"]==i for i,r in enumerate(rows,1))
     if trial or single_row:
         full_stations = [projection.project(*r["truth_xy_yaw"][:2])[0] for r in rows]
@@ -893,7 +924,7 @@ def evaluate(run, expected, fps, course_name="bend"):
     matched = sum(r["detector_matched"] for r in rows)
     distance = sum(math.dist(a[:2], b[:2]) for a,b in zip(poses, poses[1:]))
     commands = [r["command"] for r in rows]
-    moving = [c["speed_m_s"] > 0 for c in commands]
+    moving = [c["speed_m_per_s"] > 0 for c in commands]
     moving_indices = [i for i, drive in enumerate(moving) if drive]
     policy_states, path_modes, driving_modes = Counter(), Counter(), Counter()
     for r in rows:
@@ -901,13 +932,13 @@ def evaluate(run, expected, fps, course_name="bend"):
         policy_states[p["state"]] += 1
         path_mode = p.get("path_mode", "bilateral_delaunay" if p["state"] == "driving" else "none")
         path_modes[path_mode] += 1
-        if r["command"]["speed_m_s"] > 0:
+        if r["command"]["speed_m_per_s"] > 0:
             driving_modes[path_mode] += 1
     checks = dict(complete=complete,
                   generation=len({r["generation"] for r in rows}) == 1,
                   odometry_inputs=input_check,
                   steering_from_cones=all(validate_decision(r,cruise,adaptive,1/fps,odometry_mode,
-                                                           rows[i-1]["command"]["speed_m_s"] if i else 0.,
+                                                           rows[i-1]["command"]["speed_m_per_s"] if i else 0.,
                                                            policy_sha256=setup.get("policy_sha256"))
                                           for i,r in enumerate(rows)),
                   boundary_history=validate_boundary_history(rows,odometry_mode),
@@ -916,8 +947,8 @@ def evaluate(run, expected, fps, course_name="bend"):
                   detector_delivery=(matched == n),
                   progress=progress >= min(5., .7*(n-1)*cruise/fps),
                   inside_boundary=boundary_margin > 0, cone_clearance=clearance > 0,
-                  speed_bound=all(0 <= c["speed_m_s"] <= cruise+1e-8 for c in commands),
-                  stopped_on_missing_input=all(r["command"]["speed_m_s"]==0 for r in rows
+                  speed_bound=all(0 <= c["speed_m_per_s"] <= cruise+1e-8 for c in commands),
+                  stopped_on_missing_input=all(r["command"]["speed_m_per_s"]==0 for r in rows
                                               if (odometry_mode!="off" and not r["vo"]["valid"]) or not r.get("input_fresh",r["detector_matched"])))
     center_rms = math.sqrt(statistics.mean(v*v for v in offsets))
     if course:
@@ -948,7 +979,7 @@ def evaluate(run, expected, fps, course_name="bend"):
                   trailing_stop_frames=n-1-moving_indices[-1] if moving_indices else n,
                   final_policy_reason=rows[-1]["policy"]["reason"],
                   maximum_steer_deg=max(abs(math.degrees(c["steering_rad"])) for c in commands),
-                  cone_tracking=score_track_ids(rows, cones),
+                  cone_estimation=score_cone_ids(rows, cones),
                   initial_base_pose=poses[0],final_base_pose=poses[-1])
     if single_row:
         report.update(single_row_sweep=sweep, first_departure=sweep["first_departure"])

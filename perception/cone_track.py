@@ -12,7 +12,7 @@ FLANGE_HEIGHT_M = .0013
 WIDTH_M = 1.20
 RADIUS_M = 7.0
 DURATION_S = 8
-SPEED_M_S = .55
+SPEED_M_PER_S = .55
 
 
 @dataclass(frozen=True)
@@ -49,5 +49,5 @@ def route_pose(sequence, fps=30):
     """Return ((base_x, base_y, 0), tangent_yaw) for a 1-based capture."""
     if not isinstance(fps, int) or fps < 1 or not 1 <= sequence <= DURATION_S * fps:
         raise ValueError("capture or fps outside the cone route")
-    angle = ((sequence - 1) / fps) * SPEED_M_S / RADIUS_M
+    angle = ((sequence - 1) / fps) * SPEED_M_PER_S / RADIUS_M
     return (*arc_point(angle), 0.0), angle

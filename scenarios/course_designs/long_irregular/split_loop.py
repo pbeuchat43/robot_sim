@@ -14,14 +14,13 @@ from itertools import product
 import json
 import math
 from pathlib import Path
-import sys
-from types import ModuleType
 
 import numpy as np
 from split_score import (Scene, Decisions, summary, relative_branch, oriented_body_segment,
                          state_change, WIDTH_RANGE)
 
 import closed_loop as drive
+from recorded_schema import decode_record
 
 HERE = Path(__file__).resolve().parent
 BASELINE = HERE/'policy-before-split.py.gz'
@@ -37,13 +36,11 @@ def source_bytes(path):
 
 @lru_cache(maxsize=2)
 def load_policy(path):
-    path=Path(path)
+    path=drive.policy_source(path)
     if path.suffix!='.gz':
         return drive.policy_class(str(path))
-    mod=ModuleType('archived_split_policy')
-    mod.__file__=str(path)
-    sys.modules[mod.__name__]=mod
-    exec(compile(source_bytes(path),str(path),'exec'),mod.__dict__)
+    from archived_policy import load_archived_module
+    mod = load_archived_module(path, "cone_policy.archived_split_policy")
     return mod.Policy
 
 
@@ -54,7 +51,7 @@ def trial(job):
     base=scene.spawn(station,offset)
     initial_pose=[base.x,base.y,base.yaw]
     previous,actuators=base,drive.Actuators()
-    policy=load_policy(source)(speed_m_s=drive.SPEED,adaptive=False,offset_mode=mode)
+    policy=load_policy(source)(speed_m_per_s=drive.SPEED,adaptive=False,offset_mode=mode)
     decisions=Decisions()
     stop_age=travel=0.
     flange=divider_margin=outer_margin=math.inf
@@ -66,9 +63,9 @@ def trial(job):
         observed=drive.observations(scene.cones,base)
         decision=policy.step(drive.ego_delta(previous,base),observed,drive.DT)
         decisions.observe(scene,decision,base,station,frame)
-        old_speed=actuators.speed_m_s
+        old_speed=actuators.speed_m_per_s
         previous=base
-        base,actuators,poses,bounds=drive.advance(base,actuators,decision['speed_m_s'],decision['steering_rad'])
+        base,actuators,poses,bounds=drive.advance(base,actuators,decision['speed_m_per_s'],decision['steering_rad'])
         centers,dirs,dist,bounds=drive.clearance_samples(poses,bounds,scene.cones)
         rear=centers-drive.MID*dirs
         stations,signed,line=scene.branch_samples(centers,dirs)
@@ -113,7 +110,7 @@ def trial(job):
         if station>=FINISH:
             outcome='completed'
             break
-        stop_age=stop_age+drive.DT if decision['state']=='stopped' and max(old_speed,actuators.speed_m_s)<.001 else 0.
+        stop_age=stop_age+drive.DT if decision['state']=='stopped' and max(old_speed,actuators.speed_m_per_s)<.001 else 0.
         if stop_age>=3.-1e-9:
             outcome='stopped'
             break
@@ -199,14 +196,14 @@ def main():
     parser.add_argument('--starts',nargs='+',choices=STARTS,default=tuple(STARTS))
     parser.add_argument('--offsets',nargs='+',type=float,default=OFFSETS,help='metres left of the neutral rear-axle spine')
     parser.add_argument('--modes',nargs='+',choices=('fixed','remembered'),default=('fixed','remembered'))
-    parser.add_argument('--policy-file',type=Path,default=drive.AUTONOMY/'policy.py',help='use policy-before-split.py.gz for baseline')
+    parser.add_argument('--policy-file',type=Path,default=drive.policy_source(),help='use policy-before-split.py.gz for baseline')
     parser.add_argument('--compare-with',type=Path,help='score JSON for the same trials with the previous policy')
     parser.add_argument('--jobs',type=int,default=1)
     parser.add_argument('--output',type=Path)
     args=parser.parse_args()
     if args.jobs<1 or any(not math.isfinite(x) for x in args.offsets):
         parser.error('jobs must be positive and offsets must be finite')
-    source=args.policy_file.resolve()
+    source=drive.policy_source(args.policy_file)
     initial_hash=hashlib.sha256(source_bytes(source)).hexdigest()
     jobs=list(product(args.levels,args.orientations,args.starts,args.offsets,args.modes,[str(source)]))
     if args.jobs==1:
@@ -222,7 +219,7 @@ def main():
     if args.output:
         meta=dict(policy_sha256=initial_hash,runner_sha256=drive.digest(Path(__file__)),
                   scorer_sha256=drive.digest(HERE/'split_score.py'),common_runner_sha256=drive.digest(HERE/'closed_loop.py'),plant_sha256=drive.digest(drive.AUTONOMY/'plant.py'),
-                  survey_sha256=drive.digest(HERE/'surveys.json.gz'),control_hz=1./drive.DT,speed_m_s=drive.SPEED,
+                  survey_sha256=drive.digest(HERE/'surveys.json.gz'),control_hz=1./drive.DT,speed_m_per_s=drive.SPEED,
                   adaptive_speed=False,plant='limited',cone_flange_radius_m=drive.FLANGE,
                   physical_body_m=[2.*drive.HALF_LENGTH,2.*drive.HALF_WIDTH],
                   gate_scoring='Unlabeled, range-ordered exact centers to policy. Offline matching of gate endpoints to surveyed cones at 0.1 mm tolerance.',
@@ -235,7 +232,7 @@ def main():
                   sensing='Ideal motion increment; exact cone centers from x=0.25..4m and ±45 degrees in the body frame. No imagery, rendering, noise, detector or occlusion.')
         output=dict(method=meta,by_branch=totals,trials=rows)
         if args.compare_with:
-            old=json.loads(args.compare_with.read_text())
+            old=decode_record(args.compare_with.read_text())
             for k in ('runner_sha256','scorer_sha256','common_runner_sha256','plant_sha256','survey_sha256'):
                 if meta[k]!=old['method'][k]:
                     raise ValueError(f'Cannot compare runs: {k} changed')

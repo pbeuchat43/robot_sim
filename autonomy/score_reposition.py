@@ -8,6 +8,8 @@ import json
 import math
 from pathlib import Path
 
+from recorded_schema import decode_record
+
 import numpy as np
 from scipy.spatial.transform import Rotation
 
@@ -25,7 +27,7 @@ NS = 1_000_000_000
 def command_outcome(rows, start_ns, release_ns, ready_ns):
     """Handle applied intervals crossing the start, including delayed and reverse requests."""
     def speed(command):
-        return command['speed_m_s']
+        return command['speed_m_per_s']
 
     issued = [r['sequence'] for r in rows if start_ns <= r['command_schedule']['capture_sim_ns'] < release_ns
               and abs(speed(r['command'])) > 1e-9]
@@ -169,7 +171,7 @@ def clearance(rows, fps, mode, survey):
 
 def read_log(path):
     with path.open() as stream:
-        return [json.loads(line) for line in stream]
+        return [decode_record(line) for line in stream]
 
 
 def file_hash(path):
@@ -180,7 +182,7 @@ def file_hash(path):
 def score_reposition(run):
     run = Path(run)
     setup_path, frames_path, truth_path = [run/n for n in ('setup.json','frames.jsonl','handling-truth.jsonl')]
-    setup = json.loads(setup_path.read_text())
+    setup = decode_record(setup_path.read_text())
     pivot = recorded_pan_pivot(run, setup)
     cfg = setup['settings']
     frames, truth = read_log(frames_path), read_log(truth_path)
@@ -212,7 +214,7 @@ def score_reposition(run):
         frames,cfg['odometry'],fps,True,setup.get('imu_profile',{}),cfg['camera_model'],setup.get('motion_filter_version',0),
         pan_config=cfg, pan_truth_path=run/'pan-truth.jsonl')
     invalid = [r['sequence'] for i,r in enumerate(frames) if not validate_decision(
-        r,cfg['speed_m_s'],cfg['adaptive'],1/fps,cfg['odometry'],frames[i-1]['command']['speed_m_s'] if i else 0.,
+        r,cfg['speed_m_per_s'],cfg['adaptive'],1/fps,cfg['odometry'],frames[i-1]['command']['speed_m_per_s'] if i else 0.,
         policy_sha256=setup.get('policy_sha256'))]
     checks['independent_steering'] = not invalid
     report['invalid_decision_sequences'] = invalid
@@ -239,9 +241,9 @@ def score_reposition(run):
     checks['event_clock'] = all(abs(t['start_time_s']-start_ns/NS)<1e-8
                                 and abs(t['release_time_s']-release_ns/NS)<1e-8 for t in truth[start:])
     previous = frames[max(0,start-math.floor(.25*fps)):start]
-    checks['stopped_before_handling'] = (any(r['plant']['speed_m_s']>.05 for r in frames[:start])
+    checks['stopped_before_handling'] = (any(r['plant']['speed_m_per_s']>.05 for r in frames[:start])
         and len(previous)>=max(1,math.floor(.25*fps)-1)
-        and all(abs(r['command']['speed_m_s'])<1e-8 and abs(r['plant']['speed_m_s'])<.02 for r in previous))
+        and all(abs(r['command']['speed_m_per_s'])<1e-8 and abs(r['plant']['speed_m_per_s'])<.02 for r in previous))
     report['previous_stop_reason'] = frames[start-1]['policy']['reason']
     checks['actuator_motion_outside_handling'] = all(
         follows_command(frames[i],frames[i+1],fps,cfg['plant'])
@@ -303,8 +305,8 @@ def score_reposition(run):
     premature = command['issued_during_handling']
     report['premature_command_phases'] = dict(Counter(phases[i-1] for i in premature))
     report['first_premature_command_seconds_before_release'] = (release_ns-stamp(premature[0]-1))/NS if premature else None
-    report['peak_requested_speed_during_handling_m_s'] = max(abs(r['command']['speed_m_s']) for r in frames[start:release])
-    report['peak_realized_actuator_speed_during_handling_m_s'] = max(abs(r['plant']['speed_m_s']) for r in frames[start:release+1])
+    report['peak_requested_speed_during_handling_m_per_s'] = max(abs(r['command']['speed_m_per_s']) for r in frames[start:release])
+    report['peak_realized_actuator_speed_during_handling_m_per_s'] = max(abs(r['plant']['speed_m_per_s']) for r in frames[start:release+1])
     checks['zero_requested_while_handled'] = not command['issued_during_handling']
     checks['zero_applied_while_handled'] = not command['applied_during_handling']
 
@@ -316,7 +318,7 @@ def score_reposition(run):
     speeds, actuated_stations = [], [stations[release]]
     for i in range(release,len(frames)-1):
         for _,end,c in frames[i]['_applied_segments']:
-            speeds.append(c['speed_m_s'])
+            speeds.append(c['speed_m_per_s'])
             actuated_stations.append(stations[i]+end*fps*(stations[i+1]-stations[i]))
     gain = sustained_progress(actuated_stations,speeds,0)
     first_gain = first_drive_progress(actuated_stations,speeds,0)
@@ -339,7 +341,7 @@ def score_reposition(run):
         checks['unsupported_view_persisted'] = (ready is None and len(frames)-release>=fps
             and all(r['input_fresh'] for r in frames[release:]))
         checks['remained_stopped_without_viable_row'] = (
-            all(abs(r['command']['speed_m_s'])<1e-9 and abs(r['plant']['speed_m_s'])<.005 for r in frames[release:])
+            all(abs(r['command']['speed_m_per_s'])<1e-9 and abs(r['plant']['speed_m_per_s'])<.005 for r in frames[release:])
             and command['first_forward_after_release_ns'] is None)
     checks['positive_swept_cone_clearance'] = flange>0
     checks['stayed_on_placed_side'] = marked>0

@@ -49,15 +49,15 @@ class LocalInputs(unittest.TestCase):
                 driver.max_speed.set_value(limit)
                 driver.commands(i)
                 command = json.loads((ipc/'command.json').read_text())
-                self.assertEqual((command['speed_m_s'],command['steering_rad'],command['grip']), (limit,-.45,grip))
+                self.assertEqual((command['speed_m_per_s'],command['steering_rad'],command['grip']), (limit,-.45,grip))
                 self.assertTrue(command['throttle_pressed'])
             driver.keys.add('space')
             driver.commands(i+1)
             command = json.loads((ipc/'command.json').read_text())
-            self.assertEqual((command['speed_m_s'],command['throttle_pressed']), (0.,True))
+            self.assertEqual((command['speed_m_per_s'],command['throttle_pressed']), (0.,True))
             driver.on_blur()
             command = json.loads((ipc/'command.json').read_text())
-            self.assertEqual((command['speed_m_s'],command['steering_rad'],command['grip']), (0.,0.,1.))
+            self.assertEqual((command['speed_m_per_s'],command['steering_rad'],command['grip']), (0.,0.,1.))
             self.assertFalse(driver.keys)
             self.assertFalse(command['throttle_pressed'])
 
@@ -78,7 +78,7 @@ class LocalInputs(unittest.TestCase):
                 driver.max_speed.set_value(limit)
                 driver.commands(stamp)
                 command = json.loads((ipc/'command.json').read_text())
-                self.assertAlmostEqual(command['speed_m_s'],target)
+                self.assertAlmostEqual(command['speed_m_per_s'],target)
 
     def test_keyboard_steers_and_brakes(self):
         self.assertEqual(keyboard_command({'Up','a'},0,0,False), (1,1))

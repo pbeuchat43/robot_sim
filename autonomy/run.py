@@ -16,7 +16,9 @@ import subprocess
 import sys
 import tempfile
 import time
+import uuid
 
+from _installed_policy import package_directory, policy_source
 from courses import SINGLE_ROW_COURSES, get_course, surface_path
 from motion_filter import FILTER_VERSIONS
 from pan_policy import PAN_RULES
@@ -175,17 +177,25 @@ def run(args, folder):
     imu_profile = Path(args.imu_profile).resolve() if args.imu_profile else None
     if args.odometry == "vio":
         sources.append(DEFAULT_PROFILE)
-    settings = dict(vars(args), command_delay_ms=command_delay_ms, cone_layout=cone_layout,
+    backend = getattr(args, "odometry_backend", "desktop-reference")
+    use_ros = args.odometry != "off" and backend == "isaac-ros"
+    generation = str(uuid.uuid4())
+    settings = dict(vars(args), odometry_backend=backend, command_delay_ms=command_delay_ms, cone_layout=cone_layout,
                     camera_model=camera_model, pan_rule=pan_rule, pan_enabled=moving_mount, offset_mode=offset_mode,
                     policy_version=variant, auto_recover=getattr(args, "auto_recover", False))
     info = dict(settings=settings, ros_namespace=ns, ros_domain=int(env["ROS_DOMAIN_ID"]),
                 robot_sim_commit=subprocess.check_output(["git","-C",ROOT,"rev-parse","HEAD"],text=True).strip(),
                 source_sha256={str(f.relative_to(ROOT)):hashlib.sha256(f.read_bytes()).hexdigest() for f in sources},
                 isaac_version=version,engine=json.loads(Path(str(engine)+".json").read_text()))
+    package = package_directory()
+    info["source_sha256"].update({
+        f"cone_policy/{source.name}": hashlib.sha256(source.read_bytes()).hexdigest()
+        for source in package.glob("*.py")
+    })
     info["policy_parameters_sha256"] = hashlib.sha256(PARAMETER_BYTES).hexdigest()
     info["effective_vio_motion"] = vio_motion if args.odometry=="vio" else "disabled"
     info["motion_filter_version"] = FILTER_VERSIONS[vio_motion] if args.odometry=="vio" else 0
-    info["policy_sha256"] = hashlib.sha256(baseline if baseline is not None else (HERE/"policy.py").read_bytes()).hexdigest()
+    info["policy_sha256"] = hashlib.sha256(baseline if baseline is not None else policy_source().read_bytes()).hexdigest()
     info["spawn_base_xy_yaw"] = spawn
     if args.odometry == "vio":
         effective = load_imu_profile(imu_profile, camera_model)
@@ -200,9 +210,22 @@ def run(args, folder):
             overrides = json.loads(imu_profile.read_text()) if imu_profile else {}
             info["imu_parameter_sources"] = {key: ("user_override" if key in overrides else
                 "camera_profile" if native.get(key) is not None else "simulator_default") for key in effective}
+    ros_odometry_argv = []
+    ros_config_id = None
+    if use_ros:
+        from ros_odometry import prepare_ros
+        prefix = Path(args.ros_odometry_prefix).resolve()
+        _, ros_config_id, ros_odometry_argv = prepare_ros(prefix, folder, ns, args.odometry, info.get("imu_profile"))
+        info["ros_odometry_prefix"] = str(prefix)
+        info["ros_odometry_configuration_id"] = ros_config_id
+    info["camera_generation"] = generation
+    info["estimator_backend"] = backend if args.odometry != "off" else "disabled"
     (folder/"setup.json").write_text(json.dumps(info,indent=2)+"\n")
     with (folder/"pins.log").open("w") as log:
-        subprocess.run([ROOT/"setup/verify_sources.py"],stdout=log,check=True)
+        pins = [ROOT/"setup/verify_sources.py"]
+        if getattr(args, "candidate_odometry", False):
+            pins.extend(["--candidate-odometry-report",folder/"odometry-source.json"])
+        subprocess.run(pins,stdout=log,stderr=subprocess.STDOUT,check=True)
     with tempfile.TemporaryDirectory(prefix="slash-drive-") as tmp, ExitStack() as stack:
         sock = Path(tmp)/"stereo.sock"
         def start(name, argv):
@@ -214,11 +237,13 @@ def run(args, folder):
             "-r",f"__ns:={ns}","-r","__node:=detector","-r",f"frames:={ns}/camera/frames",
             "-p",f"engine_path:={engine}","-p",f"model_profile:={profile}","-p","use_sim_time:=false",
             *detector_parameters()])
-        odometry_env = ["bash","-c",'source "$1" && shift && exec "$@"',"bash", HERE/"odometry-env.sh"] if args.odometry != "off" else []
+        ros_odometry = start("ros-odometry",ros_odometry_argv) if use_ros else None
+        odometry_env = ["bash","-c",'source "$1" && shift && exec "$@"',"bash", HERE/"odometry-env.sh"] if args.odometry != "off" and not use_ros else []
         controller = start("controller", [*odometry_env,
             *ros,"python",HERE/"drive.py","--socket",sock,"--namespace",ns,"--run",folder,"--frames",str(args.frames),
-            "--speed-m-s",str(args.speed_m_s), "--adaptive" if args.adaptive else "--no-adaptive",
-            "--odometry", args.odometry, "--camera-model", camera_model, "--offset-mode", offset_mode,
+            "--speed-m-per-s",str(args.speed_m_per_s), "--adaptive" if args.adaptive else "--no-adaptive",
+            "--odometry", args.odometry, "--odometry-backend", backend, "--camera-generation", generation,
+            *(["--ros-configuration-id",ros_config_id] if use_ros else []), "--camera-model", camera_model, "--offset-mode", offset_mode,
             "--policy-version", variant, "--vio-motion",vio_motion,
             "--pan-rule",pan_rule,"--command-delay-ms",str(command_delay_ms),
             *([] if getattr(args, "auto_recover", False) else ["--no-auto-recover"]),
@@ -232,12 +257,14 @@ def run(args, folder):
             if time.monotonic() > deadline:
                 raise TimeoutError(f"run timed out waiting for {label}")
         while not sock.exists():
+            if ros_odometry:
+                check(ros_odometry,"ros-odometry")
             check(detector,"detector")
             check(controller,"controller")
             time.sleep(.1)
         renderer = start("renderer", [isaac/"python.sh",HERE/"render_drive.py","--socket",sock,"--course",args.course,"--cone-layout",cone_layout,
             *(["--mirror-course"] if getattr(args,"mirror_course",False) else []),
-            "--plant",args.plant, "--camera-model",camera_model, "--command-delay-ms",str(command_delay_ms), *renderer_handling,
+            "--plant",args.plant, "--camera-generation",generation, "--camera-model",camera_model, "--command-delay-ms",str(command_delay_ms), *renderer_handling,
             *(["--pan-enabled", "--pan-truth", folder/"pan-truth.jsonl"] if moving_mount else []),
             *(["--imu"] if args.odometry == "vio" else []),
             *(["--imu-profile",imu_profile] if imu_profile else []),
@@ -245,6 +272,8 @@ def run(args, folder):
             "--initial-y-m",str(spawn[1]),"--initial-yaw-rad",str(spawn[2]),
             "--scene-output",folder/"drive.usda"])
         while renderer.poll() is None or controller.poll() is None:
+            if ros_odometry:
+                check(ros_odometry,"ros-odometry")
             check(detector,"detector")
             check(renderer,"renderer",completed=True)
             check(controller,"controller",completed=True)
@@ -254,20 +283,20 @@ def run(args, folder):
     return evaluate(folder, args.frames, args.fps, args.course)
 
 
-def default_frames(course, fps, speed_m_s, adaptive, plant):
+def default_frames(course, fps, speed_m_per_s, adaptive, plant):
     if course == "bend":
         # Allow travel to the 5 m scoring point plus start-up and acceleration time.
-        return math.ceil((5.0 / speed_m_s + 2.5) * fps)
+        return math.ceil((5.0 / speed_m_per_s + 2.5) * fps)
     if course in SHUTTLE:
         distance = fixtures.shuttle_stations()[1][-1]
     elif course in DESIGN_COURSES:
         distance = course_archive(course)["geometry"]["rows"][0]["station_m"][-1]
     else:
         distance = get_course(course).length_m
-    budget_speed = min(speed_m_s, 1.0) if adaptive else speed_m_s
+    budget_speed = min(speed_m_per_s, 1.0) if adaptive else speed_m_per_s
     duration = (1.1 * distance + 1.) / budget_speed
     if plant == "limited":
-        duration += speed_m_s / PARAMS.vehicle.accel_m_s2 + 3
+        duration += speed_m_per_s / PARAMS.vehicle.accel_m_per_s2 + 3
     return math.ceil(duration * fps) + 1
 
 
@@ -295,7 +324,7 @@ def main():
     p.add_argument("--fps", type=int, default=PARAMS.modes.fps, help="simulation/control steps per second")
     p.add_argument("--command-delay-ms", type=float, default=PARAMS.modes.command_delay_ms,
                    help="fixed capture-to-command delay in simulated milliseconds (default zero)")
-    p.add_argument("--speed-m-s", type=float, default=PARAMS.modes.cruise_speed_m_s, help="nominal cruise speed in m/s, capped for short targets and tight turns in both modes")
+    p.add_argument("--speed-m-per-s", type=float, default=PARAMS.modes.cruise_speed_m_per_s, help="nominal cruise speed in m/s, capped for short targets and tight turns in both modes")
     p.add_argument("--adaptive", action=argparse.BooleanOptionalAction, default=PARAMS.modes.adaptive, help="adapt speed and pursuit lookahead to the observed path")
     p.add_argument("--auto-recover", action=argparse.BooleanOptionalAction, default=PARAMS.modes.auto_recover, help="enable experimental camera/IMU recovery after external repositioning")
     p.add_argument("--handling-event", choices=("slide", "lift"), help="move the stopped simulator vehicle during a scored recovery trial")
@@ -308,6 +337,12 @@ def main():
     p.add_argument("--camera-model", choices=CAMERA_MODELS, default=PARAMS.modes.camera_model)
     p.add_argument("--odometry", choices=("vo", "vio", "off"), default=PARAMS.modes.odometry,
                    help="stereo vision, stereo visual-inertial, or no ego-motion estimate")
+    p.add_argument("--odometry-backend", choices=("desktop-reference","isaac-ros"), default="desktop-reference",
+                   help="estimator implementation used for VO or VIO")
+    p.add_argument("--candidate-odometry", action="store_true",
+                   help="qualify a visual_odometry development checkout and record its source fingerprint")
+    p.add_argument("--ros-odometry-prefix", default=str(ROOT/".local/odometry/ros"),
+                   help="installed instrumented Isaac ROS estimator prefix")
     p.add_argument("--vio-motion", choices=FILTER_VERSIONS, help="VIO motion input: screened adds the direction check and masks the next capture after each native gravity initialization, screened-legacy uses the previous screen, raw bypasses screening")
     p.add_argument("--imu-profile", help="camera IMU profile JSON, used with --odometry vio")
     p.add_argument("--plant", choices=("ideal","limited"), default=PARAMS.modes.plant, help="select instantaneous or grip- and actuator-limited bicycle")
@@ -328,8 +363,8 @@ def main():
         args.vio_motion = effective_vio_motion(args)
     if args.imu_profile and args.odometry != "vio":
         p.error("--imu-profile requires --odometry vio")
-    if not 0 < args.speed_m_s <= PARAMS.vehicle.max_command_speed_m_s:
-        p.error(f"speed must be positive and at most {PARAMS.vehicle.max_command_speed_m_s:g} m/s")
+    if not 0 < args.speed_m_per_s <= PARAMS.vehicle.max_command_speed_m_per_s:
+        p.error(f"speed must be positive and at most {PARAMS.vehicle.max_command_speed_m_per_s:g} m/s")
     if args.initial_y_m is None:
         args.initial_y_m = .14 if args.course == "bend" else 0.
     if args.offset_mode is None:
@@ -342,7 +377,7 @@ def main():
     except ValueError as exc:
         p.error(str(exc))
     if args.frames is None:
-        args.frames = default_frames(args.course, args.fps, args.speed_m_s, args.adaptive, args.plant)
+        args.frames = default_frames(args.course, args.fps, args.speed_m_per_s, args.adaptive, args.plant)
     if args.timeout is None:
         # Allow a minute to start Isaac and 80 ms per rendered stereo frame on long laps.
         args.timeout = max(240, 60 + math.ceil(.08 * args.frames))

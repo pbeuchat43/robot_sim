@@ -16,7 +16,7 @@ def settings(course, camera):
     plant = "ideal" if bend else "limited"
     fps = 30
     return argparse.Namespace(
-        course=course, camera_model=camera, fps=fps, speed_m_s=speed, adaptive=not bend,
+        course=course, camera_model=camera, fps=fps, speed_m_per_s=speed, adaptive=not bend,
         odometry="vio", imu_profile=None, plant=plant, initial_y_m=0.14 if bend else 0.0,
         initial_yaw_deg=0.0, timeout=480, record_camera=False,
         frames=375 if bend else default_frames(course, fps, speed, True, plant),

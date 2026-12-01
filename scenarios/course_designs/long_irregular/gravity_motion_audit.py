@@ -15,6 +15,8 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / 'autonomy'))
+from recorded_schema import decode_record
+from _installed_policy import package_directory
 from motion_filter import MotionFilter, rear_signed_speed
 
 MANIFESTS = ('unified-native-intermediate.json', 'unified-native-results.json')
@@ -100,22 +102,22 @@ def read_run(job):
     last_speed = 0.
     gravity = None
     last_pose = None
-    last_command = dict(speed_m_s=0., steering_rad=0.)
+    last_command = dict(speed_m_per_s=0., steering_rad=0.)
     max_replay_error = 0.
     settings = entry['settings']
-    if (settings['fps'],settings['speed_m_s'],settings['adaptive'],settings['plant']) != (30,1.,False,'limited'):
+    if (settings['fps'],settings['speed_m_per_s'],settings['adaptive'],settings['plant']) != (30,1.,False,'limited'):
         raise ValueError('Unexpected speed, frame rate or plant for the physical envelope')
     fps = settings['fps']
     screen_verified = entry.get('screen_verified',True)
     for line in logfile.open():
-        row = json.loads(line)
+        row = decode_record(line)
         n, raw, logged = row['sequence'], row['vo'], row.get('motion_used',{})
-        if abs(row['command']['steering_rad']) > .45+1e-8 or not 0. <= row['command']['speed_m_s'] <= 1.:
+        if abs(row['command']['steering_rad']) > .45+1e-8 or not 0. <= row['command']['speed_m_per_s'] <= 1.:
             raise ValueError('A logged command exceeded the scored forward-motion envelope')
         if not filters:
             filters['screened'] = MotionFilter(1/fps, row['imu_calibration'])
             filters.update({m:copy(filters['screened']) for m in MARKER_FREE})
-        if gravity is None and raw['gravity_rig_m_s2'] is not None:
+        if gravity is None and raw['gravity_rig_m_per_s2'] is not None:
             gravity = n
             filters.update({m:copy(filters['screened']) for m in MODES[2:] if m not in MARKER_FREE})
         offset = None if gravity is None else n-gravity
@@ -148,7 +150,7 @@ def read_run(job):
             maneuver_groups=[]
             if abs(truth[2])*fps > .25:
                 maneuver_groups.append('turn')
-            if (row['plant']['speed_m_s']-last_speed)*fps < -.5:
+            if (row['plant']['speed_m_per_s']-last_speed)*fps < -.5:
                 maneuver_groups.append('braking')
             if math.hypot(*truth[:2]) < .001:
                 maneuver_groups.append('under_1mm_true_travel')
@@ -203,7 +205,7 @@ def read_run(job):
             if offset in WINDOW:
                 record.append(dict(offset=offset,truth=truth,steps={m:v[1] for m,v in steps.items()},evidence=evidence))
         last_command, last_pose = row['command'], row['truth_xy_yaw']
-        last_speed = row['plant']['speed_m_s']
+        last_speed = row['plant']['speed_m_per_s']
     totals={}
     for mode, values in steady.items():
         array = np.asarray(values)
@@ -295,16 +297,16 @@ def main():
     args=parser.parse_args()
     jobs=[]
     for name in MANIFESTS:
-        manifest=json.loads((HERE/name).read_text())
+        manifest=decode_record((HERE/name).read_text())
         jobs.extend((name,entry) for entry in manifest['new_split']+manifest['new_courses_and_s_controls'])
     if len({r['run'] for _,r in jobs})!=38:
         raise ValueError('Expected 38 distinct primary recordings')
     history_name='split-stereo-imu-results.json'
-    history=json.loads((HERE/history_name).read_bytes())
+    history=decode_record((HERE/history_name).read_bytes())
     for group in ('final_trials','diagnostic_serial_repeats'):
         for key, entry in history[group].items():
             folder=ROOT/entry['run']
-            settings=json.loads((folder/'setup.json').read_bytes())['settings']
+            settings=decode_record((folder/'setup.json').read_bytes())['settings']
             jobs.append((group,dict(case=key,run=entry['run'],log_sha256=entry['raw_capture_log_sha256'],
                                    settings=settings,screen_verified=False)))
     with ProcessPoolExecutor(max_workers=args.jobs) as pool:
@@ -335,7 +337,7 @@ def main():
         limitations='These two cohorts revisit the same courses; the observations are not independent field drives. Commands and pose trajectories stay fixed. Changed commands, native gravity timing, camera-frame repeats, independent wheel odometry and behavior after an actual latched stop are not measured by this replay. All true rear travel was forward or within 1 mm of zero. Actual reverse, wheel slip and uncommanded external motion are untested. Cone matching uses the command prior and same gyro, so the two translations are corroborating estimates with shared inputs. Weak visual evidence may agree with a bad native step. A later confirmation frame without support could still cause a stop after an optional rejection. The 2 cm innovation threshold is exploratory.',
         true_signed_rear_intervals={key:dict(sum((r['signed_truth'] for r in group),Counter()))
                                     for key,group in [('primary_38',primary),('historical_16',history)]},
-        code_sha256=digest(Path(__file__)),filter_sha256=digest(ROOT/'autonomy/motion_filter.py'),
+        code_sha256=digest(Path(__file__)),filter_sha256=digest(package_directory()/'motion_filter.py'),
         manifests={name:digest(HERE/name) for name in (*MANIFESTS,history_name)},summary={m:summary(primary,m) for m in MODES},
         historical_validation={m:summary(history,m) for m in MODES},recordings=details)
     args.output.write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')

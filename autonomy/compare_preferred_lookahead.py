@@ -9,6 +9,8 @@ import math
 from pathlib import Path
 import tomllib
 
+from recorded_schema import current_profile_bytes
+
 import numpy as np
 
 from compare_camera_preview import lines, read, route_score
@@ -76,22 +78,22 @@ def scope_and_goal(record, cfg, rows, v):
         second_checks = {}
         if first:
             i = first['sequence']-1
-            _, detail = course_progress(course,rows[i:],stations[i:],cfg['speed_m_s'])
+            _, detail = course_progress(course,rows[i:],stations[i:],cfg['speed_m_per_s'])
             second = detail['lap_crossing']
             end = second['sequence'] if second else len(rows)
-            second_checks, _ = course_progress(course,rows[i:end],stations[i:end],cfg['speed_m_s'])
+            second_checks, _ = course_progress(course,rows[i:end],stations[i:end],cfg['speed_m_per_s'])
         n = second['sequence'] if second else len(rows)
         seconds = second['simulation_time_s'] if second else None
         replay = dict(checks=dict(v['checks']), course_completion={'lap_crossing':second}, trailing_stop_frames=0)
-        score_speed_trial(replay, rows[:n], len(rows), cfg['fps'], course, projection, cfg['speed_m_s'], cfg['adaptive'])
+        score_speed_trial(replay, rows[:n], len(rows), cfg['fps'], course, projection, cfg['speed_m_per_s'], cfg['adaptive'])
         trial = replay['speed_trial']
         metric = dict(goal_reached=bool(second),progress_m=trial['rear_axle_travel_m'],
             minimum_swept_row_margin_m=trial['certified_lane_margin_m'],
             minimum_swept_cone_flange_margin_m=trial['certified_cone_clearance_m'],
             course_detail=dict(lap_length_m=course.length_m,first_lap=first,second_lap=second,second_lap_checks=second_checks,
-                    peak_speed_m_s=trial['peak_speed_m_s'],first_departure=trial['first_departure'],
+                    peak_speed_m_per_s=trial['peak_speed_m_per_s'],first_departure=trial['first_departure'],
                     first_flange_contact=trial['first_cone_contact'],first_lane_departure=trial['first_boundary_exit'],
-                    peak_applied_lateral_accel_m_s2=trial['peak_lateral_accel_m_s2'],
+                    peak_applied_lateral_accel_m_per_s2=trial['peak_lateral_accel_m_per_s2'],
                     lane_boundary='Certified continuous margin to the surveyed nominal lane for the standard circuit.'))
     elif case in ('s-gap3-approach','s-gap3-extended'):
         survey = course_archive(cfg['course'],cfg['cone_layout'])
@@ -171,9 +173,9 @@ def percentiles(values):
 
 def control_metrics(rows):
     policy = [r['policy'] for r in rows]
-    v = np.array([r['command']['speed_m_s'] for r in rows])
+    v = np.array([r['command']['speed_m_per_s'] for r in rows])
     moving = v>0.
-    physical = np.array([r['plant']['speed_m_s'] for r in rows])
+    physical = np.array([r['plant']['speed_m_per_s'] for r in rows])
     steer = np.degrees([r['command']['steering_rad'] for r in rows])
     nominal = np.array([p['preferred_lookahead_m'] for p,d in zip(policy,moving) if d])
     actual = np.array([p['lookahead_m'] for p,d in zip(policy,moving) if d])
@@ -188,8 +190,8 @@ def control_metrics(rows):
         if not halts or moving[i-1]:
             halts.append(dict(first_sequence=rows[i]['sequence'], reason=policy[i]['reason'], captures=0,
                               fresh_input=rows[i]['input_fresh'], motion_source=rows[i]['motion_used']['source'],
-                              motion_valid=rows[i]['motion_used']['valid'], observed_cones=policy[i]['accepted_observations'],
-                              candidate_gates=policy[i]['candidate_gates'], candidate_paths=policy[i]['candidate_paths']))
+                              motion_valid=rows[i]['motion_used']['valid'], observed_cones=policy[i]['accepted_observation_count'],
+                              candidate_gate_count=policy[i]['candidate_gate_count'], best_path_update_count=policy[i]['best_path_update_count']))
         halts[-1]['captures'] += 1
     distance = sum(math.dist(a['truth_xy_yaw'][:2],b['truth_xy_yaw'][:2]) for a,b in zip(rows,rows[1:]))
     raw_steps = np.diff(steer)
@@ -202,10 +204,10 @@ def control_metrics(rows):
     obsolete_lateral = [p for p in supported if p['path_mode']=='single_boundary' and abs(p['target'][1]) > .54*p['lookahead_m']]
     adaptive_binding = Counter()
     for p in supported:
-        if not p['adaptive'] or p['speed_m_s'] >= min(p['lookahead_speed_limit_m_s'],p['target_speed_limit_m_s'])-1e-6:
+        if not p['adaptive'] or p['speed_m_per_s'] >= min(p['lookahead_speed_limit_m_per_s'],p['target_speed_limit_m_per_s'])-1e-6:
             continue
-        for field in ('curve_speed_limit_m_s','horizon_speed_limit_m_s','accel_speed_limit_m_s'):
-            if math.isclose(p[field],p['speed_m_s'],abs_tol=1e-8):
+        for field in ('curve_speed_limit_m_per_s','horizon_speed_limit_m_per_s','accel_speed_limit_m_per_s'):
+            if math.isclose(p[field],p['speed_m_per_s'],abs_tol=1e-8):
                 adaptive_binding[field]+=1
     source = Counter(r['motion_used']['source'] for r in rows)
     policy_ms=[(r['timing']['policy_end_ns']-r['timing']['policy_start_ns'])/1e6 for r in rows]
@@ -213,19 +215,19 @@ def control_metrics(rows):
         short_target_by_path_mode=dict(Counter(p['path_mode'] for p,s in zip(supported,short) if s)),
         above_previous_one_row_lateral_fraction_frames=len(obsolete_lateral),
         preferred_m=percentiles(nominal), actual_m=percentiles(actual), short_target_m=percentiles(actual[short]),
-        commanded_speed_driving_m_s=percentiles(v[moving]), commanded_speed_on_short_targets_m_s=percentiles(v[moving][short]),
-        shared_radius_cap_binding_frames=int(sum(s and math.isclose(p['lookahead_speed_limit_m_s'],p['speed_m_s'],abs_tol=1e-8)
+        commanded_speed_driving_m_per_s=percentiles(v[moving]), commanded_speed_on_short_targets_m_per_s=percentiles(v[moving][short]),
+        shared_radius_cap_binding_frames=int(sum(s and math.isclose(p['lookahead_speed_limit_m_per_s'],p['speed_m_per_s'],abs_tol=1e-8)
             for p,s in zip(supported,short))),
         adaptive_bound_at_speeds_below_shared_caps=dict(adaptive_binding),
-        shared_target_curvature_cap_binding_frames=sum(p['target_speed_limit_m_s']<p['cruise_speed_m_s']-1e-6 and
-            math.isclose(p['target_speed_limit_m_s'],p['speed_m_s'],abs_tol=1e-8) for p in supported),
-        policy_compute_ms=percentiles(policy_ms), course_distance_travelled_m=distance, mean_applied_speed_m_s=float(np.mean(physical)),
+        shared_target_curvature_cap_binding_frames=sum(p['target_speed_limit_m_per_s']<p['cruise_speed_m_per_s']-1e-6 and
+            math.isclose(p['target_speed_limit_m_per_s'],p['speed_m_per_s'],abs_tol=1e-8) for p in supported),
+        policy_compute_ms=percentiles(policy_ms), course_distance_travelled_m=distance, mean_applied_speed_m_per_s=float(np.mean(physical)),
         positive_commands_by_path_mode=dict(Counter(p['path_mode'] for p,d in zip(policy,moving) if d)),
         stopped_after_driving=halts, stop_frames_after_driving=sum(h['captures'] for h in halts),
         invalid_motion_after_initial=sum(not r['motion_used']['valid'] for r in rows[1:]), motion_sources=dict(source),
         steering_step_driving_deg=percentiles(steps), steering_changes_ge_1deg_reversing_next_frame=int(reverse.sum()),
         steering_step_sum_deg_per_m=(float(steps.sum()/distance) if distance else None),
-        peak_abs_applied_lateral_acceleration_m_s2=max(abs(r['plant']['lateral_accel_m_s2']) for r in rows))
+        peak_abs_applied_lateral_acceleration_m_per_s2=max(abs(r['plant']['lateral_accel_m_per_s2']) for r in rows))
 
 
 def analyze(record):
@@ -233,10 +235,10 @@ def analyze(record):
     cfg_doc = read(folder/'setup.json')
     cfg = cfg_doc['settings']
     v = read(folder/'verification.json')
-    profile = tomllib.loads(recorded_parameter_file(folder,cfg_doc).read_text())
+    profile = tomllib.loads(current_profile_bytes(recorded_parameter_file(folder,cfg_doc).read_bytes()).decode())
     case = record['case']
     if (arguments(case,record['mode'])!=record['arguments'] or cfg['adaptive']!=(record['mode']=='adaptive')
-        or (cfg['speed_m_s'],cfg['fps'],cfg['pan_rule'],cfg['camera_model'],cfg['plant'],cfg['odometry'],cfg['vio_motion'])
+        or (cfg['speed_m_per_s'],cfg['fps'],cfg['pan_rule'],cfg['camera_model'],cfg['plant'],cfg['odometry'],cfg['vio_motion'])
            != (2. if case=='circuit-2mps' else 1.,30,'pursuit-preview','d455','limited','vio','screened') or profile['pan']['pursuit_preview_radius_m']!=1.
         or profile['pursuit']['lookahead_m']!=1. or record['course']!=cfg['course']):
         raise ValueError(f'{folder}: run conflicts with study settings')
@@ -248,7 +250,7 @@ def analyze(record):
     if len(rows)!=cfg['frames'] or not all(r['sequence']==i for i,r in enumerate(rows,1)):
         raise ValueError(f'{folder}: incomplete recording')
     metric,n,trace,layout = scope_and_goal(record,cfg,rows,v)
-    metric.update(case=case,cruise_m_s=cfg['speed_m_s'],mode=record['mode'],repeat=record['repeat'],course=cfg['course'],run=record['run'],
+    metric.update(case=case,cruise_m_per_s=cfg['speed_m_per_s'],mode=record['mode'],repeat=record['repeat'],course=cfg['course'],run=record['run'],
         total_frames=len(rows), fresh_frames=sum(r['input_fresh'] for r in rows),
         invalid_motion_after_initial_full_recording=sum(not r['motion_used']['valid'] for r in rows[1:]),
         plant_steer_verification=all(v['checks'][k] for k in v['checks'] if k in
@@ -260,7 +262,7 @@ def analyze(record):
         side, = {c.side for c in get_course(case).cones}
         metric['true_side']=side
         metric['false_bilateral_drive_frames']=metric['controls']['positive_commands_by_path_mode'].get('bilateral_delaunay',0)
-        metric['wrong_single_side_drive_frames']=sum(r['command']['speed_m_s']>0 and r['policy']['path_mode']=='single_boundary' and
+        metric['wrong_single_side_drive_frames']=sum(r['command']['speed_m_per_s']>0 and r['policy']['path_mode']=='single_boundary' and
             r['policy']['boundary_side']!=side for r in rows[:n])
     measured_intersection = metric['course_detail'].get('sampled_row_intersection', v.get('sampled_row_intersection'))
     metric['sampled_row_intersection'] = False if metric['minimum_swept_row_margin_m']>0. else measured_intersection
@@ -268,7 +270,7 @@ def analyze(record):
         metric['study_role']='short_gap_pilot'
     elif record['repeat']>1:
         metric['study_role']='independent_repeat'
-    elif cfg['speed_m_s']==2.:
+    elif cfg['speed_m_per_s']==2.:
         metric['study_role']='higher_speed_circuit'
     else:
         metric['study_role']='primary_1mps'
@@ -282,8 +284,8 @@ def analyze(record):
     if case=='circuit-2mps':
         interval=1/cfg['fps']
         invalid=[r['sequence'] for i,r in enumerate(rows[:n]) if not validate_decision(
-            r,cfg['speed_m_s'],cfg['adaptive'],interval,cfg['odometry'],
-            rows[i-1]['command']['speed_m_s'] if i else 0.,policy_sha256=cfg_doc['policy_sha256'])]
+            r,cfg['speed_m_per_s'],cfg['adaptive'],interval,cfg['odometry'],
+            rows[i-1]['command']['speed_m_per_s'] if i else 0.,policy_sha256=cfg_doc['policy_sha256'])]
         metric['course_detail']['invalid_decision_sequences_through_goal']=invalid
         metric['course_detail']['boundary_history_through_goal']=validate_boundary_history(rows[:n],cfg['odometry'])
         strict=(strict and not invalid and metric['course_detail']['boundary_history_through_goal']
@@ -301,7 +303,7 @@ def plots(runs, traces, previous, dest):
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
     from matplotlib.lines import Line2D
-    pair = [r for r in runs if r['repeat']==1 and r['cruise_m_s']==1. and r['case']!='s-gap3-approach']
+    pair = [r for r in runs if r['repeat']==1 and r['cruise_m_per_s']==1. and r['case']!='s-gap3-approach']
     cases = [k for k in CASES if any(r['case']==k for r in pair)]
     fig,(ax,bx)=plt.subplots(1,2,figsize=(11.4,1.75+.41*len(cases)),sharey=True)
     fig.subplots_adjust(left=.20,right=.98,top=.81,bottom=.15,wspace=.12)
@@ -368,9 +370,9 @@ def plots(runs, traces, previous, dest):
                 ax.scatter(*trace[-1],s=55,marker='X',c=colors[mode],zorder=6)
             rows=lines(ROOT/record['run']/'frames.jsonl')[:record['control_exposures']]
             t=np.array([r['simulation_time_s'] for r in rows])
-            speed=np.array([r['plant']['speed_m_s'] for r in rows])
+            speed=np.array([r['plant']['speed_m_per_s'] for r in rows])
             bx.plot(t,speed,c=colors[mode],lw=1.8,ls='-' if mode=='fixed' else '--')
-            short=np.array([r['command']['speed_m_s']>0 and r['policy']['lookahead_m']<r['policy']['preferred_lookahead_m']-1e-6 for r in rows])
+            short=np.array([r['command']['speed_m_per_s']>0 and r['policy']['lookahead_m']<r['policy']['preferred_lookahead_m']-1e-6 for r in rows])
             bx.scatter(t[short],speed[short],s=6,color=colors[mode],alpha=.65)
         ax.set(xlim=(-.3,center+1.8), ylim=(-1.95,1.95), aspect='equal', adjustable='box')
         ax.set_title(NAMES[end],loc='left',weight='bold')
@@ -409,7 +411,7 @@ def plot_circuit(runs, dest):
         if not r['goal_reached']:
             route.scatter(*rear[-1], marker='X', s=58, color=color, zorder=4)
         t = np.array([row['simulation_time_s'] for row in scope])
-        meters_per_second = np.array([row['plant']['speed_m_s'] for row in scope])
+        meters_per_second = np.array([row['plant']['speed_m_per_s'] for row in scope])
         speed.plot(t,meters_per_second,color=color,ls=style,lw=1.5,label=mode.capitalize())
         for crossing in [r['course_detail']['first_lap'], r['course_detail']['second_lap']]:
             if crossing:
@@ -489,7 +491,7 @@ def main():
             or new['effective_imu_profile_sha256']!=prev['effective_imu_profile_sha256'] or new['isaac_version']!=prev['isaac_version']):
             raise ValueError(f'Historical reference has different physical conditions for {o["case"]}')
         prior.append({k:o[k] for k in ('case','course','run','clear_completion','study_pass','goal_reached','minimum_swept_row_margin_m','minimum_swept_cone_flange_margin_m','course_detail')})
-    data=dict(protocol={'modes':MODES,'camera_preview_radius_m':1.,'primary_cruise_m_s':1.,'circuit_sensitivity_cruise_m_s':2.,'fps':30,'fixed_preference_m':1.,
+    data=dict(protocol={'modes':MODES,'camera_preview_radius_m':1.,'primary_cruise_m_per_s':1.,'circuit_sensitivity_cruise_m_per_s':2.,'fps':30,'fixed_preference_m':1.,
             'statistics_window':'From spawn through first goal crossing or final capture; zero commands after first motion count as stops. Swept clearances follow the native course-specific scoring windows.',
             'steering_step':'Absolute commanded steering difference on consecutive positive-command exposures. Reversal count requires two opposite changes each at least one degree.'},
             historical_fixed=prior,summary=summarize(runs),runs=runs)

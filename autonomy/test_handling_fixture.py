@@ -125,10 +125,10 @@ class HandlingFixtureTests(unittest.TestCase):
         self.assertEqual([p["timestamp_ns"] for p in samples], list(range(reference+5_000_000, reference+100_000_001,5_000_000)))
         self.assertEqual(samples[-2]["accel_timestamp_ns"], reference+90_000_000)
         self.assertEqual(samples[-1]["accel_timestamp_ns"], reference+100_000_000)
-        self.assertLess(math.dist(body(samples[-1]["angular_velocity_rad_s"]),(.3,0.,0.)),1e-7)
+        self.assertLess(math.dist(body(samples[-1]["angular_velocity_rad_per_s"]),(.3,0.,0.)),1e-7)
         # The body-to-sensor lever contributes centripetal acceleration.
         r = .3*.095
-        g = s.config["gravity_m_s2"]+2.
+        g = s.config["gravity_m_per_s2"]+2.
         offset = [row[3] for row in s.calibration["base_from_imu"][:3]]
         expected = (0., math.sin(r)*g-.3**2*offset[1],math.cos(r)*g-.3**2*offset[2])
-        self.assertLess(math.dist(body(samples[-1]["specific_force_m_s2"]),expected),1e-5)
+        self.assertLess(math.dist(body(samples[-1]["specific_force_m_per_s2"]),expected),1e-5)

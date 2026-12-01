@@ -13,6 +13,8 @@ import sys
 import textwrap
 from unittest.mock import patch
 
+from recorded_schema import current_profile_bytes, decode_record
+
 import numpy as np
 
 import policy
@@ -26,13 +28,13 @@ POLICY_SHA256 = hashlib.sha256(Path(policy.__file__).read_bytes()).hexdigest()
 
 
 def compare(observed, expected):
-    categorical = ("path_mode", "reason", "boundary_track_ids", "state")
-    actual_edges = [sorted(edge) for edge in observed["gate_track_ids"]]
-    expected_edges = [sorted(edge) for edge in expected["gate_track_ids"]]
+    categorical = ("path_mode", "reason", "boundary_cone_ids", "state")
+    actual_edges = [sorted(edge) for edge in observed["gate_cone_ids"]]
+    expected_edges = [sorted(edge) for edge in expected["gate_cone_ids"]]
     return (all(observed.get(k) == expected.get(k) for k in categorical)
             and actual_edges == expected_edges
             and np.allclose(observed["path"], expected["path"], atol=1e-8, rtol=0)
-            and all(abs(observed[k] - expected[k]) <= 1e-8 for k in ("speed_m_s", "steering_rad")))
+            and all(abs(observed[k] - expected[k]) <= 1e-8 for k in ("speed_m_per_s", "steering_rad")))
 
 
 def probe(planner, args):
@@ -62,9 +64,9 @@ def probe(planner, args):
             return trace
         return None
 
-    def observe(saved, d, dt, speed, measurements, tracks, lookahead, sweep_distance):
+    def observe(saved, d, dt, speed, measurements, cone_estimates, lookahead, sweep_distance):
         prior = {i: policy.rotation(-d[2]) @ (xy-d[:2]) for i, xy in saved.anchors.items()}
-        current = {t.id:t for t in tracks}
+        current = {t.cone_id:t for t in cone_estimates}
         ids = sorted(prior.keys() & current.keys() & measurements.keys())
         result.update(previous_path_mode=saved.mode, anchor_ids=sorted(prior), matched_ids=ids,
                       matched_sides=sorted({saved.sides[i] for i in ids}),
@@ -73,13 +75,13 @@ def probe(planner, args):
         previous_trace = sys.gettrace()
         sys.settrace(trace)
         try:
-            return follow(saved, d, dt, speed, measurements, tracks, lookahead, sweep_distance)
+            return follow(saved, d, dt, speed, measurements, cone_estimates, lookahead, sweep_distance)
         finally:
             sys.settrace(previous_trace)
 
     with patch.object(policy.SupportedPath, "follow", observe):
         decision = planner.step(**args)
-    result.update(action=decision["path_mode"], speed_m_s=decision["speed_m_s"], steering_rad=decision["steering_rad"])
+    result.update(action=decision["path_mode"], speed_m_per_s=decision["speed_m_per_s"], steering_rad=decision["steering_rad"])
     return decision, result
 
 
@@ -90,14 +92,14 @@ def one_command_then_brake(row, command, cfg, course_fixture):
     state = row["plant"].copy()
     bounds = []
     for i in range(5 * fps):
-        wanted = command if i == 0 else dict(speed_m_s=0., steering_rad=0.)
+        wanted = command if i == 0 else dict(speed_m_per_s=0., steering_rad=0.)
         sample = dict(truth_xy_yaw=poses[-1], plant=state, command=wanted)
         for _, pose, speed, steer, ds, curvature in replay_steps(sample, fps, cfg["plant"]):
             poses.append(pose)
             bounds.append(.5 * abs(ds) * (1 + geometry.BODY_RADIUS * abs(curvature)))
         if speed == 0.:
             break
-        state = dict(speed_m_s=speed, steering_rad=steer)
+        state = dict(speed_m_per_s=speed, steering_rad=steer)
     else:
         raise ValueError("Single-command probe failed to come to rest")
     poses = np.array(poses)
@@ -106,21 +108,21 @@ def one_command_then_brake(row, command, cfg, course_fixture):
 
 def evaluate(record):
     run = ROOT / record["run"]
-    settings = json.loads((run / "setup.json").read_text())["settings"]
+    settings = decode_record((run / "setup.json").read_text())["settings"]
     saved_profile = (run / "policy_parameters.toml").read_bytes()
     if (settings["vio_motion"] != "screened" or settings["auto_recover"] or settings["command_delay_ms"]
-            or settings["plant"] != "limited" or saved_profile != PARAMETER_BYTES):
+            or settings["plant"] != "limited" or current_profile_bytes(saved_profile) != PARAMETER_BYTES):
         raise ValueError(f"Unexpected controls or profile in {run}")
     points = {x["first_sequence"]: x["captures"] for x in record["controls"]["stopped_after_driving"]}
     end = max(points) if points else record["control_exposures"]
-    args = dict(speed_m_s=settings["speed_m_s"], adaptive=settings["adaptive"], offset_mode=settings["offset_mode"])
+    args = dict(speed_m_per_s=settings["speed_m_per_s"], adaptive=settings["adaptive"], offset_mode=settings["offset_mode"])
     base = policy.Policy(**args, continuation_enabled=False)
     trial = policy.Policy(**args, continuation_enabled=True)
     course_fixture = fixture(settings) if points else None
     events, changes, stopped_before_driving = [], [], 0
     driven, previous = False, None
     with (run / "frames.jsonl").open() as stream:
-        for row in map(json.loads, stream):
+        for row in map(decode_record, stream):
             seq, recorded, motion = row["sequence"], row["policy"], row["motion_used"]
             inputs = dict(delta=motion["delta"] if motion["valid"] else None, observations=row["observations"],
                           dt=recorded["control_dt_s"])
@@ -131,11 +133,11 @@ def evaluate(record):
                 candidate, event = probe(trial, inputs)
                 event.update(sequence=seq, recorded_stopped_captures=points[seq])
                 if not event["saved_path"] and previous["path_mode"] == "single_boundary":
-                    row_ids = previous["boundary_track_ids"]
-                    event["preceding_row_tracks"] = [
-                        dict(id=t["id"], hits=t["hits"], unseen_s=t["unseen_s"],
+                    row_ids = previous["boundary_cone_ids"]
+                    event["preceding_row_cone_estimates"] = [
+                        dict(cone_id=t["cone_id"], observation_count=t["observation_count"], unseen_s=t["unseen_s"],
                              major_std_m=math.sqrt(np.linalg.eigvalsh(t["covariance"])[-1]))
-                        for t in previous["tracks"] if t["id"] in row_ids]
+                        for t in previous["cone_estimates"] if t["cone_id"] in row_ids]
                 event["baseline_brake"] = one_command_then_brake(row, baseline, settings, course_fixture)
                 event["candidate_one_capture_then_brake"] = one_command_then_brake(row, candidate, settings, course_fixture)
                 events.append(event)
@@ -148,9 +150,9 @@ def evaluate(record):
                 # Discard the hypothetical branch. The recorded camera/IMU next came from the baseline.
                 trial = copy.deepcopy(base)
                 trial.continuation_enabled = True
-            if not driven and baseline["speed_m_s"] == 0:
+            if not driven and baseline["speed_m_per_s"] == 0:
                 stopped_before_driving += 1
-            driven |= baseline["speed_m_s"] > 0
+            driven |= baseline["speed_m_per_s"] > 0
             previous = baseline
             if seq == end:
                 break
@@ -169,9 +171,9 @@ if __name__ == "__main__":
     args = parser.parse_args()
     cases = {"round-trip", "fork-gap3", "fork-gap3-approach", "full-s-gap3",
              "single-row-left", "single-row-right", "single-row-irregular"}
-    runs = [r for r in json.loads(args.suite.read_text())["runs"] if r["case"] in cases]
+    runs = [r for r in decode_record(args.suite.read_text())["runs"] if r["case"] in cases]
     profile = ROOT / runs[0]["run"] / "policy_parameters.toml"
-    if profile.read_bytes() != PARAMETER_BYTES:
+    if current_profile_bytes(profile.read_bytes()) != PARAMETER_BYTES:
         from policy_parameters import select_recorded_profile_for_cli
         select_recorded_profile_for_cli(profile.parent)
     results = []
@@ -186,7 +188,7 @@ if __name__ == "__main__":
         "Each swept-clearance probe executes one proposed command from the logged pose and actuators, then brakes "
         "to rest. It does not predict future sensor feedback or assess full-course success.",
         source_sha256=POLICY_SHA256,
-        archived_profile_sha256=hashlib.sha256(PARAMETER_BYTES).hexdigest(),
+        archived_profile_sha256=hashlib.sha256(profile.read_bytes()).hexdigest(),
         continuation_parameters=policy.PARAMS.continuation._asdict(), runs=results)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(output, indent=2, allow_nan=False) + "\n")

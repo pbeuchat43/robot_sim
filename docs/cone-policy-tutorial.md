@@ -10,13 +10,13 @@ At the start of the example drive, the camera sees four blue cone surfaces on on
 
 ## How to read the tutorial
 
-1. Start with the film. Pause on a capture and compare the cone boxes on the left with the measured geometry and tracks on the right.
+1. Start with the film. Pause on a capture and compare the cone boxes on the left with the measured geometry and cone estimates on the right.
 2. Follow one numbered capture through the tutorial. **Capture 960** is used repeatedly, from its RGB box to its signed wheel command.
-3. Return to the player when a rule looks surprising. Compare a current detection, a coasted track, a gate, a wheel pursuit target and a camera preview target. They can all occupy different positions in the same image or overhead view.
+3. Return to the player when a rule looks surprising. In older figures and recordings, “track” means a cone estimate, “track ID” is its local cone ID, and “hits” counts the observations associated with it. The replay tools translate those names when reading an old run. Compare a current detection, a cone estimate predicted from an earlier capture, a gate, a wheel pursuit target and a camera preview target. They can all occupy different positions in the same image or overhead view.
 
 For local playback, keep the Markdown and its adjacent `policy-tutorial-assets` folder together. Open each linked HTML player in a browser. If a repository viewer shows its source, open the downloaded copy or play the linked MP4. The figures are bundled with the tutorial. Links to raw `.local` recordings and the sibling detector checkout refer to this workstation.
 
-The controller entry point is `autonomy/drive.py`. It synchronizes two pipelines. One locates cone surfaces using RGB and aligned depth. The other estimates vehicle motion using stereo images and inertial measurements. They meet in `Policy.step()`, which updates the local cone map and computes the wheel targets. The outer controller then has the last say over what goes on the command socket. [Capture-to-command loop](../autonomy/drive.py) · [Planner entry point](../autonomy/policy.py#L675) · [Simulator runner](../autonomy/run.py)
+The Isaac adapter synchronizes two sensor pipelines and passes each matched capture to the shared Python policy. One locates cone surfaces using RGB and aligned depth. The other estimates vehicle motion using stereo images and inertial measurements. Inside `PolicySession.step()`, the motion screen selects the chassis increment, `Policy.step()` updates the cone map and computes wheel targets, and the final interlocks decide which command the adapter sends. [Policy session](../../cone_policy/src/cone_policy/session.py) · [Isaac capture loop](../autonomy/drive.py) · [Planner entry point](../../cone_policy/src/cone_policy/policy.py#L790) · [Simulator runner](../autonomy/run.py)
 
 **The worked configuration** uses the D455 profile, 30 captures/s, blue-cone RGB-D detection, stereo-inertial odometry with the current motion screen, a 1 m/s fixed-speed request, a limited bicycle plant and `--pan-rule preview`. The example starts at station 28 m on `variable-s-regular` with deliberate cone gaps, `--offset-mode fixed` (0.6 m) and zero imposed actuation delay. The optional reposition supervisor is illustrated with a separate simulator recording. The archived film predates the shared search and shows preview returning toward center on path loss.
 
@@ -28,7 +28,7 @@ Today’s bare launcher also uses the D455, screened VIO, 30 Hz, a 1 m/s cruise 
 | [Receive and identify the inputs](#capture) | Do the pixels, depth and result belong to the same acquisition? |
 | [Convert images into cone observations](#perception) | Which measurements have plausible depth and height? |
 | [Estimate and screen motion](#ego-motion) | How did the chassis move, and can that motion safely move remembered cones? |
-| [Track, plan and steer](#planning) | Is there a supported two-sided corridor or an offset path along one row? |
+| [Estimate cone positions, plan and steer](#planning) | Is there a supported two-sided corridor or an offset path along one row? |
 | [Aim the next exposure](#gaze) | Where should the camera look independently of the wheels? |
 | [Handle a stop and reposition](#restart) | Is the car grounded and still with a newly supported path? |
 | [Send and apply commands](#output) | Which requested target actually goes out, and when can it take effect? |
@@ -36,47 +36,47 @@ Today’s bare launcher also uses the D455, screened VIO, 30 Hz, a 1 m/s cruise 
 
 Here **VO** means visual odometry, **VIO** means visual–inertial odometry and **IMU** means inertial measurement unit. **RGB-D** means a color image paired with aligned depth.
 
-**Conventions.** Distances are metres, time intervals seconds, speeds m/s and angles radians unless labelled °. The chassis frame `B` has $+x$ forward, $+y$ left and $+z$ up. Its origin is the axle midpoint. For wheelbase $L=0.320$, the rear axle is $(-0.160,0)$ in this frame. Optical axes are right, down and forward. $T_{A\leftarrow B}$ transforms column coordinates from $B$ to $A$. $\operatorname{clip}(x,l,h)=\min(h,\max(l,x))$. An **observation** is a new measured surface position. A **track** estimates a cone across exposures. A **gate** is an opening proposed between two tracks. A **path** is an ordered polyline. An **increment** describes the new base in the previous base frame.
+**Conventions.** Distances are metres, time intervals seconds, speeds m/s and angles radians unless labelled °. The chassis frame `B` has $+x$ forward, $+y$ left and $+z$ up. Its origin is the axle midpoint. For wheelbase $L=0.320$, the rear axle is $(-0.160,0)$ in this frame. Optical axes are right, down and forward. $T_{A\leftarrow B}$ transforms column coordinates from $B$ to $A$. $\operatorname{clip}(x,l,h)=\min(h,\max(l,x))$. An **observation** is a surface position measured in one capture. A **cone estimate** combines observations of one cone across exposures. Its local `cone_id` stays with that estimate until it expires or the planner resets. A **gate** is an opening proposed between two cone estimates. A **path** is an ordered polyline. An **increment** describes the new base in the previous base frame.
 
 <a id="parameters"></a>
 
 ## Find and change the policy parameters
 
-All startup tuning for the current cone-driving policy lives in one [commented TOML parameter file](../autonomy/policy_parameters.toml). Each section below links to the full list of settings for that stage, including gains, units, and the defaults used in the equations. The shared vehicle dimensions feed the planner, odometry prior and plant. Separate controls serve different purposes even when their default values happen to be equal.
+All startup tuning for the current cone-driving policy lives in one [commented TOML parameter file](../../cone_policy/src/cone_policy/policy_parameters.toml). Each section below links to the full list of settings for that stage, including gains, units, and the defaults used in the equations. The shared vehicle dimensions feed the planner, odometry prior and plant. Separate controls serve different purposes even when their default values happen to be equal.
 
 | Parameter group | Decision it controls | Examples with the shipped defaults |
 |---|---|---|
-| [modes](../autonomy/policy_parameters.toml#L7) | Choose sensor, motion, pan, speed and restart modes | D455, 30 Hz, screened VIO, 1 m/s cruise ceiling, remembered half-width and pursuit-preview pan. The film uses preview and a fixed offset. |
-| [vehicle](../autonomy/policy_parameters.toml#L20) | Relate the chassis, wheel commands and limited plant | 0.320 m wheelbase, 0.145 m body half-width, 0.0425 m cone flange radius, 3.0 m/s² braking. |
-| [capture](../autonomy/policy_parameters.toml#L35) | Schedule and receive the matched result | Four cached identities, 10 ms result polling. The acquisition-relative wait uses the detector’s age budget. |
-| [detector](../autonomy/policy_parameters.toml#L44) | Turn boxes and optical depth into measurements | Score ≥0.50, class-wise IoU cutoff 0.50, central 50% ROI in each dimension, 500 ms maximum age. |
-| [observation](../autonomy/policy_parameters.toml#L57) | Admit cone surface observations and veto floor returns | Accept blue, forward points between −0.025 and +0.14 m in height. A near-floor box needs its own depth test. |
-| [odometry](../autonomy/policy_parameters.toml#L112) | Accept a native stereo pose and anchor | At least eight left-eye features and eight right-eye features at initialization. Mask the lower 140 rows at 480 px height. |
-| [motion](../autonomy/policy_parameters.toml#L119) | Screen motion, bridge a bad interval and regain native VIO | Three separated cone pairs minimum, 12 mm translation correction limit, up to four bridge steps, two native confirmations. |
-| [tracking](../autonomy/policy_parameters.toml#L222) | Associate, update and retire cone tracks | 0.30 m distance gate plus a squared Mahalanobis gate of 9.21034. Unseen lifetimes are 0.45 s and 3.2 s. |
-| [gates](../autonomy/policy_parameters.toml#L262) | Build and score Delaunay passages | 0.62 m minimum opening, 1.20 m nominal width prior, 4 m search horizon. Includes divider checks and each path cost. |
-| [row_evidence](../autonomy/policy_parameters.toml#L308) | Confirm both boundaries and learn width | 0.36 s freshness, 0.25 m width-jump check, 0.40 s width smoothing time. |
-| [boundary](../autonomy/policy_parameters.toml#L324) | Fit one row and choose the side and offset | 0.60 m fixed offset, 1.8 m maximum chain gap, five-point local fit. The same offset is the fallback before a width measurement. |
-| [continuation](../autonomy/policy_parameters.toml#L368) | Optionally reuse the previous path when its original landmarks still agree | Disabled. The experiment allowed up to 2 s and capped requests at 0.40 m/s. [Measured outcomes](path-continuation-study/README.md) |
-| [pursuit](../autonomy/policy_parameters.toml#L376) | Turn the path into a wheel angle | Preferred radius of 1.0 m fixed or 0.75–1.60 m adaptive, clipped to a credible endpoint when necessary. Wheel limit ±0.45 rad. |
-| [footprint](../autonomy/policy_parameters.toml#L384) | Check the body over the commanded stopping arc | 0.0125 m centerline clearance margin and sweep samples at 0.06, 0.015 and 0.003 m. |
-| [speed](../autonomy/policy_parameters.toml#L391) | Limit the adaptive speed request | 1.0 m/s² lateral acceleration, 1.6 m/s² horizon braking, 1.5 m/s² acceleration allowance. |
-| [pan](../autonomy/policy_parameters.toml#L74) | Aim the camera and estimate the unmeasured shaft angle | 2.0 m path preview, 0.25 m² curvature gain for pursuit-preview, two left–right search cycles, ±60° travel and a 115 RPM shaft model. |
-| [ground](../autonomy/policy_parameters.toml#L162) | Fit the visible floor for reposition recovery | 15 × 10 candidate grid, 32 mm grounded height tolerance, 7° maximum tilt. |
-| [recovery](../autonomy/policy_parameters.toml#L183) | Recognize handling, confirm a stable path and ramp speed | 8 mm return-to-height band, 0.23 s confirmation, 0.20 m/s restart followed by a 0.8 m/s² ramp. |
+| [modes](../../cone_policy/src/cone_policy/policy_parameters.toml#L7) | Choose sensor, motion, pan, speed and restart modes | D455, 30 Hz, screened VIO, 1 m/s cruise ceiling, remembered half-width and pursuit-preview pan. The film uses preview and a fixed offset. |
+| [vehicle](../../cone_policy/src/cone_policy/policy_parameters.toml#L20) | Relate the chassis, wheel commands and limited plant | 0.320 m wheelbase, 0.145 m body half-width, 0.0425 m cone flange radius, 3.0 m/s² braking. |
+| [capture](../../cone_policy/src/cone_policy/policy_parameters.toml#L35) | Schedule and receive the matched result | Four cached identities, 10 ms result polling. The acquisition-relative wait uses the detector’s age budget. |
+| [detector](../../cone_policy/src/cone_policy/policy_parameters.toml#L44) | Turn boxes and optical depth into measurements | Score ≥0.50, class-wise IoU cutoff 0.50, central 50% ROI in each dimension, 500 ms maximum age. |
+| [observation](../../cone_policy/src/cone_policy/policy_parameters.toml#L57) | Admit cone surface observations and veto floor returns | Accept blue, forward points between −0.025 and +0.14 m in height. A near-floor box needs its own depth test. |
+| [odometry](../../cone_policy/src/cone_policy/policy_parameters.toml#L112) | Accept a native stereo pose and anchor | At least eight left-eye features and eight right-eye features at initialization. Mask the lower 140 rows at 480 px height. |
+| [motion](../../cone_policy/src/cone_policy/policy_parameters.toml#L119) | Screen motion, bridge a bad interval and regain native VIO | Three separated cone pairs minimum, 12 mm translation correction limit, up to four bridge steps, two native confirmations. |
+| [cone_estimation](../../cone_policy/src/cone_policy/policy_parameters.toml#L222) | Associate, update and retire cone estimates | 0.30 m distance gate plus a squared Mahalanobis gate of 9.21034. Unseen lifetimes are 0.45 s and 3.2 s. |
+| [gates](../../cone_policy/src/cone_policy/policy_parameters.toml#L262) | Build and score Delaunay passages | 0.62 m minimum opening, 1.20 m nominal width prior, 4 m search horizon. Includes divider checks and each path cost. |
+| [row_evidence](../../cone_policy/src/cone_policy/policy_parameters.toml#L308) | Confirm both boundaries and learn width | 0.36 s freshness, 0.25 m width-jump check, 0.40 s width smoothing time. |
+| [boundary](../../cone_policy/src/cone_policy/policy_parameters.toml#L324) | Fit one row and choose the side and offset | 0.60 m fixed offset, 1.8 m maximum chain gap, five-point local fit. The same offset is the fallback before a width measurement. |
+| [continuation](../../cone_policy/src/cone_policy/policy_parameters.toml#L368) | Optionally reuse the previous path when its original landmarks still agree | Disabled. The experiment allowed up to 2 s and capped requests at 0.40 m/s. [Measured outcomes](path-continuation-study/README.md) |
+| [pursuit](../../cone_policy/src/cone_policy/policy_parameters.toml#L376) | Turn the path into a wheel angle | Preferred radius of 1.0 m fixed or 0.75–1.60 m adaptive, clipped to a credible endpoint when necessary. Wheel limit ±0.45 rad. |
+| [footprint](../../cone_policy/src/cone_policy/policy_parameters.toml#L384) | Check the body over the commanded stopping arc | 0.0125 m centerline clearance margin and sweep samples at 0.06, 0.015 and 0.003 m. |
+| [speed](../../cone_policy/src/cone_policy/policy_parameters.toml#L391) | Limit the adaptive speed request | 1.0 m/s² lateral acceleration, 1.6 m/s² horizon braking, 1.5 m/s² acceleration allowance. |
+| [pan](../../cone_policy/src/cone_policy/policy_parameters.toml#L74) | Aim the camera and estimate the unmeasured shaft angle | 2.0 m path preview, 0.25 m² curvature gain for pursuit-preview, two left–right search cycles, ±60° travel and a 115 RPM shaft model. |
+| [ground](../../cone_policy/src/cone_policy/policy_parameters.toml#L162) | Fit the visible floor for reposition recovery | 15 × 10 candidate grid, 32 mm grounded height tolerance, 7° maximum tilt. |
+| [recovery](../../cone_policy/src/cone_policy/policy_parameters.toml#L183) | Recognize handling, confirm a stable path and ramp speed | 8 mm return-to-height band, 0.23 s confirmation, 0.20 m/s restart followed by a 0.8 m/s² ramp. |
 
 For example, change `boundary.fixed_offset_m` to drive 0.65 m beside a lone row while leaving `gates.nominal_width_m` at 1.20 m. In `remembered` mode that 0.65 m applies until the car establishes a two-sided width. Increasing `pan.preview_distance_m` moves the preview point used by `preview` and `hybrid` farther along the path. For `pursuit-preview`, set `pan.pursuit_preview_radius_m` to select a camera radius in metres from the rear axle. The default requests 1.0 m independently of steering. Zero follows the current wheel target, including adaptive lookahead.
 
 Edit the TOML before startup or use a separate complete copy for a trial. This example runs from the `robot_sim` directory.
 
 ```bash
-cp autonomy/policy_parameters.toml /tmp/my-cone-policy.toml
+cp .local/policy/cone_policy/policy_parameters.toml /tmp/my-cone-policy.toml
 # Edit /tmp/my-cone-policy.toml, then start the run.
-ROBOT_SIM_POLICY_PARAMETERS=/tmp/my-cone-policy.toml python3 autonomy/run.py \
+CONE_POLICY_PARAMETERS=/tmp/my-cone-policy.toml python3 autonomy/run.py \
   --camera-model d455 --odometry vio --plant limited --pan-rule preview
 ```
 
-Explicit runner flags take precedence over the corresponding mode defaults. For example, `--no-adaptive` selects fixed cruise for that run even if the profile enables adaptive speed. A running process keeps the values it loaded. Each new run saves its exact `policy_parameters.toml`, its SHA-256 in `setup.json`, and the command-line settings. The simulator’s post-run verifier uses those recorded values when reconstructing the commands. To reproduce a drive made before snapshots, use its historical revision and profile. The profile immediately before the launcher-default change is available as [pre-study-defaults.toml](../autonomy/profiles/pre-study-defaults.toml). [Profile loader](../autonomy/policy_parameters.py) · [Runner and detector launch](../autonomy/run.py)
+Explicit runner flags take precedence over the corresponding mode defaults. For example, `--no-adaptive` selects fixed cruise for that run even if the profile enables adaptive speed. A running process keeps the values it loaded. Each new run saves its exact `policy_parameters.toml`, its SHA-256 in `setup.json`, and the command-line settings. The simulator’s post-run verifier uses those recorded values when reconstructing the commands. To reproduce a drive made before snapshots, use its historical revision and profile. The profile immediately before the launcher-default change is available as [pre-study-defaults.toml](../autonomy/profiles/pre-study-defaults.toml). [Profile loader](../../cone_policy/src/cone_policy/policy_parameters.py) · [Runner and detector launch](../autonomy/run.py)
 
 Camera intrinsics, factory extrinsics, IMU sampling/noise calibration and trained detector weights still come from their selected device/model profiles. Numeric tolerances for matrix identities, unit conversions and protocol definitions remain beside their equations. Course layouts, injected faults and the evaluator’s surveyed clearances describe the experiment. [Camera profiles](../models/cameras/rigs.json) · [IMU profile](../autonomy/imu_profile.json) · [Cone model descriptor](../../rgbd_object_detector/models/cones.json)
 
@@ -86,12 +86,12 @@ Open the frame player, press **Play**, and watch the car build a path beside the
 
 [![Preview frame 718 showing the RGB image, its recorded cone boxes, the chosen gates, the pursuit target and the issued commands](policy-tutorial-assets/run-preview-poster.jpg)](policy-tutorial-assets/run-preview.html)
 
-**Read the two panels together.** Gold boxes mark detections that yielded usable observations. The right panel is a map in the vehicle frame, with forward to the right and vehicle-left up. Blue dots are tracks updated on this exposure. Open circles are remembered tracks. Numbers identify tracks used in the chosen chain or gates. The green line is the planned path, the ochre diamond the steering target and the thin amber ray on the car the estimated camera direction. The lower map uses surveyed cone positions and simulator vehicle poses solely to locate the car for the viewer.
+**Read the two panels together.** Gold boxes mark detections that yielded usable observations. The right panel is a map in the vehicle frame, with forward to the right and vehicle-left up. Blue dots are cone estimates updated on this exposure. Open circles are remembered cone estimates. Numbers identify cone estimates used in the chosen chain or gates. The green line is the planned path, the ochre diamond the steering target and the thin amber ray on the car the estimated camera direction. The lower map uses surveyed cone positions and simulator vehicle poses solely to locate the car for the viewer.
 
 | Capture | Simulation time | What to inspect |
 |---:|---:|---|
-| 1 → 3 | 0.000 → 0.067 s | Four usable cones are visible immediately. Native VIO establishes its first reference. At capture 3 four confirmed tracks support a 0.60 m offset from the left row and the first 1.00 m/s drive request. |
-| 58 | 1.900 s | Track 3 has 42 hits, has gone 0.50 s unseen, and still participates in the left-boundary fit. |
+| 1 → 3 | 0.000 → 0.067 s | Four usable cones are visible immediately. Native VIO establishes its first reference. At capture 3 four confirmed cone estimates support a 0.60 m offset from the left row and the first 1.00 m/s drive request. |
+| 58 | 1.900 s | The estimate for cone ID 3 has 42 observations, has gone 0.50 s unseen, and still participates in the left-boundary fit. |
 | 262 → 264 | 8.700 → 8.767 s | Native gravity first appeared at 261. Five unambiguous cone pairs support the gyro bridge at 262. The bridge also covers 263 while native motion is being confirmed. At 264 the policy uses native VIO again. |
 | 640 | 21.300 s | The camera points 12.07° left while the requested steering is 3.90° left. The film’s 2 m camera preview and 1 m wheel pursuit use different lookaheads. |
 | 718 | 23.900 s | The evaluator independently identifies the first return to physical cross-row gates. Five gates support the path. |
@@ -99,7 +99,7 @@ Open the frame player, press **Play**, and watch the car build a path beside the
 | 1715 | 57.133 s | The rear axle crosses the evaluator’s 85.25 m finish threshold. The policy still sees a corridor and continues to drive. |
 | 1796 → 1920 | 59.833 → 63.967 s | Two usable cones remain at 1796, with insufficient forward corridor. The policy commands zero while the limited plant is still traveling at 1.00 m/s. The archived preview rule returned the camera toward center during braking and the stationary tail. |
 
-The recorded run starts at station 28 m on the regular variable-width S course, with missing cones, D455, screened VIO, fixed cruise and preview pan. All 1,920 detector responses were fresh. The route verifier measured a minimum swept body-to-cone-flange clearance of 0.168 m. The film includes 64.0 s of simulated driving and nine editorial holds, giving 88.47 s of playback. All displayed paths, accepted boxes, tracks and commands come from the original log. The archive retained the three original RGB images at captures 1, 960 and 1920. For every other exposure, the film labels its RGB image as a fresh Isaac render of the recorded chassis pose and shaft angle. The decisions shown over those images are the original decisions. [Run settings](../.local/runs/autonomy-20261129T151450Z-dgykdlhz/setup.json) · [Independent route verification](../.local/runs/autonomy-20261129T151450Z-dgykdlhz/verification.json)
+The recorded run starts at station 28 m on the regular variable-width S course, with missing cones, D455, screened VIO, fixed cruise and preview pan. All 1,920 detector responses were fresh. The route verifier measured a minimum swept body-to-cone-flange clearance of 0.168 m. The film includes 64.0 s of simulated driving and nine editorial holds, giving 88.47 s of playback. All displayed paths, accepted boxes, cone estimates and commands come from the original log. The archive retained the three original RGB images at captures 1, 960 and 1920. For every other exposure, the film labels its RGB image as a fresh Isaac render of the recorded chassis pose and shaft angle. The decisions shown over those images are the original decisions. [Run settings](../.local/runs/autonomy-20261129T151450Z-dgykdlhz/setup.json) · [Independent route verification](../.local/runs/autonomy-20261129T151450Z-dgykdlhz/verification.json)
 
 <a id="capture"></a>
 
@@ -170,7 +170,7 @@ Only for $z\le2$ m and $z_B\le0.025$ m, test the hypothesis “the floor outside
 
 1. If either box dimension is under 8 px, or the rectangle at $\pm0.65w,\pm0.65h$ would leave the image, skip this veto. Sample five equally spaced locations on each of four outer edges (fixed coordinate $\pm0.65$, free coordinate from $-0.48$ to $+0.48$). Round to the nearest pixel. Back-project the positive depths. Require at least 18 of 20 for a floor test.
 2. Let $m$ be the mean ring point. The last right singular vector of the ring coordinates centered at $m$ gives a unit normal $n$. The ring is floor-like if $|n^\top\hat z_B^{(C)}|\ge0.90$ **and** $\max_i|n^\top(p_i-m)|\le0.008$ m. Here $\hat z_B^{(C)}$ is the chassis-up direction expressed in optical coordinates. A wall or a poorly fitted ring leaves the candidate in play.
-3. Test **every** pixel in the original integer box. A missing depth leaves the candidate in play. Reject the observation as flat floor only if $\max_{\rm box}|n^\top p(u,v)-n^\top m|\le0.012$ m. A protrusion above this tolerance can preserve a small or partly occluded cone. The remaining $(x_B,y_B)$ points, in metres, are the inputs to motion screening and tracking. [Floor veto implementation](../autonomy/cone_geometry.py)
+3. Test **every** pixel in the original integer box. A missing depth leaves the candidate in play. Reject the observation as flat floor only if $\max_{\rm box}|n^\top p(u,v)-n^\top m|\le0.012$ m. A protrusion above this tolerance can preserve a small or partly occluded cone. The remaining $(x_B,y_B)$ points, in metres, are the inputs to motion screening and cone estimation. [Floor veto implementation](../../cone_policy/src/cone_policy/cone_geometry.py)
 
 <a id="ego-motion"></a>
 
@@ -198,7 +198,7 @@ The controller validates the camera model, optical-frame identity, calibration a
 
 | Selected mode | Inputs, clocks and consequences |
 |---|---|
-| `off` | No native motion is delivered. The planning call receives the last issued speed as its uncompensated-mode input. It handles track memory differently in that mode. |
+| `off` | No native motion is delivered. The planning call receives the last issued speed as its uncompensated-mode input. It handles cone estimate memory differently in that mode. |
 | `vo` | Rectified stereo only, with the native motion model disabled. With the mount disabled (`fixed` and zero search cycles), VO timestamps images with host acquisition time. Active pan uses shared stereo exposure time so the camera transform and its images refer to the same instant. |
 | `vio` | Raw housing IMU samples and both rectified eyes use the shared sensor clock. cuVSLAM 17.0.1 uses `Multisensor`, the native motion model, and an empty list of native depth-camera IDs. RGB-D cone observations enter the independent screen. |
 | VIO `raw`, `screened-legacy`, `screened` | Raw delivers native validity and delta directly. Both screens apply the prior, witness matching, bounded bridge and hard-stop rules below. The current `screened` mode adds the gravity and direction checks. |
@@ -236,7 +236,7 @@ $$
 R(q)=R_z(q)R_0,\qquad p(q)=a+R_z(q)(p_0-a),\qquad a=(-0.135,0,0.34)\ \mathrm m.
 $$
 
-The sensor's lever arm makes the translation angle-dependent. The archived pan figure uses the earlier midpoint pivot, with the generic left eye 4.75 cm to its left at neutral. At $+60^\circ$ it lies about 4.12 cm aft and 2.38 cm left of that shaft. The generalized calibrated transform also carries mount pitch. For the generic rig pitched down by $\theta$, the optical-to-base rotation is $[[0,-\sin\theta,\cos\theta],[-1,0,0],[0,-\cos\theta,-\sin\theta]]$, with the left origin at optical midpoint plus $(0,b/2,0)$. [Panned transform](../autonomy/pan_servo.py) · [Neutral optical transform](../autonomy/odometry.py)
+The sensor's lever arm makes the translation angle-dependent. The archived pan figure uses the earlier midpoint pivot, with the generic left eye 4.75 cm to its left at neutral. At $+60^\circ$ it lies about 4.12 cm aft and 2.38 cm left of that shaft. The generalized calibrated transform also carries mount pitch. For the generic rig pitched down by $\theta$, the optical-to-base rotation is $[[0,-\sin\theta,\cos\theta],[-1,0,0],[0,-\cos\theta,-\sin\theta]]$, with the left origin at optical midpoint plus $(0,b/2,0)$. [Panned transform](../../cone_policy/src/cone_policy/pan_servo.py) · [Neutral optical transform](../autonomy/odometry.py)
 
 cuVSLAM supplies $T^W_{L,k}$. The wrapper normalizes its finite xyzw quaternion ($\|q_{quat}\|\ge10^{-8}$), converts it to rotation using $I+2w[\mathbf v]_\times+2[\mathbf v]_\times^2$ for unit quaternion $(\mathbf v,w)$, and composes
 
@@ -262,7 +262,7 @@ Invalid native returns contain a zero placeholder and `valid=false`. Callers tes
 
 ![Real first-second gyro samples from an aligned preview run, with large shaft-induced pulses and the compensated chassis signal, beside a worked plan-view example of rear-axle and midpoint motion.](policy-tutorial-assets/motion-chassis.png)
 
-There are two consumers of the same physical measurement. Native VIO tracks the **moving camera**, so it always receives the original housing IMU. The motion screen and pickup/reposition logic need **chassis** motion and receive a compensated copy when pan is active. In the left plot, the camera slews while the car begins to steer. Correcting the housing signal removes the large servo pulses while preserving the smaller vehicle yaw rate. The right plot illustrates why a change of heading moves the chassis center sideways relative to the rear axle. [Pan IMU compensation](../autonomy/pan_imu.py) · [Actual one-row preview run](../.local/runs/autonomy-20261129T151450Z-dgykdlhz/setup.json)
+There are two consumers of the same physical measurement. Native VIO tracks the **moving camera**, so it always receives the original housing IMU. The motion screen and pickup/reposition logic need **chassis** motion and receive a compensated copy when pan is active. In the left plot, the camera slews while the car begins to steer. Correcting the housing signal removes the large servo pulses while preserving the smaller vehicle yaw rate. The right plot illustrates why a change of heading moves the chassis center sideways relative to the rear axle. [Pan IMU compensation](../../cone_policy/src/cone_policy/pan_imu.py) · [Actual one-row preview run](../.local/runs/autonomy-20261129T151450Z-dgykdlhz/setup.json)
 
 **Step through the gyro samples.** One video frame shows one real 5 ms sensor interval. Watch the housing rate at 0.135 s, inside the first quarter-second of the drive, then step into the following held camera position. Gray lines mark the 30 Hz exposures. [Frame-by-frame gyro player](policy-tutorial-assets/motion-gyro-samples.html) · [MP4](policy-tutorial-assets/motion-gyro-samples.mp4)
 
@@ -280,7 +280,7 @@ f'_{I,a}=R_0^T\!\left[R_z\!\left(\frac{q(t_a)+q(t_b)}2\right)R_0 f_{I,a}
                 -\frac{v_q(t_a)-v_q(t_b)}{t_a-t_b}\right].
 $$
 
-This removes joint-only lever acceleration. Chassis acceleration and coupling between chassis and shaft motion remain in the measurement. On the first sample the previous time is one nominal sensor period earlier and stored joint velocity starts at zero. The corrected force is held until the next native accelerometer tick. Negative or zero intervals and an accelerometer tick ahead of its gyro stamp raise errors. With the mount disabled, the downstream algorithms take the original samples. [Sample-by-sample implementation](../autonomy/pan_imu.py)
+This removes joint-only lever acceleration. Chassis acceleration and coupling between chassis and shaft motion remain in the measurement. On the first sample the previous time is one nominal sensor period earlier and stored joint velocity starts at zero. The corrected force is held until the next native accelerometer tick. Negative or zero intervals and an accelerometer tick ahead of its gyro stamp raise errors. With the mount disabled, the downstream algorithms take the original samples. [Sample-by-sample implementation](../../cone_policy/src/cone_policy/pan_imu.py)
 
 ### Predict the interval using steering, speed and the gyro
 
@@ -300,7 +300,7 @@ $$
 \psi=\sum_{j=1}^m r_j(s_j-s_{j-1})+r_m(t_k-s_m).
 $$
 
-For this expression the times are in seconds. Samples must be strictly increasing, in the exposure interval, finite after projection and nonempty. Each interval including the last held tail must be at most $2.5/f_g$ seconds. Failure latches `invalid_gyro_interval`. The native-ingest and chassis-screen checks serve different consumers and have different gap limits. [Clock and yaw integration](../autonomy/motion_filter.py)
+For this expression the times are in seconds. Samples must be strictly increasing, in the exposure interval, finite after projection and nonempty. Each interval including the last held tail must be at most $2.5/f_g$ seconds. Failure latches `invalid_gyro_interval`. The native-ingest and chassis-screen checks serve different consumers and have different gap limits. [Clock and yaw integration](../../cone_policy/src/cone_policy/motion_filter.py)
 
 Let $v$ be the screen's previous filtered nonnegative rear speed, $v_c,\delta_c$ the previous issued speed and steering, and $\operatorname{clip}(x,l,u)=\max(l,\min(u,x))$. The initial speed is zero. Compute
 
@@ -324,7 +324,7 @@ r(d)=\big[(d_x,d_y)-\ell(\cos d_\psi-1,\sin d_\psi)\big]\cdot
        (\cos(d_\psi/2),\sin(d_\psi/2)).
 $$
 
-$r(d)$ in metres distinguishes forward and backward motion even while turning. Dividing by $h$ gives the screen's signed rear-speed measurement. The prior is an expectation based on an issued target. The screen compares that expectation with the measured pose, cone displacements and yaw. The native VIO estimate and the screen share the housing gyro. [Prior and signed rear speed](../autonomy/motion_filter.py)
+$r(d)$ in metres distinguishes forward and backward motion even while turning. Dividing by $h$ gives the screen's signed rear-speed measurement. The prior is an expectation based on an issued target. The screen compares that expectation with the measured pose, cone displacements and yaw. The native VIO estimate and the screen share the housing gyro. [Prior and signed rear speed](../../cone_policy/src/cone_policy/motion_filter.py)
 
 ### Check the native increment against fresh cone motion
 
@@ -339,7 +339,7 @@ $$
 
 At $h=1/30$ s and $s=1/30$ m the translation tolerance is about 5.61 cm. A small negative estimate can pass this magnitude gate even though the physical car is going forward. That motivates the sign check in the next step.
 
-The more expensive cone check runs if the base gate fails, a bridge is underway, the gravity handoff is due, or the signed-direction probe triggers. It uses fresh, **untracked** point observations from the current and preceding captures. Each capture's points are stored on entry to the screen, with an empty list for a missing or expired detector result. This two-frame witness is separate from persistent IDs in the planner. [Motion witness matching](../autonomy/motion_filter.py) · [Freshness at the screening call](../autonomy/drive.py)
+The more expensive cone check runs if the base gate fails, a bridge is underway, the gravity handoff is due, or the signed-direction probe triggers. It uses fresh, **untracked** point observations from the current and preceding captures. Each capture's points are stored on entry to the screen, with an empty list for a missing or expired detector result. This two-frame witness is separate from persistent IDs in the planner. [Motion witness matching](../../cone_policy/src/cone_policy/motion_filter.py) · [Freshness at the screening call](../../cone_policy/src/cone_policy/session.py)
 
 1. Require at least three points in each list. Predict a present point $b_j$ in the previous chassis frame as $\tilde b_j=R(\psi)b_j+p_{xy}$. Compute every $D_{ij}=\|a_i-\tilde b_j\|$ to the preceding points $a_i$.
 2. In each row and column, the closest distance must be $\le0.13$ m and the second-closest distance minus the closest must be $\ge0.065$ m. Keep mutual winners only. Three distinct pairs must remain.
@@ -380,7 +380,7 @@ $$
 
 A bridge can correct the prior translation by at most 12 mm per delivered increment. Across consecutive bridge deliveries the count may reach four, accumulated time may reach 0.17 s, and accumulated $\sum\|b_{xy}\|$ may reach 0.20 m. Crossing **any** limit latches a stop.
 
-**Gravity handoff.** In current `screened` mode, $g$ is the first capture of a native tracking epoch with a non-null gravity vector from cuVSLAM. Accelerometer samples have already been arriving. At $g$ the screen processes the increment normally and arms a flag for $g+1$. At $g+1$ the native increment is unconditionally ineligible, including a finite, positive, otherwise credible increment. The screen tries the ordinary bridge if it already has an anchor. A native tracker restart or a `tracking_lost` invalid capture explicitly reporting null gravity resets the epoch so the next first gravity arms another handoff. A pending mask is consumed on its due capture even if that capture resets tracking. A valid frame with a transient null gravity report alone does not start another epoch. The binary returns the gravity-availability marker. The implementation uses that event as a temporal guard and makes no claim about an internal optimizer reset. [Gravity epoch and mandatory mask](../autonomy/motion_filter.py)
+**Gravity handoff.** In current `screened` mode, $g$ is the first capture of a native tracking epoch with a non-null gravity vector from cuVSLAM. Accelerometer samples have already been arriving. At $g$ the screen processes the increment normally and arms a flag for $g+1$. At $g+1$ the native increment is unconditionally ineligible, including a finite, positive, otherwise credible increment. The screen tries the ordinary bridge if it already has an anchor. A native tracker restart or a `tracking_lost` invalid capture explicitly reporting null gravity resets the epoch so the next first gravity arms another handoff. A pending mask is consumed on its due capture even if that capture resets tracking. A valid frame with a transient null gravity report alone does not start another epoch. The binary returns the gravity-availability marker. The implementation uses that event as a temporal guard and makes no claim about an internal optimizer reset. [Gravity epoch and mandatory mask](../../cone_policy/src/cone_policy/motion_filter.py)
 
 **Signed-direction conflict.** Outside the mandatory interval, probe any finite candidate with $r(d)<0$ and $r(p)>0.010$ m. Suppress it with `forward_direction_conflict` only if the screen is anchored, native would otherwise be deliverable (including any pending confirmation), a supported cone/gyro bridge exists, $r(o)>0.010$ m, and this proposed bridge fits all three budgets. This protects a real backward motion or a weakly supported scene from an unconditional sign veto. For example, at 1 m/s a candidate of −6 mm can satisfy the ordinary magnitude test against the approximately +33 mm prior. Three or more clear forward cone witnesses can veto that small sign error. With missing witnesses the optional veto cannot displace an otherwise deliverable native increment. [Direction check and regression examples](../autonomy/test_motion_filter.py)
 
@@ -399,7 +399,9 @@ $$
 v\leftarrow\max\big(0,\ v+0.5\,\operatorname{clip}(r(d_*)/h-v,-4h,4h)\big).
 $$
 
-This speed belongs to the motion screen. The planner derives its own speed and lookahead downstream. A new filter initializes its capture count and gravity epoch. A supervisor-authorized `reanchor()` clears the local time/point baseline, speed, anchor, latch, bridge and confirmation counters while preserving the live native gravity epoch and pending handoff. The final command interlock receives an invalid motion on a stop and sets wheel speed and steer to zero in motion-enabled modes. [Output selection, speed update and reset](../autonomy/motion_filter.py) · [Controller interlocks](../autonomy/drive.py)
+For a backend that reports explicit telemetry, `first_gravity_sequence` identifies acquisition *g* in a particular sensor clock, camera generation and tracking epoch. The veto applies to the increment ending at acquisition *g+1*. An unknown marker leaves the general motion checks active. Late delivery or a skipped exposure never transfers the veto to a different acquisition. [Backend contract](../../cone_policy/README.md#the-first-vio-gravity-estimate)
+
+This speed belongs to the motion screen. The planner derives its own speed and lookahead downstream. A new filter initializes its capture count and gravity epoch. A supervisor-authorized `reanchor()` clears the local time/point baseline, speed, anchor, latch, bridge and confirmation counters while preserving the live native gravity epoch and pending handoff. The final command interlock receives an invalid motion on a stop and sets wheel speed and steer to zero in motion-enabled modes. [Output selection, speed update and reset](../../cone_policy/src/cone_policy/motion_filter.py) · [Controller interlocks](../autonomy/drive.py)
 
 ![Actual captures 258–266 from a preview drive. First gravity appears at 261. At 262 the forward native estimate is withheld, 263 confirms and bridges, and 264 resumes native motion.](policy-tutorial-assets/motion-gravity.png)
 
@@ -409,13 +411,13 @@ This speed belongs to the motion screen. The planner derives its own speed and l
 
 ## Keep a cone in the same place as the car moves
 
-Imagine a cone 1.75 m ahead and 0.82 m left. Between captures the chassis moves 0.35 m forward, 0.03 m left, and yaws 0.22 rad left, all expressed relative to the old chassis. In the new chassis frame that same cone is at **(1.539, 0.465) m**. Tracking begins with this change of coordinates, before attempting to match a detection. Each track carries an integer ID, a two-dimensional mean $\mu$, a $2\times2$ position covariance $P$, a total hit count and time since last seen. Reappearance under the same ID preserves its side history.
+Imagine a cone 1.75 m ahead and 0.82 m left. Between captures the chassis moves 0.35 m forward, 0.03 m left, and yaws 0.22 rad left, all expressed relative to the old chassis. In the new chassis frame that same cone is at **(1.539, 0.465) m**. Updating a cone estimate begins with this change of coordinates, before attempting to match a detection. Each cone estimate carries a local integer ID, a two-dimensional mean $\mu$, a $2\times2$ position covariance $P$, the number of associated observations (`observation_count`) and time since last seen. Reappearance under the same ID preserves its side history.
 
-![Three examples showing inverse ego-motion, the two simultaneous association gates, and a two-track assignment](policy-tutorial-assets/plan-tracking.png)
+![Three examples showing inverse ego-motion, the two simultaneous association gates, and a one-to-one assignment between two cone estimates and two observations](policy-tutorial-assets/plan-tracking.png)
 
-*Panel A uses the displacement above. In B the ellipse is the statistical gate and the dashed circle is the hard 0.30 m limit. In C the vertical lanes separate tracks from observations for legibility. Only the horizontal coordinates enter that example.*
+*Panel A uses the displacement above. In B the ellipse is the statistical gate and the dashed circle is the hard 0.30 m limit. In C the vertical lanes separate cone estimates from observations for legibility. Only the horizontal coordinates enter that example.*
 
-**Validate the motion interval.** Write the new base pose relative to the old base as $d=(d_x,d_y,\psi)$, $t=(d_x,d_y)$ and the capture interval as $\Delta t$. The planner requires three finite components, $0<\Delta t\le1$ s, $\lVert t\rVert\le0.50$ m and $|\psi|\le0.65$ rad. Missing or discontinuous motion clears tracks, side anchors, the prior path and the width estimate, resets the observation and bilateral-age timers to infinity, and returns zero speed and steering with reason `missing_or_discontinuous_vo`. A newly constructed policy also starts its ID counter at 1 and prior mode at `none`. The discontinuity branch itself retains the next ID counter and last successful mode. Explicit odometry-off operation supplies zero displacement and uses the last transmitted speed as its speed reference. Its API requires no simultaneous ego delta and a finite previous speed in $[0,10]$ m/s.
+**Validate the motion interval.** Write the new base pose relative to the old base as $d=(d_x,d_y,\psi)$, $t=(d_x,d_y)$ and the capture interval as $\Delta t$. The planner requires three finite components, $0<\Delta t\le1$ s, $\lVert t\rVert\le0.50$ m and $|\psi|\le0.65$ rad. Missing or discontinuous motion clears cone estimates, side anchors, the prior path and the width estimate, resets the observation and bilateral-age timers to infinity, and returns zero speed and steering with reason `missing_or_discontinuous_vo`. A newly constructed policy also starts its ID counter at 1 and prior mode at `none`. The discontinuity branch itself retains the next ID counter and last successful mode. Explicit odometry-off operation supplies zero displacement and uses the last transmitted speed as its speed reference. Its API requires no simultaneous ego delta and a finite previous speed in $[0,10]$ m/s.
 
 With $\ell=\lVert t\rVert$, the default motion covariance is
 
@@ -423,7 +425,7 @@ $$
 Q=\operatorname{diag}\left[(.002+.045\ell)^2,\ (.002+.035\ell)^2,\ (.0015+.035|\psi|+.015\ell)^2\right].
 $$
 
-An explicitly supplied $Q$ must be finite, $3\times3$, symmetric under NumPy's `allclose` with absolute tolerance $10^{-9}$, have minimum eigenvalue at least $-10^{-9}$ and diagonal no larger than $(.25^2,.25^2,.18^2)$. Failure takes the same missing-motion return. With the planar rotation $R(\alpha)=\bigl[\begin{smallmatrix}\cos\alpha&-\sin\alpha\\\sin\alpha&\cos\alpha\end{smallmatrix}\bigr]$, define $U=R(-\psi)$. For every track,
+An explicitly supplied $Q$ must be finite, $3\times3$, symmetric under NumPy's `allclose` with absolute tolerance $10^{-9}$, have minimum eigenvalue at least $-10^{-9}$ and diagonal no larger than $(.25^2,.25^2,.18^2)$. Failure takes the same missing-motion return. With the planar rotation $R(\alpha)=\bigl[\begin{smallmatrix}\cos\alpha&-\sin\alpha\\\sin\alpha&\cos\alpha\end{smallmatrix}\bigr]$, define $U=R(-\psi)$. For every cone estimate,
 
 $$
 \mu^- = U(\mu-t),\qquad G=\left[-U\ \middle|\ (\mu^-_y,-\mu^-_x)^\top\right],\qquad
@@ -438,32 +440,32 @@ $$
 V(z)=\operatorname{diag}[(.025+.012r)^2,(.020+.007r)^2].
 $$
 
-For predicted track $i$ and observation $j$, form the innovation $e_{ij}=z_j-\mu_i^-$, $S_{ij}=P_i^-+V_j$ and squared Mahalanobis distance $D_{ij}=e_{ij}^\top S_{ij}^{-1}e_{ij}$. A pair requires **both** $\lVert e_{ij}\rVert\le.30$ m and $D_{ij}\le9.21034$. The latter is the 99% two-coordinate chi-square threshold. A linear assignment chooses the greatest possible number of one-to-one allowed matches, then minimizes their total $D_{ij}$. With $n$ tracks and $m$ observations it uses $n$ dummy columns of cost $C=(\min(m,n)+1)9.21034$, allowed real costs $D_{ij}$ and forbidden real costs $2C$. Empty input on either side yields zero matches. In panel C, choosing the locally nearest +0.10 m observation for ID 1 would strand ID 2. The global solution gives ID 1 the −0.14 m observation and ID 2 the +0.10 m observation.
+For predicted cone estimate $i$ and observation $j$, form the innovation $e_{ij}=z_j-\mu_i^-$, $S_{ij}=P_i^-+V_j$ and squared Mahalanobis distance $D_{ij}=e_{ij}^\top S_{ij}^{-1}e_{ij}$. A pair requires **both** $\lVert e_{ij}\rVert\le.30$ m and $D_{ij}\le9.21034$. The latter is the 99% two-coordinate chi-square threshold. A linear assignment chooses the greatest possible number of one-to-one allowed matches, then minimizes their total $D_{ij}$. With $n$ cone estimates and $m$ observations it uses $n$ dummy columns of cost $C=(\min(m,n)+1)9.21034$, allowed real costs $D_{ij}$ and forbidden real costs $2C$. Empty input on either side yields zero matches. In panel C, choosing the locally nearest +0.10 m observation for ID 1 would strand ID 2. The global solution gives ID 1 the −0.14 m observation and ID 2 the +0.10 m observation.
 
-**Update, create, expire.** The matched-track Kalman update uses the Joseph covariance form,
+**Update, create, expire.** The Kalman update for a matched estimate uses the Joseph covariance form,
 
 $$
 K=P^-S^{-1},\quad \mu^+=\mu^-+Ke,\quad
 P^+=(I-K)P^-(I-K)^\top+KVK^\top.
 $$
 
-A match increments hits and sets unseen time to zero. An unmatched observation starts its own ID with $\mu=z$, $P=V$, one hit and zero unseen time. An unmatched track keeps its predicted mean and covariance. After all updates it survives only while **all** of the following hold.
+A match increments `observation_count` and sets unseen time to zero. An unmatched observation starts a new cone estimate with its own local ID, $\mu=z$, $P=V$, `observation_count = 1` and zero unseen time. An unmatched cone estimate keeps its predicted mean, predicted covariance and previous observation count. After all updates it survives only while **all** of the following hold.
 
-| Track property | Retention condition |
+| Cone estimate property | Retention condition |
 |---|---|
-| Time unseen | At most 0.45 s for one hit, or 3.2 s for two or more hits |
+| Time unseen | At most 0.45 s for a cone observed once, or 3.2 s for a cone observed at least twice |
 | Current position | $-.75\le x\le7$ m and $-4\le y\le4$ m |
 | Largest position uncertainty | $\lambda_{\max}(P)\le.25^2$ m² |
 
-An accepted observation resets the global observation timer, even when it created a new track. Otherwise the timer advances by $\Delta t$. More than 0.45 s with **no** retained observations clears the previous path and returns `no_recent_cone_observations`. Thus a particular cone can persist for 3.2 s while other cones replenish the view, but memory alone cannot keep the car driving indefinitely. The optional manual-display `tracking_only` call returns the newly updated tracks before any of the driving decisions. [Prediction and assignment](../autonomy/policy.py#L40) · [Policy update and lifetime rules](../autonomy/policy.py#L555)
+An accepted observation resets the global observation timer, even when it created a new cone estimate. Otherwise the timer advances by $\Delta t$. More than 0.45 s with **no** retained observations clears the previous path and returns `no_recent_cone_observations`. Thus a particular cone can persist for 3.2 s while other cones replenish the view, but memory alone cannot keep the car driving indefinitely. Calling the planner with `estimation_only=True` for the manual display returns the newly updated cone estimates before any of the driving decisions. [Prediction and assignment](../../cone_policy/src/cone_policy/policy.py#L40) · [Policy update and lifetime rules](../../cone_policy/src/cone_policy/policy.py#L702)
 
-## Choose a corridor from the local tracks
+## Choose a corridor from the local cone estimates
 
-The next calculation answers a different question from tracking. A track ID identifies a landmark over time. A left/right label expresses its role **in a particular proposed passage**. The car can use a center divider as the right boundary of one lane or the left boundary of the other. Each capture constructs candidate geometry anew. Successful nearby paths can leave side anchors on IDs for subsequent captures.
+The next calculation uses the cone estimates to choose a passage. A local cone ID identifies one estimate throughout its lifetime. A left/right label expresses its role **in a particular proposed passage**. The car can use a center divider as the right boundary of one lane or the left boundary of the other. Each capture constructs candidate geometry anew. Successful nearby paths can leave side anchors on IDs for subsequent captures.
 
 ```mermaid
 flowchart TD
-  M[Retained tracks and transported prior path] --> F{Observation within 0.45 s?}
+  M[Retained cone estimates and transported prior path] --> F{Observation within 0.45 s?}
   F -- No --> Z[Stop]
   F -- Yes --> D[Search Delaunay gate sequences]
   D --> B{Supported bilateral path?}
@@ -501,9 +503,9 @@ The terms allow one capture, a 0.10 s command-transit budget, and braking at 3 m
 *The first two panels run the current policy on constructed cone coordinates. Blue triangles mark cones, thin grey edges show the triangulation, blue segments are selected gates, and green joins their midpoints. In A the measured width is 2.70 m. In B the divider separates two passages. C isolates the raw-edge veto geometrically.*
 
 1. Delaunay-triangulate the local cone centers. In a nondegenerate Delaunay triangle the open circumdisk contains no other input point. Each distinct triangle edge is a potential gate between its two cones. Fewer than three points or a Qhull geometric failure yields no triangles and allows the one-row fallback.
-2. For endpoints $a,b$, let $e=b-a$, $w_{\rm raw}=\lVert e\rVert$, and midpoint $m=(a+b)/2$. Reject $w_{\rm raw}<.62$ m. For each local point $p$ compute $f=(p-a)\cdot e/w_{\rm raw}^2$ and $d_\perp=|(p-a)\times e|/w_{\rm raw}$. Reject the edge if any point satisfies $.22<f<.78$ **and** $d_\perp<\min(.45,.25w_{\rm raw})$. This catches an apparent opening across a tracked divider even if its cone sits a little off the proposed edge. There is no upper width cutoff. A surviving edge connects to every other surviving edge of the same triangle.
+2. For endpoints $a,b$, let $e=b-a$, $w_{\rm raw}=\lVert e\rVert$, and midpoint $m=(a+b)/2$. Reject $w_{\rm raw}<.62$ m. For each local point $p$ compute $f=(p-a)\cdot e/w_{\rm raw}^2$ and $d_\perp=|(p-a)\times e|/w_{\rm raw}$. Reject the edge if any point satisfies $.22<f<.78$ **and** $d_\perp<\min(.45,.25w_{\rm raw})$. This catches an apparent opening across a divider even if its estimated cone position sits a little off the proposed edge. There is no upper width cutoff. A surviving edge connects to every other surviving edge of the same triangle.
 3. Require collision clearance for any proposed midpoint segment $[a,b]$. For each local cone $p$, use $f=\operatorname{clip}((p-a)\cdot(b-a)/\lVert b-a\rVert^2,0,1)$ and require $\lVert p-a-f(b-a)\rVert\ge.20$ m. That distance accounts for 0.145 m body half-width, 0.0425 m flange radius and 0.0125 m margin.
-4. Pick possible **roots** to start the graph search. With $(X,Y)=m-r_0$ and initial transverse width $w_0=|e_y|$, require $.055<X\le2.5$, $|Y|\le.25+.20X$, $w_0\ge.62$, $w_0\ge.5w_{\rm raw}$ and a clear segment $[r_0,m]$. Once any local track has at least two hits, **both** endpoints of every selected gate must meet that two-hit condition. On an entirely new first view the search can use singleton endpoints. Sort roots by distance from the rear axle. Search the nearest group out to its first distance plus 0.38 m. If it has no supported winner, start a new group at the next root. Once a group supplies a credible path reaching the preferred wheel radius, the search can stop before the next group. If none reaches it, the planner checks the shorter candidates starting with the nearest root group.
+4. Pick possible **roots** to start the graph search. With $(X,Y)=m-r_0$ and initial transverse width $w_0=|e_y|$, require $.055<X\le2.5$, $|Y|\le.25+.20X$, $w_0\ge.62$, $w_0\ge.5w_{\rm raw}$ and a clear segment $[r_0,m]$. Once any local cone has been observed at least twice, **both** endpoints of every selected gate must meet that same observation count. On an entirely new first view the search can use singleton endpoints. Sort roots by distance from the rear axle. Search the nearest group out to its first distance plus 0.38 m. If it has no supported winner, start a new group at the next root. Once a group supplies a credible path reaching the preferred wheel radius, the search can stop before the next group. If none reaches it, the planner checks the shorter candidates starting with the nearest root group.
 5. Grow paths by traversing adjacent gate midpoints. A chain cannot reuse a gate or a traversed triangle. If the step from the last midpoint to the next is $d$, let $s=\lVert d\rVert$, $\theta'=\operatorname{atan2}(d_y,d_x)$ and $w'=|d\times e'|/\max(s,10^{-10})$, where $e'$ is the next raw edge. Require $.07\le s\le.92$, $|\theta'|\le1.32$, $w'\ge.62$, $w'\ge.5\lVert e'\rVert$ and a clear connecting segment. Let $b$ be the wrapped change from the prior heading $\theta$. Require
 
 $$
@@ -520,7 +522,7 @@ $$
 
 Here $w_{\rm ref}=\bar w$ when known, otherwise 1.2 m. $d_{\rm prev}$ is the smallest distance from the new midpoint to a segment of the transported prior path, capped at 1 m, or zero without a prior path. For that projection the squared segment length denominator is floored at $10^{-10}$. The log ratios give comparable costs to proportional widening and narrowing.
 
-A candidate must contain at least three gates and add at least .37 m after the root. First rank paths that reach $L_d$. If none passes, rank the shorter paths in the first root group with a credible candidate and use its final midpoint. Both searches apply the same width, side-evidence and swept-clearance tests. With total length $S$ and $N$ gates, its starting score is $\min(S,4)+.025N-J_0-\sum J_{\rm step}$. Find the proposed pursuit target and let $\Delta_y=|y_{\rm target}-y_{\rm prior\ target}|$ if both exist, otherwise zero. Subtract $1.1\Delta_y$. Test the commanded body sweep and the bilateral evidence below. Within 0.5 s of the last bilateral path also subtract **2 per fresh side anchor** whose proposed sign conflicts with its recorded sign. Only a strictly higher supported score replaces the incumbent. This gives forks a concrete decision rule based on progress, smoothness, width, recent path, side evidence and clearance. `candidate_paths` counts successive accepted improvements during the search. [Gate creation and root search](../autonomy/policy.py#L116) · [Graph traversal and costs](../autonomy/policy.py#L195)
+A candidate must contain at least three gates and add at least .37 m after the root. First rank paths that reach $L_d$. If none passes, rank the shorter paths in the first root group with a credible candidate and use its final midpoint. Both searches apply the same width, side-evidence and swept-clearance tests. With total length $S$ and $N$ gates, its starting score is $\min(S,4)+.025N-J_0-\sum J_{\rm step}$. Find the proposed pursuit target and let $\Delta_y=|y_{\rm target}-y_{\rm prior\ target}|$ if both exist, otherwise zero. Subtract $1.1\Delta_y$. Test the commanded body sweep and the bilateral evidence below. Within 0.5 s of the last bilateral path also subtract **2 per fresh side anchor** whose proposed sign conflicts with its recorded sign. Only a strictly higher supported score replaces the incumbent. This gives forks a concrete decision rule based on progress, smoothness, width, recent path, side evidence and clearance. `best_path_update_count` counts successive accepted improvements during the search. [Gate creation and root search](../../cone_policy/src/cone_policy/policy.py#L116) · [Graph traversal and costs](../../cone_policy/src/cone_policy/policy.py#L195)
 
 ### Confirm two sides and measure width
 
@@ -528,14 +530,14 @@ A candidate must contain at least three gates and add at least .37 m after the r
 
 *Panel A uses endpoints (0.28, −0.66) and (1.14, +0.66) m and a horizontal path tangent. Their 1.58 m separation measures a 1.32 m passage. Panel B shows a sustained, corroborated change from 1.2 to 1.6 m at 30 Hz.*
 
-For path vertices $p_0=r_0,p_1,\ldots,p_N$, use the local tangent $t_i=p_{\min(i+1,N)}-p_{i-1}$ and normal $n_i=(-t_{iy},t_{ix})/\lVert t_i\rVert$. Reject a tangent shorter than $10^{-6}$ m. For endpoints $u,v$, the signed width is $w_i^s=(u-v)\cdot n_i$. If positive, $u$ is left and $v$ right, otherwise swap them. A single track cannot be on both sides of this candidate. Skip consecutive repetitions when constructing each row's ordered vertex list. Beyond $h_a$, consecutive row segments $e_1,e_2$ with both $|e_1\times e_2|>.65\lVert e_1\rVert$ and $|\operatorname{atan2}(e_1\times e_2,e_1\cdot e_2)|>.85$ reject the candidate. A row that hooks abruptly toward a return lane can fail this test.
+For path vertices $p_0=r_0,p_1,\ldots,p_N$, use the local tangent $t_i=p_{\min(i+1,N)}-p_{i-1}$ and normal $n_i=(-t_{iy},t_{ix})/\lVert t_i\rVert$. Reject a tangent shorter than $10^{-6}$ m. For endpoints $u,v$, the signed width is $w_i^s=(u-v)\cdot n_i$. If positive, $u$ is left and $v$ right, otherwise swap them. A single cone estimate cannot be on both sides of this candidate. Skip consecutive repetitions when constructing each row's ordered vertex list. Beyond $h_a$, consecutive row segments $e_1,e_2$ with both $|e_1\times e_2|>.65\lVert e_1\rVert$ and $|\operatorname{atan2}(e_1\times e_2,e_1\cdot e_2)|>.85$ reject the candidate. A row that hooks abruptly toward a return lane can fail this test.
 
 | Evidence | Exact acceptance condition |
 |---|---|
 | Freshness | An endpoint is fresh at unseen time $\le.36$ s. At least two distinct fresh IDs on each side across the path, and at least one gate with both endpoints fresh. |
 | Measured width | Take the median $\hat w=\operatorname{median}\vert w_i^s\rvert$ of gates with **both** endpoints fresh. Record side anchors only for gates within $h_a$ of the rear axle. |
-| Width jump | With a previous width, if $\vert \hat w-\bar w\vert >.25$ m, require at least two distinct fresh IDs per side among the near anchors. Alternatively the root satisfies $\vert p_{1y}\vert \le.24(p_{1x}+.16)$ and each side supplies at least two distinct fresh, two-hit IDs on gates within 1.20 m of the root midpoint. The running policy enables this jump check. |
-| Handover from one row | If the previous successful mode was one-row and $\Delta_y>.20$ m, each side also needs at least two fresh **and** two-hit IDs among the near anchors. |
+| Width jump | With a previous width, if $\vert \hat w-\bar w\vert >.25$ m, require at least two distinct fresh IDs per side among the near anchors. Alternatively the root satisfies $\vert p_{1y}\vert \le.24(p_{1x}+.16)$ and each side supplies at least two distinct fresh cones observed at least twice each on gates within 1.20 m of the root midpoint. The running policy enables this jump check. |
+| Handover from one row | If the previous successful mode was one-row and $\Delta_y>.20$ m, each side also needs at least two fresh cones **each observed at least twice** among the near anchors. |
 
 On success, store the near anchors, reset elapsed time and distance since a bilateral path to zero, and update
 
@@ -544,19 +546,19 @@ $$
 \bar w\leftarrow\bar w+\alpha(\hat w-\bar w)\quad\text{thereafter}.
 $$
 
-The fixed one-row mode uses the configured offset, 0.60 m by default. The remembered mode uses $\bar w/2$ when available and the configured default otherwise. A one-row success preserves the last width. Outside bilateral success the timers advance by $\Delta t$ and $\lVert t\rVert$ (by $v\Delta t$ with odometry off). They report how long the car has relied on one boundary. A continuously supported one-row path can continue for any duration. A manual restart that constructs a new policy or a discontinuity that clears it discards the width estimate. [Evidence and width](../autonomy/policy.py#L349) · [Accepted-path state update](../autonomy/policy.py#L555)
+The fixed one-row mode uses the configured offset, 0.60 m by default. The remembered mode uses $\bar w/2$ when available and the configured default otherwise. A one-row success preserves the last width. Outside bilateral success the timers advance by $\Delta t$ and $\lVert t\rVert$ (by $v\Delta t$ with odometry off). They report how long the car has relied on one boundary. A continuously supported one-row path can continue for any duration. A manual restart that constructs a new policy or a discontinuity that clears it discards the width estimate. [Evidence and width](../../cone_policy/src/cone_policy/policy.py#L392) · [Accepted-path state update](../../cone_policy/src/cone_policy/policy.py#L865)
 
 ## Follow a boundary when bilateral support runs out
 
-If the gate search yields no pursuit target, try anonymous cone chains. The planner tests both side assignments and only saves the winning chain's side on those track IDs. Only participating IDs receive these labels. The next capture reassesses the evidence. A supported gate path takes priority as soon as both rows qualify again.
+If the gate search yields no pursuit target, try anonymous cone chains. The planner tests both side assignments and only saves the winning chain's side on those local cone IDs. Only participating IDs receive these labels. The next capture reassesses the evidence. A supported gate path takes priority as soon as both rows qualify again.
 
 ![Mirrored cold starts alongside a perturbed row and the two offset settings on a previously measured 1.6 m track](policy-tutorial-assets/plan-one-row.png)
 
 *In A and B the coordinates are mirror images. The current implementation selects IDs 1, 2, 4, 5, 6 and skips the knocked third cone. The second stationary sighting produces targets at $y=+0.187$ and $-0.187$ m. In C an earlier 1.60 m two-row passage established the width. Keeping only the left row at $y=.80$ gives a centerline at $y=.20$ for the 0.60 m fixed offset and $y=0$ for the 0.80 m remembered offset.*
 
-**Build multiple chains.** From local tracks keep $-.7\le x\le4.5$, $|y|<3$ and unseen time $\le.85$ s, sorted by increasing $x$. Each point with $x\le1.85$ can start a chain with score 0 and heading 0. Append a point if its forward increment $\Delta x\ge.08$, gap $.20\le g\le1.8$ m, and link heading $|\theta|=|\operatorname{atan2}(\Delta y,\Delta x)|\le1.38$. Stop scanning backwards through the sorted predecessors once $\Delta x>1.8$. The wrapped heading change $b$ must be at most .90 rad for the first link or $.45+.32g$ for subsequent links. Each extension adds $.30+.35g-.95b^2$ to the chain score. Keep the five best partial chains **per ending point** and consider completed chains with at least three vertices. This permits different cone spacings or a skipped outlier without assuming each neighboring pair is consecutive on the row.
+**Build multiple chains.** From local cone estimates keep $-.7\le x\le4.5$, $|y|<3$ and unseen time $\le.85$ s, sorted by increasing $x$. Each point with $x\le1.85$ can start a chain with score 0 and heading 0. Append a point if its forward increment $\Delta x\ge.08$, gap $.20\le g\le1.8$ m, and link heading $|\theta|=|\operatorname{atan2}(\Delta y,\Delta x)|\le1.38$. Stop scanning backwards through the sorted predecessors once $\Delta x>1.8$. The wrapped heading change $b$ must be at most .90 rad for the first link or $.45+.32g$ for subsequent links. Each extension adds $.30+.35g-.95b^2$ to the chain score. Keep the five best partial chains **per ending point** and consider completed chains with at least three vertices. This permits different cone spacings or a skipped outlier without assuming each neighboring pair is consecutive on the row.
 
-**Fit local position and tangent.** A chain must span at least .90 m between first and last points. It needs two fresh, two-hit IDs if it contains a remembered side anchor. Without an anchor it needs three fresh, two-hit IDs when cold starts are enabled, as in the running policy. The lower-level `allow_cold=False` option requires at least one anchor. Use chord stations $s_0=0$, $s_i=s_{i-1}+\lVert p_i-p_{i-1}\rVert$. At each $i$ fit a two-coordinate quadratic on up to five consecutive vertices. With zero-based indices and $n$ vertices the window starts at $\max(0,\min(i-2,n-5))$. For $u_j=s_j-s_i$, solve
+**Fit local position and tangent.** A chain must span at least .90 m between first and last points. It needs two fresh cones observed at least twice each if it contains a remembered side anchor. Without an anchor it needs three fresh cones observed at least twice each when cold starts are enabled, as in the running policy. The lower-level `allow_cold=False` option requires at least one anchor. Use chord stations $s_0=0$, $s_i=s_{i-1}+\lVert p_i-p_{i-1}\rVert$. At each $i$ fit a two-coordinate quadratic on up to five consecutive vertices. With zero-based indices and $n$ vertices the window starts at $\max(0,\min(i-2,n-5))$. For $u_j=s_j-s_i$, solve
 
 $$
 D_j=[1,u_j,u_j^2],\qquad B=\arg\min_B\sum_j\lVert p_j-D_jB\rVert^2.
@@ -570,7 +572,7 @@ With more than three fit points, compute $a_j=\min(1,.075/\lVert p_j-D_jB\rVert)
 |---|---|
 | Side | Every existing anchor in the chain must agree with $\sigma$. For an unanchored chain require $.22\le\sigma d_0\le o+.60$ m and $\vert \theta_0\vert \le.83$ rad. The near tangent supplies the reference for the vehicle's placed side. |
 | Reachability | Keep centers with $c_{ix}>-.16+.045$. Need at least two, the first at $x\le1.9$, and every retained forward increment strictly greater than .02 m. Prepend the rear axle to these centers. |
-| Steering and clearance | Require a forward pursuit target, a clear commanded body sweep, and every path segment at least .20 m from every local cone. A target far to one side raises the curvature used for speed selection. All local tracks participate as obstacles, including those omitted from the fit. |
+| Steering and clearance | Require a forward pursuit target, a clear commanded body sweep, and every path segment at least .20 m from every local cone. A target far to one side raises the curvature used for speed selection. All local cone estimates participate as obstacles, including those omitted from the fit. |
 | Opposite interpretations | With cold start enabled, reject the winner if an opposite-side candidate scores strictly above best minus .45 **and** differs in steering by more than .11 rad. With cold start disabled, any surviving opposite side is ambiguous. |
 
 Use full-radius row candidates if available, otherwise use the short candidates. Within the selected group apply the opposite-side ambiguity check to the winner of
@@ -579,7 +581,7 @@ $$
 J_{\rm row}=J_{\rm chain}+.12\min(3,N_{\rm anchors})-.45|d_0-\sigma o|-2.3|y_{\rm target}-y_{\rm ref}|-2\,\operatorname{mean}_i\lVert f_i-p_i\rVert.
 $$
 
-Here $y_{\rm ref}$ is the transported prior pursuit target's lateral coordinate, or zero. A winning one-row path stores side anchors for its chain IDs and returns `supported_boundary_row`. A gate path returns `supported_gate_path`. Failure of both searches clears the prior path and returns zeros with `insufficient_forward_corridor`. The previous-mode flag names the most recent successful mode. [Chain search and robust fit](../autonomy/policy.py#L415) · [Side hypotheses, clearance and ambiguity](../autonomy/policy.py#L468)
+Here $y_{\rm ref}$ is the transported prior pursuit target's lateral coordinate, or zero. A winning one-row path stores side anchors for its chain IDs and returns `supported_boundary_row`. A gate path returns `supported_gate_path`. Failure of both searches clears the prior path and returns zeros with `insufficient_forward_corridor`. The previous-mode flag names the most recent successful mode. [Chain search and robust fit](../../cone_policy/src/cone_policy/policy.py#L458) · [Side hypotheses, clearance and ambiguity](../../cone_policy/src/cone_policy/policy.py#L511)
 
 ## Turn a candidate path into steering, then check the moving body
 
@@ -609,7 +611,7 @@ Positive $\delta$ turns left. An empty path or the absence of both a valid inter
 * Otherwise the rear-axle position and heading are $r(s)=r_0+(\sin(ks)/k,(1-\cos(ks))/k)$ and $\theta(s)=ks$. Let $R_c=\sqrt{.44^2+.145^2}$. Only cones within $s_{\rm sweep}+R_c+.043$ of $r_0$ can interfere. If none are nearby, the sweep passes.
 * Start with sample spacing .06 m. With $N=\max(1,\lceil s_{\rm sweep}/\mathrm{spacing}\rceil)$ use the $N+1$ equally spaced endpoints and intermediate poses. Express each nearby cone at each sample as $(x_b,y_b)=R(-\theta)(p-r(s))$. Along-body and across-body gaps are $g_x=\max(0,-.12-x_b,x_b-.44)$, $g_y=\max(0,|y_b|-.145)$. Take $c=\min_{p,s}\sqrt{g_x^2+g_y^2}-.0425$. A sampled $c\le0$ rejects the path. If $c>\frac{s_{\rm sweep}}{2N}(1+R_c|k|)$ the path passes, because even the outer corner cannot cover the remaining gap between samples. Otherwise retry with .015 m and then .003 m spacing. An inconclusive final bound rejects the path.
 
-[Circle intersection and wheel angle](../autonomy/policy.py#L308) · [Segment and body clearance](../autonomy/policy.py#L151)
+[Circle intersection and wheel angle](../../cone_policy/src/cone_policy/policy.py#L339) · [Segment and body clearance](../../cone_policy/src/cone_policy/policy.py#L151)
 
 ## Set the requested speed
 
@@ -633,7 +635,7 @@ v_{\rm target}=\sqrt{1.0/\max(|\kappa_{\rm pursuit}|,.001)},\qquad
 v_{\rm fixed}=\min(v_{\rm distance},v_{\rm target}).
 $$
 
-For example, a credible straight that ends 0.80 m from the rear axle with a 1 m preference and a 1 m/s cruise gives a 0.80 m/s request. On a full-length target requiring curvature $1.44$ m⁻¹, the lateral acceleration budget caps the same cruise at 0.83 m/s. Both limits are recomputed at the next capture. Driving records expose the requested radius as `preferred_lookahead_m`, the effective radius as `lookahead_m`, and the two speed ceilings as `lookahead_speed_limit_m_s` and `target_speed_limit_m_s`. With no target, the speed command is zero and both ceilings are null.
+For example, a credible straight that ends 0.80 m from the rear axle with a 1 m preference and a 1 m/s cruise gives a 0.80 m/s request. On a full-length target requiring curvature $1.44$ m⁻¹, the lateral acceleration budget caps the same cruise at 0.83 m/s. Both limits are recomputed at the next capture. Driving records expose the requested radius as `preferred_lookahead_m`, the effective radius as `lookahead_m`, and the two speed ceilings as `lookahead_speed_limit_m_per_s` and `target_speed_limit_m_per_s`. With no target, the speed command is zero and both ceilings are null.
 
 The two ends of the marked shuttle provide worked examples of these limits in closed-loop driving. [Target distances, speeds and clearances at the U-turns](preferred-lookahead-study/first-uturns.md)
 
@@ -649,13 +651,13 @@ v_{\rm request}&=\min(v_{\rm fixed},v_{\rm curve},v_{\rm horizon},v_{\rm accel})
 \end{aligned}
 $$
 
-The curvature limit budgets 1.0 m/s² lateral acceleration, the horizon limit uses a 1.6 m/s² stopping model, and the acceleration limit allows an increase of 1.5 m/s². For example, with $v=.6$ m/s, $\Delta t=1/30$ s, $k_{\rm safe}=1$ m⁻¹, $S=1.25$ m and a 2.5 m/s cruise ceiling, the three limits are 1.00, 1.50 and 0.65 m/s. The request is **0.65 m/s**. These are the geometric planner's proposals. Sensor freshness, delivered-motion validity and optional reposition recovery can still override the outgoing commands. [Path preview curvature](../autonomy/policy.py#L328) · [Speed selection](../autonomy/policy.py#L555)
+The curvature limit budgets 1.0 m/s² lateral acceleration, the horizon limit uses a 1.6 m/s² stopping model, and the acceleration limit allows an increase of 1.5 m/s². For example, with $v=.6$ m/s, $\Delta t=1/30$ s, $k_{\rm safe}=1$ m⁻¹, $S=1.25$ m and a 2.5 m/s cruise ceiling, the three limits are 1.00, 1.50 and 0.65 m/s. The request is **0.65 m/s**. These are the geometric planner's proposals. Sensor freshness, delivered-motion validity and optional reposition recovery can still override the outgoing commands. [Path preview curvature](../../cone_policy/src/cone_policy/policy.py#L371) · [Speed selection](../../cone_policy/src/cone_policy/policy.py#L755)
 
 <a id="gaze"></a>
 
 ## Choose where the camera looks on the next exposure
 
-The steering target asks “which axle arc should I drive now?” The pan target asks “where on this path do I want to see farther ahead?” The wheels steer about the rear axle. Camera bearings are measured from the pan shaft. With fixed steering and the shipped 1.0 m camera and wheel radii, both calculations start from the same point on the path. A positive steering angle turns the road wheels left. A positive normalized pan command rotates the camera left. The wheel planner runs first. The gaze rule uses the planner’s path and tracks, the estimated shaft angle at exposure and the freshness of the detector result. Pursuit-preview also uses the accepted chassis increment.
+The steering target asks “which axle arc should I drive now?” The pan target asks “where on this path do I want to see farther ahead?” The wheels steer about the rear axle. Camera bearings are measured from the pan shaft. With fixed steering and the shipped 1.0 m camera and wheel radii, both calculations start from the same point on the path. A positive steering angle turns the road wheels left. A positive normalized pan command rotates the camera left. The wheel planner runs first. The gaze rule uses the planner’s path and cone estimates, the estimated shaft angle at exposure and the freshness of the detector result. Pursuit-preview also uses the accepted chassis increment.
 
 ![Left, right and short paths illustrate the signed bearing from the shaft to the 2 m preview point or endpoint.](policy-tutorial-assets/pan-geometry.png)
 
@@ -680,9 +682,9 @@ With a positive independent camera radius, $g$ is the first usable forward inter
 3. Move the gaze point laterally to $g_b=g+d\,n$, where $d=\operatorname{clip}(K\kappa,-h,h)$. The gain `pan.curvature_gain_m2` supplies $K$, 0.25 m² by default. A curvature of $-1$ m⁻¹ therefore shifts gaze 0.25 m right if the inside half-width $h$ permits it.
 4. Predict one capture ahead by repeating the most recent accepted chassis increment $(\Delta x,\Delta y,\Delta\psi)$. A world-fixed point has predicted coordinates $g_{k+1}=R(-\Delta\psi)\big[g_b-(\Delta x,\Delta y)\big]$. With no accepted increment, use $g_{k+1}=g_b$. Subtract the physical shaft pivot $a$ **after** this transformation. The gaze bearing is $\operatorname{atan2}(g_{k+1,y}-a_y,g_{k+1,x}-a_x)$ when the point is more than 0.05 m ahead of the pivot.
 
-The width cap uses the planner’s selected inside boundary. For a gate, identify its inner endpoint using the direction of travel through that gate. For a single row, use the selected chain when the planner puts that row on the inside of the bend. The cone must have been seen within 0.36 s, and a single-row track needs at least two hits. The locality threshold is `pan.boundary_support_radius_m`, 0.75 m by default. It applies both to the gate midpoint or inferred center’s distance along the path from the pursuit station and to the cone’s longitudinal separation from $g$ along $t$. Among eligible cones on the inward side, choose the one closest in that longitudinal direction.
+The width cap uses the planner’s selected inside boundary. For a gate, identify its inner endpoint using the direction of travel through that gate. For a single row, use the selected chain when the planner puts that row on the inside of the bend. The cone must have been seen within 0.36 s, and a single-row cone estimate needs at least two associated observations. The locality threshold is `pan.boundary_support_radius_m`, 0.75 m by default. It applies both to the gate midpoint or inferred center’s distance along the path from the pursuit station and to the cone’s longitudinal separation from $g$ along $t$. Among eligible cones on the inward side, choose the one closest in that longitudinal direction.
 
-Let $r$ be the cone’s inward distance measured perpendicular to $t$, and let $f$ be `pan.max_lateral_width_fraction` (default 0.50, allowed range 0–0.50). A gate supplies its full width $W$ projected onto the same normal, giving $h=\min(r,fW)$. For a single inside row, use $h=2fr$. With no eligible measured inside cone, use $f$ times the remembered corridor width, or $f$ times the nominal 1.20 m width before a measurement exists. The log records the cone ID, cap source, signed curvature, offset and predicted point. [Gaze geometry](../autonomy/pursuit_gaze.py) · [Closed-loop camera comparisons](camera-pan.md)
+Let $r$ be the cone’s inward distance measured perpendicular to $t$, and let $f$ be `pan.max_lateral_width_fraction` (default 0.50, allowed range 0–0.50). A gate supplies its full width $W$ projected onto the same normal, giving $h=\min(r,fW)$. For a single inside row, use $h=2fr$. With no eligible measured inside cone, use $f$ times the remembered corridor width, or $f$ times the nominal 1.20 m width before a measurement exists. The log records the cone ID, cap source, signed curvature, offset and predicted point. [Gaze geometry](../../cone_policy/src/cone_policy/pursuit_gaze.py) · [Closed-loop camera comparisons](camera-pan.md)
 
 Applying this rule offline with the film’s −80 mm shaft position at capture 960 gives $g=(0.83965,-0.02641)$ m. The path is nearly straight there ($\kappa=+0.00030$ m⁻¹). Repeating the recorded chassis increment gives $g_{k+1}=(0.80610,-0.02478)$ m and a bearing of **1.60° right**. The original drive used ordinary 2 m preview and requested **2.80° right** at that exposure. [Recorded capture data](../.local/runs/autonomy-20261129T151450Z-dgykdlhz/frames.jsonl)
 
@@ -696,10 +698,10 @@ Applying this rule offline with the film’s −80 mm shaft position at capture 
 | `coverage` | Choose the best view of retained cones with eligible bearings. Aim at center if none qualify. |
 | `hybrid` | Score visible cones with a preference for the 2 m preview bearing when supported. With cones only, use coverage. With just a supported preview, use its bearing. Otherwise aim at center. |
 
-For each tracked cone relative to the shaft, let $r_i=\sqrt{x_i^2+y_i^2}$, $\beta_i=\operatorname{atan2}(y_i,x_i)$ and $t_i$ be seconds unseen. Include $x_i>0.05$, $0.30\le r_i\le4.5$, $t_i\le1.2$. Its weight is
+For each cone estimate relative to the shaft, let $r_i=\sqrt{x_i^2+y_i^2}$, $\beta_i=\operatorname{atan2}(y_i,x_i)$ $t_i$ be seconds unseen and $n_i$ be its observation count. Include $x_i>0.05$, $0.30\le r_i\le4.5$, $t_i\le1.2$. Its weight is
 
 $$
- w_i=(1\text{ if hits}\ge2,\text{ else }0.5)\,
+ w_i=(1\text{ if }n_i\ge2,\text{ else }0.5)\,
  e^{-t_i/0.8}\,(1.35\text{ if }x_i\le1.8,\text{ else }1).
 $$
 
@@ -722,7 +724,7 @@ The diagram shows the order of the four stops. Actual motion begins from the cur
 
 A fresh supported path at any stage immediately restores the selected rule and resets the cycle count for a later loss. The shaft follows the new command at the normal rate limit. Wheel stop and recovery checks run independently throughout. In `frames.jsonl`, inspect `pan.path_supported`, `pan.lost_s`, `pan.search_phase` and `pan.search_extrema_completed` alongside `pan.estimated_angle_rad`.
 
-Set `pan.search_cycles` in the startup TOML to choose the cycle count. Zero disables searching. With `fixed` and zero cycles, the runner uses a stationary mount and omits the pan command. The start delay, hold duration and travel bound come from `pan.search_delay_s`, `pan.search_hold_s` and `pan.limit_deg`. [Search and ordinary aiming](../autonomy/pan_policy.py) · [Results on the driving courses](camera-pan.md)
+Set `pan.search_cycles` in the startup TOML to choose the cycle count. Zero disables searching. With `fixed` and zero cycles, the runner uses a stationary mount and omits the pan command. The start delay, hold duration and travel bound come from `pan.search_delay_s`, `pan.search_hold_s` and `pan.limit_deg`. [Search and ordinary aiming](../../cone_policy/src/cone_policy/pan_policy.py) · [Results on the driving courses](camera-pan.md)
 
 ### Smooth the requested angle and estimate the shaft
 
@@ -741,13 +743,13 @@ $$
 q(t)=q(t_a)+\operatorname{clip}(q^*-q(t_a),-\omega(t-t_a),+\omega(t-t_a)).
 $$
 
-The command-only estimator starts centered, schedules the new target in the exposure clock at $t_k+D$ (integer nanoseconds), and evaluates the piecewise history at each needed image/IMU timestamp. Submission requires an ordered integer application time and a normalized command in $[-1,1]$. A repeated target keeps its existing trajectory. The estimator uses earlier targets up to their replacement times. The right-hand rate is $\pm\omega$ while slewing and zero after reaching a target. At 30 Hz the policy can move its target at most 2.5° per capture, while the model can traverse that 2.5° in 3.62 ms. Position at a new exposure and velocity within an IMU interval can therefore tell different stories. A reposition reanchor clears the loss timer, dwell timer and completed-stop count while retaining the issued pan target. The mount survey locates the neutral optical midpoint. The horizontal shaft offset and loaded servo response still need measurement on the car. [Servo and transform](../autonomy/pan_servo.py) · [Command-only sensitivity](pan-servo-sensitivity.json)
+The command-only estimator starts centered, schedules the new target in the exposure clock at $t_k+D$ (integer nanoseconds), and evaluates the piecewise history at each needed image/IMU timestamp. Submission requires an ordered integer application time and a normalized command in $[-1,1]$. A repeated target keeps its existing trajectory. The estimator uses earlier targets up to their replacement times. The right-hand rate is $\pm\omega$ while slewing and zero after reaching a target. At 30 Hz the policy can move its target at most 2.5° per capture, while the model can traverse that 2.5° in 3.62 ms. Position at a new exposure and velocity within an IMU interval can therefore tell different stories. A reposition reanchor clears the loss timer, dwell timer and completed-stop count while retaining the issued pan target. The mount survey locates the neutral optical midpoint. The horizontal shaft offset and loaded servo response still need measurement on the car. [Servo and transform](../../cone_policy/src/cone_policy/pan_servo.py) · [Command-only sensitivity](pan-servo-sensitivity.json)
 
 <a id="restart"></a>
 
 ## When the car is stopped, decide whether it can resume
 
-Without `--auto-recover` the ordinary planner reevaluates every capture. Loss of a path can clear when fresh geometry returns. A latched screened-motion failure continues to inhibit driving. A manual restart constructs fresh local state, including a fresh width estimate. The optional recovery supervisor can be enabled only for the **current** policy, a **calibrated** camera, **VIO** and the **current screened** mode. It preserves the authorization of a car that stopped autonomously. A deliberate external operator hold belongs to the surrounding vehicle system. This supervisor uses camera and IMU signals only. The evaluator's hand-motion flag, exact release time and simulator position are excluded from its decisions. [Supervisor](../autonomy/reposition_recovery.py) · [Invocation restrictions](../autonomy/run.py)
+Without `--auto-recover` the ordinary planner reevaluates every capture. Loss of a path can clear when fresh geometry returns. A latched screened-motion failure continues to inhibit driving. A manual restart constructs fresh local state, including a fresh width estimate. The optional recovery supervisor can be enabled only for the **current** policy, a **calibrated** camera, **VIO** and the **current screened** mode. It preserves the authorization of a car that stopped autonomously. A deliberate external operator hold belongs to the surrounding vehicle system. This supervisor uses camera and IMU signals only. The evaluator's hand-motion flag, exact release time and simulator position are excluded from its decisions. [Supervisor](../../cone_policy/src/cone_policy/reposition_recovery.py) · [Invocation restrictions](../autonomy/run.py)
 
 `Depth plane + previous resting height → grounded / still / handling evidence → reset scene when settled → confirm fresh path → ramp drive`
 
@@ -781,7 +783,7 @@ For a parked car, rotate successive translations into one common frame using **a
 | Faster slide or rotation | In reacquisition or in waiting after rest, select intervals with valid VIO and either $0.10<s<3$ m/s or $0.25<\Omega<4$ rad/s. Compose their planar increments in a common frame. Require $\ge0.06$ s and either net travel $\ge0.025$ m or absolute accumulated yaw $\ge0.045$ rad. A break clears the accumulation. |
 | Slow slide | Coherent translation as defined above counts as external motion in waiting/reacquisition. It blocks stillness during handling too. Elevation or detected external movement marks the scene relocated and sends the supervisor to handling unless faulted. |
 | Floor no longer grounded while driving/ramping | Enter waiting, clear the rested flag and path-confirmation timer. A waiting car becomes rested after $\ge0.12$ s continuously stable. |
-| Handling, then stable for $\ge0.10$ s | Enter reacquiring, increment the local epoch, discard old target/path dwell and motion-latch reason. The controller reanchors the motion screen, constructs a fresh planner (tracks, side, path and width), and resets scene-specific pan search history. The live native tracker keeps its gravity epoch. |
+| Handling, then stable for $\ge0.10$ s | Enter reacquiring, increment the local epoch, discard old target/path dwell and motion-latch reason. The controller reanchors the motion screen, constructs a fresh planner (cone estimates, side, path and width), and resets scene-specific pan search history. The live native tracker keeps its gravity epoch. |
 
 ### Allow forward motion again
 
@@ -802,7 +804,7 @@ For a parked car, rotate successive translations into one common frame using **a
 
 `Planner request → optional recovery hold/ramp → final detector age and motion check → command socket → scheduled target → plant`
 
-The controller takes `speed_m_s` and `steering_rad` from the planner, applies the optional recovery policy, and calculates camera pan from the planner decision. Fresh means an exact matched result and $t_\mathrm{host}-a_k\le\texttt{max_frame_age_ns}$ at the instant of the check. The motion screen receives cone witnesses only if the result is fresh at its own check. With recovery enabled, an already stale result also supplies an empty observation list to the planner. Without recovery, a matched result can have been projected before the later expiry check. In **both** cases the controller tests age again after planning, after the optional recovery calculation, and after an active gaze calculation.
+The session reads the planner’s `speed_m_per_s` and `steering_rad`, applies optional reposition recovery and calculates camera pan. A matched result is fresh when $0\le t_\mathrm{host}-a_k\le\texttt{max_frame_age_ns}$. The motion screen checks age before using cone pairs. The planner checks it again before admitting points to the map. Missing, expired or future-dated evidence supplies zero new observations in every mode. A fresh result with zero detections can still drive a path supported by earlier valid observations. The session checks again at dispatch, including after recovery and pan scoring. If the result expires after points enter the map, those points age normally and the wheels hold for this capture. A hold persists through the end of dispatch. [Session contract](../../cone_policy/README.md#adapter-contract)
 
 | At dispatch | Wheel targets sent |
 |---|---|
@@ -811,7 +813,7 @@ The controller takes `speed_m_s` and `steering_rad` from the planner, applies th
 | Valid motion/fresh input but no supported planner path, or a recovery hold/fault | Both wheel targets zero. Fresh empty observations can briefly leave a supported path through cone memory, subject to the planner's age and evidence gates. |
 | Fresh, supported, positive, recovery permits | Planner $v,\delta$, with any recovery ramp cap on $v$. Odometry-off mode bypasses the increment-validity interlock and uses its own planner assumptions. |
 
-The message sent over the simulator's Unix socket is one newline-delimited JSON object per capture, containing the matching integer `sequence`, forward target `speed_m_s` and road-wheel target `steering_rad`. Active pan also sends `pan_command` in $[-1,1]$. It is computed separately from the final wheel stop. The renderer requires the expected sequence, a complete line, $0\le v\le10$ m/s, $|\delta|\le0.55$ rad and a finite in-range pan target when enabled. The planner itself caps its pursuit steering at 0.45 rad. The previous command used for the next motion prior is the **issued** one, including a zero or a cap. Run truth, evaluated pose and realized wheel speed are logged after send for scoring. The simulator protocol ends here as far as the policy is concerned. Converting these physical units into an ESC pulse width and a steering-servo position belongs to the vehicle adapter. [Final command checks](../autonomy/command_output.py) · [Dispatch](../autonomy/drive.py) · [Command reader](../autonomy/render_drive.py)
+The message sent over the simulator's Unix socket is one newline-delimited JSON object per capture, containing the matching integer `sequence`, forward target `speed_m_per_s` and road-wheel target `steering_rad`. Active pan also sends `pan_command` in $[-1,1]$. It is computed separately from the final wheel stop. The renderer requires the expected sequence, a complete line, $0\le v\le10$ m/s, $|\delta|\le0.55$ rad and a finite in-range pan target when enabled. The planner itself caps its pursuit steering at 0.45 rad. The previous command used for the next motion prior is the **issued** one, including a zero or a cap. Run truth, evaluated pose and realized wheel speed are logged after send for scoring. The simulator protocol ends here as far as the policy is concerned. Converting these physical units into an ESC pulse width and a steering-servo position belongs to the vehicle adapter. [Final command checks](../../cone_policy/src/cone_policy/command_output.py) · [Dispatch](../autonomy/drive.py) · [Command reader](../autonomy/render_drive.py)
 
 ### Interpret what the car does after a command
 
@@ -840,7 +842,7 @@ Use the endpoint averages $\bar v,\bar\delta$. For $\bar v\ne0$ clip $\tan(\bar\
 | Geometry | Bilateral gate path, measured width 1.2968 m, remembered width 1.3190 m | The path begins at $(-0.16,0)$ and reaches $(3.062,-0.288)$ m. In this run the offset stays fixed while width is measured and logged. |
 | Wheel pursuit | $L_d=1.00$ m, target $(0.83965,-0.02641)$ m | Relative to the rear axle the forward component is 0.99965 m. The signed angle is $-0.0169014$ rad or about 0.97° right. |
 | Camera preview | Desired bearing $-0.048905$ rad, estimated exposure angle $-0.049059$ rad | The issued target stays inside the pan deadband. $u=-0.046848$ corresponds to about 2.81° right. |
-| Send | `{"sequence":960,"speed_m_s":1.0,"steering_rad":-0.01690136,"pan_command":-0.04684777}` | Valid motion, fresh exact detector, no recovery override. The full-precision log is the source for these rounded values. |
+| Send | `{"sequence":960,"speed_m_per_s":1.0,"steering_rad":-0.01690136,"pan_command":-0.04684777}` | Valid motion, fresh exact detector, no recovery override. The full-precision log is the source for these rounded values. |
 
 Compare this with the opening of the same drive and its final stop. Frame 1 had valid cone surface points, yet native motion was awaiting an anchor. At the end of the recording, the sparse forward view yielded `insufficient_forward_corridor` and a zero wheel command. The archived preview rule requested center during that stop. With today’s defaults the shared search starts after 0.50 s of continuous path loss.
 
@@ -851,15 +853,15 @@ The film and numerical trace use the archived first preview run. To repeat its s
 ```bash
 sed -E -e 's/^search_cycles[[:space:]]*=.*/search_cycles = 0/' \
   -e 's/^pivot_xyz_m[[:space:]]*=.*/pivot_xyz_m = [-0.080, 0.0, 0.340]/' \
-  autonomy/policy_parameters.toml > /tmp/film-preview.toml
-ROBOT_SIM_POLICY_PARAMETERS=/tmp/film-preview.toml python3 autonomy/run.py --course variable-s-regular --start-station-m 28 \
+  .local/policy/cone_policy/policy_parameters.toml > /tmp/film-preview.toml
+CONE_POLICY_PARAMETERS=/tmp/film-preview.toml python3 autonomy/run.py --course variable-s-regular --start-station-m 28 \
   --initial-y-m 0 --cone-layout missing --offset-mode fixed \
   --camera-model d455 --odometry vio --vio-motion screened \
-  --fps 30 --plant limited --speed-m-s 1 --pan-rule preview \
+  --fps 30 --plant limited --speed-m-per-s 1 --pan-rule preview \
   --command-delay-ms 0 --frames 1920 --timeout 720
 ```
 
-The relevant `frames.jsonl` fields are `sequence`, `timing`, `observations`, `observation_details`, native `vo`, delivered `motion_used`, `policy.tracks`, `policy.gate_track_ids`, `policy.path`, `policy.target`, `pan` and the issued `command`. Optional recovery adds `recovery`. `pan-truth.jsonl`, `truth_xy_yaw`, known track layout, `plant` and external handling truth are evaluation inputs. The physical camera has command-only pan feedback.
+The relevant `frames.jsonl` fields are `sequence`, `timing`, `observations`, `observation_details`, native `vo`, delivered `motion_used`, `policy.cone_estimates`, `policy.gate_cone_ids`, `policy.boundary_cone_ids`, `policy.path`, `policy.target`, `pan` and the issued `command`. Optional recovery adds `recovery`. `pan-truth.jsonl`, `truth_xy_yaw`, known track layout, `plant` and external handling truth are evaluation inputs. The physical camera has command-only pan feedback.
 
 The source snapshot for this film records controller `drive.py` SHA-256 prefix `84dc9e1984ba`, `policy.py` `498f3590266f`, `motion_filter.py` `d38ef3523730`, `reposition_recovery.py` `fb754b3ba886`, `pan_policy.py` `0f39823cff89` and `pan_servo.py` `0da481ab86bf`. These identify the implementation that produced the recording. The current source reads its tuning from the grouped parameter file. The film trace reports the original commands. The worked pursuit-preview calculation uses the recorded capture and its historical pan pivot. The cone detector checkout is `1a8583e01922`. Archived `--policy-version before-unified`, `before-split` and `original` select historical comparators. The equations here describe `current`. All illustrations and the run player travel with this Markdown file in `policy-tutorial-assets`. Workstation links to raw run evidence and sibling ROS repositories resolve in the shared workspace.
 

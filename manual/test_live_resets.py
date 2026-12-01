@@ -79,7 +79,7 @@ class LiveResets(unittest.TestCase):
         self.send(.3, 1., pace_enabled=True)
         self.send(.4, 1., pace_enabled=True)
         self.assertFalse(car.pace_started)
-        self.assertEqual(self.pace.speed_m_s, 0.)
+        self.assertEqual(self.pace.speed_m_per_s, 0.)
         self.assertGreater(car.pose.y, .5)
 
     def test_ahead_projects_onto_arc_wraps_on_circuit_and_clamps_at_open_end(self):
@@ -91,7 +91,7 @@ class LiveResets(unittest.TestCase):
             pace.reset_ahead(Pose(x-.24*math.sin(h), y+.24*math.cos(h),h))
             expect = (station+2.) % road.length_m if road.closed else min(station+2., road.length_m)
             self.assertAlmostEqual(pace.station_m, expect, places=8)
-            self.assertEqual(pace.speed_m_s, 0.)
+            self.assertEqual(pace.speed_m_per_s, 0.)
 
     def test_home_clears_old_imu_motion_and_preserves_monotonic_sampling(self):
         sensor = imu.CameraIMU(imu.profile(), ((1.,0.,0.),(0.,1.,0.),(0.,0.,1.)), (0.,0.,0.), .065)
@@ -104,11 +104,11 @@ class LiveResets(unittest.TestCase):
         samples = self.car.take_samples()
         self.assertGreater(samples[0]["timestamp_ns"], old)
         self.assertGreater(samples[0]["timestamp_ns"], self.car.stereo_stamp(self.start+300_000_000))
-        self.assertLess(max(math.hypot(*s["angular_velocity_rad_s"]) for s in samples), .1)
-        self.assertLess(max(abs(math.hypot(*s["specific_force_m_s2"]) - 9.81) for s in samples), 1.)
+        self.assertLess(max(math.hypot(*s["angular_velocity_rad_per_s"]) for s in samples), .1)
+        self.assertLess(max(abs(math.hypot(*s["specific_force_m_per_s2"]) - 9.81) for s in samples), 1.)
 
     def test_invalid_reset_fields_cannot_turn_into_driving_commands(self):
-        data = dict(stamp_ns=1, speed_m_s=0., steering_rad=0.)
+        data = dict(stamp_ns=1, speed_m_per_s=0., steering_rad=0.)
         with TemporaryDirectory() as tmp:
             p = Path(tmp)/"command.json"
             for change in ({"reset_car_id":-1},{"reset_pace_id":True},{"pace_enabled":0}):

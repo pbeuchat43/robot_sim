@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 import tomllib
 
+from recorded_schema import current_profile_bytes, decode_record
+
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -27,7 +29,7 @@ YLIM = (-1.68, 1.68)
 
 
 def read_json(path):
-    return json.loads(path.read_text())
+    return decode_record(path.read_text())
 
 
 def detector_points(raw, cfg):
@@ -101,7 +103,7 @@ def decision_panel(ax, turn, end, rows, pan, n, stage, cfg):
     rig = rows[1]['camera_calibration']
     cam = panned_transform(rig['base_from_rgb'], pan[n], np.array(cfg['pan']['pivot_xyz_m']))
     to_map = lambda xy: turn.local(np.asarray(xy) @ rotation(yaw).T + [x, y])
-    by_id = {t['id']: t for t in decision['tracks']}
+    by_id = {t['cone_id']: t for t in decision['cone_estimates']}
     w = cfg['vehicle']
     rear_x = -w['wheelbase_m']/2
     rear = to_map([rear_x, 0])
@@ -123,21 +125,21 @@ def decision_panel(ax, turn, end, rows, pan, n, stage, cfg):
     ax.plot(*path.T, color=PLAN, lw=2.1, ls=(0, (3, 1.5)), zorder=5)
 
     ages = []
-    ids = decision.get('boundary_track_ids', []) if stage == 0 else sorted({i for gate in decision['gate_track_ids'] for i in gate})
+    ids = decision.get('boundary_cone_ids', []) if stage == 0 else sorted({i for gate in decision['gate_cone_ids'] for i in gate})
     for i in ids:
         t = by_id[i]
         point = to_map(t['xy'])
         match = turn.match(point)
         if match is None:
-            raise ValueError(f"No unambiguous survey match for {end} capture {n}, track {i}")
-        rec = dict(id=i, xy_m=point.tolist(), unseen_s=t['unseen_s'], survey=match)
+            raise ValueError(f"No unambiguous survey match for {end} capture {n}, cone estimate {i}")
+        rec = dict(cone_id=i, xy_m=point.tolist(), unseen_s=t['unseen_s'], survey=match)
         ages.append(rec)
         if stage == 0:
             now = t['unseen_s'] == 0
             last_update = max(seq for seq, previous in rows.items() if seq <= n and
-                              any(track['id'] == i and track['unseen_s'] == 0 for track in previous['policy']['tracks']))
+                              any(cone_estimate['cone_id'] == i and cone_estimate['unseen_s'] == 0 for cone_estimate in previous['policy']['cone_estimates']))
             if not np.isclose(t['unseen_s'], row['simulation_time_s'] - rows[last_update]['simulation_time_s']):
-                raise ValueError(f"Track {i} age differs from update history at capture {n}")
+                raise ValueError(f"Cone estimate {i} age differs from update history at capture {n}")
             rec['last_update_capture'] = last_update
             ink = NEW if now else MEMORY
             ax.scatter(*point, s=50, marker='o', ec=ink, fc=ink if now else 'white', lw=1.7, zorder=7)
@@ -153,19 +155,19 @@ def decision_panel(ax, turn, end, rows, pan, n, stage, cfg):
             rec['survey_center_in_rgb'] = bool(in_rgb([match['xy_m']], [x, y], yaw, turn, cam, rig['rgb'])[0])
         else:
             ax.scatter(*point, s=19, marker='o', ec=GATE, fc='white', lw=1.25, zorder=4)
-    for a, b in decision['gate_track_ids']:
+    for a, b in decision['gate_cone_ids']:
         ax.plot(*to_map([by_id[a]['xy'], by_id[b]['xy']]).T, c=GATE, lw=1.15, alpha=.88, zorder=3)
 
-    accepted = detector_points(row['observations'], cfg['tracking'])
-    if not row['input_fresh'] or len(accepted) != decision['accepted_observations']:
+    accepted = detector_points(row['observations'], cfg['cone_estimation'])
+    if not row['input_fresh'] or len(accepted) != decision['accepted_observation_count']:
         raise ValueError(f"Detector input mismatch in {end} at {n}")
-    arc_hits = []
+    arc_matches = []
     if stage == 0:
         for pt in accepted:
             mapped = to_map(pt)
             survey = turn.match(mapped)
             if survey and survey['uniform_outer_arc']:
-                arc_hits.append(survey)
+                arc_matches.append(survey)
                 if survey['source_index'] not in [a['survey']['source_index'] for a in ages]:
                     ax.scatter(*mapped, s=55, marker='x', lw=2, c=NEW, zorder=7)
         selected = [a['survey']['source_index'] for a in ages]
@@ -173,12 +175,12 @@ def decision_panel(ax, turn, end, rows, pan, n, stage, cfg):
         in_view = in_rgb(turn.points, [x, y], yaw, turn, cam, rig['rgb'])
         arc_in_frame = {c['source_index'] for j, c in enumerate(turn.cones)
                         if in_view[j] and c['density'] == 'uniform outer arc' and np.linalg.norm(turn.points[j]) < 2.0}
-        hit_ids = {a['source_index'] for a in arc_hits}
+        observed_arc_indices = {a['source_index'] for a in arc_matches}
         if (len(set(selected)) != 6 or not all(a['survey']['uniform_outer_arc'] for a in ages)
-                or len(hit_ids) != 2 or hit_ids != arc_in_frame or len(current) != 1
-                or hit_ids.intersection(selected) != {current[0]['survey']['source_index']}
+                or len(observed_arc_indices) != 2 or observed_arc_indices != arc_in_frame or len(current) != 1
+                or observed_arc_indices.intersection(selected) != {current[0]['survey']['source_index']}
                 or any(a['survey_center_in_rgb'] != (a['unseen_s'] == 0) for a in ages)):
-            raise ValueError(f"Capture {n} no longer matches the six-track nose comparison")
+            raise ValueError(f"Capture {n} no longer matches the six-cone nose comparison")
 
     back, front, half_width = rear_x - w['rear_overhang_m'], -rear_x + w['front_overhang_m'], w['half_width_m']
     body = to_map([(back, -half_width), (front, -half_width), (front, half_width), (back, half_width)])
@@ -189,11 +191,11 @@ def decision_panel(ax, turn, end, rows, pan, n, stage, cfg):
     arrow(ax, to_map(cam[:2, 3]), to_map(cam[:2, 3] + .48*sight), VIEW)
 
     if stage == 0:
-        caption = f"{decision['candidate_gates']} candidate gates · {decision['candidate_paths']} supported paths"
+        caption = f"{decision['candidate_gate_count']} candidate gates · {decision['best_path_update_count']} supported paths"
     elif stage == 1:
-        caption = f"First post-nose path · {len(decision['gate_track_ids'])} gates"
+        caption = f"First post-nose path · {len(decision['gate_cone_ids'])} gates"
     else:
-        caption = f"{len(decision['gate_track_ids'])} gates on the selected path"
+        caption = f"{len(decision['gate_cone_ids'])} gates on the selected path"
     ax.set_title(f"{end.title()} · Capture {n} · {angle:.1f}°", loc='left', fontsize=12,
                  color=INK, weight='bold', pad=17)
     ax.text(0, 1.0, caption, va='bottom', transform=ax.transAxes, color=MUTED, fontsize=9.3)
@@ -206,9 +208,9 @@ def decision_panel(ax, turn, end, rows, pan, n, stage, cfg):
         ax.text(-3.58, -1.41, '0.5 m', ha='center', fontsize=8, color=MUTED)
     return dict(sequence=n, rear_xy_m=rear.tolist(), rear_polar_progress_deg=float(angle),
                 physical_pan_deg=float(np.degrees(pan[n])), path_mode=decision['path_mode'],
-                accepted_observations=len(accepted), candidate_gates=decision['candidate_gates'],
-                candidate_paths=decision['candidate_paths'], selected_gates=decision['gate_track_ids'],
-                selected_tracks=ages, **(dict(outer_arc_observation_matches=arc_hits) if stage == 0 else {}))
+                accepted_observation_count=len(accepted), candidate_gate_count=decision['candidate_gate_count'],
+                best_path_update_count=decision['best_path_update_count'], selected_gates=decision['gate_cone_ids'],
+                selected_cone_estimates=ages, **(dict(outer_arc_observation_matches=arc_matches) if stage == 0 else {}))
 
 
 def main():
@@ -219,9 +221,9 @@ def main():
     archive = course_archive('double-turnaround-j08', 'smooth-outer')
     fig, panels = plt.subplots(2, 3, figsize=(12.7, 9.4), width_ratios=[2.63, 2.57, 5.39])
     fig.subplots_adjust(left=.035, right=.985, bottom=.15, top=.80, hspace=.31, wspace=.12)
-    fig.text(.035, .972, 'How six outer cone tracks carried the car around the nose',
+    fig.text(.035, .972, 'How six outer cone estimates carried the car around the nose',
              color=INK, fontsize=22, weight='bold', va='top')
-    fig.text(.035, .918, 'J08 smooth outer markings  ·  0.5 m lookahead  ·  Each car updated one selected track and steered using five from earlier images.',
+    fig.text(.035, .918, 'J08 smooth outer markings  ·  0.5 m lookahead  ·  Each car updated one selected cone estimate and steered using five from earlier images.',
              color=MUTED, fontsize=11)
     evidence = dict(coordinates='Metres from bulb centre, x towards the nose, y left of the inbound axis.',
                     visibility='Geometric image bounds at cone midheight, z = 0.04 m, using calibrated RGB and physical pan. Occlusion is not tested.',
@@ -230,7 +232,7 @@ def main():
     for axs, (end, nose, later) in zip(panels, [('east', 375, 404), ('west', 373, 402)]):
         manifest = read_json(args.study / f'marked-{end}-0.5.json')
         run = ROOT / manifest['run']
-        cfg = tomllib.loads((run/'policy_parameters.toml').read_text())
+        cfg = tomllib.loads(current_profile_bytes((run/'policy_parameters.toml').read_bytes()).decode())
         settings = read_json(run/'setup.json')['settings']
         visit = read_json(run/'verification.json')['visits'][0]
         if (settings['course'] != 'double-turnaround-j08' or settings['cone_layout'] != 'smooth-outer'
@@ -238,9 +240,9 @@ def main():
                 or visit['end'] != end or not visit['legal_return']):
             raise ValueError(f"{run} is not the requested successful centered drive")
         with (run/'frames.jsonl').open() as f:
-            rows = {r['sequence']: r for r in map(json.loads, f)}
+            rows = {r['sequence']: r for r in map(decode_record, f)}
         with (run/'pan-truth.jsonl').open() as f:
-            pan = {r['sequence']: r['pan_angle_rad'] for r in map(json.loads, f)}
+            pan = {r['sequence']: r['pan_angle_rad'] for r in map(decode_record, f)}
         turn = TurnMap(archive, end)
         first_gates = next(n for n, r in rows.items() if n > nose and r['policy']['path_mode'] == 'bilateral_delaunay')
         intervals = []
@@ -253,21 +255,21 @@ def main():
 
     for ax, title in zip(panels[0], ['At the geometric nose', 'Delaunay gates resume', 'Farther along the return arm']):
         fig.text(ax.get_position().x0, .865, title, color=PLAN, fontsize=13, weight='bold')
-    items = [(MEMORY, 'o', 'white', 'Remembered track'), (NEW, 'o', NEW, 'Updated track'),
+    items = [(MEMORY, 'o', 'white', 'Remembered cone estimate'), (NEW, 'o', NEW, 'Updated cone estimate'),
              (NEW, 'x', 'none', 'Other outer detection'), (SURVEY, '^', SURVEY, 'Surveyed cone')]
     handles = [Line2D([], [], ls='none', marker=m, mec=c, mfc=fc, mew=1.6, markersize=6, label=l) for c,m,fc,l in items]
     handles += [Line2D([], [], c=c, lw=2, ls=ls, label=l) for c,ls,l in
                 [(INK,'-','Rear-axle trail'), (PLAN,'--','Planned path'), (GATE,'-','Selected gate'), (VIEW,'-','Camera axis')]]
     fig.legend(handles=handles, loc='lower center', bbox_to_anchor=(.5,.082), ncols=8,
                frameon=False, fontsize=9.1, columnspacing=1.2, handletextpad=.45, handlelength=1.7)
-    fig.text(.035, .054, 'Track labels give seconds since the last update. Lavender shows where cone centers project into the RGB image at the nose.',
+    fig.text(.035, .054, 'Cone estimate labels give seconds since the last update. Lavender shows where cone centers project into the RGB image at the nose.',
              color=MUTED, fontsize=9.6)
     fig.text(.035, .027, 'The black arrow points along the chassis. Angles measure rear-axle travel around the divider. Survey positions were matched offline.',
              color=MUTED, fontsize=9.6)
     args.output_dir.mkdir(exist_ok=True, parents=True)
-    fig.savefig(args.output_dir/'track-memory.png', dpi=175, facecolor='white')
+    fig.savefig(args.output_dir/'cone-memory.png', dpi=175, facecolor='white')
     plt.close(fig)
-    (args.output_dir/'track-memory.json').write_text(json.dumps(evidence, indent=2, allow_nan=False)+'\n')
+    (args.output_dir/'cone-memory.json').write_text(json.dumps(evidence, indent=2, allow_nan=False)+'\n')
 
 
 if __name__ == '__main__':

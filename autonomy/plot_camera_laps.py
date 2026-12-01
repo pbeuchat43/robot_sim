@@ -2,11 +2,12 @@
 # Copyright (c) 2026 Paul N. Beuchat. SPDX-License-Identifier: MIT
 """Plot the actual first lap or first departure for each camera on one closed course."""
 import argparse
-import json
 from pathlib import Path
 
+from recorded_schema import decode_record
+
 from matplotlib.lines import Line2D
-from plot_speed_trial import ADAPTIVE, CONE_BLUE, INK, MUTED, plt, read_trial, shared_course, track_map
+from plot_speed_trial import ADAPTIVE, CONE_BLUE, INK, MUTED, plt, read_trial, shared_course, cone_estimate_map
 
 CAMERA_TITLES = {
     "d455": "RealSense D455",
@@ -17,7 +18,7 @@ CAMERA_TITLES = {
 
 
 def plot(index, name, output):
-    entries = [row for row in json.loads(index.read_text()) if row["course"] == name]
+    entries = [row for row in decode_record(index.read_text()) if row["course"] == name]
     if len(entries) != 4 or {r["camera"] for r in entries} != set(CAMERA_TITLES):
         raise ValueError("The index must contain one completed recording per physical camera on this course")
     course = shared_course((index.parent / entry["run"] for entry in entries), name)
@@ -34,11 +35,11 @@ def plot(index, name, output):
     for ax, entry in zip(axes.flat, entries):
         folder = index.parent / entry["run"]
         trial = read_trial(folder, True, course)
-        cruise = trial.settings["speed_m_s"]
+        cruise = trial.settings["speed_m_per_s"]
         if cap is not None and cap != cruise:
             raise ValueError("Speed ceilings differ between runs")
         cap = cruise
-        track_map(ax, course, [(trial, ADAPTIVE, "-")])
+        cone_estimate_map(ax, course, [(trial, ADAPTIVE, "-")])
         end_time, _, _, _, _, progress = trial.series[-1]
         departures |= trial.departure
         if trial.event == "Stopped before finish":

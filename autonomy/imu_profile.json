@@ -7,7 +7,7 @@
   "accel_random_walk": 0.0002,
   "gyro_bias_std": 0.001,
   "accel_bias_std": 0.012,
-  "gravity_m_s2": 9.80665,
+  "gravity_m_per_s2": 9.80665,
   "mount_offset_m": [0, 0, 0],
   "mount_rpy_deg": [0, 0, 0]
 }

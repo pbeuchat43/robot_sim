@@ -15,7 +15,7 @@ def samples(course, distances):
         x, y, yaw = course.pose(distance)
         tangent_change = math.remainder(course.pose(distance+.005)[2]-yaw, math.tau)
         rows.append(dict(sequence=i+1, simulation_time_s=i*.1, truth_xy_yaw=[x,y,yaw],
-                         command={"speed_m_s":.5, "steering_rad":math.atan(.320*tangent_change/.005)}))
+                         command={"speed_m_per_s":.5, "steering_rad":math.atan(.320*tangent_change/.005)}))
     return rows
 
 
@@ -74,10 +74,10 @@ class CourseEvaluation(unittest.TestCase):
             for i in range(4):
                 rows.append(dict(sequence=i+1, generation="test", acquisition_ns=(i+1)*100_000_000,
                                  simulation_time_s=i/10, truth_xy_yaw=[0.,0.,0.], detector_matched=True,
-                                 command={"speed_m_s":0., "steering_rad":0.},
+                                 command={"speed_m_per_s":0., "steering_rad":0.},
                                  vo={"valid":i>0,"delta":[0.,0.,0.]},
-                                 policy={"tracks":[],"state":"stopped","reason":"test","target":None,"path":[],
-                                         "gate_track_ids":[],"speed_m_s":0.,"steering_rad":0.}))
+                                 policy={"cone_estimates":[],"state":"stopped","reason":"test","target":None,"path":[],
+                                         "gate_cone_ids":[],"speed_m_per_s":0.,"steering_rad":0.}))
             (folder/"frames.jsonl").write_text("".join(json.dumps(r)+"\n" for r in rows))
             report = evaluate(folder, 4, 10, "circuit")
             self.assertTrue(report["checks"]["motion_from_commands"])

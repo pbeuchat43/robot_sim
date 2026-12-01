@@ -14,20 +14,20 @@ from courses import get_course
 from report import rows
 
 
-def identify(positions, predicted, track_ids, pose, cones):
+def identify(positions, predicted, cone_ids, pose, cones):
     """Keep one unambiguous, freshly measured point per physical cone at this exposure."""
     x, y, yaw = pose["x_m"], pose["y_m"], pose["yaw_rad"]
     c, s = math.cos(yaw), math.sin(yaw)
-    hits = defaultdict(list)
-    for (forward, left), is_prediction, track_id in zip(positions, predicted, track_ids, strict=True):
+    matches_by_survey_cone = defaultdict(list)
+    for (forward, left), is_prediction, local_cone_id in zip(positions, predicted, cone_ids, strict=True):
         if is_prediction:
             continue
         wx, wy = x + c*forward - s*left, y + s*forward + c*left
         nearest = sorted((math.hypot(wx-cone.x, wy-cone.y), cone.id) for cone in cones)
         distance, cone_id = nearest[0]
         if distance <= .10 and nearest[1][0] - distance >= .05:
-            hits[cone_id].append(((wx, wy), track_id))
-    return {cone_id: values[0] for cone_id, values in hits.items() if len(values) == 1}
+            matches_by_survey_cone[cone_id].append(((wx, wy), local_cone_id))
+    return {cone_id: values[0] for cone_id, values in matches_by_survey_cone.items() if len(values) == 1}
 
 
 def stats_mm(values):
@@ -57,7 +57,7 @@ def compare(folder):
             raise ValueError(f"Capture identity mismatch in {view} packet {seq}")
         points = packet["points"]
         matched[seq][view] = identify(points, packet.get("predicted", [False]*len(points)),
-                                      packet.get("track_ids", [None]*len(points)), pose, course.cones)
+                                      packet.get("cone_ids", [None]*len(points)), pose, course.cones)
 
     ids = set()
     raw, filtered = [], []

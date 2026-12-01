@@ -13,7 +13,7 @@ import sys
 import tempfile
 import time
 
-from manual_ipc import DEFAULT_GRIP, MAX_SPEED_M_S
+from manual_ipc import DEFAULT_GRIP, MAX_SPEED_M_PER_S
 from report import summarize
 
 HERE = Path(__file__).resolve().parent
@@ -137,8 +137,8 @@ def parse_args(argv=None):
     parser.add_argument("--view", choices=VIEWS, help="initial display (default: camera)")
     parser.add_argument("--course", choices=("technical-scaled", "technical", "circuit", "s-bend"), default="technical-scaled")
     parser.add_argument("--fps", type=int, default=30)
-    parser.add_argument("--max-speed", type=float, default=MAX_SPEED_M_S,
-                        help=f"initial full-throttle speed in m/s, adjustable while driving (default {MAX_SPEED_M_S:g})")
+    parser.add_argument("--max-speed", type=float, default=MAX_SPEED_M_PER_S,
+                        help=f"initial full-throttle speed in m/s, adjustable while driving (default {MAX_SPEED_M_PER_S:g})")
     parser.add_argument("--grip", type=float, default=DEFAULT_GRIP,
                         help=f"initial tire grip from 0 (slippery) to 1 (kinematic), adjustable while driving (default {DEFAULT_GRIP:g})")
     parser.add_argument("--no-pace-car", dest="pace_car", action="store_false",
@@ -153,8 +153,8 @@ def parse_args(argv=None):
         parser.error("the initial view must be available in the selected pipeline")
     if not 1 <= args.fps <= 60 or args.frames < 0:
         parser.error("use 1–60 fps and a nonnegative frame count")
-    if not 0 < args.max_speed <= MAX_SPEED_M_S or not 0 <= args.grip <= 1:
-        parser.error(f"use a positive max speed up to {MAX_SPEED_M_S:g} m/s and a grip from 0 to 1")
+    if not 0 < args.max_speed <= MAX_SPEED_M_PER_S or not 0 <= args.grip <= 1:
+        parser.error(f"use a positive max speed up to {MAX_SPEED_M_PER_S:g} m/s and a grip from 0 to 1")
     return args
 
 

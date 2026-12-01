@@ -34,9 +34,9 @@ class PanningHousingTests(unittest.TestCase):
                     corrected = screen.samples(raw)
                     for source, corrected_sample in zip(raw, corrected):
                         expected = [0., 0., 9.80665]
-                        max_raw_gyro = max(max_raw_gyro, np.linalg.norm(source["angular_velocity_rad_s"]))
-                        max_raw_accel = max(max_raw_accel, np.linalg.norm(rotation@source["specific_force_m_s2"]-expected))
-                        np.testing.assert_allclose(corrected_sample["angular_velocity_rad_s"], 0., atol=1e-9)
-                        np.testing.assert_allclose(rotation@corrected_sample["specific_force_m_s2"], expected, atol=1e-9)
+                        max_raw_gyro = max(max_raw_gyro, np.linalg.norm(source["angular_velocity_rad_per_s"]))
+                        max_raw_accel = max(max_raw_accel, np.linalg.norm(rotation@source["specific_force_m_per_s2"]-expected))
+                        np.testing.assert_allclose(corrected_sample["angular_velocity_rad_per_s"], 0., atol=1e-9)
+                        np.testing.assert_allclose(rotation@corrected_sample["specific_force_m_per_s2"], expected, atol=1e-9)
                 self.assertGreater(max_raw_accel, 5.)
                 self.assertGreater(max_raw_gyro, 10.)

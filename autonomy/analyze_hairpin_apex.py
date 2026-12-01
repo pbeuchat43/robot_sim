@@ -11,6 +11,8 @@ import json
 import math
 from pathlib import Path
 
+from recorded_schema import decode_record
+
 import numpy as np
 
 from plant import Actuators, Pose, arc, step
@@ -99,7 +101,7 @@ def survey_drive(bulb, design, prefix, cruise, max_steer, fps, *, circle_radius=
     """Switch to a surveyed route at the final frame of prefix and drive through the east mouth."""
     row = prefix[-1]
     pose = Pose(*row['truth_xy_yaw'])
-    state = Actuators(row['plant']['speed_m_s'], row['plant']['steering_rad'])
+    state = Actuators(row['plant']['speed_m_per_s'], row['plant']['steering_rad'])
     substeps = math.ceil(geometry.SUBSTEPS_PER_S / fps)
     dt = 1 / (fps * substeps)
     samples = [[pose.x, pose.y, pose.yaw]]
@@ -126,12 +128,12 @@ def survey_drive(bulb, design, prefix, cruise, max_steer, fps, *, circle_radius=
             raise ValueError("Survey controller failed to return to the mouth.")
     poses = np.asarray(samples)
     directions = geometry.unit_vector(poses[:, 2])
-    vmax = max(cruise, row['plant']['speed_m_s'])
+    vmax = max(cruise, row['plant']['speed_m_per_s'])
     kmax = math.tan(max_steer) / geometry.WHEELBASE_M
     # Any footprint point is within this distance of its nearest time sample.
     bound = vmax * (1 + geometry.BODY_RADIUS * kmax) * dt / 2
     result = fixture_clearances(poses, directions, np.full(len(poses)-1, bound), bulb.walls, bulb.walls.cones)
-    result.update(switched_at_frame=row['sequence'], cruise_m_s=cruise,
+    result.update(switched_at_frame=row['sequence'], cruise_m_per_s=cruise,
                   time_to_mouth_s=(len(poses)-1)*dt, visit=counter.visits[0])
     if circle_radius is None:
         result['lookahead_along_route_m'] = .40
@@ -147,13 +149,13 @@ def evidence(bulb, row):
     station, tangent = bulb.project(rear(pose))
     steer, target = bulb.circle_pursuit(pose, station, row['policy']['lookahead_m'])
     chain = []
-    for ident in row['policy'].get('boundary_track_ids', []):
-        xy = next(t['xy'] for t in row['policy']['tracks'] if t['id'] == ident)
+    for ident in row['policy'].get('boundary_cone_ids', []):
+        xy = next(t['xy'] for t in row['policy']['cone_estimates'] if t['cone_id'] == ident)
         world = pose[:2] + axes @ xy
         distances = np.linalg.norm(bulb.walls.cones - world, axis=1)
         i = int(np.argmin(distances))
         cone = bulb.cones[i]
-        chain.append(dict(track=ident, row=cone['row'], index=cone['index'], residual_m=distances[i]))
+        chain.append(dict(cone_id=ident, row=cone['row'], index=cone['index'], residual_m=distances[i]))
     return dict(sequence=row['sequence'], chain=chain, survey_circle_target_base_xy_m=target,
                 survey_circle_steering_deg=math.degrees(steer),
                 yaw_minus_survey_tangent_deg=math.degrees(math.remainder(pose[2]-tangent, math.tau)),
@@ -225,7 +227,7 @@ def draw(path, bulb, rows, first_single, first_stop, rest, oracle, kmax, limit):
         for v, xy in zip(mapped, points):
             offset = label_offsets.pop((v['row'],v['index']), None)
             if offset is not None:
-                left.annotate(str(v['track']), bulb.local(xy), xytext=offset,
+                left.annotate(str(v['cone_id']), bulb.local(xy), xytext=offset,
                               textcoords='offset points', color=orange, weight='bold')
     end = bulb.local(tail[-1])
     left.scatter(*end, s=34, color=ink, zorder=5)
@@ -268,28 +270,28 @@ def main():
     parser.add_argument('--plot', type=Path)
     args = parser.parse_args()
     metadata = ROOT / f'.local/pan-pursuit-search/hairpin-pursuit-preview-{args.repeat}.json'
-    run = ROOT / json.loads(metadata.read_text())['run']
+    run = ROOT / decode_record(metadata.read_text())['run']
     select_recorded_profile_for_cli(run)
-    settings = json.loads((run/'setup.json').read_text())['settings']
+    settings = decode_record((run/'setup.json').read_text())['settings']
     data = course_archive(settings['course'], settings['cone_layout'])
     bulb = EastBulb(data)
     max_steer = PARAMS.pursuit.max_steering_rad
     kmax = math.tan(max_steer) / PARAMS.vehicle.wheelbase_m
     with (run/'frames.jsonl').open() as source:
-        rows = [json.loads(line) for line in source]
+        rows = [decode_record(line) for line in source]
     first_single = next(i for i,r in enumerate(rows) if r['policy']['reason']=='supported_boundary_row')
-    first_stop = next(i for i in range(first_single,len(rows)) if rows[i]['command']['speed_m_s']==0)
-    rest = next(i for i in range(first_stop,len(rows)) if rows[i]['plant']['speed_m_s'] < 1e-8)
+    first_stop = next(i for i in range(first_single,len(rows)) if rows[i]['command']['speed_m_per_s']==0)
+    rest = next(i for i in range(first_stop,len(rows)) if rows[i]['plant']['speed_m_per_s'] < 1e-8)
     measured = [evidence(bulb, rows[i]) for i in (first_single,first_stop-1,first_stop,rest)]
     with (run/'pan-truth.jsonl').open() as source:
-        pan = {entry['sequence']:entry['pan_angle_rad'] for entry in map(json.loads,source)}
+        pan = {entry['sequence']:entry['pan_angle_rad'] for entry in map(decode_record,source)}
     rig = rows[0]['camera_calibration']
     views = [sightlines(bulb, rows[n-1], rig, pan[n]) for n in (320,348,410)]
     bounds = [(rows[i]['sequence'],clearance_bound(bulb,rows[i]['truth_xy_yaw'],kmax))
               for i in range(first_stop,rest+1)]
-    oracle, outcome = survey_drive(bulb, data['geometry'], rows[:first_stop+1], settings['speed_m_s'],
+    oracle, outcome = survey_drive(bulb, data['geometry'], rows[:first_stop+1], settings['speed_m_per_s'],
                                    max_steer, settings['fps'])
-    _, early = survey_drive(bulb, data['geometry'], rows[:first_single+1], settings['speed_m_s'],
+    _, early = survey_drive(bulb, data['geometry'], rows[:first_single+1], settings['speed_m_per_s'],
                             max_steer, settings['fps'], circle_radius=rows[first_single]['policy']['lookahead_m'])
     report = dict(run=run.name, max_steer_rad=max_steer, min_rear_radius_m=1/kmax,
                   seam_max_vertex_outside_m=bulb.max_vertex_outside, measured=measured, sightlines=views,

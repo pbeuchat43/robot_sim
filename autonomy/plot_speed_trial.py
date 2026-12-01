@@ -3,9 +3,10 @@
 """Compare two circuit trials at one speed ceiling, ending each trace at its first scored event."""
 import argparse
 from dataclasses import dataclass
-import json
 import math
 from pathlib import Path
+
+from recorded_schema import decode_record
 
 import matplotlib
 matplotlib.use("Agg")
@@ -35,7 +36,7 @@ def shared_course(runs, expected_name=None):
     """Select the physical cone map shared by the displayed trajectories."""
     maps = set()
     for run in runs:
-        settings = json.loads((run / "setup.json").read_text())["settings"]
+        settings = decode_record((run / "setup.json").read_text())["settings"]
         maps.add((settings["course"], settings.get("cone_layout", "authored")))
     if len(maps) != 1:
         raise ValueError(f"Trajectories require one course and cone layout, found {sorted(maps)}")
@@ -46,12 +47,12 @@ def shared_course(runs, expected_name=None):
 
 
 def read_trial(run, adaptive, course):
-    settings = json.loads((run / "setup.json").read_text())["settings"]
+    settings = decode_record((run / "setup.json").read_text())["settings"]
     if settings["course"] != course.name or settings["adaptive"] != adaptive:
         raise ValueError(f"Expected {'adaptive' if adaptive else 'fixed'} circuit settings in {run}")
-    report = json.loads((run / "verification.json").read_text())
+    report = decode_record((run / "verification.json").read_text())
     trial = report["speed_trial"]
-    if trial["adaptive"] != adaptive or trial["configured_speed_m_s"] != settings["speed_m_s"]:
+    if trial["adaptive"] != adaptive or trial["configured_speed_m_per_s"] != settings["speed_m_per_s"]:
         raise ValueError(f"Scored controller mode or speed differs from setup in {run}")
     samples = trial["capture_progress"]
     if not samples:
@@ -71,7 +72,7 @@ def read_trial(run, adaptive, course):
     lookahead = {}
     with (run / "frames.jsonl").open() as source:
         for line in source:
-            row = json.loads(line)
+            row = decode_record(line)
             policy = row["policy"]
             lookahead[row["sequence"]] = policy["lookahead_m"] if policy["target"] is not None else math.nan
             if row["sequence"] >= samples[-1]["sequence"]:
@@ -81,7 +82,7 @@ def read_trial(run, adaptive, course):
         # A substep or interpolated finish is driven by the preceding capture.
         sequence = sample["sequence"] - int(sample["sample"] != "capture")
         series.append((sample["simulation_time_s"], sample["x_m"], sample["y_m"],
-                       sample["speed_m_s"], lookahead[sequence], sample["forward_progress_m"]))
+                       sample["speed_m_per_s"], lookahead[sequence], sample["forward_progress_m"]))
     data = np.asarray(series)
     data[:,0] -= data[0,0]
     return Trial("Adaptive" if adaptive else "Fixed", settings, data, desc, event is not None)
@@ -96,7 +97,7 @@ def style_axes(ax):
     ax.spines[["right","top"]].set_visible(False)
 
 
-def track_map(ax, course, trials):
+def cone_estimate_map(ax, course, trials):
     style_axes(ax)
     ax.set_title("Circuit trajectories", loc="left", weight="bold", pad=10)
     # Dense offset curves render the survey ribbon. Actual cone locations are separate.
@@ -131,7 +132,7 @@ def compare(fixed_run, adaptive_run, output):
         raise ValueError("A closed course is required for a lap comparison")
     fixed = read_trial(fixed_run, False, course)
     adaptive = read_trial(adaptive_run, True, course)
-    for field in ("speed_m_s","fps","plant","initial_y_m","initial_yaw_deg"):
+    for field in ("speed_m_per_s","fps","plant","initial_y_m","initial_yaw_deg"):
         if adaptive.settings[field] != fixed.settings[field]:
             raise ValueError(f"Trial settings differ in {field}")
     trials = [(fixed,FIXED,(0,(4.,2.))), (adaptive,ADAPTIVE,"-")]
@@ -141,11 +142,11 @@ def compare(fixed_run, adaptive_run, output):
     map_ax = fig.add_subplot(grid[:,0])
     speed_ax = fig.add_subplot(grid[0,1])
     look_ax = fig.add_subplot(grid[1,1],sharex=speed_ax)
-    cap = fixed.settings["speed_m_s"]
+    cap = fixed.settings["speed_m_per_s"]
     fig.text(.07,.935,f"Fixed and adaptive control at a {cap:g} m/s ceiling",weight="bold",fontsize=19.5,color=INK)
     fig.text(.07,.878,f"{course.length_m:.2f} m circuit   ·   {fixed.settings['fps']:g} Hz controller   ·   "
              "Paths and speeds measured in simulation",fontsize=10,color=MUTED)
-    track_map(map_ax,course,trials)
+    cone_estimate_map(map_ax,course,trials)
     for ax,title,unit in ((speed_ax,"Realized vehicle speed","Speed (m/s)"),
                           (look_ax,"Pursuit lookahead","Lookahead (m)")):
         style_axes(ax)

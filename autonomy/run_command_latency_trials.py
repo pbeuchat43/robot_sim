@@ -5,6 +5,8 @@ import argparse
 import json
 from pathlib import Path
 
+from recorded_schema import decode_record
+
 from compare_camera_courses import record_trial, settings
 
 
@@ -17,7 +19,7 @@ def configurations():
         pair = []
         for delay in ((0,50) if i%2 == 0 else (50,0)):
             config = settings(course,"d455")
-            config.speed_m_s,config.adaptive,config.frames = speed,adaptive,frames
+            config.speed_m_per_s,config.adaptive,config.frames = speed,adaptive,frames
             config.command_delay_ms = delay
             pair.append(config)
         pairs.append(pair)
@@ -34,14 +36,14 @@ def main():
     trials = []
     for pair_number,pair in enumerate(configurations(),1):
         for config in pair:
-            print(f"Pair {pair_number}, {config.speed_m_s:g} m/s, delay {config.command_delay_ms} ms",flush=True)
+            print(f"Pair {pair_number}, {config.speed_m_per_s:g} m/s, delay {config.command_delay_ms} ms",flush=True)
             record_trial(config,args.index,trials)
             trial = trials[-1]
             trial.update(pair=pair_number,command_delay_ms=config.command_delay_ms)
             args.index.write_text(json.dumps(trials,indent=2)+"\n")
             # A driving failure is a result. An incomplete recording cannot form a pair.
             verification = Path(__file__).resolve().parents[1]/".local/runs"/trial["run"]/"verification.json"
-            report = json.loads(verification.read_text())
+            report = decode_record(verification.read_text())
             if "error" in report:
                 raise RuntimeError(f"{verification}: {report['error']}")
 

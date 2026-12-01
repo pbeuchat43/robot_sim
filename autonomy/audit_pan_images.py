@@ -6,6 +6,8 @@ import json
 import math
 from pathlib import Path
 
+from recorded_schema import decode_record
+
 import cv2
 import numpy as np
 
@@ -56,9 +58,9 @@ def project(transform, points, intrinsics):
 def audit(folder):
     cv2.setNumThreads(1)
     setup = folder/"setup.json"
-    if setup.exists() and json.loads(setup.read_text())["settings"].get("handling_event"):
+    if setup.exists() and decode_record(setup.read_text())["settings"].get("handling_event"):
         raise ValueError("pixel audit uses planar chassis ground truth")
-    rows = [json.loads(line) for line in (folder/"frames.jsonl").read_text().splitlines()]
+    rows = [decode_record(line) for line in (folder/"frames.jsonl").read_text().splitlines()]
     if len(rows)<4 or any(r["sequence"]!=i for i,r in enumerate(rows,1)):
         raise ValueError("need four or more consecutive stereo captures")
     cal = rows[0]["camera_calibration"]

@@ -6,6 +6,8 @@ import json
 import math
 from pathlib import Path
 
+from recorded_schema import decode_record
+
 from imu import NS, profile
 from motion_filter import gyro_turn
 from pan_servo import PanServo
@@ -42,7 +44,7 @@ def replay_mismatch(rows, extra_delay_ms, physical_rpm, gyro_hz, gyro_batches):
             error = signed_error(stamp)
             rate = (error-previous_error)*NS/(stamp-previous)
             rates.append(abs(rate))
-            samples.append(dict(timestamp_ns=stamp,angular_velocity_rad_s=(0.,0.,math.radians(rate))))
+            samples.append(dict(timestamp_ns=stamp,angular_velocity_rad_per_s=(0.,0.,math.radians(rate))))
             previous, previous_error = stamp, error
         turn = gyro_turn(samples,(0.,0.,1.),start,end,2.5*NS/gyro_hz)
         if turn is None:
@@ -60,7 +62,7 @@ def statistics(angles,rates,turns):
                 max_angle_deg=maximum, fraction_angle_over_2_deg=sum(a>2. for a in angles)/len(angles),
                 # Chord error at a fixed two-metre horizontal radius about the shaft.
                 max_cone_displacement_at_2m_m=4.*math.sin(math.radians(maximum)/2),
-                p95_pan_gyro_residual_deg_s=p95(rates), max_pan_gyro_residual_deg_s=max(rates),
+                p95_pan_gyro_residual_deg_per_s=p95(rates), max_pan_gyro_residual_deg_per_s=max(rates),
                 fraction_gyro_over_stillness_threshold=sum(r>math.degrees(.17) for r in rates)/len(rates),
                 p95_motion_screen_turn_error_deg=p95(turns), max_motion_screen_turn_error_deg=max(turns))
 
@@ -69,19 +71,19 @@ def score(manifests):
     by_setting = {(delay,rpm):[] for delay,rpm in SETTINGS}
     runs = []
     for manifest in sorted(manifests):
-        record = json.loads(manifest.read_text())
+        record = decode_record(manifest.read_text())
         if record.get("rule") in (None,"fixed"):
             continue
         folder = ROOT / record["run"]
-        config = json.loads((folder/"setup.json").read_text())["settings"]
+        config = decode_record((folder/"setup.json").read_text())["settings"]
         hz = profile(config.get("imu_profile"),config["camera_model"])["rate_hz"]
-        rows = [json.loads(line) for line in (folder/"pan-truth.jsonl").read_text().splitlines()]
+        rows = [decode_record(line) for line in (folder/"pan-truth.jsonl").read_text().splitlines()]
         if len(rows) != config["frames"]:
             raise ValueError(f"Incomplete capture file for {manifest.stem}")
         gyro_batches = []
         with (folder/"frames.jsonl").open() as frames:
             for line,row in zip(frames,rows,strict=True):
-                frame = json.loads(line)
+                frame = decode_record(line)
                 if (frame["sequence"] != row["sequence"]
                         or frame["stereo_timestamp_ns"] != row["stereo_timestamp_ns"]):
                     raise ValueError("Pan truth and sensor frame identities differ")

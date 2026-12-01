@@ -8,12 +8,12 @@ from verify_policy import validate_decision
 
 def driving_row():
     path = [[-.16,0.],[.3,0.],[.8,0.],[1.3,0.]]
-    tracks = [dict(id=i+1,xy=[x,y],covariance=[[.001,.0001],[.0001,.001]])
+    cone_estimates = [dict(cone_id=i+1,xy=[x,y],covariance=[[.001,.0001],[.0001,.001]])
               for i,(x,y) in enumerate(((.3,.6),(.3,-.6),(1.3,-.6),(1.3,.6)))]
     return dict(vo={"valid":True}, detector_matched=True,
-                command=dict(speed_m_s=.5,steering_rad=0.),
-                policy=dict(speed_m_s=.5,steering_rad=0.,state="driving",tracks=tracks,path=path,
-                            gate_track_ids=[[1,2],[1,3],[3,4]],target=[.84,0.],candidate_paths=1))
+                command=dict(speed_m_per_s=.5,steering_rad=0.),
+                policy=dict(speed_m_per_s=.5,steering_rad=0.,state="driving",cone_estimates=cone_estimates,path=path,
+                            gate_cone_ids=[[1,2],[1,3],[3,4]],target=[.84,0.],best_path_update_count=1))
 
 
 class VerifyPolicy(unittest.TestCase):
@@ -21,39 +21,39 @@ class VerifyPolicy(unittest.TestCase):
         row = driving_row()
         self.assertTrue(validate_decision(row, cruise_speed=.5))
         # Before speed/adaptive settings were logged, the only controller used 0.5 m/s.
-        row["policy"]["speed_m_s"] = row["command"]["speed_m_s"] = 1.
+        row["policy"]["speed_m_per_s"] = row["command"]["speed_m_per_s"] = 1.
         self.assertFalse(validate_decision(row, cruise_speed=1.))
 
     def test_fixed_speed_and_steering_use_supported_endpoint(self):
         # Four staggered cones support three gate midpoints on this short diagonal.
         row = driving_row()
         p = row["policy"]
-        for track, (x,y) in zip(p["tracks"], ((.16,.84),(.16,-.36),(.48,-.12),(.48,1.08))):
-            track["xy"] = [x,y]
+        for cone_estimate, (x,y) in zip(p["cone_estimates"], ((.16,.84),(.16,-.36),(.48,-.12),(.48,1.08))):
+            cone_estimate["xy"] = [x,y]
         p.update(path=[[-.16,0.],[.16,.24],[.32,.36],[.48,.48]], target=[.48,.48],
-                 preferred_lookahead_m=1., lookahead_m=.8, cruise_speed_m_s=2., adaptive=False,
-                 pursuit_curvature_per_m=1.5, target_speed_limit_m_s=math.sqrt(1/1.5),
-                 lookahead_speed_limit_m_s=1.6, speed_m_s=math.sqrt(1/1.5), steering_rad=math.atan(.48))
-        row["command"].update(speed_m_s=p["speed_m_s"], steering_rad=p["steering_rad"])
+                 preferred_lookahead_m=1., lookahead_m=.8, cruise_speed_m_per_s=2., adaptive=False,
+                 pursuit_curvature_per_m=1.5, target_speed_limit_m_per_s=math.sqrt(1/1.5),
+                 lookahead_speed_limit_m_per_s=1.6, speed_m_per_s=math.sqrt(1/1.5), steering_rad=math.atan(.48))
+        row["command"].update(speed_m_per_s=p["speed_m_per_s"], steering_rad=p["steering_rad"])
         self.assertTrue(validate_decision(row,2.))
         for key,value in (("lookahead_m",1.),("preferred_lookahead_m",.8),("target",[.32,.36]),
-                          ("pursuit_curvature_per_m", .96),("target_speed_limit_m_s",2.),
-                          ("lookahead_speed_limit_m_s",2.)):
+                          ("pursuit_curvature_per_m", .96),("target_speed_limit_m_per_s",2.),
+                          ("lookahead_speed_limit_m_per_s",2.)):
             altered = deepcopy(row)
             altered["policy"][key] = value
             self.assertFalse(validate_decision(altered,2.), key)
-        row["policy"]["speed_m_s"] = row["command"]["speed_m_s"] = 1.6
+        row["policy"]["speed_m_per_s"] = row["command"]["speed_m_per_s"] = 1.6
         self.assertFalse(validate_decision(row,2.))
 
     def test_short_straight_endpoint_reduces_fixed_speed(self):
         row = driving_row()
         p = row["policy"]
-        for track in p["tracks"]:
-            track["xy"][0] = .20 if track["xy"][0] == .3 else .64
+        for cone_estimate in p["cone_estimates"]:
+            cone_estimate["xy"][0] = .20 if cone_estimate["xy"][0] == .3 else .64
         p.update(path=[[-.16,0.],[.20,0.],[.42,0.],[.64,0.]], target=[.64,0.],
-                 preferred_lookahead_m=1., lookahead_m=.8, lookahead_speed_limit_m_s=.4,
-                 pursuit_curvature_per_m=0., target_speed_limit_m_s=math.sqrt(1000.), speed_m_s=.4)
-        row["command"]["speed_m_s"] = .4
+                 preferred_lookahead_m=1., lookahead_m=.8, lookahead_speed_limit_m_per_s=.4,
+                 pursuit_curvature_per_m=0., target_speed_limit_m_per_s=math.sqrt(1000.), speed_m_per_s=.4)
+        row["command"]["speed_m_per_s"] = .4
         self.assertTrue(validate_decision(row, cruise_speed=.5))
         # Erasing the new schema marker cannot legitimize a short historical target.
         del p["preferred_lookahead_m"]
@@ -63,20 +63,20 @@ class VerifyPolicy(unittest.TestCase):
         row = driving_row()
         p = row["policy"]
         p.update(preferred_lookahead_m=1., lookahead_m=.96, target=[.8,0.],
-                 lookahead_speed_limit_m_s=.48, pursuit_curvature_per_m=0.,
-                 target_speed_limit_m_s=math.sqrt(1000.), speed_m_s=.48)
-        row["command"]["speed_m_s"] = .48
+                 lookahead_speed_limit_m_per_s=.48, pursuit_curvature_per_m=0.,
+                 target_speed_limit_m_per_s=math.sqrt(1000.), speed_m_per_s=.48)
+        row["command"]["speed_m_per_s"] = .48
         self.assertFalse(validate_decision(row, cruise_speed=.5))
 
     def test_short_target_still_requires_progress_beyond_first_gate(self):
         row = driving_row()
         p = row["policy"]
-        for track in p["tracks"]:
-            track["xy"][0] = .20 if track["xy"][0] == .3 else .52
+        for cone_estimate in p["cone_estimates"]:
+            cone_estimate["xy"][0] = .20 if cone_estimate["xy"][0] == .3 else .52
         p.update(path=[[-.16,0.],[.20,0.],[.36,0.],[.52,0.]], target=[.52,0.],
-                 preferred_lookahead_m=1., lookahead_m=.68, lookahead_speed_limit_m_s=.34,
-                 pursuit_curvature_per_m=0., target_speed_limit_m_s=math.sqrt(1000.), speed_m_s=.34)
-        row["command"]["speed_m_s"] = .34
+                 preferred_lookahead_m=1., lookahead_m=.68, lookahead_speed_limit_m_per_s=.34,
+                 pursuit_curvature_per_m=0., target_speed_limit_m_per_s=math.sqrt(1000.), speed_m_per_s=.34)
+        row["command"]["speed_m_per_s"] = .34
         self.assertFalse(validate_decision(row, cruise_speed=.5))
 
     def test_wide_gate_recovery_needs_open_gates_and_path(self):
@@ -85,10 +85,10 @@ class VerifyPolicy(unittest.TestCase):
                 row = driving_row()
                 decision = row["policy"]
                 decision.update(wide_gate_recovery=True, relaxed_gate_width=True)
-                for track in decision["tracks"]:
-                    track["xy"][1] *= width / 1.20
+                for cone_estimate in decision["cone_estimates"]:
+                    cone_estimate["xy"][1] *= width / 1.20
                 self.assertTrue(validate_decision(row, cruise_speed=.5))
-                decision["tracks"].append(dict(id=5, xy=list(obstacle), covariance=[[.001,0.],[0.,.001]]))
+                decision["cone_estimates"].append(dict(cone_id=5, xy=list(obstacle), covariance=[[.001,0.],[0.,.001]]))
                 self.assertFalse(validate_decision(row, cruise_speed=.5))
 
     def test_tampered_geometry_control_or_covariance(self):
@@ -102,23 +102,23 @@ class VerifyPolicy(unittest.TestCase):
                 if key=="target":
                     r["policy"]["target"]=[.64,.6]
                 if key=="missing":
-                    r["policy"]["gate_track_ids"][1][1]=99
+                    r["policy"]["gate_cone_ids"][1][1]=99
                 if key=="duplicate":
-                    r["policy"]["tracks"].append(deepcopy(r["policy"]["tracks"][0]))
+                    r["policy"]["cone_estimates"].append(deepcopy(r["policy"]["cone_estimates"][0]))
                 if key=="covariance":
-                    r["policy"]["tracks"][0]["covariance"]=[[.01,.05],[.05,.01]]
+                    r["policy"]["cone_estimates"][0]["covariance"]=[[.01,.05],[.05,.01]]
                 if key=="nan":
-                    r["policy"]["tracks"][0]["xy"][1] = float("nan")
+                    r["policy"]["cone_estimates"][0]["xy"][1] = float("nan")
                 if key=="stop":
                     r["detector_matched"]=False
                 self.assertFalse(validate_decision(r, cruise_speed=.5))
 
     def test_stop_and_interlock(self):
         r=driving_row()
-        r["command"]=dict(speed_m_s=0.,steering_rad=0.)
+        r["command"]=dict(speed_m_per_s=0.,steering_rad=0.)
         r["detector_matched"]=False
         self.assertTrue(validate_decision(r, cruise_speed=.5))
-        r["policy"].update(speed_m_s=0.,steering_rad=0.,state="stopped",target=None,gate_track_ids=[],path=[])
+        r["policy"].update(speed_m_per_s=0.,steering_rad=0.,state="stopped",target=None,gate_cone_ids=[],path=[])
         self.assertTrue(validate_decision(r, cruise_speed=.5))
         r["vo"]["valid"]=True
         r["detector_matched"]=True
@@ -130,19 +130,19 @@ class VerifyPolicy(unittest.TestCase):
         row = driving_row()
         row["input_fresh"] = False
         self.assertFalse(validate_decision(row, cruise_speed=.5))
-        row["command"] = dict(speed_m_s=0.,steering_rad=0.)
+        row["command"] = dict(speed_m_per_s=0.,steering_rad=0.)
         self.assertTrue(validate_decision(row, cruise_speed=.5))
 
     def test_recovery_inhibit_and_acceleration_limit_apply_after_planning(self):
         r=driving_row()
-        r["recovery"]=dict(state="handling",floor={"grounded":False},speed_cap_m_s=None)
+        r["recovery"]=dict(state="handling",floor={"grounded":False},speed_cap_m_per_s=None)
         self.assertFalse(validate_decision(r, cruise_speed=.5))
-        r["command"]=dict(speed_m_s=0.,steering_rad=0.)
+        r["command"]=dict(speed_m_per_s=0.,steering_rad=0.)
         self.assertTrue(validate_decision(r, cruise_speed=.5))
-        r["recovery"].update(state="ramping",floor={"grounded":True},speed_cap_m_s=.2)
-        r["command"].update(speed_m_s=.2,steering_rad=r["policy"]["steering_rad"])
+        r["recovery"].update(state="ramping",floor={"grounded":True},speed_cap_m_per_s=.2)
+        r["command"].update(speed_m_per_s=.2,steering_rad=r["policy"]["steering_rad"])
         self.assertTrue(validate_decision(r, cruise_speed=.5))
-        r["command"]["speed_m_s"]=.3
+        r["command"]["speed_m_per_s"]=.3
         self.assertFalse(validate_decision(r, cruise_speed=.5))
 
 

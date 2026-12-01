@@ -66,7 +66,7 @@ Run the tight circuit with the D455 using
 
 ```bash
 ./autonomy/run.py --course technical --camera-model d455 --odometry vio \
-    --fps 30 --plant limited --adaptive --speed-m-s 2.5
+    --fps 30 --plant limited --adaptive --speed-m-per-s 2.5
 ```
 
 The four-camera comparison uses the same 2.5 m/s ceiling and independent first-lap verifier as the original circuit. The verifier records the earliest cone flange contact or lane departure even if the car subsequently moves back inside the lane. A car stopped partway around the course has an incomplete lap.
@@ -94,7 +94,7 @@ To reproduce an expanded lap from the configured checkout, run
 
 ```bash
 ./autonomy/run.py --course technical-scaled --camera-model d455 --odometry vio \
-    --fps 30 --plant limited --adaptive --speed-m-s 2.5
+    --fps 30 --plant limited --adaptive --speed-m-per-s 2.5
 ```
 
 | Camera | First lap, simulated time | Lap RMS center error | Minimum cone clearance | Minimum lane margin |

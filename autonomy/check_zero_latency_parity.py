@@ -5,13 +5,15 @@ import argparse
 import json
 from pathlib import Path
 
+from recorded_schema import decode_record
+
 import imu
 from command_timing import CommandSchedule
 from plant import Actuators, Pose
 
 
 def check(run):
-    settings = json.loads((run / "setup.json").read_text())["settings"]
+    settings = decode_record((run / "setup.json").read_text())["settings"]
     if settings.get("command_delay_ms", 0) != 0:
         raise ValueError(f"{run}: expected a zero-delay reference")
     fps, mode = settings["fps"], settings["plant"]
@@ -21,7 +23,7 @@ def check(run):
     sample_count = count = 0
     with (run / "frames.jsonl").open() as frames:
         for count, line in enumerate(frames, 1):
-            row = json.loads(line)
+            row = decode_record(line)
             if row["sequence"] != count or row["command"]["sequence"] != count:
                 raise ValueError(f"{run}: missing or reordered frame/command at {count}")
             if count == 1:
@@ -50,7 +52,7 @@ def check(run):
                     raise ValueError(f"{run}: IMU readings differ at frame {count}")
                 sample_count += len(samples)
             command = row["command"]
-            schedule.submit(count, command["speed_m_s"], command["steering_rad"])
+            schedule.submit(count, command["speed_m_per_s"], command["steering_rad"])
     if count == 0 or count != settings["frames"]:
         raise ValueError(f"{run}: expected {settings['frames']} captures, found {count}")
     return dict(run=run.name, camera_model=settings.get("camera_model", "generic"), course=settings["course"],

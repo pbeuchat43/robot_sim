@@ -11,9 +11,9 @@ def recording():
         (0, 1., 0.), (33_333_333, 2., 0.), (66_666_667, 0., 1/60),
         (100_000_000, 0., 1/15)
     ], 1):
-        command = dict(sequence=i, speed_m_s=speed, steering_rad=0.)
+        command = dict(sequence=i, speed_m_per_s=speed, steering_rad=0.)
         schedule = dict(source_sequence=i, capture_sim_ns=capture, apply_sim_ns=capture+50_000_000,
-                        speed_m_s=speed, steering_rad=0.)
+                        speed_m_per_s=speed, steering_rad=0.)
         rows.append(dict(sequence=i, simulation_time_s=(i-1)/30, truth_xy_yaw=[x,0.,0.],
                          command=command, command_schedule=schedule,
                          applied_commands=[rows[i-3]["command_schedule"].copy()] if i >= 3 else [],
@@ -23,7 +23,7 @@ def recording():
 
 class CommandTimingVerification(unittest.TestCase):
     def test_repeated_target_does_not_refine_the_grid_while_actuators_are_slewing(self):
-        target = dict(speed_m_s=.04,steering_rad=.05)
+        target = dict(speed_m_per_s=.04,steering_rad=.05)
         a = dict(command=target, truth_xy_yaw=[0.,0.,0.],simulation_time_s=0.,
                  plant=Actuators().telemetry("limited"),
                  _applied_segments=[(0.,1/60,dict(target,sequence=1)),(1/60,1/30,dict(target,sequence=2))])
@@ -50,7 +50,7 @@ class CommandTimingVerification(unittest.TestCase):
                 elif change == "missing":
                     rows[2]["applied_commands"] = []
                 elif change == "wrong_target":
-                    rows[2]["applied_commands"][0]["speed_m_s"] = 2.
+                    rows[2]["applied_commands"][0]["speed_m_per_s"] = 2.
                 elif change == "pending":
                     rows[2]["pending_command_count"] += 1
                 elif change == "active":

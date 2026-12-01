@@ -74,7 +74,7 @@ def profile(path=None, camera_model="generic"):
                 raise ValueError(f"Invalid IMU vector {key}")
         elif not math.isfinite(value) or (key != "seed" and value < 0):
             raise ValueError(f"Invalid IMU parameter {key}")
-    if config["gravity_m_s2"] == 0:
+    if config["gravity_m_per_s2"] == 0:
         raise ValueError("IMU gravity magnitude must be positive")
     if "accel_rate_hz" in config and (type(config["accel_rate_hz"]) is not int
             or not 0 < config["accel_rate_hz"] <= rate or rate % config["accel_rate_hz"]):
@@ -119,7 +119,7 @@ class CameraIMU:
         self.rigid_history = None
         self.previous_pan = self.accel_pan = 0.
         if self.accel_stride > 1:
-            self.accel_value = self.corrupt(rotate(self.imu_from_base,(0.,0.,config["gravity_m_s2"])),
+            self.accel_value = self.corrupt(rotate(self.imu_from_base,(0.,0.,config["gravity_m_per_s2"])),
                                             self.accel_bias,"accel",1/config["accel_rate_hz"])
 
     def timestamp(self):
@@ -133,7 +133,7 @@ class CameraIMU:
         self.rigid_history = None
         if self.accel_stride > 1:
             self.accel_stamp = self.previous_stamp
-            self.accel_value = self.corrupt(rotate(self.imu_from_base, (0., 0., self.config["gravity_m_s2"])),
+            self.accel_value = self.corrupt(rotate(self.imu_from_base, (0., 0., self.config["gravity_m_per_s2"])),
                                             self.accel_bias, "accel", 1/self.config["accel_rate_hz"])
 
     def corrupt(self, values, bias, sensor, dt):
@@ -144,12 +144,12 @@ class CameraIMU:
             bias[i] += self.rng.gauss(0,walk)
         return [v+b+self.rng.gauss(0,sigma) for v,b in zip(values,bias)]
 
-    def measure(self, stamp, yaw, speed, yaw_rate, *, rear_lateral_m_s=0.):
+    def measure(self, stamp, yaw, speed, yaw_rate, *, rear_lateral_m_per_s=0.):
         dt = (stamp-self.previous_stamp)/NS
         rx,ry,_ = self.rear_lever
         # v_sensor = v_rear + omega x lever. Differentiating its WORLD velocity
         # includes both yaw acceleration and centripetal lever-arm effects.
-        vx,vy = speed-yaw_rate*ry, rear_lateral_m_s+yaw_rate*rx
+        vx,vy = speed-yaw_rate*ry, rear_lateral_m_per_s+yaw_rate*rx
         c,s = math.cos(yaw), math.sin(yaw)
         velocity = (c*vx-s*vy,s*vx+c*vy)
         if self.rigid_history is not None:
@@ -162,7 +162,7 @@ class CameraIMU:
         ax,ay = ((u-v)/dt for u,v in zip(velocity,self.previous_velocity))
         mid = (self.previous_yaw+yaw)/2
         c,s = math.cos(mid),math.sin(mid)
-        specific = rotate(self.imu_from_base,(c*ax+s*ay,-s*ax+c*ay,self.config["gravity_m_s2"]))
+        specific = rotate(self.imu_from_base,(c*ax+s*ay,-s*ax+c*ay,self.config["gravity_m_per_s2"]))
         angular = rotate(self.imu_from_base,(0,0,(yaw-self.previous_yaw)/dt))
         gyro = self.corrupt(angular,self.gyro_bias,"gyro",dt)
         if self.accel_stride == 1:
@@ -172,13 +172,13 @@ class CameraIMU:
                 elapsed = (stamp-self.accel_stamp)/NS
                 ax,ay = ((v-u)/elapsed for v,u in zip(velocity,self.accel_velocity))
                 c,s = math.cos((self.accel_yaw+yaw)/2),math.sin((self.accel_yaw+yaw)/2)
-                specific = rotate(self.imu_from_base,(c*ax+s*ay,-s*ax+c*ay,self.config["gravity_m_s2"]))
+                specific = rotate(self.imu_from_base,(c*ax+s*ay,-s*ax+c*ay,self.config["gravity_m_per_s2"]))
                 self.accel_value = self.corrupt(specific,self.accel_bias,"accel",elapsed)
                 self.accel_stamp,self.accel_velocity,self.accel_yaw = stamp,velocity,yaw
             accel = self.accel_value
         self.previous_stamp,self.previous_yaw,self.previous_velocity = stamp,yaw,velocity
         self.number += 1
-        sample = dict(timestamp_ns=stamp, angular_velocity_rad_s=gyro, specific_force_m_s2=accel)
+        sample = dict(timestamp_ns=stamp, angular_velocity_rad_per_s=gyro, specific_force_m_per_s2=accel)
         if self.accel_stride > 1:
             sample["accel_timestamp_ns"] = self.accel_stamp
         return sample
@@ -213,7 +213,7 @@ class CameraIMU:
             mid_pan = .5*(pan_angle+(self.previous_pan if self.accel_stride == 1 else self.accel_pan))
             if mid_pan:
                 mid_rotation = compose(mid_rotation, rot_rpy(0,0,mid_pan))
-            base_force = rotate(tuple(zip(*mid_rotation)), (ax,ay,az+self.config["gravity_m_s2"]))
+            base_force = rotate(tuple(zip(*mid_rotation)), (ax,ay,az+self.config["gravity_m_per_s2"]))
             self.accel_value = self.corrupt(rotate(self.imu_from_base,base_force),self.accel_bias,"accel",elapsed)
             self.accel_stamp, self.accel_velocity, self.accel_yaw = stamp, velocity[:2], rpy[2]
             accel_rpy, accel_velocity = rpy, velocity
@@ -222,7 +222,7 @@ class CameraIMU:
         self.previous_pan = pan_angle
         self.previous_stamp, self.previous_yaw, self.previous_velocity = stamp, rpy[2], velocity[:2]
         self.number += 1
-        sample = dict(timestamp_ns=stamp, angular_velocity_rad_s=gyro, specific_force_m_s2=self.accel_value)
+        sample = dict(timestamp_ns=stamp, angular_velocity_rad_per_s=gyro, specific_force_m_per_s2=self.accel_value)
         if self.accel_stride > 1:
             sample["accel_timestamp_ns"] = self.accel_stamp
         return sample

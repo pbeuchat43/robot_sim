@@ -1,7 +1,8 @@
 """Display independent rendered camera views and achieved pan through the east hairpin."""
 import argparse
-import json
 from pathlib import Path
+
+from recorded_schema import decode_record
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -20,10 +21,10 @@ def plot(batch, output):
               "hybrid":"#478344", "pursuit-preview":"#8654A3"}
     for col, rule in enumerate(rules):
         color = colors[rule]
-        record = json.loads((batch/f"hairpin-{rule}-1.json").read_text())
+        record = decode_record((batch/f"hairpin-{rule}-1.json").read_text())
         folder = ROOT/record["run"]
         with (folder/"frames.jsonl").open() as stream:
-            rows = [json.loads(line) for line in stream]
+            rows = [decode_record(line) for line in stream]
         image = sorted(folder.glob("rgb-*.png"))[1]
         idx = int(image.stem.split("-")[-1])-1
         time = [r["simulation_time_s"] for r in rows]

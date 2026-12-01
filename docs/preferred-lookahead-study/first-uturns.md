@@ -6,7 +6,7 @@ These are the **first matched runs** on the densely marked east and west ends of
 
 ![Measured gate endpoint and outer-row wheel target from the first fixed east U-turn](targets.png)
 
-The selected cone tracks are blue. Pale triangles show other mapped cones. In the first capture the orange wheel target is the midpoint of the last supported gate. Nineteen captures later, the fitted outer row supports an offset path that reaches the preferred circle farther to the left. The dark cross marks the rear axle. [Plot from the recorded policy decisions](../../autonomy/plot_preferred_targets.py)
+The selected cone estimates are blue. Pale triangles show other mapped cones. In the first capture the orange wheel target is the midpoint of the last supported gate. Nineteen captures later, the fitted outer row supports an offset path that reaches the preferred circle farther to the left. The dark cross marks the rear axle. [Plot from the recorded policy decisions](../../autonomy/plot_preferred_targets.py)
 
 Angles below measure the rear axle’s position around the semicircle. The entry is 0°, the tip is 90° and the return arm begins at 180°. “Short” means the issued wheel target was at least 1 μm inside its preferred radius. “High bearing” counts one-row targets with an absolute sine of the target bearing greater than 0.54, the limit in the previous policy. A capture can satisfy both conditions.
 

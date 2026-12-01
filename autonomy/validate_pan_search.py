@@ -13,6 +13,8 @@ import subprocess
 import sys
 import time
 
+from recorded_schema import decode_record
+
 from pan_policy import PAN_RULES
 from policy_parameters import DEFAULT_FILE, PROFILE_ENV
 
@@ -22,7 +24,7 @@ FPS = 8
 
 
 def lines(path):
-    return [json.loads(s) for s in path.read_text().splitlines()]
+    return [decode_record(s) for s in path.read_text().splitlines()]
 
 
 def detector_group(runner_pid, namespace):
@@ -56,12 +58,12 @@ def interrupt_detector(job, run, duration_frames):
             if truth.exists():
                 complete = truth.read_bytes().split(b"\n")[:-1]
                 if len(complete) >= number:
-                    return json.loads(complete[-1])["sequence"]
+                    return decode_record(complete[-1])["sequence"]
             time.sleep(.025)
         raise RuntimeError(f"Capture {number} did not arrive in {run}")
 
     paused_after = wait_frame(12)
-    setup = json.loads((run / "setup.json").read_text())
+    setup = decode_record((run / "setup.json").read_text())
     group = detector_group(job.pid, setup["ros_namespace"])
     os.killpg(group, signal.SIGSTOP)
     try:
@@ -107,7 +109,7 @@ def launch(output, case, domain):
                 (output / (case + ".events.json")).write_text(json.dumps(events, indent=2) + "\n")
             log.write(job.stdout.read())
             code = job.wait()
-    verdict = json.loads((run / "verification.json").read_text())
+    verdict = decode_record((run / "verification.json").read_text())
     if code not in (0, 1) or verdict.get("error"):
         raise RuntimeError(f"Drive failed in {run}: {verdict}")
     record.write_text(str(run.relative_to(ROOT)) + "\n")
@@ -117,7 +119,7 @@ def launch(output, case, domain):
 def score(output, case, run):
     rows = lines(run / "frames.jsonl")
     truth = lines(run / "pan-truth.jsonl")
-    setup = json.loads((run / "setup.json").read_text())
+    setup = decode_record((run / "setup.json").read_text())
     settings = setup["settings"]
     paired = list(zip(rows, truth, strict=True))
     pan = [r["pan"] for r in rows]
@@ -128,7 +130,7 @@ def score(output, case, run):
         fresh_path_support=all(r["pan"]["path_supported"] == (
             r["input_fresh"] and r["policy"]["state"] == "driving" and len(r["policy"]["path"]) >= 2) for r in rows),
         wheels_stopped_without_support=all(
-            r["command"]["speed_m_s"] == r["command"]["steering_rad"] == 0.
+            r["command"]["speed_m_per_s"] == r["command"]["steering_rad"] == 0.
             for r in rows if not r["pan"]["path_supported"]),
     )
     angle_errors = [abs(math.degrees(r["pan"]["estimated_angle_rad"] - t["pan_angle_rad"])) for r, t in paired]
@@ -169,15 +171,15 @@ def score(output, case, run):
                               and r["pan"]["search_extrema_completed"] == 4 for r in park))
             report.update(physical_stop_visits=visits, parked_s=park[0]["simulation_time_s"] if park else None)
     else:
-        events = json.loads((output / (case + ".events.json")).read_text())
+        events = decode_record((output / (case + ".events.json")).read_text())
         resumed = next((r for r in rows if first_search and r["sequence"] > first_search["sequence"]
                         and r["input_fresh"] and r["pan"]["path_supported"]), None)
-        checks.update(supported_before_dropout=any(r["pan"]["path_supported"] and r["command"]["speed_m_s"] > 0.
+        checks.update(supported_before_dropout=any(r["pan"]["path_supported"] and r["command"]["speed_m_per_s"] > 0.
                           for r in rows[:events["paused_after_capture"]]),
                       search_on_stale_evidence=first_search is not None and not first_search["input_fresh"],
                       immediate_reacquisition=bool(resumed) and resumed["pan"]["mode"] == settings["pan_rule"]
                       and pan[resumed["sequence"] - 2]["mode"] == "search"
-                      and resumed["command"]["speed_m_s"] > 0 and resumed["pan"]["search_extrema_completed"] == 0)
+                      and resumed["command"]["speed_m_per_s"] > 0 and resumed["pan"]["search_extrema_completed"] == 0)
         report.update(events, reacquisition_capture=resumed["sequence"] if resumed else None,
                       phase_before_reacquisition=pan[resumed["sequence"] - 2]["search_phase"] if resumed else None,
                       angle_at_reacquisition_deg=physical_deg[resumed["sequence"] - 1] if resumed else None,

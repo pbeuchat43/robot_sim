@@ -13,8 +13,8 @@ from variable_s import start_pose
 
 def row(sequence, stamp, speed, events=()):
     return dict(sequence=sequence, command_schedule=dict(capture_sim_ns=stamp),
-                command=dict(speed_m_s=speed), applied_commands=[
-                    dict(source_sequence=seq, apply_sim_ns=t, speed_m_s=v) for seq,t,v in events])
+                command=dict(speed_m_per_s=speed), applied_commands=[
+                    dict(source_sequence=seq, apply_sim_ns=t, speed_m_per_s=v) for seq,t,v in events])
 
 
 class TestRepositionScoring(unittest.TestCase):
@@ -108,15 +108,15 @@ class TestRepositionScoring(unittest.TestCase):
         course = 'variable-s-regular'
         source, dest = [start_pose(course,s,0,0) for s in (40.,42.)]
         cfg=dict(course=course,frames=12,fps=10,plant='limited',handling_event='slide',odometry='vio',
-                 speed_m_s=1.,adaptive=False,camera_model='d455',
+                 speed_m_per_s=1.,adaptive=False,camera_model='d455',
                  handling_station_m=40.,handling_target_m=42.,auto_recover=False,cone_layout='missing')
         frames, truth, previous = [],[],[]
         for i in range(12):
             seq, stamp, phase = i+1,i*100000000,('before' if i<4 else 'slide' if i<7 else 'released')
             x,y,a = source if i<7 else dest
-            sched=dict(source_sequence=seq,capture_sim_ns=stamp,apply_sim_ns=stamp,speed_m_s=0.,steering_rad=0.)
+            sched=dict(source_sequence=seq,capture_sim_ns=stamp,apply_sim_ns=stamp,speed_m_per_s=0.,steering_rad=0.)
             r=dict(sequence=seq,truth_xy_yaw=[x,y,a],simulation_time_s=i/10,applied_commands=previous,
-                   command_schedule=sched,command=dict(sequence=seq,speed_m_s=0.,steering_rad=0.),
+                   command_schedule=sched,command=dict(sequence=seq,speed_m_per_s=0.,steering_rad=0.),
                    active_command_sequence=i,pending_command_count=0,input_fresh=True,
                    plant=Actuators().telemetry('limited'),policy=dict(reason='test'),detection_boxes_xywh=[])
             if i==0:

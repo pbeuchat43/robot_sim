@@ -16,7 +16,7 @@ The evaluator uses the surveyed course and simulated vehicle pose to score decis
 
 ## Replay the policy before changing implementations
 
-Run from a fresh checkout on a CPU with Python 3.12, NumPy and SciPy. The fixtures contain the inputs and the decisions recorded by the original implementation. The command replays use the parameter snapshot shipped with each drive and cover operation with optional pickup recovery and previous-path continuation disabled.
+From a fresh checkout, install the sibling package with `python -m pip install ../cone_policy` in the CPU test environment, or run `./setup/install_policy.sh` on the configured Isaac workstation. The replays run with Python 3.12, NumPy and SciPy. The fixtures contain the inputs and the decisions recorded by the original implementation. The command replays drive the installed package through `PolicySession.step()` using the parameter snapshot shipped with each drive and cover operation with optional pickup recovery and previous-path continuation disabled.
 
 ```bash
 python -m unittest discover -s autonomy -p 'test_*replay*.py'
@@ -33,3 +33,34 @@ The 225-capture default D455 bend includes both two-sided and one-sided planning
 The motion fixtures preserve consecutive prefixes of 165 and 448 captures. Both reach the first native gravity estimate and exercise the rejection of the following increment. One increment was backward and the other forward. The longer run also covers an injected eight-capture loss of native VIO, a latched stop and a later reanchor. In this replay the supervisor's reanchor decision and the previously issued commands come from the recording.
 
 These tests start downstream of image processing. Comparing two odometry backends requires feeding both the same stereo pairs, IMU samples, timestamps and calibration. The fixture exporters select fields from original Isaac logs and copy expected decisions directly. Each fixture records its source run and a digest. [Command fixture exporter](../autonomy/fixtures/policy_command/export.py) · [Motion fixture exporter](../autonomy/fixtures/motion_screen/export.py)
+
+The shared package runs its own CPU suite with `python -m unittest discover -s tests` from the installed package's checkout. A visual-odometry backend can exercise the same screened session with explicit first-gravity acquisition IDs, unknown telemetry or a new tracking epoch. The Isaac recordings above remain independent oracles for the original desktop binding. [Portable policy API and gravity contract](../../cone_policy/README.md) · [Policy session tests](../../cone_policy/tests/test_session.py)
+
+
+## D455 closed-loop odometry backend checks
+
+These December 1, 2026 runs used the normal autonomous launcher on the D455 bend, with a 30 Hz simulation clock, the limited plant and pursuit-preview pan. Each run rendered its own stereo images in response to its issued commands. The counts in the motion column cover consecutive chassis increments. Position error compares the final integrated pose against the simulated vehicle. The exact-input replay study feeds both estimators the same images and inertial samples. [Replay evidence](odometry-replay-results.json)
+
+| Mode and backend | Captures | Matched detections | Valid motion intervals | Final planar error (mm) | Final world x (m) | Course checks |
+|---|---:|---:|---:|---:|---:|---|
+| Desktop reference VIO | 225 | 225 | 224/224 | 4.30 | 6.019 | Pass |
+| Isaac ROS VIO | 225 | 225 | 224/224 | 10.94 | 6.019 | Pass |
+| Isaac ROS VO | 225 | 225 | 223/224 | 11.35 | 6.002 | Pass |
+| Off | 225 | 225 | — | — | 4.317 | Progress gate missed |
+| Off, extended | 350 | 350 | — | — | 6.398 | Pass |
+
+Both 225-capture VIO drives published 1,693 IMU measurements. Each delivered 224 native increments and held the first command for initialization. Neither reported native gravity during this short bend. The odometry-off drives launched the detector alone alongside Isaac and the controller. Off mode passed the capture, command and safety checks at 225 captures. It reached the 5 m progress gate in the extended run.
+
+The local run directories under `.local/runs` use the prefix `autonomy-20261201T` and these suffixes in table order, `031112Z-igl1yht2`, `031952Z-v3xq4w2o`, `031601Z-rmdofnym`, `031641Z-jeqz1kfk`, `031741Z-tt0ctz7y`. Each contains the resolved settings, policy snapshot, source hashes and scored `verification.json`. The ROS VIO build manifest SHA256 is `c155ecaa560876a9a4c65ef8fed71626b9e8a01b7adf370516b3df0a2fd253b8`. Isaac Sim reported `6.2.0-rc.14+release.52805.02189a84.gl`.
+
+With the coordinated component pins, a bare launch and an explicit ROS launch from the installed default prefix each passed all 14 checks over 225 captures. Both supplied 224 consecutive chassis increments. Final planar error was 5.73 mm on desktop and 9.80 mm on ROS. The installed ROS manifest SHA256 was `e8cdcbf1d4238c67757f940435aae13532933a4ff02a54e0a1794b9bb4d0cd56`. [Desktop verification](../.local/runs/autonomy-20261201T032644Z-4oxvg6aw/verification.json) · [ROS verification](../.local/runs/autonomy-20261201T033344Z-e6terg5q/verification.json)
+
+Reproduce these runs after installing the D455 simulator, controller interfaces, desktop binding and instrumented workstation ROS prefix. Add `--candidate-odometry` when qualifying a different revision of the odometry component.
+
+```bash
+./autonomy/run.py
+./autonomy/run.py --odometry-backend isaac-ros
+./autonomy/run.py --odometry vo --odometry-backend isaac-ros
+./autonomy/run.py --odometry off
+./autonomy/run.py --odometry off --frames 350
+```

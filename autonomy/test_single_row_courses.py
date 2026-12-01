@@ -93,9 +93,9 @@ class SingleRowScore(unittest.TestCase):
                     # At X=.55 the rectangle fits between the first two flange disks.
                     row.update(truth_xy_yaw=[.55,y,0.], generation="test", acquisition_ns=(i+1)*100_000_000,
                                vo={"valid":False,"delta":None}, detector_matched=True,
-                               command={"speed_m_s":0., "steering_rad":0.},
-                               policy={"tracks":[],"state":"stopped","reason":"test","target":None,"path":[],
-                                       "gate_track_ids":[],"speed_m_s":0.,"steering_rad":0.})
+                               command={"speed_m_per_s":0., "steering_rad":0.},
+                               policy={"cone_estimates":[],"state":"stopped","reason":"test","target":None,"path":[],
+                                       "gate_cone_ids":[],"speed_m_per_s":0.,"steering_rad":0.})
                 (folder/"frames.jsonl").write_text("".join(json.dumps(r)+"\n" for r in poses))
                 report = evaluate(folder, 2, 10, course.name)
                 self.assertEqual(report["checks"]["inside_boundary"], clear, (y, report))

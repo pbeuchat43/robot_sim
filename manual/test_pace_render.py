@@ -19,31 +19,31 @@ class PaceDriveIntegration(unittest.TestCase):
         manual.advance(start+500_000_000)
         self.assertEqual(pace.pose, render.Pose(2., 0., 0.))
         stamp = start+600_000_000
-        manual.apply(stamp, render.Command(stamp, 1., 0., pace_speed_m_s=2.))
-        manual.apply(stamp+30_000_000, render.Command(stamp+30_000_000, 0., 0., pace_speed_m_s=2.))
+        manual.apply(stamp, render.Command(stamp, 1., 0., pace_speed_m_per_s=2.))
+        manual.apply(stamp+30_000_000, render.Command(stamp+30_000_000, 0., 0., pace_speed_m_per_s=2.))
         manual.advance(stamp+2_000_000_000)
         self.assertGreater(pace.distance_m, 2.5)
-        self.assertAlmostEqual(pace.speed_m_s, 2.)
-        self.assertAlmostEqual(manual.actuators.speed_m_s, 0.)
+        self.assertAlmostEqual(pace.speed_m_per_s, 2.)
+        self.assertAlmostEqual(manual.actuators.speed_m_per_s, 0.)
         updated = stamp+2_000_000_000
-        manual.apply(updated, render.Command(updated, 0., 0., pace_speed_m_s=0.))
+        manual.apply(updated, render.Command(updated, 0., 0., pace_speed_m_per_s=0.))
         manual.advance(updated+1_000_000_000)
-        self.assertAlmostEqual(pace.speed_m_s, 0.)
+        self.assertAlmostEqual(pace.speed_m_per_s, 0.)
 
     def test_validates_new_controls_and_honors_legacy_grip(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp)/"cmd"
-            basic = dict(stamp_ns=123, speed_m_s=.7, steering_rad=.1, grip=.5)
+            basic = dict(stamp_ns=123, speed_m_per_s=.7, steering_rad=.1, grip=.5)
             path.write_text(json.dumps(basic))
             command = render.read_command(path)
-            self.assertAlmostEqual(command.pace_corner_accel_m_s2, corner_accel_limit(.5))
-            self.assertEqual(command.pace_speed_m_s, 5.)
-            path.write_text(json.dumps(dict(basic, pace_speed_m_s=2., pace_corner_accel_m_s2=None)))
+            self.assertAlmostEqual(command.pace_corner_accel_m_per_s2, corner_accel_limit(.5))
+            self.assertEqual(command.pace_speed_m_per_s, 5.)
+            path.write_text(json.dumps(dict(basic, pace_speed_m_per_s=2., pace_corner_accel_m_per_s2=None)))
             command = render.read_command(path)
-            self.assertEqual(command.pace_corner_accel_m_s2, math.inf)
-            self.assertEqual(command.pace_speed_m_s, 2.)
-            for overrides in (dict(pace_speed_m_s=-.01), dict(pace_speed_m_s=True),
-                              dict(pace_corner_accel_m_s2=0.), dict(pace_corner_accel_m_s2=math.inf)):
+            self.assertEqual(command.pace_corner_accel_m_per_s2, math.inf)
+            self.assertEqual(command.pace_speed_m_per_s, 2.)
+            for overrides in (dict(pace_speed_m_per_s=-.01), dict(pace_speed_m_per_s=True),
+                              dict(pace_corner_accel_m_per_s2=0.), dict(pace_corner_accel_m_per_s2=math.inf)):
                 path.write_text(json.dumps(dict(basic, **overrides)))
                 self.assertIsNone(render.read_command(path))
 
