@@ -22,6 +22,8 @@ class CameraPreviewEvidenceTest(unittest.TestCase):
         self.assertNotEqual(expected, turns.matched_conditions(dict(setup, settings=dict(settings, speed_m_s=.5)), new))
         self.assertNotEqual(expected, turns.matched_conditions(dict(setup, effective_vio_motion='raw'), new))
         self.assertNotEqual(expected, turns.matched_conditions(setup, dict(new, vehicle=dict(brake_m_s2=2.))))
+        setup['source_sha256']['autonomy/command_output.py'] = 'changed-command-gate'
+        self.assertNotEqual(expected, turns.matched_conditions(setup, new))
 
     def test_study_checks_requested_radius_with_short_target_or_speed_adaptation(self):
         parameters = dict(lookahead_m=1.,adaptive_min_lookahead_m=.75,adaptive_max_lookahead_m=1.6,

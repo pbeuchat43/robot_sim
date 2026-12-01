@@ -12,7 +12,7 @@ from summarize_camera_trials import CourseLocation, percentile
 def experiment(setup):
     """Exclude reporting and test source changes from the driving input comparison."""
     settings = {k:v for k,v in setup["settings"].items() if k not in ("command_delay_ms", "timeout")}
-    runtime = {"run.py", "render_drive.py", "drive.py", "plant.py", "policy_parameters.py","command_timing.py", "policy.py",
+    runtime = {"run.py", "render_drive.py", "drive.py", "command_output.py", "plant.py", "policy_parameters.py","command_timing.py", "policy.py",
                "courses.py", "imu.py", "odometry.py", "camera_setup.py", "imu_publisher.py", "odometry-env.sh",
                "pan_policy.py", "pursuit_gaze.py", "pan_imu.py", "pan_servo.py"}
     sources = {name:sha for name,sha in setup["source_sha256"].items()

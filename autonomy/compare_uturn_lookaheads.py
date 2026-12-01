@@ -61,6 +61,9 @@ def matched_conditions(setup, profile):
                           'models/slash_campus.usda','models/blue_cone.usda','models/camera_rig.py',
                           'models/camera_profiles.py','models/cameras/rigs.json','models/cameras/d455/sensor.usda')
     files = ['autonomy/'+name for name in control] + list(sensor_and_vehicle)
+    # Earlier runs performed the final command checks entirely inside drive.py.
+    if 'autonomy/command_output.py' in setup['source_sha256']:
+        files.append('autonomy/command_output.py')
     sources = {name:setup['source_sha256'][name] for name in files}
     return (normalized, effective, sources, setup['engine'], setup['effective_imu_profile_sha256'], setup['isaac_version'])
 

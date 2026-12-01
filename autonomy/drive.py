@@ -2,7 +2,6 @@
 # Copyright (c) 2026 Paul N. Beuchat. SPDX-License-Identifier: MIT
 """Drive using the Jazzy cone detector and the selected ego-motion mode."""
 import argparse
-from copy import copy
 import importlib.util
 import json
 import math
@@ -28,6 +27,7 @@ from cone_geometry import flat_floor_box
 from stereo_recording import save_pair
 from route_tf import load_camera_mount
 from camera_setup import CAMERA_MODELS, base_from_mount, check_grids, from_left, load_profile, mount_from_imu, stereo_pair
+from command_output import finalize_command
 from imu import profile as imu_profile
 from odometry import StereoVO, base_from_left_camera
 from motion_filter import FILTER_VERSIONS, MotionFilter
@@ -253,38 +253,18 @@ def main(args):
                     decision = policy.step(delta=delta, observations=[] if recovery and not usable else points, dt=m["dt_s"],
                                            uncompensated_speed_m_s=previous_speed if args.odometry=="off" else None)
                     policy_end_ns = time.monotonic_ns()
-                    speed, steer = decision["speed_m_s"], decision["steering_rad"]
-                    age_ns = time.monotonic_ns() - m["acquisition_ns"]
-                    fresh = msg is not None and age_ns <= msg.max_frame_age_ns
-                    if recovery is not None:
-                        speed, steer, recovery_record = recovery.command(decision, used, fresh, len(points))
-                        age_ns = time.monotonic_ns() - m["acquisition_ns"]
-                        fresh = msg is not None and age_ns <= msg.max_frame_age_ns
-                        if not fresh:
-                            recovery.expire_input()
-                    if pan:
-                        # If the input expires during scoring, the scene must still receive
-                        # exactly one no-path update. Retain the pre-capture state until then.
-                        candidate = copy(pan) if fresh else pan
-                        pan_args = dict(pivot_xy=PAN_PIVOT_M[:2], ego_delta=delta)
-                        pan_record = candidate.update(decision, m["dt_s"], pan_rad, half_fov, fresh=fresh, **pan_args)
-                        age_ns = time.monotonic_ns() - m["acquisition_ns"]
-                        fresh = msg is not None and age_ns <= msg.max_frame_age_ns
-                        if fresh:
-                            pan = candidate
-                        elif candidate is not pan:
-                            pan_record = pan.update(decision, m["dt_s"], pan_rad, half_fov, fresh=False, **pan_args)
-                            age_ns = time.monotonic_ns() - m["acquisition_ns"]
-                        if recovery is not None and not fresh:
-                            recovery.expire_input()
-                    if not fresh or (args.odometry != "off" and not used["valid"]):
-                        speed = steer = 0.
+                    pan_inputs = (dict(dt_s=m["dt_s"], pan_rad=pan_rad, rgb_half_fov_rad=half_fov,
+                                       pivot_xy=PAN_PIVOT_M[:2], ego_delta=delta) if pan else None)
+                    out = finalize_command(
+                        seq, decision, used, odometry_mode=args.odometry,
+                        detector_age_ns=lambda: time.monotonic_ns() - m["acquisition_ns"],
+                        max_age_ns=msg.max_frame_age_ns if msg is not None else None,
+                        pan=pan, pan_inputs=pan_inputs, recovery=recovery, point_count=len(points))
+                    command, pan = out.command, out.pan
+                    speed, steer = command["speed_m_s"], command["steering_rad"]
                     previous_speed = speed
                     if speed == 0. and getattr(policy, "continuation_enabled", False):
                         policy.supported_path = None  # A held or expired command cannot seed a restart.
-                    command = dict(sequence=seq, speed_m_s=speed, steering_rad=steer)
-                    if pan:
-                        command["pan_command"] = pan_record["command"]
                     previous_command = command
                     conn.sendall((json.dumps(command, allow_nan=False) + "\n").encode())
                     command_sent_ns = time.monotonic_ns()
@@ -305,7 +285,7 @@ def main(args):
                     # Simulator truth is logged only after the command has been issued.
                     row = dict(sequence=seq, acquisition_ns=m["acquisition_ns"], generation=m["generation"], timing=timing,
                                simulation_time_s=m["simulation_time_s"], truth_xy_yaw=[*m["base_xyz_m"][:2], m["base_yaw_rad"]],
-                               detector_matched=msg is not None, input_fresh=fresh, command_age_ms=age_ns/1e6,
+                               detector_matched=msg is not None, input_fresh=out.fresh, command_age_ms=out.age_ns/1e6,
                                detections=len(msg.spatial) if msg else 0,
                                detector_age_ms=msg.source_age_ns/1e6 if msg else None, observations=points,
                                observation_details=point_evidence,
@@ -316,13 +296,13 @@ def main(args):
                     if motion_filter is not None:
                         row["motion_used"] = used
                     if pan:
-                        row["pan"] = dict(pan_record, estimated_angle_rad=pan_rad, base_from_rgb=base_from_camera.tolist(),
+                        row["pan"] = dict(out.pan_record, estimated_angle_rad=pan_rad, base_from_rgb=base_from_camera.tolist(),
                                           base_from_left=current_left.tolist())
                         row["stereo_timestamp_ns"] = exposure_ns
                         if chassis_imu:
                             row["chassis_imu_samples"] = samples
                     if recovery is not None:
-                        row["recovery"] = recovery_record
+                        row["recovery"] = out.recovery_record
                     if measured_before_dropout is not None:
                         row["vo_before_test_dropout"] = measured_before_dropout
                     if args.record_detection_boxes or args.auto_recover:

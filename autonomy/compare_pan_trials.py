@@ -123,7 +123,7 @@ def compare(records):
         identities.add(identity)
         setup = json.loads((ROOT / record["run"] / "setup.json").read_text())
         settings = {k:v for k,v in setup["settings"].items() if k not in ("pan_rule","pan_enabled","timeout")}
-        runtime = ("render_drive.py","drive.py","policy.py","pan_policy.py","pursuit_gaze.py","pan_servo.py","pan_imu.py","imu.py",
+        runtime = ("render_drive.py","drive.py","command_output.py","policy.py","pan_policy.py","pursuit_gaze.py","pan_servo.py","pan_imu.py","imu.py",
                    "odometry.py","motion_filter.py","plant.py","policy_parameters.py","command_timing.py","camera_setup.py")
         sources = {k:v for k,v in setup["source_sha256"].items() if not k.startswith("autonomy/") or Path(k).name in runtime}
         fingerprint = (settings, sources, setup.get("policy_parameters_sha256"), setup["isaac_version"], setup["engine"]["engine_sha256"],
