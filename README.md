@@ -1,6 +1,8 @@
 # Campus robot simulation
 
-This repository runs the campus robot's existing Jazzy perception stack against Isaac Sim on an x86-64 NVIDIA workstation. It includes moving-camera and stationary RGB-D tests and a surveyed 2D lidar scene.
+This repository runs the campus robot's Jazzy perception stack against Isaac Sim on an x86-64 NVIDIA workstation. It includes autonomous cone driving, manual driving, moving-camera and stationary RGB-D tests, and a surveyed 2D lidar scene.
+
+Development starts from `dev`. The repository guide covers feature branches, squash merges and releases. [Repository guidance](AGENTS.md) · [Verification](docs/verification.md) · [Third-party notices](NOTICE.md)
 
 ## Photo-based campus Slash
 
@@ -16,7 +18,7 @@ The fitted STEP assembly measures 533 × 290 × 361 mm in OpenCascade. Each whee
 | --- | --- | --- |
 | RPLIDAR C1 measurement center | 40 mm ahead of the front axle, 140 mm above ground, level | (+200, 0, 140) |
 | Midpoint between stereo lenses | 80 mm ahead of the rear axle, 340 mm above ground, looking forward and 20° down | (−80, 0, 340) |
-| Vertical camera pan axis | Estimated from the mounting photos at 55 mm behind the neutral stereo midpoint | X = −135, Y = 0 |
+| Vertical camera pan axis | Measured on the car, 55 mm behind the neutral stereo midpoint | X = −135, Y = 0 |
 
 The C1 housing follows the manufacturer's 55.6 × 55.6 × 41.3 mm envelope, with the scan plane 29.8 mm above its base. The C1 test uses the scan frame `/Robot/lidar_link`. [SLAMTEC C1 mechanical drawing, figure 4-1](https://wiki.slamtec.com/download/attachments/83066883/SLAMTEC_rplidar_datasheet_C1_v1.0_en.pdf)
 
