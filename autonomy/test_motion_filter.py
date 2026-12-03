@@ -40,7 +40,7 @@ class MotionTests(unittest.TestCase):
         self.assertEqual(drive.step(gravity=[0.,9.8,0.])['reason'],'confirming_native')
         self.assertEqual(drive.step(gravity=[0.,9.8,0.])['source'],'native')
 
-    def test_native_reset_rearms_gravity_without_cancelling_the_pending_mask(self):
+    def test_tracking_loss_preserves_due_mask_and_explicit_restart_begins_a_new_gravity_epoch(self):
         from audit_motion import audit_screened_motion
         from copy import deepcopy
         for reset in (dict(reason='tracking_lost',valid=False), dict(native_tracker_restarted=True)):
@@ -60,8 +60,14 @@ class MotionTests(unittest.TestCase):
                     used=drive.step(**args)
                     rows.append(record(used,drive.native,drive.samples))
                 masks=[i for i,r in enumerate(rows,1) if r['motion_used']['rejection_rule']=='gravity_g_plus_1']
-                self.assertEqual(masks,[15,19])
-                self.assertEqual(rows[14]['motion_used']['source'],'cone_gyro')
+                boundary = rows[14]['motion_used']
+                if reset.get('native_tracker_restarted'):
+                    self.assertEqual(masks, [19])
+                    self.assertTrue(boundary['epoch_changed'])
+                    self.assertEqual((boundary['source'], boundary['reason']), ('stop', 'odometry_epoch_changed'))
+                else:
+                    self.assertEqual(masks, [15,19])
+                    self.assertEqual(boundary['source'], 'cone_gyro')
                 self.assertIsNone(rows[14]['motion_used']['first_gravity_sequence'])
                 self.assertEqual(rows[18]['motion_used']['first_gravity_sequence'],18)
                 audit_screened_motion(rows,30,version=2)

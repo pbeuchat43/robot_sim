@@ -69,7 +69,7 @@ def signed_rear_chord(dx,dy,angle):
 
 
 def audit_epoch(raw, known):
-    """Compare reported identities. A missing field leaves its last known value intact."""
+    """Detect a reported tracker restart or a change to any known identity."""
     reported = {key: raw[key] for key in (
         'source_id', 'camera_generation', 'clock_domain', 'estimator_generation',
         'association_epoch', 'tracking_epoch') if raw.get(key) is not None}
@@ -78,15 +78,15 @@ def audit_epoch(raw, known):
             reported[name] = raw[alias]
     changed = any(known[key] != value for key, value in reported.items() if key in known)
     known.update(reported)
-    return changed
+    return changed or raw.get('native_tracker_restarted') is True
 
 
 def audit_gravity(raw, sequence, first, desktop):
     """Determine which acquisition's increment must be rejected using native evidence."""
     due = first is not None and sequence == first + 1
     vector = raw.get('gravity_rig_m_per_s2')
-    if desktop and (raw.get('native_tracker_restarted') or (raw.get('reason') == 'tracking_lost' and
-            not raw['valid'] and 'gravity_rig_m_per_s2' in raw and vector is None)):
+    if (desktop and raw.get('reason') == 'tracking_lost' and not raw['valid']
+            and 'gravity_rig_m_per_s2' in raw and vector is None):
         first = None
     if raw.get('gravity_state', 'unknown') not in ('available', 'unavailable', 'unknown'):
         raise ValueError('unrecognized native gravity state')
