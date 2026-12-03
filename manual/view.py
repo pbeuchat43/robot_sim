@@ -7,6 +7,7 @@ import math
 from pathlib import Path
 import secrets
 import signal
+import sys
 import time
 
 import gi
@@ -21,10 +22,17 @@ from gamepad import Gamepad
 from manual_dynamics import corner_accel_limit
 from manual_ipc import CAMERA_HEADER, DEFAULT_GRIP, MAX_SPEED_M_PER_S, MAX_STEERING_RAD, ODOMETRY_MODES, write_json
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'models'))
+from camera_profiles import CAMERA_MODELS
+
 VIEWS = ('camera', 'raw', 'filtered')
 ALL_VIEWS = (*VIEWS, 'track', 'external')
 TITLES = dict(camera='Camera', raw='Raw cones', filtered='Filtered cones', track='Track', external='External')
 CONE_ROW_LABELS = {'both': 'Both', 'left': 'Left only', 'right': 'Right only'}
+MOTION_KEYS = frozenset(('w', 'Up', 'r', 'a', 'Left', 'd', 'Right', 'q', 'e'))
+BRAKE_KEYS = frozenset(('space', 's', 'Down'))
+CAMERA_LABELS = {'generic': 'Generic (legacy)', 'd455': 'RealSense D455', 'oak-d-pro-ff': 'OAK-D Pro FF',
+                 'oak-d-pro-ff-97': 'OAK-D Pro FF 97°', 'zed-2i': 'ZED 2i'}
 WIDTH, HEIGHT = 640, 480
 PICKUP_STATUS = {
     'pending': 'Starting pickup', 'brake': 'Stopping before pickup',
@@ -46,7 +54,7 @@ def read_snapshot(path, view):
 
 
 def keyboard_command(keys, throttle, steering, brake):
-    if 'space' in keys or keys & {'s','Down'} or brake:
+    if keys & BRAKE_KEYS or brake:
         return 0., 0.
     if 'r' in keys:
         throttle = -1.
@@ -94,15 +102,20 @@ def pace_slider(grid, row, label, source, format_value, link_label, link_name):
 
 
 class Driver:
+    camera_restart_pending = False
+
     def __init__(self, args):
         self.args = args
         self.views = (*VIEWS[:VIEWS.index(args.pipeline)+1], 'track', 'external')
         self.view, self.epoch = args.view, 0
         self.keys = set()
+        self.keys_to_release = set()
+        self.control = getattr(args, 'control', None)
+        self.session_file = None
         self.history = CaptureHistory()
         self.latest_policy = self.policy_file = self.paint_key = None
         self.authority_epoch = self.policy_reset_id = 0
-        self.odometry_mode = 'vio' if args.pipeline == 'filtered' else 'off'
+        self.odometry_mode = getattr(args, 'odometry_mode', None) or ('vio' if args.pipeline == 'filtered' else 'off')
         self.odometry_epoch = 0
         self.autonomous = False
         self.pan_target = 0.
@@ -112,7 +125,8 @@ class Driver:
         self.pickup_id = self.pickup_release_ns = 0
         self.pickup_phase = None
         self.course = getattr(args, 'course', 'technical-scaled')
-        self.cone_rows = 'both'
+        self.cone_rows = getattr(args, 'cone_rows', 'both')
+        self.camera_model = getattr(args, 'camera_model', 'd455')
         self.layers = {}
         self.observer = {}
         self.closed = False
@@ -136,7 +150,7 @@ class Driver:
             self.pad_error = str(exc)
             print(f'Gamepad unavailable, keyboard ready: {exc}', flush=True)
         Gtk.Settings.get_default().set_property('gtk-application-prefer-dark-theme', True)
-        self.win = Gtk.Window(title='Slash · Driving simulator')
+        self.win = Gtk.Window(title=f'Slash · Driving simulator · {CAMERA_LABELS[self.camera_model]}')
         self.win.set_default_size(1000, 710)
         self.win.set_border_width(8)
         self.win.set_position(Gtk.WindowPosition.CENTER)
@@ -293,6 +307,7 @@ class Driver:
         self.win.add_events(Gdk.EventMask.POINTER_MOTION_MASK)
         self.win.connect('motion-notify-event', self.reveal_at_top)
         self.win.get_frame_clock().connect_after('after-paint', self.after_paint)
+        self.acknowledge_session()
         self.timer = GLib.timeout_add(6, self.tick)
         print('Manual display ready', flush=True)
 
@@ -307,6 +322,30 @@ class Driver:
 
         camera = Gtk.Grid(column_spacing=12, row_spacing=4, border_width=6)
         pages.append_page(camera, Gtk.Label(label='Cameras'))
+        self.camera_settings = Gtk.Box(spacing=8)
+        camera.attach(self.camera_settings, 0,0,2,1)
+        self.camera_settings.pack_start(Gtk.Label(label='On-car camera'),False,False,0)
+        choices = Gtk.Box()
+        choices.get_style_context().add_class('linked')
+        self.camera_settings.pack_start(choices,False,False,0)
+        self.camera_buttons = {}
+        self.start_camera_run = Gtk.Button.new_with_label('Start new run')
+        self.start_camera_run.set_tooltip_text('Stop this run and start from the grid with the selected on-car camera.')
+        self.start_camera_run.set_can_focus(False)
+        self.start_camera_run.set_sensitive(False)
+        self.start_camera_run.connect('clicked', self.request_camera_run)
+        self.camera_settings.pack_start(self.start_camera_run,False,False,0)
+        group = None
+        for model in sorted(CAMERA_MODELS, key=lambda name: name == 'generic'):
+            button = Gtk.RadioButton.new_with_label_from_widget(group, CAMERA_LABELS[model])
+            group = button
+            button.set_mode(False)
+            button.set_can_focus(False)
+            choices.add(button)
+            self.camera_buttons[model] = button
+            button.connect('toggled', self.select_camera, model)
+        self.camera_buttons[self.camera_model].set_active(True)
+
         def slider(row, label, value, low, high, step, unit):
             adjustment = Gtk.Adjustment(value=value, lower=low, upper=high, step_increment=step,
                                         page_increment=step*5)
@@ -320,17 +359,17 @@ class Driver:
             camera.attach(Gtk.Label(label=label, xalign=0),0,row,1,1)
             camera.attach(scale,1,row,1,1)
             return adjustment
-        self.pan = slider(0, 'Camera pan (+ left)', 0., -60.,60.,1., '°')
-        self.pan_slider = camera.get_child_at(1,0)
+        self.pan = slider(1, 'Camera pan (+ left)', 0., -60.,60.,1., '°')
+        self.pan_slider = camera.get_child_at(1,1)
         self.observer = {
-            'observer_height_m': slider(1, 'External height', 1.1,.12,6.,.05,'m'),
-            'observer_forward_m': slider(2, 'External position (+ forward)', -1.8,-8.,3.,.05,'m'),
-            'observer_pitch_deg': slider(3, 'External tilt (+ down)', 20.,-45.,89.,1.,'°'),
+            'observer_height_m': slider(2, 'External height', 1.1,.12,6.,.05,'m'),
+            'observer_forward_m': slider(3, 'External position (+ forward)', -1.8,-8.,3.,.05,'m'),
+            'observer_pitch_deg': slider(4, 'External tilt (+ down)', 20.,-45.,89.,1.,'°'),
         }
         reset_view = Gtk.Button.new_with_label('Reset external viewpoint')
         reset_view.set_can_focus(False)
         reset_view.connect('clicked', self.reset_observer)
-        camera.attach(reset_view, 1,4,1,1)
+        camera.attach(reset_view, 1,5,1,1)
 
         policy = Gtk.FlowBox(column_spacing=10, row_spacing=3, border_width=6)
         policy.set_selection_mode(Gtk.SelectionMode.NONE)
@@ -413,13 +452,108 @@ class Driver:
             self.add_track_row(name, name)
         self.track_choices.select_row(self.track_rows[name])
 
+    def select_camera(self, button, model):
+        if button.get_active():
+            self.start_camera_run.set_sensitive(model != self.camera_model)
+
+    def release_inputs(self):
+        self.keys_to_release.update(self.keys & MOTION_KEYS)
+        self.keys.intersection_update(BRAKE_KEYS)
+        if self.pad:
+            self.pad.armed = False
+            self.pad.y_down = True
+
+    def check_handoff_brake(self):
+        if not self.autonomous:
+            return
+        brake = self.pad.sample(self.win.is_active())[2] if self.pad else False
+        if brake or self.keys & BRAKE_KEYS:
+            self.auto_button.set_active(False)
+
+    def acknowledge_session(self):
+        self.pan_target = self.pan.get_value()/60.
+        self.send(time.monotonic_ns(), 0., 0.)
+        (self.args.ipc/'view-ready').touch()
+
+    def check_session(self):
+        if self.control is None:
+            return
+        path = self.control/'session.json'
+        try:
+            stat = path.stat()
+            identity = stat.st_ino, stat.st_mtime_ns
+            if identity == self.session_file:
+                return
+            session = json.loads(path.read_bytes())
+        except FileNotFoundError:
+            return
+        self.session_file = identity
+        ipc, run, model = Path(session['ipc']), Path(session['run']), session['camera_model']
+        if not ipc.is_absolute() or not run.is_absolute() or model not in CAMERA_MODELS:
+            raise ValueError('invalid manual session descriptor')
+        if ipc == self.args.ipc.resolve():
+            return
+        if not self.camera_restart_pending:
+            # Renderer startup retries also receive a fresh IPC directory.
+            self.send(time.monotonic_ns(), 0., 0., stop_session=True)
+            self.camera_restart_pending = True
+        self.check_handoff_brake()
+        self.release_inputs()
+        self.log.close()
+        self.args.ipc, self.args.run, self.args.camera_model = ipc, run, model
+        self.args.view, self.camera_model = self.view, model
+        self.log = (run/'display.jsonl').open('w', buffering=1)
+        self.epoch = self.authority_epoch = self.policy_reset_id = self.odometry_epoch = 0
+        self.reset_car_id = self.reset_pace_id = self.reset_requested_ns = 0
+        self.pickup_id = self.pickup_release_ns = self.course_request_id = 0
+        self.pickup_phase = self.switching_course = None
+        self.latest_policy = self.policy_file = self.camera_start = None
+        self.saved.clear()
+        self.clear_display()
+        self.camera_restart_pending = False
+        self.win.set_title(f'Slash · Driving simulator · {CAMERA_LABELS[model]}')
+        self.camera_buttons[model].set_active(True)
+        self.start_camera_run.set_sensitive(False)
+        self.win.get_child().set_sensitive(True)
+        self.track_actions.set_sensitive(True)
+        self.track_label.set_text(self.loaded_track_label())
+        self.camera_settings.set_sensitive(True)
+        self.pickup_button.set_sensitive(True)
+        self.metrics.set_text(f'Waiting for {CAMERA_LABELS[model]}…')
+        self.acknowledge_session()
+
+    def request_camera_run(self, _):
+        if self.camera_restart_pending or self.switching_course:
+            return
+        model = next(name for name, button in self.camera_buttons.items() if button.get_active())
+        if model == self.camera_model:
+            return
+        request = dict(camera_model=model, course=self.course, cone_rows=self.cone_rows,
+                       odometry_mode=self.odometry_mode, view=self.view, max_speed=self.max_speed.get_value(),
+                       grip=self.grip.get_value(), pace_car=self.pace_enabled)
+        # Stop both cars before making the restart visible to the supervisor.
+        self.release_inputs()
+        try:
+            self.send(time.monotonic_ns(), 0., 0., stop_session=True)
+            self.camera_restart_pending = True
+            self.check_handoff_brake()
+            self.clear_display()
+            self.win.get_child().set_sensitive(False)
+            self.metrics.set_text(f'Starting a new run with {CAMERA_LABELS[model]}…')
+            write_json(self.args.ipc/'camera-request.json', request)
+        except OSError as exc:
+            print(f'Could not request a new camera run: {exc}', flush=True)
+            self.camera_restart_pending = self.failed = True
+            self.win.destroy()
+
     def load_course(self, name):
-        if not name or self.switching_course:
+        if not name or self.switching_course or self.camera_restart_pending:
             return
         cone_rows = next(rows for rows, button in self.cone_row_buttons.items() if button.get_active())
         self.switching_course = name, cone_rows
         self.course_request_id += 1
         self.track_actions.set_sensitive(False)
+        self.camera_settings.set_sensitive(False)
         self.pickup_button.set_sensitive(False)
         self.track_label.set_text('Loading track…')
         self.track_label.set_tooltip_text(f'{name} · Cone rows: {CONE_ROW_LABELS[cone_rows]}')
@@ -439,6 +573,7 @@ class Driver:
             return
         self.switching_course = None
         self.track_actions.set_sensitive(True)
+        self.camera_settings.set_sensitive(True)
         self.pickup_button.set_sensitive(self.pickup_phase is None)
         if result['success']:
             self.course, self.cone_rows = layout
@@ -502,7 +637,7 @@ class Driver:
         if not self.autonomous:
             self.pan.set_value(self.pan_target*60.)
         self.authority_epoch += 1
-        self.keys.intersection_update({'space','s','Down'})
+        self.keys.intersection_update(BRAKE_KEYS)
         self.send(time.monotonic_ns(),0.,0.)
 
     def select(self, button, view):
@@ -570,7 +705,9 @@ class Driver:
         self.commands(time.monotonic_ns())
         self.redraw_cones()
 
-    def send(self, now, speed, steer, *, throttle_pressed=False, deadline=0, policy_acquisition_ns=0):
+    def send(self, now, speed, steer, *, throttle_pressed=False, deadline=0, policy_acquisition_ns=0, stop_session=False):
+        if self.camera_restart_pending:
+            return
         if self.switching_course or self.pickup_phase:
             speed = steer = 0.
             deadline = 0
@@ -578,10 +715,10 @@ class Driver:
         self.last_command_ns = now
         accel = corner_accel_limit(self.pace_corner.get_value())
         command = dict(stamp_ns=now, speed_m_per_s=speed, steering_rad=steer, grip=self.grip.get_value(),
-                       pace_speed_m_per_s=self.pace_speed.get_value(), pace_enabled=self.pace_enabled,
+                       pace_speed_m_per_s=self.pace_speed.get_value(), pace_enabled=self.pace_enabled and not stop_session,
                        pace_corner_accel_m_per_s2=None if math.isinf(accel) else accel,
                        throttle_pressed=throttle_pressed, reset_car_id=self.reset_car_id, reset_pace_id=self.reset_pace_id)
-        command.update(autonomous=self.autonomous, authority_epoch=self.authority_epoch,
+        command.update(autonomous=self.autonomous and not stop_session, authority_epoch=self.authority_epoch,
                        pickup_id=self.pickup_id, policy_acquisition_ns=policy_acquisition_ns,
                        policy_deadline_ns=deadline, policy_reset_id=self.policy_reset_id, pan_command=self.pan_target,
                        external_view=self.view == 'external', odometry_mode=self.odometry_mode, odometry_epoch=self.odometry_epoch,
@@ -602,6 +739,22 @@ class Driver:
     def on_key(self, widget, event, down):
         key = Gdk.keyval_name(event.keyval) or ''
         key = key.lower() if len(key) == 1 else key
+        if key in self.keys_to_release:
+            if not down:
+                self.keys_to_release.discard(key)
+            return True
+        if key in BRAKE_KEYS or (key in MOTION_KEYS and not self.camera_restart_pending):
+            if down:
+                self.keys.add(key)
+                if key in BRAKE_KEYS and self.autonomous:
+                    self.auto_button.set_active(False)
+            else:
+                self.keys.discard(key)
+            return True
+        if self.camera_restart_pending and key != 'Escape':
+            if down and key in MOTION_KEYS:
+                self.keys_to_release.add(key)
+            return True
         if (key == 'F11' or key == 'Tab' and self.immersive) and down:
             if key not in self.keys:
                 if key == 'F11':
@@ -627,12 +780,6 @@ class Driver:
             if view in self.views:
                 self.buttons[view].set_active(True)
             return True
-        if key in ('w','a','s','d','Up','Left','Down','Right','space','r','q','e'):
-            if down:
-                self.keys.add(key)
-            else:
-                self.keys.discard(key)
-            return True
         return False
 
     def commands(self, now):
@@ -653,7 +800,7 @@ class Driver:
         pressed = focused and (throttle > 0 or bool(self.keys & {'w','Up','r'}))
         if self.pad and getattr(self.pad, 'reverse_held', False):
             throttle = -throttle
-        manual_brake = brake or bool(self.keys & {'space','s','Down'})
+        manual_brake = brake or bool(self.keys & BRAKE_KEYS)
         if self.autonomous and (manual_brake or not focused):
             self.auto_button.set_active(False)
             self.send(now,0.,0.)
@@ -698,6 +845,10 @@ class Driver:
             return False
         try:
             now = time.monotonic_ns()
+            self.check_session()
+            if self.camera_restart_pending:
+                self.check_handoff_brake()
+                return True
             if self.switching_course:
                 self.check_course()
             if now-self.last_command_ns >= 15_000_000:
@@ -826,7 +977,7 @@ class Driver:
             self.saved.add(view)
 
     def update_status(self, now):
-        state = 'Loading track…' if self.switching_course else 'Waiting for sensor'
+        state = 'Loading track…' if self.switching_course else f'Waiting for {CAMERA_LABELS[self.camera_model]}…'
         if self.snapshot:
             age = (now-self.snapshot['acquisition_ns'])/1e6
             hz = ((len(self.draw_times)-1)*1e9/(self.draw_times[-1]-self.draw_times[0])) if len(self.draw_times)>1 else 0.
@@ -887,9 +1038,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--ipc',required=True,type=Path)
     parser.add_argument('--run',required=True,type=Path)
+    parser.add_argument('--control',type=Path,help='supervisor directory for changes of renderer session')
     parser.add_argument('--pipeline',required=True,choices=VIEWS)
     parser.add_argument('--view',required=True,choices=ALL_VIEWS)
     parser.add_argument('--course', default='technical-scaled')
+    parser.add_argument('--camera-model', choices=CAMERA_MODELS, default='d455')
+    parser.add_argument('--cone-rows', choices=CONE_ROW_LABELS, default='both')
+    parser.add_argument('--odometry-mode', choices=ODOMETRY_MODES)
     parser.add_argument('--max-speed',type=float,default=MAX_SPEED_M_PER_S)
     parser.add_argument('--grip',type=float,default=DEFAULT_GRIP)
     parser.add_argument('--demo',action='store_true')
@@ -897,8 +1052,10 @@ def main():
     args = parser.parse_args()
     if args.view in VIEWS and VIEWS.index(args.view)>VIEWS.index(args.pipeline):
         parser.error('view must be available in the pipeline')
-    if not 0 < args.max_speed <= MAX_SPEED_M_PER_S or not 0 <= args.grip <= 1:
-        parser.error(f'use a positive max speed up to {MAX_SPEED_M_PER_S:g} m/s and a grip from 0 to 1')
+    if args.pipeline != 'filtered' and args.odometry_mode not in (None, 'off'):
+        parser.error('VO and VIO require the filtered pipeline')
+    if not 0 <= args.max_speed <= MAX_SPEED_M_PER_S or not 0 <= args.grip <= 1:
+        parser.error(f'use a max speed from 0 to {MAX_SPEED_M_PER_S:g} m/s and a grip from 0 to 1')
     if not Gtk.init_check()[0]:
         parser.exit(1,'Cannot open the local GTK display. Run from a terminal in the workstation desktop.\n')
     window = Driver(args)

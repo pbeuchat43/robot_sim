@@ -32,14 +32,14 @@ class TrackSelection(unittest.TestCase):
 
     def test_launcher_keeps_the_same_session_for_renderer_track_requests(self):
         sessions = []
-        def switch(args, folder, ipc):
+        def switch(args, folder, ipc, window):
             sessions.append((args.course, folder, ipc))
             self.assertTrue(ipc.is_dir())
             (ipc / "course-request.json").write_text(json.dumps({"course":"random-822", "request_id":1, "reset_car_id":1}))
             return "window closed"
 
         with tempfile.TemporaryDirectory() as tmp, patch.object(run, "ROOT", Path(tmp)), \
-             patch.object(run, "launch", side_effect=switch), patch.object(run, "parse_args", return_value=run.parse_args([])):
+             patch.object(run, "run_pipeline", side_effect=switch), patch.object(run, "parse_args", return_value=run.parse_args([])):
             with contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(run.main(), 0)
             self.assertEqual([s[0] for s in sessions], ["technical-scaled"])

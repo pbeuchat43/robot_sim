@@ -31,7 +31,13 @@ Use **External** to watch the wheels touch down from a level viewpoint, or **Cam
 
 ## Camera, external viewpoint and tracks
 
-**Camera** opens on the D455’s calibrated 1280 × 720 RGB image. The stereo eyes retain their calibrated 640 × 480 grids for visual odometry. Fullscreen preserves the aspect ratio and scales the RGB smoothly to fit the monitor. Esc leaves fullscreen. Tab or moving the pointer to the top edge reveals the controls. To reproduce the earlier generic 640 × 480 setup, launch with `--camera-model generic`.
+Open **Driving controls and settings → Cameras**, select **RealSense D455**, **OAK-D Pro FF**, **OAK-D Pro FF 97°** or **ZED 2i**, then click **Start new run**. The same window stays open while Isaac loads the selected housing, optics and IMU. The car returns to the start grid. Each run has its own recording and capture generation. Odometry and the cone map initialize from the new exposures.
+
+The window keeps its size, fullscreen state, settings tab, overlays and driving controls, including pan, external viewpoint and pace-car settings. The new run uses the loaded track, cone rows and selected odometry mode. In Manual, release and reapply any throttle held through the change. In Autonomous, the car waits for a policy command from the new camera before driving. Braking during the change takes back manual control.
+
+The default camera is the D455, with 1280 × 720 RGB and 640 × 480 stereo. To start directly with another model, use e.g. `./manual/run.py --camera-model zed-2i --odometry-mode vo`. The other calibrated IDs are `oak-d-pro-ff` and `oak-d-pro-ff-97`. The legacy `generic` rig is also available. The filtered simulator uses the desktop cuVSLAM reference backend for VO and VIO on all four models. Each run’s `setup.json` records the selected model, initial odometry mode and backend. Changes to the mode during a run appear in `render.jsonl`.
+
+**Camera** shows the active model’s RGB image. Fullscreen preserves its aspect ratio and scales it to fit the monitor. Esc leaves fullscreen. Tab or moving the pointer to the top edge reveals the controls.
 
 Manual pan turns the simulated shaft through up to 60° either side of center. The RGB camera, stereo pair, IMU and housing move together. In **External** view the observer follows the chassis. Use **Cameras** under the settings expander to adjust its height, fore–aft position and downward tilt. You can watch the mast turn from behind the vehicle. **Reset external viewpoint** restores the initial observer position. The detector and policy use the onboard sensors in every view.
 

@@ -10,6 +10,7 @@ from runpy import run_path
 import tempfile
 from types import SimpleNamespace
 import unittest
+from unittest.mock import Mock, patch
 
 from gamepad import Gamepad
 from manual_ipc import MAX_STEERING_RAD, write_camera
@@ -106,6 +107,32 @@ class LocalInputs(unittest.TestCase):
             self.assertEqual(keyboard_command({'w',brake},1,1,False), (0,0))
         self.assertEqual(keyboard_command({'w'},1,1,True), (0,0))
 
+    def test_focused_brake_takes_over_while_throttle_and_buttons_are_disarmed(self):
+        sdl = Mock()
+        sdl.SDL_InitSubSystem.return_value = 0
+        sdl.SDL_NumJoysticks.return_value = 1
+        sdl.SDL_IsGameController.return_value = sdl.SDL_GameControllerGetAttached.return_value = 1
+        sdl.SDL_GameControllerOpen.return_value = 1
+        sdl.SDL_GameControllerName.return_value = b'Test controller'
+        axes = {0: -32767, 2: -32767, 4: 32767, 5: 32767}
+        buttons = {1, 3}
+        sdl.SDL_GameControllerGetAxis.side_effect = lambda handle, axis: axes[axis]
+        sdl.SDL_GameControllerGetButton.side_effect = lambda handle, button: button in buttons
+        with patch('gamepad.C.CDLL', return_value=sdl):
+            pad = Gamepad()
+        self.addCleanup(pad.close)
+        self.assertEqual(pad.sample(False), (0., 0., False))
+        self.assertEqual(pad.sample(True), (0., 0., True))
+        self.assertEqual((pad.armed, pad.cycle_pressed, pad.pan_axis, pad.reverse_held), (False, False, 0., False))
+        axes[4] = 0
+        self.assertEqual(pad.sample(True), (0., 0., False))
+        self.assertFalse(pad.armed)
+        axes[5] = 0
+        buttons.clear()
+        self.assertEqual(pad.sample(True), (0., 1., False))
+        axes[5] = 32767
+        self.assertEqual(pad.sample(True), (1., 1., False))
+
     def test_virtual_gamepad_hotplug_brake_and_focus(self):
         pad = Gamepad()
         self.addCleanup(pad.close)
@@ -168,7 +195,7 @@ class LocalInputs(unittest.TestCase):
         set_axis(4, 32767)
         self.assertTrue(pad.sample(True)[2])
         self.assertEqual(pad.sample(False), (0.,0.,False))
-        self.assertEqual(pad.sample(True), (0.,0.,False))
+        self.assertEqual(pad.sample(True), (0.,0.,True))
         for i in (4,5):
             set_axis(i, -32768)
         self.assertEqual(pad.sample(True), (0.,1.,False))

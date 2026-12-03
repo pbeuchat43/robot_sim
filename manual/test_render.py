@@ -4,11 +4,49 @@ import math
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import Mock, patch
 
-from render import Command, Pose, WallVehicle, imu, read_command
+from render import Command, Driver, PaceCar, Pose, WallVehicle, imu, read_command
 
 
 class ManualMotionTests(unittest.TestCase):
+    def test_first_snapshot_restores_camera_and_pace_settings_without_old_driving_actions(self):
+        start = 30_000_000_000
+        issued = start + 5_000_000
+        acquired = start + 55_000_000
+        old = dict(stamp_ns=start-2_000_000_000, speed_m_per_s=2., steering_rad=.4, grip=.3,
+                   pan_command=.8, external_view=True, observer_height_m=2., observer_forward_m=-3.,
+                   observer_pitch_deg=30., pace_enabled=False, pace_speed_m_per_s=1.5,
+                   pace_corner_accel_m_per_s2=.8, odometry_mode="vo", odometry_epoch=2,
+                   autonomous=True, authority_epoch=3, throttle_pressed=True, reset_car_id=2, reset_pace_id=1,
+                   pickup_id=3, policy_reset_id=4, policy_deadline_ns=start-1_970_000_000,
+                   policy_acquisition_ns=start-2_020_000_000)
+        sensor = imu.CameraIMU(imu.profile(), ((1,0,0),(0,1,0),(0,0,1)), (0,0,0), .065)
+        origin = Pose(0., 0., 0.)
+        vehicle = WallVehicle(start, origin, sensor, pace=PaceCar("circuit"))
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder/"command.json").write_text(json.dumps(old))
+            driver = Driver(vehicle, folder)
+            # Hold the background poller back: the first exposure must already have the new settings.
+            with patch.object(driver, "worker", Mock()), patch("render.time.monotonic_ns", return_value=issued):
+                with driver, patch("render.time.monotonic_ns", return_value=acquired):
+                    now, pose, state, command, samples, (pace, _), (angle, events), _ = driver.snapshot()
+        self.assertEqual((now, pose, state.speed_m_per_s), (acquired, origin, 0.))
+        self.assertEqual((command.speed_m_per_s, command.steering_rad, vehicle.pickup_active,
+                          command.policy_deadline_ns, command.policy_acquisition_ns), (0., 0., False, 0, 0))
+        self.assertEqual((command.autonomous, command.authority_epoch, command.odometry_epoch), (True, 3, 2))
+        self.assertEqual((vehicle.reset_car_id, vehicle.reset_pace_id, vehicle.pickup_id, command.policy_reset_id),
+                         (0, 0, 0, 0))
+        self.assertEqual((command.external_view, command.observer_height_m, command.observer_forward_m,
+                          command.observer_pitch_deg, command.grip, command.odometry_mode), (True, 2., -3., 30., .3, "vo"))
+        self.assertEqual((pace, command.pace_speed_m_per_s, command.pace_corner_accel_m_per_s2), (None, 1.5, .8))
+        self.assertEqual(events, [dict(timestamp_ns=imu.INITIAL_IMAGE_NS+5_000_000, pan_command=.8)])
+        self.assertGreater(angle, 0.)
+        self.assertLess(angle, math.radians(48.))
+        stamps = [row["timestamp_ns"] for row in samples]
+        self.assertEqual(stamps, [imu.INITIAL_IMAGE_NS-1_000_000_000+round(i*1e9/240) for i in range(1,254)])
+
     def test_elapsed_motion_across_an_absent_camera_and_command_expiry(self):
         start = 10_000_000_000
         car = WallVehicle(start, Pose(0., 0., 0.))

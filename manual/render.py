@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / "autonomy"))
 from render_drive import (BASELINE_M, FRAMES, HEIGHT, ROBOT, WIDTH, add_imu, capture_pair, connect,
                           make_scene, mono8, place, run_headless, stream_header)
 from render_sign import encode_capture
-from camera_setup import GRID, check_grids, load_profile
+from camera_setup import CAMERA_MODELS, GRID, check_grids, load_profile
 from capture_sender import CaptureSender
 from pan_servo import PanServo
 from manual_dynamics import MotionState, corner_accel_limit, sample_imu, step_motion
@@ -24,7 +24,7 @@ from manual_ipc import DEFAULT_GRIP, MAX_SPEED_M_PER_S, MAX_STEERING_RAD, ODOMET
 from pace_car import PaceCar
 from pickup import Pickup
 from plant import Pose, SUBSTEPS_PER_S
-from tracks import course_id, get_track, scene_for_drive
+from tracks import CONE_ROWS, course_id, get_track, scene_for_drive
 import imu
 
 COMMAND_LIFETIME_NS = 250_000_000
@@ -123,9 +123,9 @@ def read_command(path):
 class WallVehicle:
     """Integrate actual elapsed time, splitting at command changes and the deadman expiry."""
 
-    def __init__(self, start_ns, pose, sensor=None, pace=None, *, pace_enabled=True):
+    def __init__(self, start_ns, pose, sensor=None, pace=None, *, pace_enabled=True, odometry_mode="vio"):
         self.start_ns = self.last_ns = start_ns
-        self.command = Command(0, 0., 0.)
+        self.command = Command(0, 0., 0., odometry_mode=odometry_mode)
         self.pose, self.actuators = pose, MotionState()
         self.pan = PanServo()
         self.pan_commands = []
@@ -310,6 +310,21 @@ class Driver:
             self.error = error
 
     def __enter__(self):
+        settings = read_command(self.path)
+        now = time.monotonic_ns()
+        if settings is not None and settings.stamp_ns <= now:
+            # Kit startup can outlast the input watchdog. Reissue the selected settings
+            # on the new vehicle's clock, with the wheels stopped and a fresh policy/plant.
+            self.vehicle.apply(now, Command(
+                now, 0., 0., grip=settings.grip, pace_enabled=settings.pace_enabled,
+                pace_speed_m_per_s=settings.pace_speed_m_per_s,
+                pace_corner_accel_m_per_s2=settings.pace_corner_accel_m_per_s2,
+                pan_command=settings.pan_command, external_view=settings.external_view,
+                observer_height_m=settings.observer_height_m, observer_forward_m=settings.observer_forward_m,
+                observer_pitch_deg=settings.observer_pitch_deg, autonomous=settings.autonomous,
+                authority_epoch=settings.authority_epoch, odometry_mode=settings.odometry_mode,
+                odometry_epoch=settings.odometry_epoch,
+            ))
         self.worker.start()
         return self
 
@@ -489,8 +504,8 @@ def stream(app, args):
 
     stage = omni.usd.get_context().get_stage()
     course = args.course
-    cone_rows = "both"
-    source = scene_for_drive(course, args.run)
+    cone_rows = args.cone_rows
+    source = scene_for_drive(course, args.run, cone_rows)
     translation, rotation, cameras = make_scene(stage, course, args.camera_model, scene_source=source,
                                                course_root=COURSE_ROOT, full_attitude=True)
     wheels = FrontWheels(stage, ROBOT)
@@ -532,12 +547,14 @@ def stream(app, args):
         check_grids(common, profile)
     if sensor:
         common["imu_calibration"] = sensor.calibration
+    identity = dict(camera_model=args.camera_model, generation=common["generation"])
     rep.orchestrator.set_capture_on_play(False)
     rep.orchestrator.step(rt_subframes=8, delta_time=0., wait_for_render=True)
     period = round(1e9 / args.fps)
     peer_context = connect(str(args.ipc / "sensor.sock"), 60) if with_depth else nullcontext(None)
     with peer_context as peer, (args.run / "render.jsonl").open("w", buffering=1) as log:
-        car = WallVehicle(time.monotonic_ns(), pose, sensor, pace, pace_enabled=not args.no_pace_car)
+        car = WallVehicle(time.monotonic_ns(), pose, sensor, pace, pace_enabled=not args.no_pace_car,
+                          odometry_mode=args.odometry_mode)
         deadline = car.start_ns
         previous_acquisition = None
         previous_wheels = dict(speed_m_per_s=0., steering_rad=0.)
@@ -551,6 +568,8 @@ def stream(app, args):
                     if sender is not None:
                         sender.abort()
                     return
+                if (args.ipc / "finish-run").exists():
+                    break
                 sequence += 1
                 change = load_requested_course(stage, args.run, args.ipc, driver)
                 if change and change["success"]:
@@ -572,7 +591,7 @@ def stream(app, args):
                 write_camera(args.ipc, sequence, acquired, rgb)
                 camera_ready = time.monotonic_ns()
                 observer.write(args.ipc, sequence, acquired)
-                write_json(args.ipc / "pose.json", dict(sequence=sequence, acquisition_ns=acquired,
+                write_json(args.ipc / "pose.json", dict(identity, sequence=sequence, acquisition_ns=acquired,
                            course=course, cone_rows=cone_rows, manual_reset_epoch=pace_log["manual_reset_epoch"],
                            x_m=base.x, y_m=base.y, yaw_rad=base.yaw, **pickup_log))
                 if change:
@@ -591,7 +610,7 @@ def stream(app, args):
                         header["imu_samples"] = samples
                     mono_eyes = [mono8(eye_color.get_data(), *eye_size) for _, eye_color in eyes]
                     sender.submit(encode_capture(header, rgb, optical_z, mono_eyes))
-                log.write(json.dumps(dict(sequence=sequence, acquisition_ns=acquired,
+                log.write(json.dumps(dict(identity, sequence=sequence, acquisition_ns=acquired, stereo_timestamp_ns=stereo_ns,
                           course=course, cone_rows=cone_rows, simulation_time_s=elapsed, camera_ready_ns=camera_ready,
                           odometry_mode=command.odometry_mode, odometry_epoch=command.odometry_epoch,
                           x_m=base.x, y_m=base.y, yaw_rad=base.yaw, speed_m_per_s=state.speed_m_per_s,
@@ -620,12 +639,18 @@ if __name__ == "__main__":
     parser.add_argument("--ipc", type=Path, required=True)
     parser.add_argument("--run", type=Path, required=True)
     parser.add_argument("--course", type=course_id, default="technical-scaled")
-    parser.add_argument("--camera-model", choices=("d455", "generic"), default="d455")
+    parser.add_argument("--cone-rows", choices=CONE_ROWS, default="both")
+    parser.add_argument("--camera-model", choices=CAMERA_MODELS, default="d455")
+    parser.add_argument("--odometry-mode", choices=ODOMETRY_MODES)
     parser.add_argument("--pipeline", choices=("camera", "raw", "filtered"), required=True)
     parser.add_argument("--fps", type=int, default=30)
     parser.add_argument("--no-pace-car", action="store_true", help="start with the centerline pace car disabled")
     parser.add_argument("--frames", type=int, default=0, help="number of camera frames (0 for interactive driving)")
     args = parser.parse_args()
+    if args.odometry_mode is None:
+        args.odometry_mode = "vio" if args.pipeline == "filtered" else "off"
+    if args.pipeline != "filtered" and args.odometry_mode != "off":
+        parser.error("VO and VIO require the filtered pipeline")
     if args.frames < 0 or not 1 <= args.fps <= 120:
         parser.error("need 1..120 fps and a nonnegative frame count")
     run_headless(stream, args, zero_delay=True)

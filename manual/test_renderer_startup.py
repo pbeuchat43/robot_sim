@@ -33,7 +33,7 @@ class RendererStartupRecovery(unittest.TestCase):
             with self.assertRaises(launcher.DescriptorExhaustion):
                 monitor.check(11.06, force=True)
 
-    def run_sessions(self, outcomes):
+    def run_sessions(self, outcomes, request=None):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             isaac = root/'isaac'
@@ -43,6 +43,8 @@ class RendererStartupRecovery(unittest.TestCase):
             sessions = []
             workers = {}
             all_settings = []
+            finished = []
+            windows = []
             def create(command, *, stdout, **kwargs):
                 worker = Mock()
                 worker.pid = len(workers)+101
@@ -51,13 +53,50 @@ class RendererStartupRecovery(unittest.TestCase):
                 ipc = Path(command[command.index('--ipc')+1])
                 folder = Path(command[command.index('--run')+1])
                 if Path(stdout.name).stem == 'view':
-                    if outcomes[len(sessions)] == 'closed':
-                        worker.poll.return_value = 0
+                    windows.append(worker)
+                    self.assertIn('--control', command)
+                    control = Path(command[command.index('--control')+1])
+
+                    def poll_view():
+                        current = json.loads((control/'session.json').read_text())
+                        run, channel = Path(current['run']), Path(current['ipc'])
+                        if not sessions or run != sessions[-1][0]:
+                            if sessions:
+                                self.assertTrue(sessions[-1][1].is_dir(), 'keep old IPC until the window reattaches')
+                            sessions.append((run, channel))
+                            settings = json.loads((run/'setup.json').read_text())['settings']
+                            all_settings.append(settings)
+                            self.assertEqual(current['camera_model'], settings['camera_model'])
+                            if outcomes[len(sessions)-1] != 'closed':
+                                (channel/'view-ready').touch()
+                        if outcomes[len(sessions)-1] == 'closed':
+                            worker.poll.side_effect = None
+                            worker.poll.return_value = 0
+                            return 0
+                        return None
+
+                    worker.poll.side_effect = poll_view
                     return worker
-                outcome = outcomes[len(sessions)]
-                sessions.append((folder, ipc))
-                all_settings.append(json.loads((folder/'setup.json').read_text())['settings'])
-                if outcome == 'success':
+                self.assertTrue((ipc/'view-ready').exists())
+                self.assertEqual(sessions[-1], (folder, ipc))
+                if len(sessions) > 1:
+                    self.assertFalse(sessions[-2][1].exists(), 'retire old snapshots after reattachment')
+                outcome = outcomes[len(sessions)-1]
+                if outcome == 'switch':
+                    (ipc/'camera-request.json').write_text(json.dumps(request))
+                    (ipc/'camera.rgb').touch()
+                    def finish(timeout):
+                        self.assertTrue((ipc/'finish-run').exists())
+                        self.assertFalse((ipc/'stop').exists())
+                        (ipc/'render.done').touch()
+                        finished.append(folder)
+                        worker.poll.return_value = 0
+                        return 0
+                    worker.wait.side_effect = finish
+                elif outcome == 'success':
+                    if request:
+                        self.assertEqual(command[command.index('--camera-model')+1], request['camera_model'])
+                        self.assertEqual(command[command.index('--cone-rows')+1], request['cone_rows'])
                     (ipc/'camera.rgb').touch()
                     (ipc/'render.done').touch()
                     worker.poll.return_value = worker.wait.return_value = 0
@@ -71,21 +110,57 @@ class RendererStartupRecovery(unittest.TestCase):
                         worker.poll.return_value = 1
                 return worker
 
+            def kill(pid, sig):
+                workers[pid].poll.side_effect = None
+                workers[pid].poll.return_value = -sig
+
             args = launcher.parse_args(['--pipeline','camera','--view','external','--course','random-42',
                                         '--camera-model','d455','--no-pace-car','--max-speed','2.4'])
             with patch.object(launcher, 'ROOT', root), patch.object(launcher, 'parse_args', return_value=args), \
                  patch.dict(launcher.os.environ, DISPLAY=':test', ISAAC_SIM_ROOT=str(isaac)), \
                  patch.object(launcher.subprocess, 'check_output', return_value='abcd'), \
                  patch.object(launcher.subprocess, 'Popen', side_effect=create), \
-                 patch.object(launcher.os, 'killpg', side_effect=lambda pid,sig: setattr(workers[pid].poll,'return_value',-sig)), \
+                 patch.object(launcher.os, 'killpg', side_effect=kill), \
                  contextlib.redirect_stdout(io.StringIO()):
                 code = launcher.main()
+            self.assertEqual(len(windows), 1)
             self.assertTrue(all(w.poll() is not None for w in workers.values()))
             self.assertTrue(all(not ipc.exists() for _, ipc in sessions))
             self.assertEqual(len(set(folder for folder,_ in sessions)), len(sessions))
             self.assertEqual(len(set(ipc for _,ipc in sessions)), len(sessions))
-            self.assertEqual(all_settings, [vars(args)]*len(sessions))
+            expected = [vars(args)]*len(sessions)
+            if request and len(sessions) == 2:
+                expected[1] = dict(vars(args), **request)
+                self.assertEqual(finished, [sessions[0][0]])
+            self.assertEqual(all_settings, expected)
             return code, [json.loads((folder/'report.json').read_text())['session_end'] for folder,_ in sessions]
+
+    def test_camera_selection_restarts_workers_in_a_new_run_with_active_settings(self):
+        request = dict(camera_model='zed-2i', course='s-bend', cone_rows='left', view='track',
+                       odometry_mode='off', max_speed=0., grip=.35, pace_car=True)
+        code, outcomes = self.run_sessions(['switch','success'], request)
+        self.assertEqual(code, 0)
+        self.assertEqual(len(outcomes), 2)
+        self.assertIn('zed-2i', outcomes[0])
+        self.assertEqual(outcomes[1], 'recording completed')
+
+    def test_closing_the_window_during_reattachment_finishes_without_a_new_renderer(self):
+        request = dict(camera_model='zed-2i', course='s-bend', cone_rows='left', view='track',
+                       odometry_mode='off', max_speed=0., grip=.35, pace_car=True)
+        code, outcomes = self.run_sessions(['switch','closed'], request)
+        self.assertEqual(code, 0)
+        self.assertEqual(outcomes[-1], 'window closed')
+
+    def test_start_with_each_calibrated_camera_independently_of_odometry_mode(self):
+        for camera in ('d455','oak-d-pro-ff','oak-d-pro-ff-97','zed-2i','generic'):
+            for mode in ('vo','vio','off'):
+                with self.subTest(camera=camera,mode=mode):
+                    args = launcher.parse_args(['--camera-model', camera, '--odometry-mode', mode])
+                    self.assertEqual((args.camera_model,args.odometry_mode), (camera,mode))
+        self.assertEqual(launcher.parse_args([]).odometry_mode, 'vio')
+        self.assertEqual(launcher.parse_args(['--pipeline','raw']).odometry_mode, 'off')
+        with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+            launcher.parse_args(['--pipeline','raw','--odometry-mode','vio'])
 
     def test_relaunches_hung_worker_once_with_same_settings_and_fresh_session(self):
         code, outcomes = self.run_sessions(['hung','success'])

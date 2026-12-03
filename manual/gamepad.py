@@ -82,10 +82,11 @@ class Gamepad:
             self.armed = True
         self.cycle_pressed = self.armed and y_down and not self.y_down
         self.y_down = y_down
+        brake = focused and lt > 1600
         if not self.armed:
-            return 0., 0., False
+            return 0., 0., brake
         right = sdl.SDL_GameControllerGetAxis(self.handle, 2)/32767.
         if abs(right) > .10:
             self.pan_axis = max(-1., min(1., -math.copysign((abs(right)-.10)/.90, right)))
         self.reverse_held = bool(sdl.SDL_GameControllerGetButton(self.handle, 1))  # B
-        return max(0., (rt/32767. - .045)/.955), steering_from_axis(stick), lt > 1600
+        return max(0., (rt/32767. - .045)/.955), steering_from_axis(stick), brake
