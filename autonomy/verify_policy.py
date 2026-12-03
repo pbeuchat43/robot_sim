@@ -281,8 +281,15 @@ def fitted_boundary_supported(p, positions):
     if (not scalar(offset) or offset <= 0 or len(ids)<BOUNDARY.min_chain_points or len(set(ids))!=len(ids)
             or p["gate_cone_ids"] or any(i not in positions for i in ids)):
         return False
-    fresh = {t["cone_id"] for t in p["cone_estimates"] if t["observation_count"]>=CONE_ESTIMATION.min_confirmed_observation_count and t["unseen_s"]<=ROWS.fresh_age_s}
     anchors = p["side_anchor_ids"]
+    estimates = p["cone_estimates"]
+    if p.get("ego_compensation") is False and all(t["observation_count"] == 1 for t in estimates):
+        if anchors or any(t["unseen_s"] != 0. for t in estimates):
+            return False
+        fresh = {t["cone_id"] for t in estimates}
+    else:
+        # VO/VIO and archived Off recordings with temporal cone estimates.
+        fresh = {t["cone_id"] for t in estimates if t["observation_count"]>=CONE_ESTIMATION.min_confirmed_observation_count and t["unseen_s"]<=ROWS.fresh_age_s}
     required_fresh_cones = BOUNDARY.min_fresh_points if anchors else max(BOUNDARY.min_fresh_points, BOUNDARY.cold_min_fresh_points)
     if (p["boundary_source"] != ("history" if anchors else "cold_geometry")
             or any(i not in ids for i in anchors)

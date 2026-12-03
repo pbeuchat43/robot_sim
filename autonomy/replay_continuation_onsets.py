@@ -64,7 +64,7 @@ def probe(planner, args):
             return trace
         return None
 
-    def observe(saved, d, dt, speed, measurements, cone_estimates, lookahead, sweep_distance):
+    def observe(saved, d, dt, speed, measurements, cone_estimates, lookahead, sweep_distance, **diagnostics):
         prior = {i: policy.rotation(-d[2]) @ (xy-d[:2]) for i, xy in saved.anchors.items()}
         current = {t.cone_id:t for t in cone_estimates}
         ids = sorted(prior.keys() & current.keys() & measurements.keys())
@@ -75,7 +75,7 @@ def probe(planner, args):
         previous_trace = sys.gettrace()
         sys.settrace(trace)
         try:
-            return follow(saved, d, dt, speed, measurements, cone_estimates, lookahead, sweep_distance)
+            return follow(saved, d, dt, speed, measurements, cone_estimates, lookahead, sweep_distance, **diagnostics)
         finally:
             sys.settrace(previous_trace)
 

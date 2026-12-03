@@ -3,7 +3,7 @@ from copy import deepcopy
 import math
 import unittest
 
-from verify_policy import validate_decision
+from verify_policy import fitted_boundary_supported, validate_decision
 
 
 def driving_row():
@@ -17,6 +17,29 @@ def driving_row():
 
 
 class VerifyPolicy(unittest.TestCase):
+    def test_current_capture_row_requires_three_distinct_measurements_in_off(self):
+        points = [[.6,.6],[1.2,.6],[1.8,.6]]
+        ids = [1,2,3]
+        positions = dict(zip(ids,points))
+        decision = dict(ego_compensation=False, boundary_cone_ids=ids, boundary_side="left",
+                        boundary_offset_m=.6, gate_cone_ids=[], side_anchor_ids=[], fresh_boundary_ids=ids,
+                        boundary_source="cold_geometry", boundary_fit_points=points, boundary_tangents_rad=[0.]*3,
+                        inferred_centers=[[x,0.] for x,y in points],
+                        path=[[-.16,0.], *[[x,0.] for x,y in points]],
+                        cone_estimates=[dict(cone_id=i, observation_count=1, unseen_s=0.) for i in ids])
+        self.assertTrue(fitted_boundary_supported(decision, positions))
+        self.assertFalse(fitted_boundary_supported(dict(decision,ego_compensation=True), positions))
+        self.assertFalse(fitted_boundary_supported(dict(decision,side_anchor_ids=[1],boundary_source="history"), positions))
+        points.append([2.4,.6])
+        ids.append(4)
+        positions[4] = points[-1]
+        decision["boundary_tangents_rad"].append(0.)
+        decision["inferred_centers"].append([2.4,0.])
+        decision["path"].append([2.4,0.])
+        decision["cone_estimates"].append(dict(cone_id=4, observation_count=1, unseen_s=.02))
+        decision["fresh_boundary_ids"] = ids[:-1]
+        self.assertFalse(fitted_boundary_supported(decision, positions))
+
     def test_valid_command(self):
         row = driving_row()
         self.assertTrue(validate_decision(row, cruise_speed=.5))
