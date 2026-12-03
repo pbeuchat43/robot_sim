@@ -1,5 +1,6 @@
 # Copyright (c) 2026 Paul N. Beuchat. SPDX-License-Identifier: MIT
 import json
+import math
 from pathlib import Path
 import tempfile
 import unittest
@@ -52,11 +53,55 @@ class ManualMotionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "command.json"
             self.assertIsNone(read_command(path))
-            for speed, steer in [(False, 0.),(-.5,0.),(5.01,0.),(.5,float("nan")),(.5,.6)]:
+            for speed, steer in [(False, 0.),(-5.01,0.),(5.01,0.),(.5,float("nan")),(.5,.6)]:
                 path.write_text(json.dumps(dict(stamp_ns=160, speed_m_per_s=speed, steering_rad=steer)))
                 self.assertIsNone(read_command(path))
             path.write_text(json.dumps(dict(stamp_ns=160, speed_m_per_s=.5, steering_rad=-.3)))
             self.assertEqual(read_command(path), Command(160,.5,-.3))
+
+    def test_signed_drive_and_observer_settings_round_trip(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "command.json"
+            settings = dict(stamp_ns=160, speed_m_per_s=-5., steering_rad=0.,
+                            pan_command=-.5, external_view=True, observer_height_m=1.5,
+                            observer_forward_m=-2., observer_pitch_deg=30., odometry_mode="off", odometry_epoch=3)
+            path.write_text(json.dumps(settings))
+            command = read_command(path)
+            self.assertEqual(command.speed_m_per_s, -5.)
+            self.assertEqual(command.pan_command, -.5)
+            self.assertEqual(command.observer_height_m, 1.5)
+            self.assertEqual((command.odometry_mode, command.odometry_epoch), ("off", 3))
+            self.assertTrue(command.external_view)
+            for bad in (dict(pan_command=-1.1), dict(observer_pitch_deg=float("nan")),
+                        dict(external_view="yes"), dict(autonomous=1), dict(authority_epoch=-1),
+                        dict(odometry_mode="unknown"), dict(odometry_epoch=-1), dict(odometry_epoch=True)):
+                path.write_text(json.dumps(settings | bad))
+                self.assertIsNone(read_command(path))
+
+    def test_auto_wheel_target_expires_before_heartbeat(self):
+        start = 1_000_000_000
+        car = WallVehicle(start, Pose(0., 0., 0.))
+        car.apply(start, Command(start, -1., 0., autonomous=True, authority_epoch=2,
+                                 policy_deadline_ns=start+50_000_000))
+        car.advance(start+200_000_000)
+        self.assertAlmostEqual(car.actuators.speed_m_per_s, 0.)
+        self.assertLess(car.pose.x, 0.)
+        self.assertGreater(car.pose.x, -.01)
+
+    def test_slew_events_share_stereo_clock_and_move_the_camera_imu_on_parked_chassis(self):
+        start = 30_000_000_000
+        rotation = ((1,0,0),(0,1,0),(0,0,1))
+        sensor = imu.CameraIMU(imu.profile(), rotation, (0,0,0), .065)
+        car = WallVehicle(start, Pose(0,0,0), sensor)
+        car.take_samples()
+        car.apply(start+10_000_000, Command(start+10_000_000, 0., 0., pan_command=.5))
+        car.advance(start+45_000_000)
+        stamp = car.stereo_stamp(start+45_000_000)
+        angle, changes = car.take_pan(stamp)
+        self.assertGreater(angle, 0.)
+        self.assertEqual(changes, [dict(timestamp_ns=car.stereo_stamp(start+10_000_000), pan_command=.5)])
+        self.assertEqual(car.take_pan(stamp), (angle, []))
+        self.assertGreater(max(math.hypot(*row["angular_velocity_rad_per_s"]) for row in car.take_samples()), 1.)
 
     def test_five_mps_and_grip_round_trip_and_corrupt_grip_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:

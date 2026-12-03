@@ -224,10 +224,15 @@ def stream_header(camera, size=(WIDTH, HEIGHT)):
                 generation=str(uuid.uuid4()))
 
 
-def send_capture(peer, header, rgb, depth):
+def encode_capture(header, rgb, depth, eyes=()):
+    """Snapshot the header, RGB, optical depth and optional mono eyes into one wire record."""
     metadata = json.dumps(header, separators=(",", ":")).encode()
-    peer.sendall(b"".join((struct.pack("!I", len(metadata)), metadata,
-                           memoryview(rgb).cast("B"), memoryview(depth).cast("B"))))
+    grids = (memoryview(array).cast("B") for array in (rgb, depth, *eyes))
+    return b"".join((struct.pack("!I", len(metadata)), metadata, *grids))
+
+
+def send_capture(peer, header, rgb, depth):
+    peer.sendall(encode_capture(header, rgb, depth))
 
 
 def stream(app, args):

@@ -26,6 +26,8 @@ class Gamepad:
         self.armed = False
         self.y_down = True
         self.cycle_pressed = False
+        self.pan_axis = 0.
+        self.reverse_held = False
         # Use joystick events without allocating a second display window. GTK owns focus.
         functions = {
             'SDL_SetHint': (C.c_int, C.c_char_p, C.c_char_p),
@@ -55,6 +57,8 @@ class Gamepad:
         """Normalized throttle, steering (left positive), and brake. Re-arm on released triggers."""
         sdl = self.lib
         self.cycle_pressed = False
+        self.pan_axis = 0.
+        self.reverse_held = False
         sdl.SDL_PumpEvents()
         sdl.SDL_FlushEvents(0x600, 0x6ff)  # We read the current state, including hotplug, each poll.
         if self.handle and not sdl.SDL_GameControllerGetAttached(self.handle):
@@ -80,4 +84,8 @@ class Gamepad:
         self.y_down = y_down
         if not self.armed:
             return 0., 0., False
+        right = sdl.SDL_GameControllerGetAxis(self.handle, 2)/32767.
+        if abs(right) > .10:
+            self.pan_axis = max(-1., min(1., -math.copysign((abs(right)-.10)/.90, right)))
+        self.reverse_held = bool(sdl.SDL_GameControllerGetButton(self.handle, 1))  # B
         return max(0., (rt/32767. - .045)/.955), steering_from_axis(stick), lt > 1600

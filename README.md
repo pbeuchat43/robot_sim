@@ -207,7 +207,7 @@ The S-bend drive passed the exit gate and then stopped on the exit straight. On 
 
 ### Drive locally with a gamepad
 
-Run `./manual/run.py` from this checkout to drive the Slash on the expanded cone circuit. The local window switches between the 640 × 480 onboard image, raw cone positions and Kalman-filtered cone estimates with keys **1**, **2** and **3**. The Logitech left stick steers and the right trigger sets forward speed. Keyboard controls are available. [Controls, timing results and demo](manual/README.md)
+Run `./manual/run.py` to drive the Slash on the expanded circuit. The window opens on the D455’s 1280 × 720 camera. Press **F11** for fullscreen or use **1–5** to select the camera, raw cones, filtered cones, track map or external viewpoint. Pan the onboard rig, drive in reverse, select a circuit or generate a seeded loop. The **Autonomous** button gives the installed cone policy control. Its gate graph, chosen path and pursuit target can also be inspected while driving manually. [Controls, policy overlays and demo](manual/README.md)
 
 ### Four calibrated cameras at 30 Hz and the technical circuit
 

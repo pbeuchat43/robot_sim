@@ -3,6 +3,7 @@
 """Drive the simulated Slash locally, or exercise the same window with scripted stick inputs."""
 import argparse
 from datetime import datetime, timezone
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -15,10 +16,66 @@ import time
 
 from manual_ipc import DEFAULT_GRIP, MAX_SPEED_M_PER_S
 from report import summarize
+from tracks import MANUAL_COURSES, course_id
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-VIEWS = ("camera", "raw", "filtered")
+PIPELINES = ("camera", "raw", "filtered")
+VIEWS = (*PIPELINES, "external", "track")
+
+
+class DescriptorExhaustion(RuntimeError):
+    """Isaac reported the specific RTX startup fault before publishing any image."""
+
+
+class RendererStartup:
+    fatal = b"[Fatal] [omni.rtx] Out of resource descriptors!"
+
+    def __init__(self, log, camera):
+        self.log = log
+        self.camera = camera
+        self.ready = False
+        self.offset = 0
+        self.tail = b""
+        self.next_check = 0.
+
+    def check(self, now, *, force=False):
+        if self.ready or (not force and now < self.next_check):
+            return
+        self.next_check = now + .5
+        self.ready = self.camera.is_file()
+        if self.ready:
+            return
+        # Read only newly emitted bytes. Keep enough overlap for a split write.
+        with self.log.open("rb") as stream:
+            stream.seek(self.offset)
+            while chunk := stream.read(65536):
+                output = self.tail + chunk
+                self.offset += len(chunk)
+                if self.fatal in output:
+                    self.ready = self.camera.is_file()
+                    if not self.ready:
+                        raise DescriptorExhaustion(f"{self.fatal.decode()} before the first camera frame. See {self.log}")
+                    return
+                self.tail = output[-(len(self.fatal)-1):]
+
+
+def record_policy_profile(folder, env):
+    """Freeze the selected profile for the child processes and fingerprint the installed planner."""
+    from _installed_policy import package_directory, policy_source
+    from policy_parameters import PARAMETER_BYTES, PROFILE_ENV
+
+    snapshot = (folder / "policy_parameters.toml").resolve()
+    snapshot.write_bytes(PARAMETER_BYTES)
+    env[PROFILE_ENV] = str(snapshot)
+    provenance = dict(policy_pinned_commit=(ROOT / "cone_policy.commit").read_text().strip(),
+                      policy_parameters_sha256=hashlib.sha256(PARAMETER_BYTES).hexdigest(),
+                      policy_sha256=hashlib.sha256(policy_source().read_bytes()).hexdigest())
+    # The installer names its immutable site directory after the complete wheel digest.
+    site = package_directory().parent
+    if site.parent == (ROOT / ".local/policy-wheels").resolve():
+        provenance["policy_wheel_sha256"] = site.name
+    return provenance
 
 
 def launch(args, folder, ipc):
@@ -42,7 +99,9 @@ def launch(args, folder, ipc):
     ros = [ROOT.parent / "rgbd_camera/tools/with_local_frames.sh", ROOT / "setup/with-detector.sh"]
     metadata = dict(settings=vars(args), isaac_version=(isaac / "VERSION").read_text().strip(),
                     robot_sim_commit=subprocess.check_output(["git", "-C", ROOT, "rev-parse", "HEAD"], text=True).strip(),
-                    profile="generic 640x480", ros_namespace=namespace, ros_domain=env["ROS_DOMAIN_ID"])
+                    profile=args.camera_model, ros_namespace=namespace, ros_domain=env["ROS_DOMAIN_ID"])
+    if args.pipeline == "filtered":
+        metadata.update(record_policy_profile(folder, env))
     if detector:
         metadata["engine"] = json.loads(Path(str(engine) + ".json").read_text())
     (folder / "setup.json").write_text(json.dumps(metadata, indent=2) + "\n")
@@ -68,7 +127,7 @@ def launch(args, folder, ipc):
 
     try:
         start("view", ["/usr/bin/python3", HERE / "view.py", "--ipc", ipc, "--run", folder,
-                       "--pipeline", args.pipeline, "--view", args.view, "--max-speed", str(args.max_speed),
+                       "--course", args.course, "--pipeline", args.pipeline, "--view", args.view, "--max-speed", str(args.max_speed),
                        "--grip", str(args.grip), *pace_args,
                        *(["--demo"] if args.demo else [])])
         if detector:
@@ -90,16 +149,21 @@ def launch(args, folder, ipc):
                     raise RuntimeError("Timed out starting perception. Check perception.log and detector.log.")
                 time.sleep(.05)
         start("renderer", [isaac / "python.sh", HERE / "render.py", "--ipc", ipc, "--run", folder,
-                           "--course", args.course, "--pipeline", args.pipeline, "--fps", str(args.fps),
+                           "--course", args.course, "--camera-model", args.camera_model,
+                           "--pipeline", args.pipeline, "--fps", str(args.fps),
                            "--frames", str(args.frames), *pace_args])
         deadline = time.monotonic() + 180
+        startup = RendererStartup(folder / "renderer.log", ipc / "camera.rgb")
         while True:
             if children["view"].poll() == 0:
                 return "window closed"
             check("view")
             if detector:
                 check("detector")
-            if (ipc / "render.done").exists() or children["renderer"].poll() == 0:
+            now = time.monotonic()
+            renderer_status = children["renderer"].poll()
+            startup.check(now, force=renderer_status is not None or now >= deadline)
+            if (ipc / "render.done").exists() or renderer_status == 0:
                 if children["renderer"].wait(timeout=60) != 0 or not (ipc / "render.done").exists():
                     check("renderer")
                     raise RuntimeError("Renderer ended before completing its recording")
@@ -108,12 +172,13 @@ def launch(args, folder, ipc):
                 # Allow the final available result a GUI tick before closing the window.
                 time.sleep(.1)
                 return "recording completed"
-            check("renderer")
+            if renderer_status is not None:
+                check("renderer")
             # A clean perception exit follows EOF on the renderer socket. Let Kit
             # finish shutting down so a renderer failure reports its own traceback.
             if detector and children["perception"].poll() not in (None, 0):
                 check("perception")
-            if not (ipc / "camera.rgb").exists() and time.monotonic() > deadline:
+            if not startup.ready and now >= deadline:
                 raise RuntimeError("Timed out waiting for the first camera frame. Check renderer.log.")
             time.sleep(.025)
     finally:
@@ -132,10 +197,12 @@ def launch(args, folder, ipc):
 
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--pipeline", choices=VIEWS, default="filtered",
-                        help="highest available processing level (default: all three views)")
+    parser.add_argument("--pipeline", choices=PIPELINES, default="filtered",
+                        help="highest available sensor processing level")
     parser.add_argument("--view", choices=VIEWS, help="initial display (default: camera)")
-    parser.add_argument("--course", choices=("technical-scaled", "technical", "circuit", "s-bend"), default="technical-scaled")
+    parser.add_argument("--course", type=course_id, default="technical-scaled", metavar="COURSE",
+                        help=f"choose {', '.join(MANUAL_COURSES)} or random-<seed>")
+    parser.add_argument("--camera-model", choices=("d455", "generic"), default="d455")
     parser.add_argument("--fps", type=int, default=30)
     parser.add_argument("--max-speed", type=float, default=MAX_SPEED_M_PER_S,
                         help=f"initial full-throttle speed in m/s, adjustable while driving (default {MAX_SPEED_M_PER_S:g})")
@@ -149,7 +216,7 @@ def parse_args(argv=None):
     args.view = args.view or "camera"
     if args.frames is None:
         args.frames = 900 if args.demo else 0
-    if VIEWS.index(args.view) > VIEWS.index(args.pipeline):
+    if args.view in PIPELINES and PIPELINES.index(args.view) > PIPELINES.index(args.pipeline):
         parser.error("the initial view must be available in the selected pipeline")
     if not 1 <= args.fps <= 60 or args.frames < 0:
         parser.error("use 1–60 fps and a nonnegative frame count")
@@ -162,33 +229,51 @@ def main():
     args = parse_args()
     runs = ROOT / ".local/runs"
     runs.mkdir(parents=True, exist_ok=True)
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    folder = Path(tempfile.mkdtemp(prefix=f"manual-{stamp}-", dir=runs))
-    print(f"Session logs: {folder}", flush=True)
     print("Opening the local driving window. Isaac and the sensor pipeline take a moment to start.", flush=True)
-    code = 0
-    try:
-        with tempfile.TemporaryDirectory(prefix="slash-manual-", dir="/dev/shm") as ipc:
-            outcome = launch(args, folder, Path(ipc))
-    except KeyboardInterrupt:
-        outcome = "interrupted"
-    except (OSError, RuntimeError, subprocess.SubprocessError) as exc:
-        outcome, code = str(exc), 1
-    print(outcome, flush=True)
-    report = summarize(folder, args.fps)
-    report["session_end"] = outcome
-    (folder / "report.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
-    print(f"Timing report: {folder / 'report.json'}", flush=True)
+    retried_startup = False
+    while True:
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        folder = Path(tempfile.mkdtemp(prefix=f"manual-{stamp}-", dir=runs))
+        print(f"Session logs: {folder}", flush=True)
+        print(f"Driving course: {args.course}", flush=True)
+        code = 0
+        retry = False
+        try:
+            with tempfile.TemporaryDirectory(prefix="slash-manual-", dir="/dev/shm") as ipc:
+                ipc = Path(ipc)
+                outcome = launch(args, folder, ipc)
+        except DescriptorExhaustion as exc:
+            outcome, code = str(exc), 1
+            if not retried_startup:
+                retry = True
+                outcome += " Retrying once with fresh workers."
+        except KeyboardInterrupt:
+            outcome = "interrupted"
+        except (KeyError, ValueError, TypeError, OSError, RuntimeError, subprocess.SubprocessError) as exc:
+            outcome, code = str(exc), 1
+        print(outcome, flush=True)
+        report = summarize(folder, args.fps)
+        report["session_end"] = outcome
+        (folder / "report.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
+        print(f"Timing report: {folder / 'report.json'}", flush=True)
+        if retry:
+            retried_startup = True
+            continue
+        break
     if args.demo:
-        needed = VIEWS[:VIEWS.index(args.pipeline) + 1]
+        needed = PIPELINES[:PIPELINES.index(args.pipeline) + 1]
         # A powered-down or unmapped desktop may let estimation run without painting.
         # The demo must exercise the driver's window as well as the sensor pipeline.
-        visible = all(report["display"].get(view, {}).get("frames", 0) >= 2 for view in needed)
+        displays = (*needed, "track", "external")
+        visible = all(report["display"].get(view, {}).get("frames", 0) >= 2 for view in displays)
+        display_matched = all(report["display"].get(view, {}).get("source_mismatches") == 0
+                              for view in displays)
         cones_drawn = all(report["display"].get(view, {}).get("nonempty", 0) >= 2
                           for view in needed if view != "camera")
         matched = all(view in report["stage"] and report["stage"][view]["source_mismatches"] == 0
                       for view in needed)
-        if outcome != "recording completed" or not (report["moving_demo_observed"] and visible and cones_drawn and matched):
+        if outcome != "recording completed" or not (report["moving_demo_observed"] and visible and display_matched
+                                                   and cones_drawn and matched):
             print("Demo incomplete. Check vehicle motion, drawn frames and visible cones in the timing report.", file=sys.stderr)
             code = 1
     return code

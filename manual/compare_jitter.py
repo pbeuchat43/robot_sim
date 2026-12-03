@@ -10,8 +10,8 @@ import statistics
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "autonomy"))
-from courses import get_course
-from report import rows
+from tracks import cones_for_rows, get_track
+from report import ground_interval, rows
 
 
 def identify(positions, predicted, cone_ids, pose, cones):
@@ -44,9 +44,13 @@ def stats_mm(values):
 def compare(folder):
     settings = json.loads((folder / "setup.json").read_text())["settings"]
     if settings["pipeline"] != "filtered":
-        raise ValueError("The session must contain VIO and filtered cone observations")
-    course = get_course(settings["course"])
+        raise ValueError("The session must contain filtered cone observations")
     poses = {r["sequence"]: r for r in rows(folder, "render")}
+    # Earlier sessions recorded a single course only in setup.json.
+    courses = {seq: pose.get("course", settings["course"]) for seq, pose in poses.items()}
+    # A live reload may change the physical rows on the same surveyed course.
+    layouts = {seq: (courses[seq], pose.get("cone_rows", "both")) for seq, pose in poses.items()}
+    surveys = {layout: cones_for_rows(get_track(layout[0]), layout[1]) for layout in set(layouts.values())}
     matched = defaultdict(dict)
     for packet in rows(folder, "perception"):
         view, seq = packet["event"], packet["sequence"]
@@ -55,15 +59,21 @@ def compare(folder):
         pose = poses[seq]
         if pose["acquisition_ns"] != packet["acquisition_ns"]:
             raise ValueError(f"Capture identity mismatch in {view} packet {seq}")
+        if pose.get("pickup_phase") not in (None, "brake"):
+            continue  # The ground-plane survey comparison assumes a level chassis.
         points = packet["points"]
         matched[seq][view] = identify(points, packet.get("predicted", [False]*len(points)),
-                                      packet.get("cone_ids", [None]*len(points)), pose, course.cones)
+                                      packet.get("cone_ids", [None]*len(points)), pose, surveys[layouts[seq]])
 
     ids = set()
     raw, filtered = [], []
     for seq, current in matched.items():
         previous = matched.get(seq-1, {})
         if set(current) != {"raw", "filtered"} or set(previous) != set(current):
+            continue
+        if layouts[seq] != layouts[seq-1] or not ground_interval(poses[seq-1], poses[seq]):
+            continue
+        if any(poses[seq].get(k, 0) != poses[seq-1].get(k, 0) for k in ("odometry_epoch", "policy_reset_id")):
             continue
         common = (current["raw"].keys() & previous["raw"].keys()
                   & current["filtered"].keys() & previous["filtered"].keys())
@@ -73,14 +83,16 @@ def compare(folder):
             if previous_id == current_id:
                 filtered.append(math.dist(after, before))
                 raw.append(math.dist(current["raw"][cone][0], previous["raw"][cone][0]))
-                ids.add(cone)
-    return dict(course=course.name, max_center_distance_m=.10, minimum_runner_up_gap_m=.05,
+                ids.add((courses[seq], cone))
+    visited = list(dict.fromkeys(courses.values())) or [settings["course"]]
+    return dict(course=visited[0] if len(visited) == 1 else None, courses=visited,
+                max_center_distance_m=.10, minimum_runner_up_gap_m=.05,
                 unique_surveyed_cones=len(ids), matched_consecutive_pairs=len(raw),
                 raw_world_displacement_mm=stats_mm(raw), filtered_world_displacement_mm=stats_mm(filtered))
 
 
 if __name__ == "__main__":
-    cli = argparse.ArgumentParser(description=__doc__, epilog="User-facing displays never read the survey or the logged vehicle poses.")
+    cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("session", type=Path)
     cli.add_argument("--output", type=Path)
     args = cli.parse_args()

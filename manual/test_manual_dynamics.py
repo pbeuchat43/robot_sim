@@ -88,6 +88,28 @@ class ManualDynamicsTests(unittest.TestCase):
         parked,_ = step_motion(rest,stopped,0.,.45,1.,.5)
         self.assertEqual(parked, rest)
 
+    def test_reverse_after_a_forward_turn_brakes_and_changes_direction(self):
+        from manual_dynamics import MotionState, step_motion
+
+        pose,state = step_motion(Pose(0.,0.,0.), MotionState(), 2.,.45,3.,.8)
+        self.assertGreater(state.speed_m_per_s,1.)
+        pose,state = step_motion(pose,state,-1.,.45,3.,.8)
+        self.assertLess(state.speed_m_per_s,-.9)
+
+    def test_reverse_accelerates_and_brakes_symmetrically_and_steers_backwards(self):
+        from manual_dynamics import MotionState, step_motion
+        for grip in (.8, 1.):
+            for sign in (-1., 1.):
+                with self.subTest(grip=grip, sign=sign):
+                    start = Pose(0., 0., 0.)
+                    pose, state = step_motion(start, MotionState(), sign*2., 0., .4, grip)
+                    self.assertAlmostEqual(state.speed_m_per_s, sign)
+                    self.assertAlmostEqual(state.front_left_travel_m, sign*.2)
+                    _, slowed = step_motion(pose, state, 0., 0., .1, grip)
+                    self.assertAlmostEqual(slowed.speed_m_per_s, sign*.7)
+                    turned, _ = step_motion(pose, state, sign, .2, .3, grip)
+                    self.assertGreater(sign*turned.yaw, 0.)
+
     def test_sliding_imu_captures_lateral_acceleration_and_actual_angular_velocity(self):
         from manual_dynamics import sample_imu
         model = sensor(rate_hz=200)

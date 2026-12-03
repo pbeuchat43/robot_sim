@@ -1,20 +1,23 @@
 # Drive the simulated Slash
 
-From a terminal on the configured RTX 4090 workstation, run
+From a terminal in this simulator checkout on the configured RTX workstation, run
 
 ```bash
-${HOME}/git_repos/robot_workspace/robot_sim/manual/run.py
+./manual/run.py
 ```
 
-Plug in the Logitech gamepad. For an F310 or F710, set the switch to **X**. Click the driving window and release both triggers before driving. The car starts from rest on the 145.62 m expanded circuit. **Tire grip** starts at **80%**. The **Max speed** slider sets the speed at full right trigger, from zero to **5 m/s** (18 km/h). Move either slider while driving. Lowering the speed limit lets the vehicle decelerate under its current tire grip. The launch options `--max-speed` and `--grip` set the initial slider positions.
+Plug in the Logitech gamepad. For an F310 or F710, set the switch to **X**. Click the driving window and release both triggers before driving. The car starts from rest on the 145.62 m expanded circuit. **Tire grip** starts at **80%**. The **Max speed** slider sets the speed at full right trigger, from zero to **5 m/s** (18 km/h). Open **Driving controls and settings → Driving** to change either slider while driving. Lowering the speed limit lets the vehicle decelerate under its current tire grip. The launch options `--max-speed` and `--grip` set the initial slider positions.
 
 | Action | Logitech in X mode | Keyboard |
 |---|---|---|
 | Steer | Left stick | A / D or left / right arrows |
 | Set forward speed | Right trigger, proportional | W or up arrow for full throttle |
 | Brake | Left trigger | S, down arrow or Space |
-| Choose view | Y cycles views | 1 camera, 2 raw cones, 3 filtered cones |
-| End session | Close the window | Esc |
+| Reverse | Hold B and squeeze the right trigger | Hold R |
+| Pan the onboard camera | Right stick horizontally | Hold Q / E for left / right, Home to center |
+| Choose view | Y cycles available views | 1 camera, 2 raw cones, 3 filtered cones, 4 track, 5 external |
+| Enter or leave fullscreen | Fullscreen button | F11. Tab reveals or hides controls |
+| End session | Close the window | Esc in windowed mode |
 
 The left stick has a 2% center trim to absorb resting drift. Steering then increases continuously, with finer wheel-angle control near center and full lock at the ends of travel. At 10%, 25% and 50% stick travel, the requested front-wheel angles are about 0.54°, 1.76° and 5.43°. Full lock is 25.8°. The curve stays consistent as speed changes. Keyboard steering requests full left or right.
 
@@ -22,13 +25,51 @@ Both front wheels show the steering angle the planar model has reached, includin
 
 You can also click the view buttons. Release the throttle to decelerate. Losing window focus or disconnecting the controller releases the drive command. **Reset to start** returns your car to its starting pose at rest. Your speed and grip settings stay selected. Driving across a cone is possible in this version.
 
+To put an off-road car back on the course, open **Driving controls and settings → Driving** and click **Pick up and return to track**. A moving car brakes first. The simulated hand lifts the camera tower 45 cm and carries the car 30° nose-down to the nearest centerline, facing the direction of travel. It eases the tilt to 20° to clear the front bumper, touches down on the front tires, then lowers the rear tires until the chassis is level. On an open track it leaves enough room at either end for the whole car.
+
+Use **External** to watch the wheels touch down from a level viewpoint, or **Camera** to follow the onboard view. The sensor streams and policy history continue through the pickup, so you can see how the selected odometry mode handles the move. If you held the throttle through set-down, release and press it again to drive. Autonomous waits for a decision from a post-landing capture. If the policy reports **manual restart required**, use **Policy overlays → Restart policy here**.
+
+## Camera, external viewpoint and tracks
+
+**Camera** opens on the D455’s calibrated 1280 × 720 RGB image. The stereo eyes retain their calibrated 640 × 480 grids for visual odometry. Fullscreen preserves the aspect ratio and scales the RGB smoothly to fit the monitor. Esc leaves fullscreen. Tab or moving the pointer to the top edge reveals the controls. To reproduce the earlier generic 640 × 480 setup, launch with `--camera-model generic`.
+
+Manual pan turns the simulated shaft through up to 60° either side of center. The RGB camera, stereo pair, IMU and housing move together. In **External** view the observer follows the chassis. Use **Cameras** under the settings expander to adjust its height, fore–aft position and downward tilt. You can watch the mast turn from behind the vehicle. **Reset external viewpoint** restores the initial observer position. The detector and policy use the onboard sensors in every view.
+
+**Track** shows the surveyed cone rows, the start line and the car’s position and heading. In **Tracks**, choose a layout and click **Load track**, or click **Random track** to generate a closed circuit. The cars return to the new grid in the same window. The view, fullscreen state, driving and camera settings, overlays, odometry and Manual/Autonomous selection stay as you set them. In Autonomous, the car waits for a fresh decision from the new track. Under **Cone rows**, choose **Both**, **Left only**, or **Right only** before clicking **Load track** or **Random track**. Left and right follow the direction of travel from the start grid. To compare both sides of the same bend, keep the track selected and click **Load track** after each row change. The onboard camera and track map show the cones on the selected side. Generated circuits appear in the selector by seed. To revisit one in another session, use, for example, `./manual/run.py --course random-42`.
+
+Forward and reverse use the same steering and grip model. Reverse speed is limited to 1 m/s or the selected manual max speed, whichever is lower. Braking brings the car to rest in either direction.
+
+## Inspecting and driving with cone_policy
+
+With the default **filtered** pipeline, open **Driving controls and settings → Driving → Odometry** to change the policy’s motion input while driving. The car stays where it is. Each selection starts a fresh cone map and policy history. Autonomous waits for a fresh decision from the selected mode. The status line shows the selected mode alongside the wheel targets and policy decision.
+
+| Mode | What the policy uses |
+|---|---|
+| **VIO** (default) | Stereo images and the camera IMU estimate the car’s motion between exposures. |
+| **VO** | The stereo images alone estimate the car’s motion. |
+| **Off** | RGB-D cone detections still update cone estimates and drive the planner and overlays. Each fresh exposure supplies its own cone positions and can qualify a one-sided row. An empty exposure clears the displayed points. The planner uses the magnitude of the last issued speed as its speed reference. |
+
+For a slow comparison, turn the manual **Max speed** down to 0.3 m/s, select **Raw cones**, and open **Policy overlays**. Start with the green **Chosen centerline** and yellow **Pursuit target**, then enable the amber **Chosen gates** and blue **Delaunay graph** to see which connections support the path. **One-sided boundary** highlights the supporting row in pink when the planner follows one side. The same overlays are available in all three odometry modes.
+
+The simulator uses the package selected by `cone_policy.commit` when you run `./setup/install_policy.sh`. To try edits from the sibling policy checkout, run `./setup/install_policy.sh ../cone_policy` before starting a new drive. Each filtered session records the installed planner and parameter hashes in `setup.json`.
+
+Each layer can be toggled independently in manual or autonomous mode. Camera overlays project the geometry on the ground using the lens calibration and pan angle at the displayed exposure. The raw and filtered views show that same planner decision over their respective observations. A fresh decision can include an empty path. Layers disappear when the displayed capture has no corresponding fresh geometry.
+
+In the raw and filtered pipelines, a separate thread sends captures to perception. Each capture keeps its original exposure time, reset IDs and RGB-D data together with any stereo eyes and IMU samples. Up to three complete captures can wait behind the one being sent. This lets the camera keep acquiring during a short pause in VIO, such as its first gravity estimate. If the queue fills, acquisition waits for space. The policy and the wheel-command watchdog still measure freshness from the original exposure.
+
+Click **Autonomous** to give the policy control of speed, steering and pan. Click it again, brake, or leave the driving window to take back manual control. While engaging, the car waits for a fresh decision from the new control mode. Loss of fresh policy output brings the wheel targets to zero. If the motion screen reports **manual restart required**, use **Restart policy here** in the overlays tab to clear the policy’s local map and reacquire from your current position. Re-engaging Autonomous also restarts a latched policy. The full-course survey and external viewpoint are for the driver. The policy plans from its onboard observations.
+
+On the RTX 4090, a 560-capture D455 demo with the pace car enabled averaged 22.6 captures/s and painted all five views with zero source mismatches. In a separate autonomous drive on the 31.20 m circuit, the car traveled 9.58 m into the first bend. Two consecutive odometry-recovery intervals exhausted the policy’s 170 ms recovery budget and it stopped. [Five-view timing report](../.local/runs/manual-20261201T164726Z-xc0z5wf4/report.json) · [Autonomous drive measurements](../.local/runs/manual-20261201T163807Z-plr2k_k_/sustained-autonomy.json)
+
+On `random-635133157`, the old synchronous sender delayed acquisition when VIO first reported gravity. The cone/gyro fallback then needed to cover 211 ms over two exposures, exceeding its 170 ms budget. With queued delivery, two D455 drives needed 81 ms and 80 ms of cone/gyro motion before stereo-inertial motion resumed. They traveled 29.42 m and 27.70 m without a manual restart. In the first run the wheel target briefly expired during processing delays and recovered as fresh commands arrived. [Synchronous reproduction](../.local/diagnostics/manual-stop-3045/live-synchronous.json) · [760-capture run](../.local/runs/manual-queued-qualification-khp4eoeg/qualification.json) · [701-capture run](../.local/runs/manual-queued-qualification-jgxbb19v/qualification.json)
+
 ## Chasing the pace car
 
 The orange RC truck waits 2 m ahead until you first apply throttle. It then drives the surveyed centerline at its own pace. **Link to max speed** ties its full-speed limit to your manual speed slider. **Link to tire grip** ties its cornering limit to the estimated onset of rear tire slip on your car. Both start checked. Uncheck either one to adjust that pace-car slider independently. Rechecking picks up your current manual setting immediately.
 
 | Driving-window control | What happens |
 | --- | --- |
-| **Reset to start** | Your car returns to the grid at rest. If the pace car is enabled, it waits 2 m ahead. The camera keeps streaming while VIO and the cone estimator reacquire at the new pose. |
+| **Reset to start** | Your car returns to the grid at rest. If the pace car is enabled, it waits 2 m ahead. The camera keeps streaming while the selected estimator and the policy reacquire at the new pose. |
 | **Reset pace car** | Your car keeps driving. The pace car parks 2 m farther along the centerline from the point nearest your current position. On the open S-bend it can park at the finish. |
 | **Pace car** | Uncheck to remove the car from the scene. Check to add it ahead, ready for a new chase. You can also launch with `./manual/run.py --no-pace-car` and add it later. |
 | **Show pace car on cone views** | Draw an orange arrow at the pace car's simulated position and heading in both raw and filtered cone views. The legend shows its distance, including when it is off the plot. The overlay starts off. |
@@ -58,11 +99,11 @@ For a quick comparison, drive the same bend at 100% and at 25% grip using the sa
 
 In a repeatable straight-line test from 5 m/s, full braking took **12.50 m at 0%** and **4.17 m at 50% or 100%**. Holding a 20.1° steering target for one second from 5 m/s on the slippery setting produced **0.91 m/s of sideways rear-axle velocity**. The kinematic setting gave zero rear-axle slip. The older manual plant limited cornering to 3.2 m/s² without modeling sideways momentum. Even at full steering, 1 m/s on the 320 mm chassis requires only about 1.51 m/s². [Manual dynamics](manual_dynamics.py)
 
-## The three views
+## Onboard sensor views
 
-1. **Camera** shows the actual left-eye RGB image from the generic 640 × 480 stereo rig, mounted at the measured camera position on the Slash.
+1. **Camera** shows the actual onboard RGB exposure. The generic rig uses its left stereo eye for RGB. The default D455 has a separate RGB lens.
 2. **Raw cones** shows the pinned TensorRT detector's blue-cone positions from this RGB-D capture, projected into the car frame. An empty detection batch clears the plot.
-3. **Filtered cones** uses the same measurements plus native stereo-inertial cuVSLAM motion from the stereo pair and simulated 240 Hz IMU. The existing per-cone Kalman filters predict positions as the car moves, associate detections, and update estimates. A cone appears after two associated observations. A filled marker includes a measurement from this frame. A hollow marker is a prediction for a previously confirmed cone. An unusable VIO update clears the cone estimates. A numerically invalid pose or physically implausible motion estimate restarts native tracking. The motion check allows for the elapsed time between exposures. The display reports VIO loss and resumes drawing as soon as it has fresh confirmed cone estimates. View **2** continues to show raw detections during recovery.
+3. **Filtered cones** shows this exposure’s accepted cone positions in Off mode. VO and VIO associate detections across captures and display a cone after two associated observations. A filled marker includes a measurement from this frame. A hollow marker is a prediction for a previously confirmed cone. In VO and VIO, an unusable motion update clears the displayed cone estimates. The display reports tracking loss and resumes drawing when fresh estimates become available. View **2** continues to show raw detections during recovery.
 
 Both cone plots use the same scale. Forward is up, the car's left is left, and grid lines are one metre apart. The HUD gives the age of the displayed capture. Starting in the default configuration keeps the cone estimator running as you switch views. Rendering or detection delays can delay a new observation while the wall-clock vehicle continues moving under the current input.
 
@@ -80,7 +121,7 @@ From the `robot_sim` checkout, these commands start the live window with fewer s
 ./manual/run.py --demo
 ```
 
-The camera-only configuration renders one RGB image. The raw configuration adds aligned optical-Z depth and the cone detector. The default filtered configuration also renders the right eye and runs VIO. The 900-capture demo uses the same command, estimator and GTK drawing paths as the interactive session. It applies a gentle forward and steering command and switches views every three seconds.
+The camera-only configuration renders one RGB image. The raw configuration adds aligned optical-Z depth and the cone detector. Use the default filtered configuration to run the cone policy and switch odometry modes. It starts in VIO and keeps the simulated sensor rig streaming so you can switch back to stereo tracking while driving. The 900-capture demo uses the same command, estimator and GTK drawing paths as the interactive session. It applies a gentle forward and steering command and switches views every three seconds.
 
 Each session prints its directory under `.local/runs/`. The timing report measures unique samples while each view is selected. It includes acquisition-to-availability times and acquisition-to-GTK-after-paint times on the same host monotonic clock. GTK reports a software paint event. Monitor scanout and pixel response require a separate measurement. Full per-frame evidence and, for demo runs, an image from each drawn view remain in the session directory.
 

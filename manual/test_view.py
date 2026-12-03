@@ -36,10 +36,18 @@ class LocalInputs(unittest.TestCase):
             ipc = Path(tmp)
             driver = Driver.__new__(Driver)
             driver.args = SimpleNamespace(ipc=ipc, demo=False, max_speed=5.)
+            driver.pickup_id, driver.pickup_phase = 0, None
+            driver.odometry_mode, driver.odometry_epoch, driver.switching_course = 'vio', 0, None
             driver.pad = None
             driver.pace_enabled = False
             driver.reset_car_id = driver.reset_pace_id = 0
             driver.win = SimpleNamespace(is_active=lambda:True)
+            driver.view = 'camera'
+            driver.autonomous = False
+            driver.authority_epoch = driver.policy_reset_id = driver.last_command_ns = 0
+            driver.observer = {}
+            driver.pan = Gtk.Adjustment(value=0.,lower=-60.,upper=60.)
+            driver.pan_target = 0.
             driver.keys = {'w','d'}
             driver.grip = Gtk.Adjustment(value=.5,lower=0,upper=1,step_increment=.01)
             driver.max_speed = Gtk.Adjustment(value=5.,lower=0,upper=5,step_increment=.1)
@@ -66,10 +74,18 @@ class LocalInputs(unittest.TestCase):
             ipc = Path(tmp)
             driver = Driver.__new__(Driver)
             driver.args = SimpleNamespace(ipc=ipc, demo=False, max_speed=2.)
+            driver.pickup_id, driver.pickup_phase = 0, None
+            driver.odometry_mode, driver.odometry_epoch, driver.switching_course = 'vio', 0, None
             driver.pad = SimpleNamespace(sample=lambda active:(.4,0.,False), cycle_pressed=False)
             driver.pace_enabled = False
             driver.reset_car_id = driver.reset_pace_id = 0
             driver.win = SimpleNamespace(is_active=lambda:True)
+            driver.view = 'camera'
+            driver.autonomous = False
+            driver.authority_epoch = driver.policy_reset_id = driver.last_command_ns = 0
+            driver.observer = {}
+            driver.pan = Gtk.Adjustment(value=0.,lower=-60.,upper=60.)
+            driver.pan_target = 0.
             driver.keys = set()
             driver.grip = Gtk.Adjustment(value=.8, lower=0., upper=1.)
             driver.max_speed = Gtk.Adjustment(value=2., lower=0., upper=5., step_increment=.1)
@@ -84,6 +100,8 @@ class LocalInputs(unittest.TestCase):
         self.assertEqual(keyboard_command({'Up','a'},0,0,False), (1,1))
         self.assertEqual(keyboard_command({'Right'},.45,0,False), (.45,-1))
         self.assertEqual(keyboard_command({'d','a'},.6,.4,False), (.6,0))
+        self.assertEqual(keyboard_command({'r','a'},0,0,False), (-1,1))
+        self.assertEqual(keyboard_command({'r','space'},0,0,False), (0,0))
         for brake in ('s','Down','space'):
             self.assertEqual(keyboard_command({'w',brake},1,1,False), (0,0))
         self.assertEqual(keyboard_command({'w'},1,1,True), (0,0))
@@ -110,6 +128,16 @@ class LocalInputs(unittest.TestCase):
         set_axis(0, -32768)
         set_axis(5, 32767)
         self.assertEqual(pad.sample(True), (1.,1.,False))
+        set_axis(2, -32768)
+        sdl.SDL_JoystickSetVirtualButton(joy,1,1)
+        self.assertEqual(pad.sample(True), (1.,1.,False))
+        self.assertTrue(pad.reverse_held)
+        self.assertEqual(pad.pan_axis, 1.)
+        sdl.SDL_JoystickSetVirtualButton(joy,1,0)
+        set_axis(2, 0)
+        pad.sample(True)
+        self.assertFalse(pad.reverse_held)
+        self.assertEqual(pad.pan_axis, 0.)
         # Small deflections must give a measurable, sub-degree wheel adjustment in either direction.
         for direction in (-1, 1):
             previous = 0.

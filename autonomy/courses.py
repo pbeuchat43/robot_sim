@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 import json
 import math
+import os
 from pathlib import Path
 import random
 
@@ -147,7 +148,7 @@ class Course:
     closed: bool
     length_m: float
     completion_station_m: float
-    scene_path: Path
+    scene_path: Path | None
 
     def pose(self, station):
         """Return x, y and tangent yaw in radians, wrapped on a circuit and clamped on an open course."""
@@ -226,6 +227,13 @@ def get_course(name, cone_layout="authored"):
         closed = True
     else:
         raise ValueError(f"Unknown surveyed course {name!r}")
+    scene = course_scene_path(name, cone_layout)
+    omitted = legacy_missing_cones(name) if cone_layout == "missing" else ()
+    return survey_from_segments(name, spec, closed, SEEDS.get(name, ()), scene, omitted)
+
+
+def survey_from_segments(name, spec, closed, row_seeds, scene=None, omitted=()):
+    """Sample a tangent-continuous route and independently mark its two metric boundaries."""
     parts = segments(spec)
     length = sum(p.length for p in parts)
     bins = math.ceil(length / .025)
@@ -233,16 +241,15 @@ def get_course(name, cone_layout="authored"):
     if closed:
         line[-1] = line[0]
     cones = single_row_cones(name, parts) if name in SINGLE_ROW_COURSES else []
-    for side, lateral, seed in zip(("left", "right"), (WIDTH_M/2, -WIDTH_M/2), SEEDS.get(name, ())):
+    for side, lateral, seed in zip(("left", "right"), (WIDTH_M/2, -WIDTH_M/2), row_seeds):
         boundary_length = sum(p.length * (1 - lateral*p.curvature) for p in parts)
         stations = cone_stations(random.Random(seed), boundary_length, closed)
         for i, boundary_station in enumerate(stations, 1):
             x, y, station = boundary_location(parts, lateral, boundary_station)
             cones.append(Cone(f"{side[0].upper()}{i:02}", side, x, y, station, boundary_station))
     completion = length if closed else length - spec[-1][0] + 1.
-    scene = course_scene_path(name, cone_layout)
-    if cone_layout == "missing":
-        omitted = set(legacy_missing_cones(name))
+    if omitted:
+        omitted = set(omitted)
         cones = [c for c in cones if c.id not in omitted]
     return Course(name, parts, tuple(cones), tuple(line), closed, length, completion, scene)
 
@@ -267,64 +274,69 @@ def export_surface(courses, path):
 
 def export_assets(names=(*SEEDS, *SINGLE_ROW_COURSES)):
     """Export selected scenes and their world-fixed surfaces using portable references."""
-    from pxr import Gf, Sdf, Usd, UsdGeom
-
     courses = [get_course(name) for name in names]
     for path in dict.fromkeys(surface_path(c.name) for c in courses if c.name in SEEDS):
         # Preserve the extent and seeded material features of the shared original floor.
         members = [get_course(name) for name in SEEDS if surface_path(name) == path]
         export_surface(members, path)
-    legacy = Usd.Stage.Open(str(SCENARIOS / "blue_cone_track.usda"))
     for course in courses:
-        stage = Usd.Stage.CreateNew(str(course.scene_path))
-        UsdGeom.SetStageUpAxis(stage, "Z")
-        UsdGeom.SetStageMetersPerUnit(stage, 1.)
-        world = UsdGeom.Xform.Define(stage, "/World").GetPrim()
-        stage.SetDefaultPrim(world)
-        world.GetReferences().AddReference(surface_path(course.name).name)
-        for prim in ("Floor", "Looks", "Fill", "Key"):
-            path = "/World/" + prim
-            Sdf.CopySpec(legacy.GetRootLayer(), path, stage.GetRootLayer(), path)
-        if course.name == "technical-scaled":
-            # The northern sweeper extends beyond the original 40 m floor slab.
-            xmin, xmax, ymin, ymax = surface_bounds([course])
-            floor = stage.GetPrimAtPath("/World/Floor")
-            floor.GetAttribute("xformOp:scale").Set(Gf.Vec3f(xmax-xmin, ymax-ymin, .1))
-            floor.GetAttribute("xformOp:translate").Set(Gf.Vec3d((xmin+xmax)/2, (ymin+ymax)/2, -.05))
-        robot = UsdGeom.Xform.Define(stage, "/World/Robot").GetPrim()
-        robot.GetReferences().AddReference("../models/slash_campus.usda")
-        UsdGeom.Scope.Define(stage, "/World/Cones")
-        for cone in course.cones:
-            item = UsdGeom.Xform.Define(stage, "/World/Cones/" + cone.id)
-            item.AddTranslateOp().Set(Gf.Vec3d(cone.x, cone.y, 0))
-            prim = item.GetPrim()
-            prim.GetReferences().AddReference("../models/blue_cone.usda")
-            prim.SetInstanceable(True)
-            prim.CreateAttribute("survey:side", Sdf.ValueTypeNames.Token).Set(cone.side)
-            prim.CreateAttribute("survey:stationM", Sdf.ValueTypeNames.Double).Set(cone.station_m)
-            prim.CreateAttribute("survey:boundaryStationM", Sdf.ValueTypeNames.Double).Set(cone.boundary_station_m)
+        export_course_scene(course, course.scene_path, surface_path(course.name), SEEDS.get(course.name, ()))
 
-        xs = [p.x for p in course.cones]
-        ys = [p.y for p in course.cones]
-        mid = Gf.Vec3d((min(xs)+max(xs))/2, (min(ys)+max(ys))/2, .03)
-        height = max(1.25*(max(xs)-min(xs)), 2.05*(max(ys)-min(ys)))
-        eye = mid + Gf.Vec3d(0, -.30*height, height)
-        overview = UsdGeom.Camera.Define(stage, "/World/Overview")
-        overview.CreateFocalLengthAttr(.36)
-        overview.CreateHorizontalApertureAttr(.36)
-        overview.CreateVerticalApertureAttr(.2025)
-        overview.CreateClippingRangeAttr(Gf.Vec2f(.05, 100))
-        overview.AddTransformOp().Set(Gf.Matrix4d().SetLookAt(eye, mid, Gf.Vec3d(0, 0, 1)).GetInverse())
-        metadata = dict(
-            cameraSettings={"boundCamera": "/World/Overview"}, courseName=course.name,
-            closed=course.closed, centerlineLengthM=course.length_m, completionStationM=course.completion_station_m)
-        if course.name in SINGLE_ROW_COURSES:
-            metadata.update(physicalRow=course.cones[0].side, nominalOffsetM=WIDTH_M/2)
-        else:
-            left_seed, right_seed = SEEDS[course.name]
-            metadata.update(laneWidthM=WIDTH_M, leftBoundarySeed=left_seed, rightBoundarySeed=right_seed)
-        stage.GetRootLayer().customLayerData = metadata
-        stage.GetRootLayer().Save()
+
+def export_course_scene(course, scene_path, floor_path, row_seeds):
+    """Author a portable Isaac scene from the exact same surveyed cones used for driving."""
+    from pxr import Gf, Sdf, Usd, UsdGeom
+
+    legacy = Usd.Stage.Open(str(SCENARIOS / "blue_cone_track.usda"))
+    stage = Usd.Stage.CreateNew(str(scene_path))
+    UsdGeom.SetStageUpAxis(stage, "Z")
+    UsdGeom.SetStageMetersPerUnit(stage, 1.)
+    world = UsdGeom.Xform.Define(stage, "/World").GetPrim()
+    stage.SetDefaultPrim(world)
+    world.GetReferences().AddReference(os.path.relpath(floor_path, scene_path.parent))
+    for prim in ("Floor", "Looks", "Fill", "Key"):
+        path = "/World/" + prim
+        Sdf.CopySpec(legacy.GetRootLayer(), path, stage.GetRootLayer(), path)
+    if course.name == "technical-scaled" or course.scene_path is None:
+        # Cover the whole circuit when its extent differs from the original floor slab.
+        xmin, xmax, ymin, ymax = surface_bounds([course])
+        floor = stage.GetPrimAtPath("/World/Floor")
+        floor.GetAttribute("xformOp:scale").Set(Gf.Vec3f(xmax-xmin, ymax-ymin, .1))
+        floor.GetAttribute("xformOp:translate").Set(Gf.Vec3d((xmin+xmax)/2, (ymin+ymax)/2, -.05))
+    robot = UsdGeom.Xform.Define(stage, "/World/Robot").GetPrim()
+    robot.GetReferences().AddReference(os.path.relpath(ROOT / "models/slash_campus.usda", scene_path.parent))
+    UsdGeom.Scope.Define(stage, "/World/Cones")
+    for cone in course.cones:
+        item = UsdGeom.Xform.Define(stage, "/World/Cones/" + cone.id)
+        item.AddTranslateOp().Set(Gf.Vec3d(cone.x, cone.y, 0))
+        prim = item.GetPrim()
+        prim.GetReferences().AddReference(os.path.relpath(ROOT / "models/blue_cone.usda", scene_path.parent))
+        prim.SetInstanceable(True)
+        prim.CreateAttribute("survey:side", Sdf.ValueTypeNames.Token).Set(cone.side)
+        prim.CreateAttribute("survey:stationM", Sdf.ValueTypeNames.Double).Set(cone.station_m)
+        prim.CreateAttribute("survey:boundaryStationM", Sdf.ValueTypeNames.Double).Set(cone.boundary_station_m)
+
+    xs = [p.x for p in course.cones]
+    ys = [p.y for p in course.cones]
+    mid = Gf.Vec3d((min(xs)+max(xs))/2, (min(ys)+max(ys))/2, .03)
+    height = max(1.25*(max(xs)-min(xs)), 2.05*(max(ys)-min(ys)))
+    eye = mid + Gf.Vec3d(0, -.30*height, height)
+    overview = UsdGeom.Camera.Define(stage, "/World/Overview")
+    overview.CreateFocalLengthAttr(.36)
+    overview.CreateHorizontalApertureAttr(.36)
+    overview.CreateVerticalApertureAttr(.2025)
+    overview.CreateClippingRangeAttr(Gf.Vec2f(.05, 100))
+    overview.AddTransformOp().Set(Gf.Matrix4d().SetLookAt(eye, mid, Gf.Vec3d(0, 0, 1)).GetInverse())
+    metadata = dict(
+        cameraSettings={"boundCamera": "/World/Overview"}, courseName=course.name,
+        closed=course.closed, centerlineLengthM=course.length_m, completionStationM=course.completion_station_m)
+    if course.name in SINGLE_ROW_COURSES:
+        metadata.update(physicalRow=course.cones[0].side, nominalOffsetM=WIDTH_M/2)
+    else:
+        left_seed, right_seed = row_seeds
+        metadata.update(laneWidthM=WIDTH_M, leftBoundarySeed=left_seed, rightBoundarySeed=right_seed)
+    stage.GetRootLayer().customLayerData = metadata
+    stage.GetRootLayer().Save()
 
 
 if __name__ == "__main__":

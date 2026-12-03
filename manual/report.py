@@ -38,6 +38,13 @@ def cadence(groups, field):
                 if intervals and min(intervals) > 0 else None, interval_ms=milliseconds(intervals))
 
 
+def ground_interval(start, end):
+    """Both exposures belong to uninterrupted ground motion, including braking before a lift."""
+    return (start.get("manual_reset_epoch", 0) == end.get("manual_reset_epoch", 0)
+            and start.get("pickup_phase") in (None, "brake") and end.get("pickup_phase") in (None, "brake")
+            and (start.get("pickup_id", 0) == end.get("pickup_id", 0) or end.get("pickup_phase") == "brake"))
+
+
 def summarize(folder, fps):
     renders, events, draws = (rows(folder, name) for name in ("render", "perception", "display"))
     result = dict(requested_fps=fps, captures=len(renders), capture=cadence([renders], "acquisition_ns"),
@@ -48,7 +55,7 @@ def summarize(folder, fps):
         sim_span = b["simulation_time_s"] - a["simulation_time_s"]
         distance = sum(math.hypot(q["x_m"]-p["x_m"], q["y_m"]-p["y_m"])
                        for p, q in zip(renders, renders[1:])
-                       if q.get("manual_reset_epoch", 0) == p.get("manual_reset_epoch", 0))
+                       if ground_interval(p, q))
         steering = max(abs(r["steering_rad"]) for r in renders)
         result.update(real_time_factor=sim_span / span if span else None, distance_m=distance,
                       peak_abs_steering_rad=steering, moving_demo_observed=distance > .25 and steering > .01)
@@ -70,7 +77,7 @@ def summarize(folder, fps):
             stage[name]["raw_to_filtered_ms"] = milliseconds(p[ready] - p["raw_ready_ns"] for p in valid)
             stage[name]["vio_backends"] = dict(Counter(p.get("vio_backend") for p in valid))
             stage[name]["nonempty"] = sum(p["point_count"] > 0 for p in valid)
-    for name in ("camera", "raw", "filtered"):
+    for name in ("camera", "raw", "filtered", "track", "external"):
         painted = [d for d in draws if d["view"] == name]
         data = [d for d in painted if d.get("status", "ok") == "ok"]
         groups = defaultdict(list)

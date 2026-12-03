@@ -110,7 +110,11 @@ def step_motion(pose, state, target_speed, target_steering, dt, grip, trace=None
         trace.append(trace_point(0., pose, state))
     for i in range(count):
         previous = pose
-        du = min(ACCEL_M_PER_S2*h, max(-BRAKE_M_PER_S2*h, target_speed-state.speed_m_per_s))
+        speed = state.speed_m_per_s
+        # Brake toward zero before accelerating in the opposite direction.
+        target = 0. if speed * target_speed < 0. else target_speed
+        rate = BRAKE_M_PER_S2 if abs(target) < abs(speed) else ACCEL_M_PER_S2
+        du = min(rate*h, max(-rate*h, target-speed))
         steer = state.steering_rad + min(STEER_RATE_RAD_PER_S*h,
                                          max(-STEER_RATE_RAD_PER_S*h, target_steering-state.steering_rad))
         steer_mid = (state.steering_rad+steer)/2
@@ -121,7 +125,7 @@ def step_motion(pose, state, target_speed, target_steering, dt, grip, trace=None
             state = MotionState(u, steer, HALF_WHEELBASE_M*r, r)
         else:
             pose, state = dynamic_step(pose,state,du,steer_mid,steer,h,max_accel)
-            if target_speed == 0 and max(abs(state.speed_m_per_s),abs(state.lateral_m_per_s),
+            if target == 0 and max(abs(state.speed_m_per_s),abs(state.lateral_m_per_s),
                                         abs(HALF_WHEELBASE_M*state.yaw_rate_rad_per_s)) < 1e-8:
                 state = MotionState(0.,steer)
         # Project each hub's displacement onto the steered tire's rolling direction.
@@ -139,7 +143,7 @@ def step_motion(pose, state, target_speed, target_steering, dt, grip, trace=None
     return pose, replace(state, front_left_travel_m=left_travel, front_right_travel_m=right_travel)
 
 
-def sample_imu(sensor, trace, start_ns, end_ns):
+def sample_imu(sensor, trace, start_ns, end_ns, *, pan=None):
     """Sample the simulated gyro and accelerometer from the sliding chassis trajectory."""
     samples = []
     times = [p[0] for p in trace]
@@ -149,5 +153,16 @@ def sample_imu(sensor, trace, start_ns, end_ns):
         start, end = trace[i-1], trace[i]
         f = (t-start[0])/(end[0]-start[0])
         yaw, forward, sideways, yaw_rate = (a+(b-a)*f for a,b in zip(start[1:],end[1:]))
-        samples.append(sensor.measure(stamp, yaw, forward, yaw_rate, rear_lateral_m_per_s=sideways))
+        if pan is None:
+            samples.append(sensor.measure(stamp, yaw, forward, yaw_rate, rear_lateral_m_per_s=sideways))
+            continue
+        # Include the yawing shaft's lever arm and rear-axle skid in the
+        # world velocity differentiated at the physical accelerometer.
+        angle = pan.angle_at(stamp)
+        (x, y, _), relative = sensor.panned_origin(angle, pan.rate_at(stamp))
+        vx = forward - y*yaw_rate + relative[0]
+        vy = sideways + (x+HALF_WHEELBASE_M)*yaw_rate + relative[1]
+        c, s = math.cos(yaw), math.sin(yaw)
+        velocity = (c*vx - s*vy, s*vx + c*vy, 0.)
+        samples.append(sensor.measure_rigid(stamp, (0., 0., yaw), velocity, angle))
     return samples

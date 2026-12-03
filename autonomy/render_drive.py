@@ -102,16 +102,22 @@ def textured_floor(stage, bounds=(-4.0, 12.0, -5.0, 10.0)):
 
 
 def make_scene(stage, course="bend", camera_model="generic", cone_layout="authored", *, full_attitude=False,
-               pan_pivot_m=PAN_PIVOT_M):
+               pan_pivot_m=PAN_PIVOT_M, scene_source=None, course_root=None):
     from pxr import Gf, UsdGeom
 
     UsdGeom.SetStageMetersPerUnit(stage, 1)
     UsdGeom.SetStageUpAxis(stage, "Z")
     world = UsdGeom.Xform.Define(stage, "/World")
     stage.SetDefaultPrim(world.GetPrim())
-    source = course_scene(course, cone_layout)
-    if not source.is_file() or not world.GetPrim().GetReferences().AddReference(str(source)):
+    source = scene_source if scene_source is not None else course_scene(course, cone_layout)
+    environment = UsdGeom.Xform.Define(stage, course_root) if course_root else world
+    if not source.is_file() or not environment.GetPrim().GetReferences().AddReference(str(source)):
         raise RuntimeError(f"Cannot reference the cone course {source}")
+    if course_root:
+        # Keep the live rig outside the replaceable course reference. All sensor
+        # paths and render products then survive a change of scenery.
+        stage.OverridePrim(f"{course_root}/Robot").SetActive(False)
+        stage.OverridePrim(ROBOT).GetReferences().AddReference(str(source), ROBOT)
     base = UsdGeom.Xform.Get(stage, ROBOT)
     if not (base and UsdGeom.Camera.Get(stage, CAMERA)):
         raise ValueError("Missing campus vehicle or pinhole camera in course")

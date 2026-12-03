@@ -4,7 +4,7 @@ from bisect import bisect_right
 from itertools import accumulate
 import math
 
-from courses import get_course
+from tracks import get_track
 from evaluate import SurveyProjection
 from plant import ACCEL_M_PER_S2, BRAKE_M_PER_S2, Pose
 
@@ -13,7 +13,7 @@ class PaceCar:
     """Advance in arc length on the workstation clock, braking before tight bends."""
 
     def __init__(self, course):
-        self.course = get_course(course)
+        self.course = get_track(course)
         self.projection = SurveyProjection(self.course)
         self.starts = tuple(accumulate((s.length for s in self.course.segments), initial=0.))
         self.reset_ahead(Pose(*self.course.pose(0.)))
