@@ -32,10 +32,11 @@ def render(run, output, speedup, first_event=False):
     samples = sorted((run / "camera").glob("*.jpg"))
     if first_event:
         report = decode_record((run / "verification.json").read_text())
-        events = [report.get("first_departure"), report.get("course_completion", {}).get("lap_crossing")]
+        completion = report.get("course_completion", {})
+        events = [report.get("first_departure"), completion.get("lap_crossing"), completion.get("finish_crossing")]
         event_times = [event["simulation_time_s"] for event in events if event]
         if not event_times:
-            raise ValueError("No departure or completed lap in this run")
+            raise ValueError("No departure or completed course in this run")
         end_seq = math.ceil(min(event_times) * setup["fps"]) + 1
         # Include the first available camera image at or beyond the event.
         stop = next((i + 1 for i, path in enumerate(samples) if int(path.stem) >= end_seq), len(samples))

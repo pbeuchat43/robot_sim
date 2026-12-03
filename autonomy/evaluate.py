@@ -12,6 +12,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "perception"))
 from cone_track import CONES, FLANGE_RADIUS_M, RADIUS_M, WIDTH_M
+from classroom_handover import COURSE_NAME as HANDOVER, score as score_handover
 from courses import SINGLE_ROW_COURSES
 from recorded_schema import decode_record, replay_profile_path
 from policy_parameters import PARAMETER_BYTES, PARAMS, PROFILE_ENV, recorded_parameter_file
@@ -780,6 +781,7 @@ def evaluate(run, expected, fps, course_name="bend"):
                        env=env, check=True)
         return json.loads((run/"verification.json").read_text())
     config = setup.get("settings",{})
+    handover = course_name == HANDOVER
     single_row = course_name in SINGLE_ROW_COURSES
     if single_row:
         import importlib.util
@@ -843,7 +845,7 @@ def evaluate(run, expected, fps, course_name="bend"):
         course = get_course(course_name, layout)
         cones = course.cones
     trial = course is not None and course.closed and mode == "limited"
-    projection = SurveyProjection(course) if course else None
+    projection = SurveyProjection(course) if course and not handover else None
     with (run / "frames.jsonl").open() as f:
         rows = [decode_record(line) for line in f]
     if len(rows) < 2:
@@ -864,6 +866,10 @@ def evaluate(run, expected, fps, course_name="bend"):
                                                         backend=config.get("odometry_backend","desktop-reference"),
                                                         ros_configuration_id=setup.get("ros_odometry_configuration_id"))
     complete = recorded==expected and all(r["sequence"]==i for i,r in enumerate(rows,1))
+    recording_rate = (recorded-1)*1e9/(rows[-1]["acquisition_ns"]-rows[0]["acquisition_ns"])
+    if handover:
+        course_detail, offsets = score_handover(course, rows, fps)
+        rows = rows[:len(offsets)]
     if trial or single_row:
         full_stations = [projection.project(*r["truth_xy_yaw"][:2])[0] for r in rows]
         _,full_course = course_progress(course,rows,full_stations,cruise)
@@ -889,7 +895,7 @@ def evaluate(run, expected, fps, course_name="bend"):
             yaw += angle
         if odometry_mode!="off":
             errors.append(math.hypot(x-tx, y-ty))
-        if single_row:
+        if single_row or handover:
             continue  # The measured row and its flanges are checked on every replayed subarc below.
         clearance = min(clearance, min(distance_to_body(p, tx, ty, heading) for p in cones))
         c, sn = math.cos(heading), math.sin(heading)
@@ -897,7 +903,12 @@ def evaluate(run, expected, fps, course_name="bend"):
             xx, yy = tx+a*c-b*sn, ty+a*sn+b*c
             offset = projection.project(xx, yy)[1] if projection else lateral(xx, yy)
             outer_offset = max(outer_offset, abs(offset))
-    if projection:
+    if handover:
+        boundary_margin = course_detail["minimum_body_boundary_margin_m"]
+        clearance = course_detail["minimum_flange_gap_m"]
+        progress = course_detail["station_m"]
+        course_checks = dict(finish_reached=course_detail["outcome"] == "finish")
+    elif projection:
         stations, offsets = zip(*(projection.project(*p[:2]) for p in poses))
         course_checks, course_detail = course_progress(course, rows, stations, cruise)
         progress = course_detail["net_forward_progress_m"]
@@ -919,7 +930,7 @@ def evaluate(run, expected, fps, course_name="bend"):
         course_checks, course_detail = {}, {}
         boundary_margin = WIDTH_M/2-outer_offset
     n = len(rows)
-    rate = (n-1)*1e9/(rows[-1]["acquisition_ns"]-rows[0]["acquisition_ns"])
+    rate = (n-1)*1e9/(rows[-1]["acquisition_ns"]-rows[0]["acquisition_ns"]) if n > 1 else recording_rate
     valid = sum(r["vo"]["valid"] for r in rows[1:])
     matched = sum(r["detector_matched"] for r in rows)
     distance = sum(math.dist(a[:2], b[:2]) for a,b in zip(poses, poses[1:]))
@@ -951,7 +962,11 @@ def evaluate(run, expected, fps, course_name="bend"):
                   stopped_on_missing_input=all(r["command"]["speed_m_per_s"]==0 for r in rows
                                               if (odometry_mode!="off" and not r["vo"]["valid"]) or not r.get("input_fresh",r["detector_matched"])))
     center_rms = math.sqrt(statistics.mean(v*v for v in offsets))
-    if course:
+    if handover:
+        # Flange overlap is an advisory in the classroom experiment.
+        del checks["cone_clearance"]
+        checks["inside_boundary"] = course_detail["first_departure"] is None
+    elif course:
         course_checks["bounded_center_tracking"] = center_rms < WIDTH_M/4
     if odometry_mode!="off":
         checks[odometry_mode+"_tracking"] = valid >= .9*(n-1)
@@ -981,6 +996,8 @@ def evaluate(run, expected, fps, course_name="bend"):
                   maximum_steer_deg=max(abs(math.degrees(c["steering_rad"])) for c in commands),
                   cone_estimation=score_cone_ids(rows, cones),
                   initial_base_pose=poses[0],final_base_pose=poses[-1])
+    if handover:
+        report.update(trial_outcome=course_detail["outcome"], first_departure=course_detail["first_departure"])
     if single_row:
         report.update(single_row_sweep=sweep, first_departure=sweep["first_departure"])
     # Retain the original VO fields for consumers of historical stereo-only runs.

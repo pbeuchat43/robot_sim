@@ -19,6 +19,7 @@ import time
 import uuid
 
 from _installed_policy import package_directory, policy_source
+from classroom_handover import COURSE_NAME as HANDOVER, SURVEY_PATH as HANDOVER_SURVEY
 from courses import SINGLE_ROW_COURSES, get_course, surface_path
 from motion_filter import FILTER_VERSIONS
 from pan_policy import PAN_RULES
@@ -162,6 +163,10 @@ def run(args, folder):
         if args.course in fixtures.COURSES:
             base_placement = fixtures.original()[fixtures.COURSES[args.course][0]]["placements"]["stress"]
             sources.extend([Path(fixtures.__file__), SURVEY.parent/base_placement["scene"]])
+    elif args.course == HANDOVER:
+        sources.append(HANDOVER_SURVEY)
+        if cone_layout == "paired":
+            sources.append(course_scene(HANDOVER, "authored"))
     elif args.course != "bend":
         sources.append(surface_path(args.course))
         if args.course in SINGLE_ROW_COURSES:
@@ -287,6 +292,9 @@ def default_frames(course, fps, speed_m_per_s, adaptive, plant):
     if course == "bend":
         # Allow travel to the 5 m scoring point plus start-up and acceleration time.
         return math.ceil((5.0 / speed_m_per_s + 2.5) * fps)
+    if course == HANDOVER:
+        # The native classroom study budgets 18 s at its 1 m/s ceiling.
+        return math.ceil(max(18., 1.1 * get_course(course).completion_station_m / speed_m_per_s + 4.) * fps)
     if course in SHUTTLE:
         distance = fixtures.shuttle_stations()[1][-1]
     elif course in DESIGN_COURSES:
@@ -310,7 +318,7 @@ def run_directory():
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--cone-layout", choices=CONE_LAYOUTS,
-                   help="default: authored on single-row courses, smooth-outer on double-turnarounds, missing elsewhere; "
+                   help="default: paired on classroom-handover, authored on single-row courses, smooth-outer on double-turnarounds, missing elsewhere; "
                         "authored restores the original placement")
     p.add_argument("--course", choices=DRIVE_COURSES, default="bend")
     p.add_argument("--offset-mode", choices=("fixed","remembered"),

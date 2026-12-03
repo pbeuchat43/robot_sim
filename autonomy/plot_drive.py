@@ -17,6 +17,7 @@ from matplotlib.transforms import offset_copy
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "perception"))
+from classroom_handover import COURSE_NAME as HANDOVER
 from cone_track import CONES, RADIUS_M
 from variable_s import DESIGN_COURSES, DRIVE_COURSES, SHUTTLE, SPLIT_REJOIN, course_archive, fixtures
 
@@ -99,15 +100,17 @@ def world_panel(ax, rows, frame, course_name="bend", title="World trajectory", *
         reference_label = "Surveyed centerline"
     for i,pts in enumerate(boundaries):
         boundary = np.vstack((pts,pts[0])) if course and course.closed else pts
-        line = wall_lines[i] if wall_lines is not None else boundary
-        ax.plot(*line.T, color=BLUE, alpha=.30, lw=.9)
+        if course_name != HANDOVER:
+            line = wall_lines[i] if wall_lines is not None else boundary
+            ax.plot(*line.T, color=BLUE, alpha=.30, lw=.9)
         ax.scatter(*pts.T, marker="^", s=marker_size, color=BLUE, linewidths=0,
                    label="Surveyed cones" if i==0 else None)
     for i, center in enumerate(centerlines):
         ax.plot(*center.T, ls=":", lw=1.8, color="#81949d", label=reference_label if i == 0 else None)
     if course:
         x, y, angle = course.pose(course.completion_station_m)
-        normal = np.array([-math.sin(angle), math.cos(angle)])*.60
+        half_width = course.sample(course.completion_station_m)[3]/2 if course_name == HANDOVER else .60
+        normal = np.array([-math.sin(angle), math.cos(angle)])*half_width
         ends = np.array([[x,y]-normal, [x,y]+normal])
         ax.plot(*ends.T, color=INK, lw=1.2, ls=(0,(2,2)), zorder=3,
                 label="Start / finish line" if course.closed else "Finish line")
@@ -214,7 +217,8 @@ def plot(run, output, sequence=None, course_name=None):
     fig = plt.figure(figsize=(13,7.65), facecolor="white")
     fig.subplots_adjust(left=.068, right=.968, bottom=.135, top=.828, wspace=.18, hspace=.46)
     grid = fig.add_gridspec(2,2,width_ratios=(1.15,1),height_ratios=(1.18,1))
-    title = {"bend":"Closed-loop cone following", "s-bend":"Closed-loop S-bend", "circuit":"Closed-loop circuit",
+    title = {HANDOVER: f"Classroom boundary handover · {cone_layout} placement",
+             "bend":"Closed-loop cone following", "s-bend":"Closed-loop S-bend", "circuit":"Closed-loop circuit",
              "technical":"Closed-loop technical circuit", "technical-scaled":"Closed-loop scaled technical circuit",
              "variable-s-clean":"Variable-width S-course · clean placement",
              "variable-s-regular":"Variable-width S-course · regular placement",

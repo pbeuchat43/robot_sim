@@ -15,6 +15,8 @@ import os
 from pathlib import Path
 import random
 
+import classroom_handover
+
 ROOT = Path(__file__).resolve().parents[1]
 SCENARIOS = ROOT / "scenarios"
 WIDTH_M = 1.20
@@ -38,6 +40,8 @@ def legacy_missing_cones(name):
 
 
 def course_scene_path(name, cone_layout="authored"):
+    if name == classroom_handover.COURSE_NAME:
+        return classroom_handover.scene_path(cone_layout)
     if name in SINGLE_ROW_COURSES:
         if cone_layout != "authored":
             raise ValueError(f"{name} uses its authored single-row placement")
@@ -207,6 +211,8 @@ def single_row_cones(name, parts):
 
 @lru_cache(maxsize=2*len(SEEDS)+len(SINGLE_ROW_COURSES))
 def get_course(name, cone_layout="authored"):
+    if name == classroom_handover.COURSE_NAME:
+        return classroom_handover.load_course(cone_layout)
     if name in SINGLE_ROW_COURSES:
         spec = single_row_spec(name)
         closed = False

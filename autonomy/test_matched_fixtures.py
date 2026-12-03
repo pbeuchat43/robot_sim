@@ -7,8 +7,10 @@ class MatchedFixtureCLI(unittest.TestCase):
         from variable_s import DRIVE_COURSES, SINGLE_ROW_COURSES, drive_cone_layout
         for name in DRIVE_COURSES:
             with self.subTest(name=name):
-                if name in SINGLE_ROW_COURSES:
-                    self.assertEqual(drive_cone_layout(name), "authored")
+                if name in SINGLE_ROW_COURSES or name == "classroom-handover":
+                    expected = "paired" if name == "classroom-handover" else "authored"
+                    self.assertEqual(drive_cone_layout(name), expected)
+                    self.assertEqual(drive_cone_layout(name, "authored"), "authored")
                     with self.assertRaises(ValueError):
                         drive_cone_layout(name, "missing")
                     continue

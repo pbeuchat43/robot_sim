@@ -23,6 +23,7 @@ sys.path.insert(0, str(ROOT / "perception"))
 from camera_setup import CAMERA_MODELS, FRAMES, GRID, check_grids, from_left, load_profile, mount_from_imu
 from command_timing import CommandSchedule
 from pan_servo import PAN_PIVOT_M, PanServo
+from classroom_handover import COURSE_NAME as HANDOVER
 from variable_s import CONE_LAYOUTS, DRIVE_COURSES, course_scene, drive_cone_layout
 import imu
 from policy_parameters import PARAMS
@@ -151,7 +152,7 @@ def make_scene(stage, course="bend", camera_model="generic", cone_layout="author
             shift.Set(Gf.Vec3d(offset, 0, 0))
             camera.SetXformOpOrder([shift, *mount_ops])
             cameras.append(camera)
-    if course == "bend":
+    if course in ("bend", HANDOVER):
         textured_floor(stage)
     return translate, rotate, cameras
 
@@ -410,7 +411,7 @@ if __name__ == "__main__":
     parser.add_argument("--camera-generation", help="camera session identity allocated by the driving launcher")
     parser.add_argument("--mirror-course", action="store_true")
     parser.add_argument("--cone-layout", choices=CONE_LAYOUTS,
-                        help="defaults to smooth-outer on double-turnaround courses and missing elsewhere")
+                        help="uses the same per-course defaults as autonomy/run.py")
     parser.add_argument("--handling-event", choices=("slide","lift"))
     parser.add_argument("--handling-low-hold", action="store_true",
                         help="pause level just above nominal ride height before set-down")

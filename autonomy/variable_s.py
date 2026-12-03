@@ -10,6 +10,7 @@ import sys
 
 from recorded_schema import decode_record
 
+from classroom_handover import COURSE_NAME as HANDOVER
 from courses import COURSE_NAMES, SINGLE_ROW_COURSES, get_course
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,12 +23,18 @@ VARIABLE_S = tuple(k for k,(kind,_) in fixtures.ALL_COURSES.items() if kind=="s"
 SPLIT_REJOIN = tuple(k for k,(kind,_) in fixtures.ALL_COURSES.items() if kind=="split")
 SHUTTLE = tuple(k for k,(kind,_) in fixtures.ALL_COURSES.items() if kind=="shuttle")
 DESIGN_COURSES = (*VARIABLE_S, *SPLIT_REJOIN, *SHUTTLE)
-DRIVE_COURSES = (*COURSE_NAMES, *SINGLE_ROW_COURSES, *DESIGN_COURSES)
-CONE_LAYOUTS = ("missing", "authored", "smooth-outer", "seeded-regular")
+DRIVE_COURSES = (*COURSE_NAMES, *SINGLE_ROW_COURSES, *DESIGN_COURSES, HANDOVER)
+CONE_LAYOUTS = ("missing", "authored", "smooth-outer", "seeded-regular", "paired")
 BASELINE_REVISION = "9f9c28a"
 
 def drive_cone_layout(name, requested=None):
     """Choose a layout for a new drive. Archived lookups retain their original defaults."""
+    if name == HANDOVER:
+        if requested not in (None, "authored", "paired"):
+            raise ValueError(f"{name} requires the paired or authored cone layout")
+        return requested or "paired"
+    if requested == "paired":
+        raise ValueError(f"paired requires {HANDOVER}")
     if requested=="seeded-regular" and name!="double-turnaround-regular":
         raise ValueError("seeded-regular requires double-turnaround-regular")
     if name in SINGLE_ROW_COURSES:
